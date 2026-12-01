@@ -42,6 +42,10 @@ public static class BlockStateProperties
     public static readonly BooleanProperty UP =
         BooleanProperty.Create("up");
 
+    public static readonly IntegerProperty DISTANCE = IntegerProperty.Create("distance", 1, 7);
+
+    public static readonly BooleanProperty PERSISTENT = BooleanProperty.Create("persistent");
+
     public static readonly BooleanProperty OPEN = BooleanProperty.Create("open");
 
     public static readonly BooleanProperty IN_WALL = BooleanProperty.Create("in_wall");

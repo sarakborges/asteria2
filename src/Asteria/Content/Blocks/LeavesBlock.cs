@@ -1,0 +1,104 @@
+using Asteria.Content.Blocks.StateProperties;
+using Asteria.Content.Fluids;
+using Asteria.Core;
+using Asteria.World;
+
+namespace Asteria.Content.Blocks;
+
+/// <summary>
+/// Leaf distance, persistence, waterlogging and decay classification.
+/// Random-tick scheduling and resource drops remain local-server responsibilities.
+/// </summary>
+public sealed class LeavesBlock : Block
+{
+    public static readonly IntegerProperty DISTANCE = BlockStateProperties.DISTANCE;
+    public static readonly BooleanProperty PERSISTENT = BlockStateProperties.PERSISTENT;
+    public static readonly BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+
+    private static readonly Direction[] DISTANCE_DIRECTIONS =
+    [
+        Direction.DOWN,
+        Direction.UP,
+        Direction.NORTH,
+        Direction.SOUTH,
+        Direction.WEST,
+        Direction.EAST
+    ];
+
+    public LeavesBlock(BlockProperties properties)
+        : this(properties, createIntrusiveRegistryHolder: true)
+    {
+    }
+
+    internal LeavesBlock(BlockProperties properties, bool createIntrusiveRegistryHolder)
+        : base(properties, createIntrusiveRegistryHolder)
+    {
+        RegisterDefaultState(
+            DefaultState
+                .SetValue(DISTANCE, 7)
+                .SetValue(PERSISTENT, false)
+                .SetValue(WATERLOGGED, false));
+    }
+
+    protected override void CreateBlockStateDefinition(StateDefinitionBuilder builder)
+    {
+        builder.Add(DISTANCE);
+        builder.Add(PERSISTENT);
+        builder.Add(WATERLOGGED);
+    }
+
+    public override FluidState GetFluidState(BlockState state) =>
+        state.GetValue(WATERLOGGED)
+            ? Fluids.WATER.DefaultFluidState
+            : base.GetFluidState(state);
+
+    public BlockState CreatePlacementState(bool persistent, bool waterlogged) =>
+        DefaultState
+            .SetValue(DISTANCE, 7)
+            .SetValue(PERSISTENT, persistent)
+            .SetValue(WATERLOGGED, waterlogged);
+
+    public bool ShouldDecay(BlockState state) =>
+        state.GetValue(DISTANCE) == 7 && !state.GetValue(PERSISTENT);
+
+    public bool ShouldScheduleDistanceUpdate(BlockState state, BlockState neighbourState)
+    {
+        int distanceFromNeighbour = GetDistanceAt(neighbourState) + 1;
+        return distanceFromNeighbour != 1 ||
+               state.GetValue(DISTANCE) != distanceFromNeighbour;
+    }
+
+    public BlockState UpdateDistance(BlockState state, BlockGetter level, BlockPos position)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+
+        int newDistance = 7;
+        foreach (Direction direction in DISTANCE_DIRECTIONS)
+        {
+            newDistance = Math.Min(
+                newDistance,
+                GetDistanceAt(level.GetBlockState(position.Relative(direction))) + 1);
+            if (newDistance == 1)
+                break;
+        }
+
+        return state.SetValue(DISTANCE, newDistance);
+    }
+
+    public static int? GetOptionalDistanceAt(BlockState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+
+        if (state.Is(BlockTags.PreventsNearbyLeafDecay))
+            return 0;
+
+        return state.Definition.Properties.Contains(DISTANCE)
+            ? state.GetValue(DISTANCE)
+            : null;
+    }
+
+    public static int GetDistanceAt(BlockState state) =>
+        GetOptionalDistanceAt(state) ?? 7;
+}

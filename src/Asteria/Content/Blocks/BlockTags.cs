@@ -30,6 +30,9 @@ public static class BlockTags
     public static TagKey<Block> Fire { get; } =
         Create("fire");
 
+    public static TagKey<Block> PreventsNearbyLeafDecay { get; } =
+        Create("prevents_nearby_leaf_decay");
+
     public static TagKey<Block> WallPostOverride { get; } =
         Create("wall_post_override");
 

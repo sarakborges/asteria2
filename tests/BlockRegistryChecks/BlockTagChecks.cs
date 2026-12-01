@@ -20,6 +20,7 @@ internal static class BlockTagChecks
             BlockTags.Walls.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Bars.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Fire.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.PreventsNearbyLeafDecay.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.WallPostOverride.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.FallDamageResetting.Registry == BuiltInRegistries.Block.Key &&
             causesSuffocation.Registry == BuiltInRegistries.Block.Key,
@@ -32,6 +33,7 @@ internal static class BlockTagChecks
             BlockTags.Walls.Location == ResourceLocation.Parse("asteria:walls") &&
             BlockTags.Bars.Location == ResourceLocation.Parse("asteria:bars") &&
             BlockTags.Fire.Location == ResourceLocation.Parse("asteria:fire") &&
+            BlockTags.PreventsNearbyLeafDecay.Location == ResourceLocation.Parse("asteria:prevents_nearby_leaf_decay") &&
             BlockTags.WallPostOverride.Location == ResourceLocation.Parse("asteria:wall_post_override") &&
             BlockTags.FallDamageResetting.Location == ResourceLocation.Parse("asteria:fall_damage_resetting") &&
             causesSuffocation.Location == ResourceLocation.Parse("asteria:causes_suffocation") &&

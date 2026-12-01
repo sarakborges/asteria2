@@ -1,0 +1,102 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Fluids;
+using Asteria.Content.Registries;
+using Asteria.Core;
+using Asteria.World;
+
+internal static class LeavesBlockChecks
+{
+    private sealed class TestBlockGetter : BlockGetter
+    {
+        private readonly Dictionary<long, BlockState> _states = new();
+        public int GetHeight() => 384;
+        public int GetMinY() => -64;
+        public BlockState GetBlockState(BlockPos position) =>
+            _states.TryGetValue(position.AsLong(), out BlockState? state)
+                ? state
+                : Blocks.AIR.DefaultState;
+        public FluidState GetFluidState(BlockPos position) => GetBlockState(position).GetFluidState();
+        public void SetBlockState(BlockPos position, BlockState state) => _states[position.AsLong()] = state;
+    }
+
+    public static void Run()
+    {
+        _ = Blocks.AIR;
+        var leaves = new LeavesBlock(
+            BlockProperties.Of().NoOcclusion().RandomTicks().Strength(0.2f),
+            createIntrusiveRegistryHolder: false);
+        leaves.InitializeStateCaches();
+
+        Require(
+            leaves.StateDefinition.PossibleStates.Count == 28 &&
+            leaves.DefaultState.GetValue(LeavesBlock.DISTANCE) == 7 &&
+            !leaves.DefaultState.GetValue(LeavesBlock.PERSISTENT) &&
+            !leaves.DefaultState.GetValue(LeavesBlock.WATERLOGGED),
+            "Leaves must expose 7 distance values, persistence and waterlogging with vanilla defaults.");
+
+        Require(
+            leaves.ShouldDecay(leaves.DefaultState) &&
+            !leaves.ShouldDecay(leaves.DefaultState.SetValue(LeavesBlock.PERSISTENT, true)) &&
+            !leaves.ShouldDecay(leaves.DefaultState.SetValue(LeavesBlock.DISTANCE, 6)),
+            "Only non-persistent leaves at maximum distance may decay.");
+
+        BlockState waterlogged = leaves.CreatePlacementState(persistent: true, waterlogged: true);
+        Require(
+            waterlogged.GetValue(LeavesBlock.PERSISTENT) &&
+            ReferenceEquals(waterlogged.GetFluidState(), Fluids.WATER.DefaultFluidState),
+            "Leaf placement must preserve persistence and waterlogging.");
+
+        var level = new TestBlockGetter();
+        BlockPos position = BlockPos.Zero;
+        BlockState nearbyLeaves = leaves.DefaultState.SetValue(LeavesBlock.DISTANCE, 3);
+        level.SetBlockState(position.North(), nearbyLeaves);
+        BlockState distanceFour = leaves.UpdateDistance(leaves.DefaultState, level, position);
+        Require(
+            distanceFour.GetValue(LeavesBlock.DISTANCE) == 4,
+            "Leaf distance must increase by one from the nearest neighbouring leaf.");
+
+        Require(
+            LeavesBlock.GetDistanceAt(Blocks.STONE.DefaultState) == 7 &&
+            LeavesBlock.GetOptionalDistanceAt(Blocks.STONE.DefaultState) is null,
+            "Blocks without leaf distance or decay-prevention tags must have no optional distance.");
+
+        Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Stone must have a built-in holder for leaf-distance tests.");
+        var preventsDecay = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.PreventsNearbyLeafDecay,
+                new Holder<Block>[] { stoneHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(preventsDecay).Apply();
+        try
+        {
+            Require(
+                LeavesBlock.GetOptionalDistanceAt(Blocks.STONE.DefaultState) == 0 &&
+                LeavesBlock.GetDistanceAt(Blocks.STONE.DefaultState) == 0,
+                "Blocks in prevents_nearby_leaf_decay must act as distance-zero leaf anchors.");
+
+            Require(
+                !leaves.ShouldScheduleDistanceUpdate(
+                    leaves.DefaultState.SetValue(LeavesBlock.DISTANCE, 1),
+                    Blocks.STONE.DefaultState),
+                "A leaf adjacent to a distance-zero anchor must not schedule an unnecessary distance update.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
+        Require(
+            leaves.ShouldScheduleDistanceUpdate(
+                leaves.DefaultState,
+                Blocks.STONE.DefaultState),
+            "Leaves with a stale distance must schedule a distance recalculation after neighbour changes.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}

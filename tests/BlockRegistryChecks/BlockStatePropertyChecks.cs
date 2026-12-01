@@ -57,6 +57,13 @@ internal static class BlockStatePropertyChecks
             "Cross-collision directional properties must use the four vanilla boolean names.");
 
         Require(
+            BlockStateProperties.DISTANCE.Name == "distance" &&
+            BlockStateProperties.DISTANCE.ValueCount == 7 &&
+            BlockStateProperties.PERSISTENT.Name == "persistent" &&
+            BlockStateProperties.PERSISTENT.ValueCount == 2,
+            "Leaves distance and persistence properties must use the vanilla names and ranges.");
+
+        Require(
             BlockStateProperties.OPEN.Name == "open" &&
             BlockStateProperties.IN_WALL.Name == "in_wall" &&
             BlockStateProperties.OPEN.ValueCount == 2 &&
