@@ -28,7 +28,7 @@ internal static class BlockParticleChecks
                     BuiltInRegistries.ParticleType.GetKey(type)?.ToString(),
                 "Block particle options must encode the registered particle discriminator.");
             Require(
-                ops.Get(encoded, "block_state").GetOrThrow().GetString() == "minecraft:air",
+                ops.Get(encoded, "block_state").GetOrThrow().GetString() == "asteria:air",
                 "The default block state must use its compact block identifier.");
 
             BlockParticleOption decoded =
@@ -45,7 +45,7 @@ internal static class BlockParticleChecks
         JsonElement fullState = ops.CreateMap(new[]
         {
             new KeyValuePair<JsonElement, JsonElement>(
-                ops.CreateString("id"), ops.CreateString("minecraft:air"))
+                ops.CreateString("id"), ops.CreateString("asteria:air"))
         });
         JsonElement input = CreateParticleMap(ops, "minecraft:block", fullState);
 
@@ -58,7 +58,7 @@ internal static class BlockParticleChecks
 
         JsonElement reencoded = ParticleTypes.CODEC.EncodeStart(ops, decoded).GetOrThrow();
         Require(
-            ops.Get(reencoded, "block_state").GetOrThrow().GetString() == "minecraft:air",
+            ops.Get(reencoded, "block_state").GetOrThrow().GetString() == "asteria:air",
             "A full default block-state object must encode back to the compact block identifier.");
     }
 
