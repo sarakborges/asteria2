@@ -118,9 +118,6 @@ public class MultifaceBlock : Block
             ? Fluids.WATER.DefaultFluidState
             : base.GetFluidState(state);
 
-    public override bool PropagatesSkylightDown(BlockState state) =>
-        !state.GetValue(WATERLOGGED);
-
     public override VoxelShape GetShape(BlockState state, BlockGetter level, BlockPos position) =>
         _shapes[state];
 
