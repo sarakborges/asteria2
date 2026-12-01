@@ -4,6 +4,7 @@ using Asteria.Content.Fluids;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
+using Asteria.World.Pathfinding;
 
 internal static class StairBlockChecks
 {
@@ -66,7 +67,7 @@ internal static class StairBlockChecks
         BlockState placementState = stairs.CreatePlacementState(
             Direction.EAST,
             StairHalf.TOP,
-            waterlogged: true,
+            true,
             EmptyBlockGetter.Instance,
             BlockPos.Zero);
         Require(
