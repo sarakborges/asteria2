@@ -118,6 +118,43 @@ internal static class FenceBlockChecks
         Require(
             fence.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true, Direction.NORTH),
             "Fences must connect to sturdy blocks outside the leaves tag.");
+
+        Holder<Block>.Reference stoneFenceHolder = Blocks.STONE.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Stone must have a built-in holder for fence-tag tests.");
+        var fenceTags = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.Fences,
+                new Holder<Block>[] { stoneFenceHolder }),
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.WoodenFences,
+                Array.Empty<Holder<Block>>())
+        };
+        BuiltInRegistries.Block.PrepareTagReload(fenceTags).Apply();
+        try
+        {
+            Require(
+                fence.AttachesTo(Blocks.STONE.DefaultState, faceSolid: false, Direction.NORTH),
+                "Fences must connect to another fence in the same non-wooden fence category.");
+
+            var mismatchedFenceTags = new[]
+            {
+                new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                    BlockTags.Fences,
+                    new Holder<Block>[] { stoneFenceHolder }),
+                new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                    BlockTags.WoodenFences,
+                    new Holder<Block>[] { stoneFenceHolder })
+            };
+            BuiltInRegistries.Block.PrepareTagReload(mismatchedFenceTags).Apply();
+            Require(
+                !fence.AttachesTo(Blocks.STONE.DefaultState, faceSolid: false, Direction.NORTH),
+                "Fences must not connect across wooden and non-wooden fence categories.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
     }
 
     private static bool NearlyEqual(double actual, double expected) =>

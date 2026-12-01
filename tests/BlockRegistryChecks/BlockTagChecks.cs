@@ -19,6 +19,8 @@ internal static class BlockTagChecks
             BlockTags.Leaves.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Walls.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Bars.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.Fences.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.WoodenFences.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Fire.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.PreventsNearbyLeafDecay.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.CannotSupportSnowLayer.Registry == BuiltInRegistries.Block.Key &&
@@ -40,6 +42,8 @@ internal static class BlockTagChecks
             BlockTags.Leaves.Location == ResourceLocation.Parse("asteria:leaves") &&
             BlockTags.Walls.Location == ResourceLocation.Parse("asteria:walls") &&
             BlockTags.Bars.Location == ResourceLocation.Parse("asteria:bars") &&
+            BlockTags.Fences.Location == ResourceLocation.Parse("asteria:fences") &&
+            BlockTags.WoodenFences.Location == ResourceLocation.Parse("asteria:wooden_fences") &&
             BlockTags.Fire.Location == ResourceLocation.Parse("asteria:fire") &&
             BlockTags.PreventsNearbyLeafDecay.Location == ResourceLocation.Parse("asteria:prevents_nearby_leaf_decay") &&
             BlockTags.CannotSupportSnowLayer.Location == ResourceLocation.Parse("asteria:cannot_support_snow_layer") &&

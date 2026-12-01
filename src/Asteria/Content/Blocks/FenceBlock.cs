@@ -83,7 +83,8 @@ public sealed class FenceBlock : CrossCollisionBlock
         bool faceSolid,
         Direction faceTowardFence)
     {
-        bool sameFence = neighbourState.Block is FenceBlock;
+        bool sameFence = neighbourState.Is(BlockTags.Fences) &&
+                         neighbourState.Is(BlockTags.WoodenFences) == DefaultState.Is(BlockTags.WoodenFences);
         bool gate = neighbourState.Block is FenceGateBlock &&
                     FenceGateBlock.ConnectsToDirection(neighbourState, faceTowardFence);
 
