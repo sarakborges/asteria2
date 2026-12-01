@@ -721,7 +721,7 @@ internal static class BlockBehaviorChecks
         {
             BlockState state = block.DefaultState;
             Require(
-                ReferenceEquals(block.GetDefaultMapColor(), MapColor.TUFF) &&
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.TERRACOTTA_GRAY) &&
                 state.DestroySpeed == 1.5f &&
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 6.0f,

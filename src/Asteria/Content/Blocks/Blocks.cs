@@ -102,25 +102,25 @@ public static class Blocks
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
     public static Block CHISELED_TUFF { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
     public static Block CHISELED_TUFF_BRICKS { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
     public static Block POLISHED_TUFF { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
     public static Block TUFF_BRICKS { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
     public static Block TUFF_SLAB { get; } = new SlabBlock(
-        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
     public static Block TUFF_BRICK_SLAB { get; } = new SlabBlock(
-        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
     public static Block POLISHED_TUFF_SLAB { get; } = new SlabBlock(
-        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
     public static Block COBBLED_DEEPSLATE_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
