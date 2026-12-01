@@ -285,6 +285,21 @@ public static class Blocks
     public static Block GRANITE_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block STONE_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block NETHER_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block ANDESITE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block RED_NETHER_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block SANDSTONE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
+
     public static Block MOSSY_COBBLESTONE_STAIRS { get; } = new StairBlock(
         MOSSY_COBBLESTONE.DefaultState,
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
@@ -554,6 +569,11 @@ public static class Blocks
         Register("prismarine_wall", PRISMARINE_WALL);
         Register("stone_bricks_mossy_wall", MOSSY_STONE_BRICK_WALL);
         Register("granite_wall", GRANITE_WALL);
+        Register("stone_brick_wall", STONE_BRICK_WALL);
+        Register("nether_brick_wall", NETHER_BRICK_WALL);
+        Register("andesite_wall", ANDESITE_WALL);
+        Register("red_nether_brick_wall", RED_NETHER_BRICK_WALL);
+        Register("sandstone_wall", SANDSTONE_WALL);
         Register("cobblestone_mossy_stairs", MOSSY_COBBLESTONE_STAIRS);
         Register("blackstone", BLACKSTONE);
         Register("blackstone_gilded", GILDED_BLACKSTONE);

@@ -50,6 +50,11 @@ internal static class BlockTagChecks
             Blocks.PRISMARINE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.MOSSY_STONE_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.GRANITE_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.STONE_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.NETHER_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.ANDESITE_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.RED_NETHER_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.SANDSTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
             !Blocks.COBBLESTONE_WALL.DefaultState.Is(BlockTags.WallPostOverride),
             "Registered wall variants must bind to the walls tag while wall-post override remains empty.");
 

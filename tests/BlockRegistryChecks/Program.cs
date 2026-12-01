@@ -210,7 +210,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 2806 &&
+            Block.BlockStateRegistry.Count == 4426 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -255,7 +255,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 140, "The 140 selected built-in blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 145, "The 145 selected built-in blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -288,9 +288,9 @@ internal static class Program
             ("cobblestone_slab", Blocks.COBBLESTONE_SLAB), ("cobblestone_mossy_slab", Blocks.MOSSY_COBBLESTONE_SLAB),
             ("stone_brick_slab", Blocks.STONE_BRICK_SLAB), ("stone_bricks_mossy_slab", Blocks.MOSSY_STONE_BRICK_SLAB),
             ("andesite_slab", Blocks.ANDESITE_SLAB),
-            ("andesite", Blocks.ANDESITE), ("diorite", Blocks.DIORITE),
+            ("andesite", Blocks.ANDESITE), ("andesite_wall", Blocks.ANDESITE_WALL), ("diorite", Blocks.DIORITE),
             ("andesite_polished", Blocks.POLISHED_ANDESITE), ("andesite_polished_stairs", Blocks.POLISHED_ANDESITE_STAIRS), ("diorite_polished", Blocks.POLISHED_DIORITE),
-            ("sandstone_chiseled", Blocks.CHISELED_SANDSTONE), ("sandstone_cut", Blocks.CUT_SANDSTONE),
+            ("sandstone_wall", Blocks.SANDSTONE_WALL), ("sandstone_chiseled", Blocks.CHISELED_SANDSTONE), ("sandstone_cut", Blocks.CUT_SANDSTONE),
             ("sandstone_smooth", Blocks.SMOOTH_SANDSTONE),
             ("moss_block", Blocks.MOSS_BLOCK), ("rooted_dirt", Blocks.ROOTED_DIRT),
             ("bricks", Blocks.BRICKS), ("brick_wall", Blocks.BRICK_WALL), ("stone_smooth", Blocks.SMOOTH_STONE),
@@ -319,12 +319,12 @@ internal static class Program
             ("quartz_smooth_slab", Blocks.SMOOTH_QUARTZ_SLAB),
             ("blackstone_polished_brick_slab", Blocks.POLISHED_BLACKSTONE_BRICK_SLAB),
             ("netherrack", Blocks.NETHERRACK),
-            ("nether_bricks", Blocks.NETHER_BRICKS),
+            ("nether_bricks", Blocks.NETHER_BRICKS), ("nether_brick_wall", Blocks.NETHER_BRICK_WALL),
             ("nether_bricks_cracked", Blocks.CRACKED_NETHER_BRICKS),
             ("nether_bricks_chiseled", Blocks.CHISELED_NETHER_BRICKS),
-            ("red_nether_bricks", Blocks.RED_NETHER_BRICKS),
+            ("red_nether_bricks", Blocks.RED_NETHER_BRICKS), ("red_nether_brick_wall", Blocks.RED_NETHER_BRICK_WALL),
             ("red_nether_brick_slab", Blocks.RED_NETHER_BRICK_SLAB),
-            ("stone_bricks", Blocks.STONE_BRICKS), ("stone_brick_stairs", Blocks.STONE_BRICK_STAIRS),
+            ("stone_bricks", Blocks.STONE_BRICKS), ("stone_brick_stairs", Blocks.STONE_BRICK_STAIRS), ("stone_brick_wall", Blocks.STONE_BRICK_WALL),
             ("stone_bricks_cracked", Blocks.CRACKED_STONE_BRICKS),
             ("stone_bricks_chiseled", Blocks.CHISELED_STONE_BRICKS), ("stone_bricks_mossy", Blocks.MOSSY_STONE_BRICKS), ("stone_bricks_mossy_stairs", Blocks.MOSSY_STONE_BRICK_STAIRS), ("stone_bricks_mossy_wall", Blocks.MOSSY_STONE_BRICK_WALL),
             ("cobblestone", Blocks.COBBLESTONE), ("cobblestone_wall", Blocks.COBBLESTONE_WALL), ("cobblestone_stairs", Blocks.COBBLESTONE_STAIRS),
@@ -530,7 +530,7 @@ internal static class Program
         Require(BuiltInRegistries.AttributeType.Count == 9, "The attribute-type registry must contain the seven existing value types plus particle and ambient-particle types.");
         Require(Fluid.FluidStateRegistry.Count == 3, "The fluid-state ID map must contain every registered fluid state.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 2806, "Expected 140 built-in blocks, including 560 stair states, 1944 wall states, and six test blocks.");
+        Require(Block.BlockStateRegistry.Count == 4426, "Expected 145 built-in blocks, including 560 stair states, 3564 wall states, and six test blocks.");
         FluidChecks.Run();
         BlockTagChecks.Run();
         BlockPositionTransformChecks.Run();
@@ -867,7 +867,7 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 140 &&
+            BuiltInRegistries.Block.Count == 145 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
             "The production block registry must contain the 134 selected built-in blocks; test fixtures must stay outside it.");
