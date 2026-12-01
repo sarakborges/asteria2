@@ -51,6 +51,15 @@ internal static class FenceGateBlockChecks
             NearlyEqual(gate.GetShape(inWallState, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 0.8125),
             "Fence gates embedded in walls must have their upper outline trimmed by 3/16.");
 
+        var occlusion = gate.GetOcclusionShape(state).Bounds();
+        var wallOcclusion = gate.GetOcclusionShape(inWallState).Bounds();
+        Require(
+            NearlyEqual(occlusion.MinY, 0.3125) &&
+            NearlyEqual(occlusion.MaxY, 1.0) &&
+            NearlyEqual(wallOcclusion.MinY, 0.125) &&
+            NearlyEqual(wallOcclusion.MaxY, 0.8125),
+            "Fence-gate occlusion shapes must match normal and in-wall offsets.");
+
         BlockState openState = state.SetValue(FenceGateBlock.OPEN, true);
         Require(
             gate.GetCollisionShape(openState, EmptyBlockGetter.Instance, BlockPos.Zero).IsEmpty() &&
