@@ -1,0 +1,159 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Blocks.StateProperties;
+using Asteria.Content.Fluids;
+using Asteria.Core;
+using Asteria.Core.Shapes;
+using Asteria.World;
+using Asteria.World.Level;
+using Asteria.World.Ticks;
+
+internal static class MultifaceBlockChecks
+{
+    private sealed class TestBlockGetter : BlockGetter
+    {
+        private readonly Dictionary<long, BlockState> _states = new();
+        public int GetHeight() => 384;
+        public int GetMinY() => -64;
+        public BlockState GetBlockState(BlockPos position) =>
+            _states.TryGetValue(position.AsLong(), out BlockState? state)
+                ? state
+                : Blocks.AIR.DefaultState;
+        public FluidState GetFluidState(BlockPos position) => GetBlockState(position).GetFluidState();
+        public void SetBlockState(BlockPos position, BlockState state) => _states[position.AsLong()] = state;
+    }
+
+    public static void Run()
+    {
+        _ = Blocks.AIR;
+        var multiface = new MultifaceBlock(
+            BlockProperties.Of().NoOcclusion(),
+            createIntrusiveRegistryHolder: false);
+        multiface.InitializeStateCaches();
+
+        Require(
+            multiface.StateDefinition.PossibleStates.Count == 128 &&
+            !MultifaceBlock.HasAnyFace(multiface.DefaultState) &&
+            !multiface.DefaultState.GetValue(MultifaceBlock.WATERLOGGED),
+            "A generic multiface block must expose six face flags and waterlogging with empty defaults.");
+
+        var expectedBounds = new Dictionary<Direction, (double MinX, double MaxX, double MinY, double MaxY, double MinZ, double MaxZ)>
+        {
+            [Direction.DOWN] = (0.0, 1.0, 0.0, 0.0625, 0.0, 1.0),
+            [Direction.UP] = (0.0, 1.0, 0.9375, 1.0, 0.0, 1.0),
+            [Direction.NORTH] = (0.0, 1.0, 0.0, 1.0, 0.0, 0.0625),
+            [Direction.SOUTH] = (0.0, 1.0, 0.0, 1.0, 0.9375, 1.0),
+            [Direction.WEST] = (0.0, 0.0625, 0.0, 1.0, 0.0, 1.0),
+            [Direction.EAST] = (0.9375, 1.0, 0.0, 1.0, 0.0, 1.0)
+        };
+
+        foreach (var (direction, expected) in expectedBounds)
+        {
+            BlockState state = multiface.DefaultState.SetValue(
+                MultifaceBlock.GetFaceProperty(direction),
+                true);
+            var bounds = multiface.GetShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds();
+            Require(
+                NearlyEqual(bounds.MinX, expected.MinX) &&
+                NearlyEqual(bounds.MaxX, expected.MaxX) &&
+                NearlyEqual(bounds.MinY, expected.MinY) &&
+                NearlyEqual(bounds.MaxY, expected.MaxY) &&
+                NearlyEqual(bounds.MinZ, expected.MinZ) &&
+                NearlyEqual(bounds.MaxZ, expected.MaxZ),
+                $"The {direction} multiface must use a 1/16-thick attachment shape.");
+        }
+
+        Require(
+            multiface.GetShape(multiface.DefaultState, EmptyBlockGetter.Instance, BlockPos.Zero)
+                .Bounds().MaxY == 1.0,
+            "A face-less state must use the full-block fallback shape.");
+
+        var level = new TestBlockGetter();
+        BlockPos position = BlockPos.Zero;
+        level.SetBlockState(position.North(), Blocks.STONE.DefaultState);
+        BlockState placed = multiface.GetStateForPlacement(
+            Blocks.AIR.DefaultState,
+            level,
+            position,
+            Direction.NORTH) ??
+            throw new InvalidOperationException("A supported north face must accept multiface placement.");
+
+        Require(
+            placed.GetValue(BlockStateProperties.NORTH) &&
+            !placed.GetValue(BlockStateProperties.WATERLOGGED) &&
+            multiface.CanSurvive(placed, level, position),
+            "Multiface placement must attach to a sturdy neighbour face and survive.");
+
+        BlockState waterlogged = multiface.GetStateForPlacement(
+            Blocks.WATER.DefaultState,
+            level,
+            position,
+            Direction.NORTH) ??
+            throw new InvalidOperationException("A source-water position must accept waterlogged multiface placement.");
+        Require(
+            waterlogged.GetValue(BlockStateProperties.WATERLOGGED) &&
+            ReferenceEquals(waterlogged.GetFluidState(), Fluids.WATER.DefaultFluidState),
+            "Multiface placement into source water must preserve waterlogging.");
+
+        Require(
+            multiface.GetStateForPlacement(
+                Blocks.AIR.DefaultState,
+                new TestBlockGetter(),
+                position,
+                Direction.NORTH) is null &&
+            multiface.GetStateForPlacement(placed, level, position, Direction.NORTH) is null,
+            "Multiface placement must reject unsupported faces and duplicate face attachments.");
+
+        BlockState rotated = placed.Rotate(Rotation.CLOCKWISE_90);
+        BlockState mirrored = placed.Mirror(Mirror.LEFT_RIGHT);
+        Require(
+            rotated.GetValue(BlockStateProperties.EAST) &&
+            mirrored.GetValue(BlockStateProperties.SOUTH),
+            "Multiface face flags must rotate and mirror with their block orientation.");
+
+        IReadOnlySet<Direction> faces = MultifaceBlock.AvailableFaces(placed);
+        byte packed = MultifaceBlock.Pack(faces);
+        Require(
+            faces.SetEquals(new[] { Direction.NORTH }) &&
+            MultifaceBlock.Unpack(packed).SetEquals(faces),
+            "Multiface face sets must round-trip through their packed six-bit representation.");
+
+        CheckNeighbourRemovalAndFluidTick(multiface);
+    }
+
+    private static void CheckNeighbourRemovalAndFluidTick(MultifaceBlock multiface)
+    {
+        var world = new OverworldWorld(
+            0x4D554C5449464143L,
+            LevelHeightAccessor.Create(-16, 48));
+        BlockPos position = new(0, 20, 0);
+        BlockState state = multiface.DefaultState
+            .SetValue(BlockStateProperties.NORTH, true)
+            .SetValue(BlockStateProperties.WATERLOGGED, true);
+
+        Require(
+            world.SetBlock(position, state, updateFlags: 2),
+            "The waterlogged multiface must be placed before neighbour updates.");
+
+        BlockState updated = multiface.UpdateShape(
+            state,
+            world,
+            position,
+            Direction.NORTH,
+            Blocks.AIR.DefaultState);
+
+        var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
+        Require(
+            updated.IsAir &&
+            fluidTicks.HasScheduledTick(position, Fluids.WATER),
+            "Removing the final supported face must remove the multiface block and schedule its water tick.");
+    }
+
+    private static bool NearlyEqual(double actual, double expected) =>
+        Math.Abs(actual - expected) < 1.0E-6;
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}

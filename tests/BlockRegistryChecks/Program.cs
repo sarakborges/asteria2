@@ -635,6 +635,7 @@ internal static class Program
         FenceBlockChecks.Run();
         RandomBlockTickChecks.Run();
         WaterloggedBlockTickChecks.Run();
+        MultifaceBlockChecks.Run();
 }
 
     private static void CheckBuiltInRegistryRoot()
