@@ -14,6 +14,14 @@ internal static class VegetationBlockChecks
         }
     }
 
+    private sealed class CollisionVegetationBlock : VegetationBlock
+    {
+        public CollisionVegetationBlock()
+            : base(BlockProperties.Of(), createIntrusiveRegistryHolder: false)
+        {
+        }
+    }
+
     private sealed class TestBlockGetter : BlockGetter
     {
         private readonly Dictionary<long, BlockState> _states = new();
@@ -56,6 +64,12 @@ internal static class VegetationBlockChecks
             vegetation.DefaultState.IsPathfindable(PathComputationType.AIR) &&
             !vegetation.DefaultState.IsPathfindable(PathComputationType.LAND),
             "Vegetation blocks must propagate empty-fluid skylight and permit air pathfinding only when collisionless.");
+
+        var collisionVegetation = new CollisionVegetationBlock();
+        collisionVegetation.InitializeStateCaches();
+        Require(
+            !collisionVegetation.DefaultState.IsPathfindable(PathComputationType.AIR),
+            "Vegetation with collision must not become air-pathfindable.");
 
         level.SetBlockState(position.Below(), Blocks.STONE.DefaultState);
         Require(
