@@ -1,0 +1,1480 @@
+# Asteria2 — Registro de portabilidade de blocos (Minecraft Java 26.3)
+
+- **Versão do documento:** 1.0.0
+- **Baseline:** 2026-12-01
+- **Referência:** Minecraft Java Edition 26.3
+- **Catálogo completo:** [`minecraft-java-26.3-block-list.md`](minecraft-java-26.3-block-list.md)
+- **Documento técnico do sistema de blocos:** [`block-registry.md`](block-registry.md)
+- **Namespace de destino:** `asteria:`
+- **Estado da classificação:** concluída para os 1.286 IDs do catálogo de origem
+
+## Finalidade e autoridade
+
+Este é o inventário de conteúdo que define quais blocos do Minecraft Java 26.3 entram no escopo de portabilidade do Asteria2 e quais foram deliberadamente excluídos. Ele é a referência obrigatória para o port de blocos e para qualquer outro sistema que precise referenciar blocos, incluindo biomas, regras de superfície, features, carvers, estruturas, vegetação, geologia e geração de dimensões.
+
+Este arquivo controla **escopo e identidade do conteúdo**. O documento [`block-registry.md`](block-registry.md) continua sendo a referência para arquitetura e contratos técnicos do registry, block states, paletas e chunk sections. O catálogo [`minecraft-java-26.3-block-list.md`](minecraft-java-26.3-block-list.md) continua sendo o inventário bruto de IDs da referência.
+
+Toda implementação futura que introduzir uma referência a bloco deve consultar este registro antes de criar, selecionar ou substituir um bloco Asteria. Não se deve inferir que um bloco está autorizado só porque aparece em algum dado do Minecraft.
+
+## Classificação atual
+
+| Situação | Quantidade |
+|---|---:|
+| Selecionados para portabilidade | **784** |
+| Excluídos da portabilidade | **502** |
+| Pendentes de classificação | **0** |
+| **Total do catálogo** | **1.286** |
+
+A classificação forma uma partição do catálogo: cada ID aparece exatamente uma vez nas listas de selecionados ou excluídos. Não há pendências de classificação neste baseline. Isso não significa que todas as dependências de biomas, features e estruturas já tenham sido auditadas.
+
+## Como usar este registro em ports futuros
+
+1. Ao portar ou implementar qualquer sistema que referencie blocos, localizar cada ID de origem neste documento.
+2. Se estiver em **Selecionados**, usar o ID de destino `asteria:` indicado na lista. Respeitar as observações de famílias e migrações futuras.
+3. Se estiver em **Excluídos**, não criar o bloco nem substituí-lo automaticamente. Abrir uma análise contextual conforme a seção seguinte.
+4. Se uma referência não existir no catálogo 26.3, registrar a divergência e confirmar a versão/fonte antes de decidir.
+5. Atualizar este documento quando uma decisão de escopo for tomada. A história Git deste arquivo registra a evolução das decisões.
+
+## Referências futuras a blocos excluídos
+
+Uma exclusão do inventário não resolve automaticamente o que fazer quando um sistema futuro precisar daquele bloco. A decisão deve ser tomada **quando a dependência concreta aparecer**, no contexto do sistema que está sendo portado.
+
+Procedimento:
+
+- Registrar o ID original, por exemplo `minecraft:red_sand`.
+- Registrar a origem exata da referência: dimensão, bioma, surface rule, placed/configured feature, carver, estrutura ou outro sistema, com o identificador/caminho correspondente em Minecraft 26.3.
+- Descrever a função do bloco naquele contexto (material de superfície, substituição geológica, decoração, parte funcional de estrutura etc.) e o que mudaria se ele estivesse ausente.
+- Avaliar as alternativas somente naquele contexto: substituição por um bloco já portado, adaptação da feature/regra, exclusão daquela ocorrência ou eventual revisão formal do escopo.
+- Registrar a decisão e sua justificativa neste documento antes de implementar a referência em Asteria.
+
+**Exemplo — `minecraft:red_sand`:** ele permanece excluído do port inicial. Se um bioma, uma regra de superfície ou uma feature futura fizer referência a `red_sand`, isso deve ser registrado como dependência contextual a decidir durante o port desse sistema. Não se decide agora uma substituição global por `sand`, nem se reabre automaticamente a portabilidade do bloco.
+
+Essa seção é uma regra de tratamento futuro, não uma lista de pendências atuais. Nenhuma dependência concreta foi pré-classificada aqui.
+
+## Convenções de identidade e nomenclatura
+
+- Cada linha selecionada mantém o ID original Minecraft à esquerda e o destino Asteria pretendido à direita.
+- O ID de origem não deve ser alterado para refletir a nomenclatura de destino.
+- Quando diferentes IDs de origem apontam para a mesma família de destino, a consolidação de seus estados/metadados pode ocorrer posteriormente, conforme as migrações abaixo. Até então, as linhas individuais continuam necessárias para rastrear a origem e as referências.
+- O namespace do projeto é `asteria:`, nunca `minecraft:`.
+- `minecraft:nether_portal` será representado pelo nome genérico `asteria:portal`.
+
+## Decisões consolidadas
+
+- Manter troncos, madeiras, folhas, brotos/saplings e toda a família de bambu.
+- Manter **todas as variantes de madeira** para botões, portas, cercas, portões, placas, placas suspensas, shelves e alçapões. Elas não ficam restritas a oak; as variações por espécie serão migradas para metadados no futuro.
+- Manter `iron_door` e `iron_trapdoor` como blocos próprios, pois têm comportamento diferente das versões de madeira.
+- Manter todas as pressure plates de madeira e também um tipo de cada comportamento não madeirado: stone, polished blackstone, light weighted e heavy weighted.
+- Manter rochas e variantes. Red sand, red sandstone e variantes continuam excluídos.
+- Manter cobre e variantes de acabamento; os estágios de oxidação/enceramento serão metadados no futuro. Copper chests, doors, trapdoors e estátuas de copper golem continuam excluídos.
+- Manter glass, stained glass e panes; cores de stained glass/panes serão metadados futuros de `glass`/`glass_pane`.
+- Manter `white_wool` com destino `asteria:wool_white`.
+- Manter flores apenas nas exceções aprovadas; vasos das flores excluídas também são excluídos. Vasos de plantas não florais e de dandelion permanecem.
+- Manter `tube_coral_block` como único representante de coral; demais corais ficam excluídos.
+- Manter mushrooms, fungus e amethyst, incluindo `nether_wart_block`, `shroomlight` e `warped_wart_block`; `mushroom_stem` permanece excluído.
+- Blocos de armazenamento selecionados usam a família `storage_*`; blocos de estação/ofício usam `workstation_*`. Cauldrons mantêm seus IDs de origem por enquanto, com consolidação futura por metatag.
+- Manter hopper, dispenser, dropper, tripwire, tripwire_hook, lever, redstone_lamp, copper bulbs, TNT e as pressure plates aprovadas como exceções funcionais explícitas.
+- Manter torch regular, soul e copper, tanto as variantes de piso quanto as de parede. Cada par de piso/parede é listado como ID de origem e aponta para a mesma família de destino; redstone torches permanecem excluídas pela regra geral de redstone.
+- Manter `fire` como `fire_regular` e `soul_fire` como `fire_soul`.
+- Manter `jigsaw`, `structure_block`, `structure_void`, `bone_block` e os demais blocos funcionais já selecionados.
+- Todos os `*_ore` e `ancient_debris` ficam excluídos; os veios do worldgen preservam distribuição/geometria com substituição pelo bloco hospedeiro.
+- Todos os 51 itens antes pendentes foram resolvidos: os explicitamente aprovados entraram na lista de portados; os demais foram classificados como excluídos.
+
+## Migrações futuras por metatag (não aplicar como consolidação agora)
+
+1. **Cauldron:** `water_cauldron` e `lava_cauldron` serão representados por `cauldron` com metadados de conteúdo/nível. `powder_snow_cauldron` permanece distinto.
+2. **Stained glass:** `*_stained_glass` passará a ser `glass` com metadado de cor; `*_stained_glass_pane` passará a ser `glass_pane` com metadado de cor.
+3. **Cobre:** estágios `exposed`, `weathered`, `oxidized` e `waxed` serão metadados do bloco/família de cobre correspondente. Até a migração, os IDs individuais continuam listados.
+4. **Madeira:** variantes por espécie das peças de madeira apontam para famílias genéricas (`button`, `door`, `fence`, `fence_gate`, `hanging_sign`, `shelf`, `sign`, `trapdoor`, `wall_hanging_sign`, `wall_sign`) com espécie da madeira como metadado futuro.
+5. **Pressure plates de madeira:** as variantes por espécie apontam para `pressure_plate`; os quatro tipos com comportamento diferente permanecem famílias próprias.
+
+## Itens novos explicitamente aprovados nesta revisão
+
+`tnt`, `cactus`, `candle`, `clay`, `honey_block`, `ladder`, `lantern`, `leaf_litter`, `moss_block`, `moss_carpet`, `mangrove_roots`, `nether_wart_block`, `shroomlight`, `slime_block`, `soul_sand`, `soul_soil`, `soul_lantern`, `spore_blossom` e `warped_wart_block`.
+
+## Interpretações de nomes do catálogo
+
+- `farm` foi interpretado como `farmland`.
+- `nether brick sprouts` corresponde a `nether_sprouts`.
+- `water` corresponde a `water`; não existe `nether_water` no catálogo.
+- `iron chains` corresponde a `iron_chain`.
+- `firefly` corresponde a `firefly_bush`.
+- A menção a “soul lanterna” foi interpretada como `soul_lantern`.
+- A menção a “warped wart” corresponde ao ID de origem `warped_wart_block`.
+
+## Critérios de exclusão e exceções
+
+- Variantes de peças de madeira não são mais excluídas por serem diferentes de oak: todas as espécies estão selecionadas, com metadados de madeira planejados para o futuro.
+- Pressure plates de madeira também estão selecionadas em todas as espécies; stone, polished blackstone, light weighted e heavy weighted permanecem como tipos próprios.
+- `iron_door` e `iron_trapdoor` foram mantidos como blocos próprios.
+- Variantes de cobre de portas, alçapões e baús continuam excluídas; as estátuas de copper golem também.
+- Blocos coloridos continuam excluídos, com exceção de stained glass/panes (metadado futuro) e `white_wool` como representante.
+- Todos os `*_ore` e `ancient_debris` permanecem excluídos.
+- Red sand, red sandstone e variantes permanecem excluídos.
+- Somente `tube_coral_block` é mantido como representante de coral.
+- Blocos `infested_*` e família `sculk` continuam excluídos.
+- Redstone e mecanismos permanecem excluídos em geral, com as exceções explicitamente aprovadas; redstone torches continuam excluídas.
+- Cabeças, crânios e `dragon_egg` permanecem excluídos.
+- Cultivos fora de wheat e pumpkin permanecem excluídos, assim como stems agrícolas e `mushroom_stem`.
+- Flores cortadas do port também têm seus blocos `potted_*` correspondentes excluídos.
+- Os 51 itens que estavam pendentes foram resolvidos: 18 foram aprovados explicitamente nesta revisão; os outros 33 agora estão classificados como excluídos.
+
+## Política de alterações futuras
+
+- Esta classificação é o baseline de escopo, não uma afirmação de que o port inteiro já foi implementado.
+- Não alterar uma classificação apenas para satisfazer uma referência isolada de biome/feature. Primeiro registrar e avaliar a dependência contextual.
+- Alterações de inclusão/exclusão ou de destino devem atualizar este arquivo; não manter listas paralelas com decisões divergentes.
+- Migrações por metatag registradas acima são planejamento futuro. Até serem implementadas e verificadas, a lista continua discriminando cada ID original.
+- Uma alteração futura deve preservar a justificativa, a origem da decisão e o contexto que motivou a revisão.
+
+## Lista de blocos selecionados
+
+### Terreno, materiais-base e fluidos (31)
+- [x] `minecraft:air` → `asteria:air`
+- [x] `minecraft:bedrock` → `asteria:bedrock`
+- [x] `minecraft:calcite` → `asteria:calcite`
+- [x] `minecraft:cinnabar` → `asteria:cinnabar`
+- [x] `minecraft:clay` → `asteria:clay`
+- [x] `minecraft:coarse_dirt` → `asteria:coarse_dirt`
+- [x] `minecraft:deepslate` → `asteria:deepslate`
+- [x] `minecraft:dirt` → `asteria:dirt`
+- [x] `minecraft:granite` → `asteria:granite`
+- [x] `minecraft:grass_block` → `asteria:grass_block`
+- [x] `minecraft:gravel` → `asteria:gravel`
+- [x] `minecraft:ice` → `asteria:ice`
+- [x] `minecraft:lava` → `asteria:lava`
+- [x] `minecraft:mud` → `asteria:mud`
+- [x] `minecraft:mycelium` → `asteria:mycelium`
+- [x] `minecraft:packed_ice` → `asteria:packed_ice`
+- [x] `minecraft:podzol` → `asteria:podzol`
+- [x] `minecraft:powder_snow` → `asteria:powder_snow`
+- [x] `minecraft:raw_copper_block` → `asteria:raw_copper_block`
+- [x] `minecraft:raw_iron_block` → `asteria:raw_iron_block`
+- [x] `minecraft:sand` → `asteria:sand`
+- [x] `minecraft:sandstone` → `asteria:sandstone`
+- [x] `minecraft:snow_block` → `asteria:snow_block`
+- [x] `minecraft:soul_sand` → `asteria:soul_sand`
+- [x] `minecraft:soul_soil` → `asteria:soul_soil`
+- [x] `minecraft:stone` → `asteria:stone`
+- [x] `minecraft:sulfur` → `asteria:sulfur`
+- [x] `minecraft:terracotta` → `asteria:terracotta`
+- [x] `minecraft:tuff` → `asteria:tuff`
+- [x] `minecraft:void_air` → `asteria:void_air`
+- [x] `minecraft:water` → `asteria:water`
+
+### Rochas, variantes e alvenaria (185)
+- [x] `minecraft:andesite` → `asteria:andesite`
+- [x] `minecraft:andesite_slab` → `asteria:andesite_slab`
+- [x] `minecraft:andesite_stairs` → `asteria:andesite_stairs`
+- [x] `minecraft:andesite_wall` → `asteria:andesite_wall`
+- [x] `minecraft:basalt` → `asteria:basalt`
+- [x] `minecraft:blackstone` → `asteria:blackstone`
+- [x] `minecraft:blackstone_slab` → `asteria:blackstone_slab`
+- [x] `minecraft:blackstone_stairs` → `asteria:blackstone_stairs`
+- [x] `minecraft:blackstone_wall` → `asteria:blackstone_wall`
+- [x] `minecraft:brick_slab` → `asteria:brick_slab`
+- [x] `minecraft:brick_stairs` → `asteria:brick_stairs`
+- [x] `minecraft:brick_wall` → `asteria:brick_wall`
+- [x] `minecraft:bricks` → `asteria:bricks`
+- [x] `minecraft:chiseled_cinnabar` → `asteria:cinnabar_chiseled`
+- [x] `minecraft:chiseled_deepslate` → `asteria:deepslate_chiseled`
+- [x] `minecraft:chiseled_nether_bricks` → `asteria:nether_bricks_chiseled`
+- [x] `minecraft:chiseled_polished_blackstone` → `asteria:blackstone_polished_chiseled`
+- [x] `minecraft:chiseled_quartz_block` → `asteria:quartz_block_chiseled`
+- [x] `minecraft:chiseled_resin_bricks` → `asteria:resin_bricks_chiseled`
+- [x] `minecraft:chiseled_sandstone` → `asteria:sandstone_chiseled`
+- [x] `minecraft:chiseled_stone_bricks` → `asteria:stone_bricks_chiseled`
+- [x] `minecraft:chiseled_sulfur` → `asteria:sulfur_chiseled`
+- [x] `minecraft:chiseled_tuff` → `asteria:tuff_chiseled`
+- [x] `minecraft:chiseled_tuff_bricks` → `asteria:tuff_bricks_chiseled`
+- [x] `minecraft:cinnabar_brick_slab` → `asteria:cinnabar_brick_slab`
+- [x] `minecraft:cinnabar_brick_stairs` → `asteria:cinnabar_brick_stairs`
+- [x] `minecraft:cinnabar_brick_wall` → `asteria:cinnabar_brick_wall`
+- [x] `minecraft:cinnabar_bricks` → `asteria:cinnabar_bricks`
+- [x] `minecraft:cinnabar_slab` → `asteria:cinnabar_slab`
+- [x] `minecraft:cinnabar_stairs` → `asteria:cinnabar_stairs`
+- [x] `minecraft:cinnabar_wall` → `asteria:cinnabar_wall`
+- [x] `minecraft:cobbled_deepslate` → `asteria:deepslate_cobbled`
+- [x] `minecraft:cobbled_deepslate_slab` → `asteria:deepslate_cobbled_slab`
+- [x] `minecraft:cobbled_deepslate_stairs` → `asteria:deepslate_cobbled_stairs`
+- [x] `minecraft:cobbled_deepslate_wall` → `asteria:deepslate_cobbled_wall`
+- [x] `minecraft:cobblestone` → `asteria:cobblestone`
+- [x] `minecraft:cobblestone_slab` → `asteria:cobblestone_slab`
+- [x] `minecraft:cobblestone_stairs` → `asteria:cobblestone_stairs`
+- [x] `minecraft:cobblestone_wall` → `asteria:cobblestone_wall`
+- [x] `minecraft:cracked_deepslate_bricks` → `asteria:deepslate_bricks_cracked`
+- [x] `minecraft:cracked_deepslate_tiles` → `asteria:deepslate_tiles_cracked`
+- [x] `minecraft:cracked_nether_bricks` → `asteria:nether_bricks_cracked`
+- [x] `minecraft:cracked_polished_blackstone_bricks` → `asteria:blackstone_polished_bricks_cracked`
+- [x] `minecraft:cracked_stone_bricks` → `asteria:stone_bricks_cracked`
+- [x] `minecraft:crying_obsidian` → `asteria:crying_obsidian`
+- [x] `minecraft:cut_sandstone` → `asteria:sandstone_cut`
+- [x] `minecraft:cut_sandstone_slab` → `asteria:sandstone_cut_slab`
+- [x] `minecraft:dark_prismarine` → `asteria:dark_prismarine`
+- [x] `minecraft:dark_prismarine_slab` → `asteria:dark_prismarine_slab`
+- [x] `minecraft:dark_prismarine_stairs` → `asteria:dark_prismarine_stairs`
+- [x] `minecraft:deepslate_brick_slab` → `asteria:deepslate_brick_slab`
+- [x] `minecraft:deepslate_brick_stairs` → `asteria:deepslate_brick_stairs`
+- [x] `minecraft:deepslate_brick_wall` → `asteria:deepslate_brick_wall`
+- [x] `minecraft:deepslate_bricks` → `asteria:deepslate_bricks`
+- [x] `minecraft:deepslate_tile_slab` → `asteria:deepslate_tile_slab`
+- [x] `minecraft:deepslate_tile_stairs` → `asteria:deepslate_tile_stairs`
+- [x] `minecraft:deepslate_tile_wall` → `asteria:deepslate_tile_wall`
+- [x] `minecraft:deepslate_tiles` → `asteria:deepslate_tiles`
+- [x] `minecraft:diorite` → `asteria:diorite`
+- [x] `minecraft:diorite_slab` → `asteria:diorite_slab`
+- [x] `minecraft:diorite_stairs` → `asteria:diorite_stairs`
+- [x] `minecraft:diorite_wall` → `asteria:diorite_wall`
+- [x] `minecraft:dripstone_block` → `asteria:dripstone_block`
+- [x] `minecraft:end_stone` → `asteria:end_stone`
+- [x] `minecraft:end_stone_brick_slab` → `asteria:end_stone_brick_slab`
+- [x] `minecraft:end_stone_brick_stairs` → `asteria:end_stone_brick_stairs`
+- [x] `minecraft:end_stone_brick_wall` → `asteria:end_stone_brick_wall`
+- [x] `minecraft:end_stone_bricks` → `asteria:end_stone_bricks`
+- [x] `minecraft:gilded_blackstone` → `asteria:blackstone_gilded`
+- [x] `minecraft:granite_slab` → `asteria:granite_slab`
+- [x] `minecraft:granite_stairs` → `asteria:granite_stairs`
+- [x] `minecraft:granite_wall` → `asteria:granite_wall`
+- [x] `minecraft:mossy_cobblestone` → `asteria:cobblestone_mossy`
+- [x] `minecraft:mossy_cobblestone_slab` → `asteria:cobblestone_mossy_slab`
+- [x] `minecraft:mossy_cobblestone_stairs` → `asteria:cobblestone_mossy_stairs`
+- [x] `minecraft:mossy_cobblestone_wall` → `asteria:cobblestone_mossy_wall`
+- [x] `minecraft:mossy_stone_brick_slab` → `asteria:stone_bricks_mossy_slab`
+- [x] `minecraft:mossy_stone_brick_stairs` → `asteria:stone_bricks_mossy_stairs`
+- [x] `minecraft:mossy_stone_brick_wall` → `asteria:stone_bricks_mossy_wall`
+- [x] `minecraft:mossy_stone_bricks` → `asteria:stone_bricks_mossy`
+- [x] `minecraft:mud_brick_slab` → `asteria:mud_brick_slab`
+- [x] `minecraft:mud_brick_stairs` → `asteria:mud_brick_stairs`
+- [x] `minecraft:mud_brick_wall` → `asteria:mud_brick_wall`
+- [x] `minecraft:mud_bricks` → `asteria:mud_bricks`
+- [x] `minecraft:nether_brick_fence` → `asteria:nether_brick_fence`
+- [x] `minecraft:nether_brick_slab` → `asteria:nether_brick_slab`
+- [x] `minecraft:nether_brick_stairs` → `asteria:nether_brick_stairs`
+- [x] `minecraft:nether_brick_wall` → `asteria:nether_brick_wall`
+- [x] `minecraft:nether_bricks` → `asteria:nether_bricks`
+- [x] `minecraft:netherrack` → `asteria:netherrack`
+- [x] `minecraft:obsidian` → `asteria:obsidian`
+- [x] `minecraft:pointed_dripstone` → `asteria:pointed_dripstone`
+- [x] `minecraft:polished_andesite` → `asteria:andesite_polished`
+- [x] `minecraft:polished_andesite_slab` → `asteria:andesite_polished_slab`
+- [x] `minecraft:polished_andesite_stairs` → `asteria:andesite_polished_stairs`
+- [x] `minecraft:polished_basalt` → `asteria:basalt_polished`
+- [x] `minecraft:polished_blackstone` → `asteria:blackstone_polished`
+- [x] `minecraft:polished_blackstone_brick_slab` → `asteria:blackstone_polished_brick_slab`
+- [x] `minecraft:polished_blackstone_brick_stairs` → `asteria:blackstone_polished_brick_stairs`
+- [x] `minecraft:polished_blackstone_brick_wall` → `asteria:blackstone_polished_brick_wall`
+- [x] `minecraft:polished_blackstone_bricks` → `asteria:blackstone_polished_bricks`
+- [x] `minecraft:polished_blackstone_slab` → `asteria:blackstone_polished_slab`
+- [x] `minecraft:polished_blackstone_stairs` → `asteria:blackstone_polished_stairs`
+- [x] `minecraft:polished_blackstone_wall` → `asteria:blackstone_polished_wall`
+- [x] `minecraft:polished_cinnabar` → `asteria:cinnabar_polished`
+- [x] `minecraft:polished_cinnabar_slab` → `asteria:cinnabar_polished_slab`
+- [x] `minecraft:polished_cinnabar_stairs` → `asteria:cinnabar_polished_stairs`
+- [x] `minecraft:polished_cinnabar_wall` → `asteria:cinnabar_polished_wall`
+- [x] `minecraft:polished_deepslate` → `asteria:deepslate_polished`
+- [x] `minecraft:polished_deepslate_slab` → `asteria:deepslate_polished_slab`
+- [x] `minecraft:polished_deepslate_stairs` → `asteria:deepslate_polished_stairs`
+- [x] `minecraft:polished_deepslate_wall` → `asteria:deepslate_polished_wall`
+- [x] `minecraft:polished_diorite` → `asteria:diorite_polished`
+- [x] `minecraft:polished_diorite_slab` → `asteria:diorite_polished_slab`
+- [x] `minecraft:polished_diorite_stairs` → `asteria:diorite_polished_stairs`
+- [x] `minecraft:polished_granite` → `asteria:granite_polished`
+- [x] `minecraft:polished_granite_slab` → `asteria:granite_polished_slab`
+- [x] `minecraft:polished_granite_stairs` → `asteria:granite_polished_stairs`
+- [x] `minecraft:polished_sulfur` → `asteria:sulfur_polished`
+- [x] `minecraft:polished_sulfur_slab` → `asteria:sulfur_polished_slab`
+- [x] `minecraft:polished_sulfur_stairs` → `asteria:sulfur_polished_stairs`
+- [x] `minecraft:polished_sulfur_wall` → `asteria:sulfur_polished_wall`
+- [x] `minecraft:polished_tuff` → `asteria:tuff_polished`
+- [x] `minecraft:polished_tuff_slab` → `asteria:tuff_polished_slab`
+- [x] `minecraft:polished_tuff_stairs` → `asteria:tuff_polished_stairs`
+- [x] `minecraft:polished_tuff_wall` → `asteria:tuff_polished_wall`
+- [x] `minecraft:potent_sulfur` → `asteria:potent_sulfur`
+- [x] `minecraft:prismarine` → `asteria:prismarine`
+- [x] `minecraft:prismarine_brick_slab` → `asteria:prismarine_brick_slab`
+- [x] `minecraft:prismarine_brick_stairs` → `asteria:prismarine_brick_stairs`
+- [x] `minecraft:prismarine_bricks` → `asteria:prismarine_bricks`
+- [x] `minecraft:prismarine_slab` → `asteria:prismarine_slab`
+- [x] `minecraft:prismarine_stairs` → `asteria:prismarine_stairs`
+- [x] `minecraft:prismarine_wall` → `asteria:prismarine_wall`
+- [x] `minecraft:purpur_block` → `asteria:purpur_block`
+- [x] `minecraft:purpur_pillar` → `asteria:purpur_pillar`
+- [x] `minecraft:purpur_slab` → `asteria:purpur_slab`
+- [x] `minecraft:purpur_stairs` → `asteria:purpur_stairs`
+- [x] `minecraft:quartz_block` → `asteria:quartz_block`
+- [x] `minecraft:quartz_bricks` → `asteria:quartz_bricks`
+- [x] `minecraft:quartz_pillar` → `asteria:quartz_pillar`
+- [x] `minecraft:quartz_slab` → `asteria:quartz_slab`
+- [x] `minecraft:quartz_stairs` → `asteria:quartz_stairs`
+- [x] `minecraft:red_nether_brick_slab` → `asteria:red_nether_brick_slab`
+- [x] `minecraft:red_nether_brick_stairs` → `asteria:red_nether_brick_stairs`
+- [x] `minecraft:red_nether_brick_wall` → `asteria:red_nether_brick_wall`
+- [x] `minecraft:red_nether_bricks` → `asteria:red_nether_bricks`
+- [x] `minecraft:reinforced_deepslate` → `asteria:deepslate_reinforced`
+- [x] `minecraft:resin_brick_slab` → `asteria:resin_brick_slab`
+- [x] `minecraft:resin_brick_stairs` → `asteria:resin_brick_stairs`
+- [x] `minecraft:resin_brick_wall` → `asteria:resin_brick_wall`
+- [x] `minecraft:resin_bricks` → `asteria:resin_bricks`
+- [x] `minecraft:sandstone_slab` → `asteria:sandstone_slab`
+- [x] `minecraft:sandstone_stairs` → `asteria:sandstone_stairs`
+- [x] `minecraft:sandstone_wall` → `asteria:sandstone_wall`
+- [x] `minecraft:smooth_basalt` → `asteria:basalt_smooth`
+- [x] `minecraft:smooth_quartz` → `asteria:quartz_smooth`
+- [x] `minecraft:smooth_quartz_slab` → `asteria:quartz_smooth_slab`
+- [x] `minecraft:smooth_quartz_stairs` → `asteria:quartz_smooth_stairs`
+- [x] `minecraft:smooth_sandstone` → `asteria:sandstone_smooth`
+- [x] `minecraft:smooth_sandstone_slab` → `asteria:sandstone_smooth_slab`
+- [x] `minecraft:smooth_sandstone_stairs` → `asteria:sandstone_smooth_stairs`
+- [x] `minecraft:smooth_stone` → `asteria:stone_smooth`
+- [x] `minecraft:smooth_stone_slab` → `asteria:stone_smooth_slab`
+- [x] `minecraft:stone_brick_slab` → `asteria:stone_brick_slab`
+- [x] `minecraft:stone_brick_stairs` → `asteria:stone_brick_stairs`
+- [x] `minecraft:stone_brick_wall` → `asteria:stone_brick_wall`
+- [x] `minecraft:stone_bricks` → `asteria:stone_bricks`
+- [x] `minecraft:stone_slab` → `asteria:stone_slab`
+- [x] `minecraft:stone_stairs` → `asteria:stone_stairs`
+- [x] `minecraft:sulfur_brick_slab` → `asteria:sulfur_brick_slab`
+- [x] `minecraft:sulfur_brick_stairs` → `asteria:sulfur_brick_stairs`
+- [x] `minecraft:sulfur_brick_wall` → `asteria:sulfur_brick_wall`
+- [x] `minecraft:sulfur_bricks` → `asteria:sulfur_bricks`
+- [x] `minecraft:sulfur_slab` → `asteria:sulfur_slab`
+- [x] `minecraft:sulfur_spike` → `asteria:sulfur_spike`
+- [x] `minecraft:sulfur_stairs` → `asteria:sulfur_stairs`
+- [x] `minecraft:sulfur_wall` → `asteria:sulfur_wall`
+- [x] `minecraft:tuff_brick_slab` → `asteria:tuff_brick_slab`
+- [x] `minecraft:tuff_brick_stairs` → `asteria:tuff_brick_stairs`
+- [x] `minecraft:tuff_brick_wall` → `asteria:tuff_brick_wall`
+- [x] `minecraft:tuff_bricks` → `asteria:tuff_bricks`
+- [x] `minecraft:tuff_slab` → `asteria:tuff_slab`
+- [x] `minecraft:tuff_stairs` → `asteria:tuff_stairs`
+- [x] `minecraft:tuff_wall` → `asteria:tuff_wall`
+
+### Madeira, troncos, folhas, brotos e bambu (85)
+- [x] `minecraft:acacia_leaves` → `asteria:acacia_leaves`
+- [x] `minecraft:acacia_log` → `asteria:acacia_log`
+- [x] `minecraft:acacia_planks` → `asteria:acacia_planks`
+- [x] `minecraft:acacia_sapling` → `asteria:acacia_sapling`
+- [x] `minecraft:acacia_wood` → `asteria:acacia_wood`
+- [x] `minecraft:azalea_leaves` → `asteria:azalea_leaves`
+- [x] `minecraft:bamboo` → `asteria:bamboo`
+- [x] `minecraft:bamboo_block` → `asteria:bamboo_block`
+- [x] `minecraft:bamboo_mosaic` → `asteria:bamboo_mosaic`
+- [x] `minecraft:bamboo_planks` → `asteria:bamboo_planks`
+- [x] `minecraft:bamboo_sapling` → `asteria:bamboo_sapling`
+- [x] `minecraft:birch_leaves` → `asteria:birch_leaves`
+- [x] `minecraft:birch_log` → `asteria:birch_log`
+- [x] `minecraft:birch_planks` → `asteria:birch_planks`
+- [x] `minecraft:birch_sapling` → `asteria:birch_sapling`
+- [x] `minecraft:birch_wood` → `asteria:birch_wood`
+- [x] `minecraft:cherry_leaves` → `asteria:cherry_leaves`
+- [x] `minecraft:cherry_log` → `asteria:cherry_log`
+- [x] `minecraft:cherry_planks` → `asteria:cherry_planks`
+- [x] `minecraft:cherry_sapling` → `asteria:cherry_sapling`
+- [x] `minecraft:cherry_wood` → `asteria:cherry_wood`
+- [x] `minecraft:crimson_planks` → `asteria:crimson_planks`
+- [x] `minecraft:crimson_stem` → `asteria:crimson_stem`
+- [x] `minecraft:dark_oak_leaves` → `asteria:dark_oak_leaves`
+- [x] `minecraft:dark_oak_log` → `asteria:dark_oak_log`
+- [x] `minecraft:dark_oak_planks` → `asteria:dark_oak_planks`
+- [x] `minecraft:dark_oak_sapling` → `asteria:dark_oak_sapling`
+- [x] `minecraft:dark_oak_wood` → `asteria:dark_oak_wood`
+- [x] `minecraft:flowering_azalea_leaves` → `asteria:flowering_azalea_leaves`
+- [x] `minecraft:jungle_leaves` → `asteria:jungle_leaves`
+- [x] `minecraft:jungle_log` → `asteria:jungle_log`
+- [x] `minecraft:jungle_planks` → `asteria:jungle_planks`
+- [x] `minecraft:jungle_sapling` → `asteria:jungle_sapling`
+- [x] `minecraft:jungle_wood` → `asteria:jungle_wood`
+- [x] `minecraft:mangrove_leaves` → `asteria:mangrove_leaves`
+- [x] `minecraft:mangrove_log` → `asteria:mangrove_log`
+- [x] `minecraft:mangrove_planks` → `asteria:mangrove_planks`
+- [x] `minecraft:mangrove_propagule` → `asteria:mangrove_propagule`
+- [x] `minecraft:mangrove_wood` → `asteria:mangrove_wood`
+- [x] `minecraft:oak_leaves` → `asteria:oak_leaves`
+- [x] `minecraft:oak_log` → `asteria:oak_log`
+- [x] `minecraft:oak_planks` → `asteria:oak_planks`
+- [x] `minecraft:oak_sapling` → `asteria:oak_sapling`
+- [x] `minecraft:oak_wood` → `asteria:oak_wood`
+- [x] `minecraft:orange_poplar_leaves` → `asteria:orange_poplar_leaves`
+- [x] `minecraft:pale_oak_leaves` → `asteria:pale_oak_leaves`
+- [x] `minecraft:pale_oak_log` → `asteria:pale_oak_log`
+- [x] `minecraft:pale_oak_planks` → `asteria:pale_oak_planks`
+- [x] `minecraft:pale_oak_sapling` → `asteria:pale_oak_sapling`
+- [x] `minecraft:pale_oak_wood` → `asteria:pale_oak_wood`
+- [x] `minecraft:poplar_log` → `asteria:poplar_log`
+- [x] `minecraft:poplar_planks` → `asteria:poplar_planks`
+- [x] `minecraft:poplar_sapling` → `asteria:poplar_sapling`
+- [x] `minecraft:poplar_wood` → `asteria:poplar_wood`
+- [x] `minecraft:red_poplar_leaves` → `asteria:red_poplar_leaves`
+- [x] `minecraft:spruce_leaves` → `asteria:spruce_leaves`
+- [x] `minecraft:spruce_log` → `asteria:spruce_log`
+- [x] `minecraft:spruce_planks` → `asteria:spruce_planks`
+- [x] `minecraft:spruce_sapling` → `asteria:spruce_sapling`
+- [x] `minecraft:spruce_wood` → `asteria:spruce_wood`
+- [x] `minecraft:stripped_acacia_log` → `asteria:stripped_acacia_log`
+- [x] `minecraft:stripped_acacia_wood` → `asteria:stripped_acacia_wood`
+- [x] `minecraft:stripped_birch_log` → `asteria:stripped_birch_log`
+- [x] `minecraft:stripped_birch_wood` → `asteria:stripped_birch_wood`
+- [x] `minecraft:stripped_cherry_log` → `asteria:stripped_cherry_log`
+- [x] `minecraft:stripped_cherry_wood` → `asteria:stripped_cherry_wood`
+- [x] `minecraft:stripped_crimson_stem` → `asteria:stripped_crimson_stem`
+- [x] `minecraft:stripped_dark_oak_log` → `asteria:stripped_dark_oak_log`
+- [x] `minecraft:stripped_dark_oak_wood` → `asteria:stripped_dark_oak_wood`
+- [x] `minecraft:stripped_jungle_log` → `asteria:stripped_jungle_log`
+- [x] `minecraft:stripped_jungle_wood` → `asteria:stripped_jungle_wood`
+- [x] `minecraft:stripped_mangrove_log` → `asteria:stripped_mangrove_log`
+- [x] `minecraft:stripped_mangrove_wood` → `asteria:stripped_mangrove_wood`
+- [x] `minecraft:stripped_oak_log` → `asteria:stripped_oak_log`
+- [x] `minecraft:stripped_oak_wood` → `asteria:stripped_oak_wood`
+- [x] `minecraft:stripped_pale_oak_log` → `asteria:stripped_pale_oak_log`
+- [x] `minecraft:stripped_pale_oak_wood` → `asteria:stripped_pale_oak_wood`
+- [x] `minecraft:stripped_poplar_log` → `asteria:stripped_poplar_log`
+- [x] `minecraft:stripped_poplar_wood` → `asteria:stripped_poplar_wood`
+- [x] `minecraft:stripped_spruce_log` → `asteria:stripped_spruce_log`
+- [x] `minecraft:stripped_spruce_wood` → `asteria:stripped_spruce_wood`
+- [x] `minecraft:stripped_warped_stem` → `asteria:stripped_warped_stem`
+- [x] `minecraft:warped_planks` → `asteria:warped_planks`
+- [x] `minecraft:warped_stem` → `asteria:warped_stem`
+- [x] `minecraft:yellow_poplar_leaves` → `asteria:yellow_poplar_leaves`
+
+### Peças de madeira e variantes por material (130)
+- [x] `minecraft:acacia_button` → `asteria:button`
+- [x] `minecraft:acacia_door` → `asteria:door`
+- [x] `minecraft:acacia_fence` → `asteria:fence`
+- [x] `minecraft:acacia_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:acacia_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:acacia_shelf` → `asteria:shelf`
+- [x] `minecraft:acacia_sign` → `asteria:sign`
+- [x] `minecraft:acacia_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:acacia_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:acacia_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:bamboo_button` → `asteria:button`
+- [x] `minecraft:bamboo_door` → `asteria:door`
+- [x] `minecraft:bamboo_fence` → `asteria:fence`
+- [x] `minecraft:bamboo_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:bamboo_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:bamboo_shelf` → `asteria:shelf`
+- [x] `minecraft:bamboo_sign` → `asteria:sign`
+- [x] `minecraft:bamboo_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:bamboo_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:bamboo_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:birch_button` → `asteria:button`
+- [x] `minecraft:birch_door` → `asteria:door`
+- [x] `minecraft:birch_fence` → `asteria:fence`
+- [x] `minecraft:birch_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:birch_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:birch_shelf` → `asteria:shelf`
+- [x] `minecraft:birch_sign` → `asteria:sign`
+- [x] `minecraft:birch_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:birch_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:birch_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:cherry_button` → `asteria:button`
+- [x] `minecraft:cherry_door` → `asteria:door`
+- [x] `minecraft:cherry_fence` → `asteria:fence`
+- [x] `minecraft:cherry_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:cherry_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:cherry_shelf` → `asteria:shelf`
+- [x] `minecraft:cherry_sign` → `asteria:sign`
+- [x] `minecraft:cherry_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:cherry_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:cherry_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:crimson_button` → `asteria:button`
+- [x] `minecraft:crimson_door` → `asteria:door`
+- [x] `minecraft:crimson_fence` → `asteria:fence`
+- [x] `minecraft:crimson_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:crimson_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:crimson_shelf` → `asteria:shelf`
+- [x] `minecraft:crimson_sign` → `asteria:sign`
+- [x] `minecraft:crimson_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:crimson_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:crimson_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:dark_oak_button` → `asteria:button`
+- [x] `minecraft:dark_oak_door` → `asteria:door`
+- [x] `minecraft:dark_oak_fence` → `asteria:fence`
+- [x] `minecraft:dark_oak_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:dark_oak_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:dark_oak_shelf` → `asteria:shelf`
+- [x] `minecraft:dark_oak_sign` → `asteria:sign`
+- [x] `minecraft:dark_oak_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:dark_oak_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:dark_oak_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:jungle_button` → `asteria:button`
+- [x] `minecraft:jungle_door` → `asteria:door`
+- [x] `minecraft:jungle_fence` → `asteria:fence`
+- [x] `minecraft:jungle_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:jungle_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:jungle_shelf` → `asteria:shelf`
+- [x] `minecraft:jungle_sign` → `asteria:sign`
+- [x] `minecraft:jungle_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:jungle_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:jungle_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:mangrove_button` → `asteria:button`
+- [x] `minecraft:mangrove_door` → `asteria:door`
+- [x] `minecraft:mangrove_fence` → `asteria:fence`
+- [x] `minecraft:mangrove_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:mangrove_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:mangrove_shelf` → `asteria:shelf`
+- [x] `minecraft:mangrove_sign` → `asteria:sign`
+- [x] `minecraft:mangrove_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:mangrove_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:mangrove_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:oak_button` → `asteria:button`
+- [x] `minecraft:oak_door` → `asteria:door`
+- [x] `minecraft:oak_fence` → `asteria:fence`
+- [x] `minecraft:oak_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:oak_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:oak_shelf` → `asteria:shelf`
+- [x] `minecraft:oak_sign` → `asteria:sign`
+- [x] `minecraft:oak_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:oak_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:oak_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:pale_oak_button` → `asteria:button`
+- [x] `minecraft:pale_oak_door` → `asteria:door`
+- [x] `minecraft:pale_oak_fence` → `asteria:fence`
+- [x] `minecraft:pale_oak_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:pale_oak_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:pale_oak_shelf` → `asteria:shelf`
+- [x] `minecraft:pale_oak_sign` → `asteria:sign`
+- [x] `minecraft:pale_oak_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:pale_oak_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:pale_oak_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:poplar_button` → `asteria:button`
+- [x] `minecraft:poplar_door` → `asteria:door`
+- [x] `minecraft:poplar_fence` → `asteria:fence`
+- [x] `minecraft:poplar_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:poplar_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:poplar_shelf` → `asteria:shelf`
+- [x] `minecraft:poplar_sign` → `asteria:sign`
+- [x] `minecraft:poplar_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:poplar_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:poplar_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:spruce_button` → `asteria:button`
+- [x] `minecraft:spruce_door` → `asteria:door`
+- [x] `minecraft:spruce_fence` → `asteria:fence`
+- [x] `minecraft:spruce_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:spruce_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:spruce_shelf` → `asteria:shelf`
+- [x] `minecraft:spruce_sign` → `asteria:sign`
+- [x] `minecraft:spruce_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:spruce_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:spruce_wall_sign` → `asteria:wall_sign`
+- [x] `minecraft:warped_button` → `asteria:button`
+- [x] `minecraft:warped_door` → `asteria:door`
+- [x] `minecraft:warped_fence` → `asteria:fence`
+- [x] `minecraft:warped_fence_gate` → `asteria:fence_gate`
+- [x] `minecraft:warped_hanging_sign` → `asteria:hanging_sign`
+- [x] `minecraft:warped_shelf` → `asteria:shelf`
+- [x] `minecraft:warped_sign` → `asteria:sign`
+- [x] `minecraft:warped_trapdoor` → `asteria:trapdoor`
+- [x] `minecraft:warped_wall_hanging_sign` → `asteria:wall_hanging_sign`
+- [x] `minecraft:warped_wall_sign` → `asteria:wall_sign`
+
+### Lajes e escadas (47)
+- [x] `minecraft:acacia_slab` → `asteria:acacia_slab`
+- [x] `minecraft:acacia_stairs` → `asteria:acacia_stairs`
+- [x] `minecraft:bamboo_mosaic_slab` → `asteria:bamboo_mosaic_slab`
+- [x] `minecraft:bamboo_mosaic_stairs` → `asteria:bamboo_mosaic_stairs`
+- [x] `minecraft:bamboo_slab` → `asteria:bamboo_slab`
+- [x] `minecraft:bamboo_stairs` → `asteria:bamboo_stairs`
+- [x] `minecraft:birch_slab` → `asteria:birch_slab`
+- [x] `minecraft:birch_stairs` → `asteria:birch_stairs`
+- [x] `minecraft:cherry_slab` → `asteria:cherry_slab`
+- [x] `minecraft:cherry_stairs` → `asteria:cherry_stairs`
+- [x] `minecraft:crimson_slab` → `asteria:crimson_slab`
+- [x] `minecraft:crimson_stairs` → `asteria:crimson_stairs`
+- [x] `minecraft:cut_copper_slab` → `asteria:copper_cut_slab`
+- [x] `minecraft:cut_copper_stairs` → `asteria:copper_cut_stairs`
+- [x] `minecraft:dark_oak_slab` → `asteria:dark_oak_slab`
+- [x] `minecraft:dark_oak_stairs` → `asteria:dark_oak_stairs`
+- [x] `minecraft:exposed_cut_copper_slab` → `asteria:copper_cut_exposed_slab`
+- [x] `minecraft:exposed_cut_copper_stairs` → `asteria:copper_cut_exposed_stairs`
+- [x] `minecraft:jungle_slab` → `asteria:jungle_slab`
+- [x] `minecraft:jungle_stairs` → `asteria:jungle_stairs`
+- [x] `minecraft:mangrove_slab` → `asteria:mangrove_slab`
+- [x] `minecraft:mangrove_stairs` → `asteria:mangrove_stairs`
+- [x] `minecraft:oak_slab` → `asteria:oak_slab`
+- [x] `minecraft:oak_stairs` → `asteria:oak_stairs`
+- [x] `minecraft:oxidized_cut_copper_slab` → `asteria:copper_cut_oxidized_slab`
+- [x] `minecraft:oxidized_cut_copper_stairs` → `asteria:copper_cut_oxidized_stairs`
+- [x] `minecraft:pale_oak_slab` → `asteria:pale_oak_slab`
+- [x] `minecraft:pale_oak_stairs` → `asteria:pale_oak_stairs`
+- [x] `minecraft:petrified_oak_slab` → `asteria:petrified_oak_slab`
+- [x] `minecraft:poplar_slab` → `asteria:poplar_slab`
+- [x] `minecraft:poplar_stairs` → `asteria:poplar_stairs`
+- [x] `minecraft:spruce_slab` → `asteria:spruce_slab`
+- [x] `minecraft:spruce_stairs` → `asteria:spruce_stairs`
+- [x] `minecraft:warped_slab` → `asteria:warped_slab`
+- [x] `minecraft:warped_stairs` → `asteria:warped_stairs`
+- [x] `minecraft:waxed_cut_copper_slab` → `asteria:copper_cut_waxed_slab`
+- [x] `minecraft:waxed_cut_copper_stairs` → `asteria:copper_cut_waxed_stairs`
+- [x] `minecraft:waxed_exposed_cut_copper_slab` → `asteria:copper_cut_exposed_waxed_slab`
+- [x] `minecraft:waxed_exposed_cut_copper_stairs` → `asteria:copper_cut_exposed_waxed_stairs`
+- [x] `minecraft:waxed_oxidized_cut_copper_slab` → `asteria:copper_cut_oxidized_waxed_slab`
+- [x] `minecraft:waxed_oxidized_cut_copper_stairs` → `asteria:copper_cut_oxidized_waxed_stairs`
+- [x] `minecraft:waxed_weathered_cut_copper_slab` → `asteria:copper_cut_weathered_waxed_slab`
+- [x] `minecraft:waxed_weathered_cut_copper_stairs` → `asteria:copper_cut_weathered_waxed_stairs`
+- [x] `minecraft:weathered_cut_copper_slab` → `asteria:copper_cut_weathered_slab`
+- [x] `minecraft:weathered_cut_copper_stairs` → `asteria:copper_cut_weathered_stairs`
+- [x] `minecraft:white_wool_slab` → `asteria:white_wool_slab`
+- [x] `minecraft:white_wool_stairs` → `asteria:white_wool_stairs`
+
+### Cobre e suas variantes (74)
+- [x] `minecraft:chiseled_copper` → `asteria:copper_chiseled`
+- [x] `minecraft:copper_bars` → `asteria:copper_bars`
+- [x] `minecraft:copper_block` → `asteria:copper_block`
+- [x] `minecraft:copper_bulb` → `asteria:copper_bulb`
+- [x] `minecraft:copper_chain` → `asteria:copper_chain`
+- [x] `minecraft:copper_grate` → `asteria:copper_grate`
+- [x] `minecraft:copper_lantern` → `asteria:copper_lantern`
+- [x] `minecraft:copper_torch` → `asteria:torch_copper`
+- [x] `minecraft:copper_wall_torch` → `asteria:torch_copper`
+- [x] `minecraft:cut_copper` → `asteria:copper_cut`
+- [x] `minecraft:exposed_chiseled_copper` → `asteria:copper_chiseled_exposed`
+- [x] `minecraft:exposed_copper` → `asteria:copper_exposed`
+- [x] `minecraft:exposed_copper_bars` → `asteria:copper_exposed_bars`
+- [x] `minecraft:exposed_copper_bulb` → `asteria:copper_exposed_bulb`
+- [x] `minecraft:exposed_copper_chain` → `asteria:copper_exposed_chain`
+- [x] `minecraft:exposed_copper_grate` → `asteria:copper_exposed_grate`
+- [x] `minecraft:exposed_copper_lantern` → `asteria:copper_exposed_lantern`
+- [x] `minecraft:exposed_cut_copper` → `asteria:copper_cut_exposed`
+- [x] `minecraft:exposed_lightning_rod` → `asteria:lightning_rod_exposed`
+- [x] `minecraft:lightning_rod` → `asteria:lightning_rod`
+- [x] `minecraft:oxidized_chiseled_copper` → `asteria:copper_chiseled_oxidized`
+- [x] `minecraft:oxidized_copper` → `asteria:copper_oxidized`
+- [x] `minecraft:oxidized_copper_bars` → `asteria:copper_oxidized_bars`
+- [x] `minecraft:oxidized_copper_bulb` → `asteria:copper_oxidized_bulb`
+- [x] `minecraft:oxidized_copper_chain` → `asteria:copper_oxidized_chain`
+- [x] `minecraft:oxidized_copper_grate` → `asteria:copper_oxidized_grate`
+- [x] `minecraft:oxidized_copper_lantern` → `asteria:copper_oxidized_lantern`
+- [x] `minecraft:oxidized_cut_copper` → `asteria:copper_cut_oxidized`
+- [x] `minecraft:oxidized_lightning_rod` → `asteria:lightning_rod_oxidized`
+- [x] `minecraft:waxed_chiseled_copper` → `asteria:copper_chiseled_waxed`
+- [x] `minecraft:waxed_copper_bars` → `asteria:copper_waxed_bars`
+- [x] `minecraft:waxed_copper_block` → `asteria:copper_waxed_block`
+- [x] `minecraft:waxed_copper_bulb` → `asteria:copper_waxed_bulb`
+- [x] `minecraft:waxed_copper_chain` → `asteria:copper_waxed_chain`
+- [x] `minecraft:waxed_copper_grate` → `asteria:copper_waxed_grate`
+- [x] `minecraft:waxed_copper_lantern` → `asteria:copper_waxed_lantern`
+- [x] `minecraft:waxed_cut_copper` → `asteria:copper_cut_waxed`
+- [x] `minecraft:waxed_exposed_chiseled_copper` → `asteria:copper_chiseled_exposed_waxed`
+- [x] `minecraft:waxed_exposed_copper` → `asteria:copper_exposed_waxed`
+- [x] `minecraft:waxed_exposed_copper_bars` → `asteria:copper_exposed_waxed_bars`
+- [x] `minecraft:waxed_exposed_copper_bulb` → `asteria:copper_exposed_waxed_bulb`
+- [x] `minecraft:waxed_exposed_copper_chain` → `asteria:copper_exposed_waxed_chain`
+- [x] `minecraft:waxed_exposed_copper_grate` → `asteria:copper_exposed_waxed_grate`
+- [x] `minecraft:waxed_exposed_copper_lantern` → `asteria:copper_exposed_waxed_lantern`
+- [x] `minecraft:waxed_exposed_cut_copper` → `asteria:copper_cut_exposed_waxed`
+- [x] `minecraft:waxed_exposed_lightning_rod` → `asteria:lightning_rod_exposed_waxed`
+- [x] `minecraft:waxed_lightning_rod` → `asteria:lightning_rod_waxed`
+- [x] `minecraft:waxed_oxidized_chiseled_copper` → `asteria:copper_chiseled_oxidized_waxed`
+- [x] `minecraft:waxed_oxidized_copper` → `asteria:copper_oxidized_waxed`
+- [x] `minecraft:waxed_oxidized_copper_bars` → `asteria:copper_oxidized_waxed_bars`
+- [x] `minecraft:waxed_oxidized_copper_bulb` → `asteria:copper_oxidized_waxed_bulb`
+- [x] `minecraft:waxed_oxidized_copper_chain` → `asteria:copper_oxidized_waxed_chain`
+- [x] `minecraft:waxed_oxidized_copper_grate` → `asteria:copper_oxidized_waxed_grate`
+- [x] `minecraft:waxed_oxidized_copper_lantern` → `asteria:copper_oxidized_waxed_lantern`
+- [x] `minecraft:waxed_oxidized_cut_copper` → `asteria:copper_cut_oxidized_waxed`
+- [x] `minecraft:waxed_oxidized_lightning_rod` → `asteria:lightning_rod_oxidized_waxed`
+- [x] `minecraft:waxed_weathered_chiseled_copper` → `asteria:copper_chiseled_weathered_waxed`
+- [x] `minecraft:waxed_weathered_copper` → `asteria:copper_weathered_waxed`
+- [x] `minecraft:waxed_weathered_copper_bars` → `asteria:copper_weathered_waxed_bars`
+- [x] `minecraft:waxed_weathered_copper_bulb` → `asteria:copper_weathered_waxed_bulb`
+- [x] `minecraft:waxed_weathered_copper_chain` → `asteria:copper_weathered_waxed_chain`
+- [x] `minecraft:waxed_weathered_copper_grate` → `asteria:copper_weathered_waxed_grate`
+- [x] `minecraft:waxed_weathered_copper_lantern` → `asteria:copper_weathered_waxed_lantern`
+- [x] `minecraft:waxed_weathered_cut_copper` → `asteria:copper_cut_weathered_waxed`
+- [x] `minecraft:waxed_weathered_lightning_rod` → `asteria:lightning_rod_weathered_waxed`
+- [x] `minecraft:weathered_chiseled_copper` → `asteria:copper_chiseled_weathered`
+- [x] `minecraft:weathered_copper` → `asteria:copper_weathered`
+- [x] `minecraft:weathered_copper_bars` → `asteria:copper_weathered_bars`
+- [x] `minecraft:weathered_copper_bulb` → `asteria:copper_weathered_bulb`
+- [x] `minecraft:weathered_copper_chain` → `asteria:copper_weathered_chain`
+- [x] `minecraft:weathered_copper_grate` → `asteria:copper_weathered_grate`
+- [x] `minecraft:weathered_copper_lantern` → `asteria:copper_weathered_lantern`
+- [x] `minecraft:weathered_cut_copper` → `asteria:copper_cut_weathered`
+- [x] `minecraft:weathered_lightning_rod` → `asteria:lightning_rod_weathered`
+
+### Metais e blocos de recursos (7)
+- [x] `minecraft:coal_block` → `asteria:coal_block`
+- [x] `minecraft:emerald_block` → `asteria:emerald_block`
+- [x] `minecraft:gold_block` → `asteria:gold_block`
+- [x] `minecraft:iron_bars` → `asteria:iron_bars`
+- [x] `minecraft:iron_block` → `asteria:iron_block`
+- [x] `minecraft:iron_chain` → `asteria:iron_chain`
+- [x] `minecraft:raw_gold_block` → `asteria:raw_gold_block`
+
+### Vidro e painéis (35)
+- [x] `minecraft:black_stained_glass` → `asteria:black_stained_glass`
+- [x] `minecraft:black_stained_glass_pane` → `asteria:black_stained_glass_pane`
+- [x] `minecraft:blue_stained_glass` → `asteria:blue_stained_glass`
+- [x] `minecraft:blue_stained_glass_pane` → `asteria:blue_stained_glass_pane`
+- [x] `minecraft:brown_stained_glass` → `asteria:brown_stained_glass`
+- [x] `minecraft:brown_stained_glass_pane` → `asteria:brown_stained_glass_pane`
+- [x] `minecraft:cyan_stained_glass` → `asteria:cyan_stained_glass`
+- [x] `minecraft:cyan_stained_glass_pane` → `asteria:cyan_stained_glass_pane`
+- [x] `minecraft:glass` → `asteria:glass`
+- [x] `minecraft:glass_pane` → `asteria:glass_pane`
+- [x] `minecraft:gray_stained_glass` → `asteria:gray_stained_glass`
+- [x] `minecraft:gray_stained_glass_pane` → `asteria:gray_stained_glass_pane`
+- [x] `minecraft:green_stained_glass` → `asteria:green_stained_glass`
+- [x] `minecraft:green_stained_glass_pane` → `asteria:green_stained_glass_pane`
+- [x] `minecraft:light_blue_stained_glass` → `asteria:light_blue_stained_glass`
+- [x] `minecraft:light_blue_stained_glass_pane` → `asteria:light_blue_stained_glass_pane`
+- [x] `minecraft:light_gray_stained_glass` → `asteria:light_gray_stained_glass`
+- [x] `minecraft:light_gray_stained_glass_pane` → `asteria:light_gray_stained_glass_pane`
+- [x] `minecraft:lime_stained_glass` → `asteria:lime_stained_glass`
+- [x] `minecraft:lime_stained_glass_pane` → `asteria:lime_stained_glass_pane`
+- [x] `minecraft:magenta_stained_glass` → `asteria:magenta_stained_glass`
+- [x] `minecraft:magenta_stained_glass_pane` → `asteria:magenta_stained_glass_pane`
+- [x] `minecraft:orange_stained_glass` → `asteria:orange_stained_glass`
+- [x] `minecraft:orange_stained_glass_pane` → `asteria:orange_stained_glass_pane`
+- [x] `minecraft:pink_stained_glass` → `asteria:pink_stained_glass`
+- [x] `minecraft:pink_stained_glass_pane` → `asteria:pink_stained_glass_pane`
+- [x] `minecraft:purple_stained_glass` → `asteria:purple_stained_glass`
+- [x] `minecraft:purple_stained_glass_pane` → `asteria:purple_stained_glass_pane`
+- [x] `minecraft:red_stained_glass` → `asteria:red_stained_glass`
+- [x] `minecraft:red_stained_glass_pane` → `asteria:red_stained_glass_pane`
+- [x] `minecraft:tinted_glass` → `asteria:tinted_glass`
+- [x] `minecraft:white_stained_glass` → `asteria:white_stained_glass`
+- [x] `minecraft:white_stained_glass_pane` → `asteria:white_stained_glass_pane`
+- [x] `minecraft:yellow_stained_glass` → `asteria:yellow_stained_glass`
+- [x] `minecraft:yellow_stained_glass_pane` → `asteria:yellow_stained_glass_pane`
+
+### Vegetação, clima, cultivo e biomas (68)
+- [x] `minecraft:azalea` → `asteria:azalea`
+- [x] `minecraft:big_dripleaf` → `asteria:big_dripleaf`
+- [x] `minecraft:big_dripleaf_stem` → `asteria:big_dripleaf_stem`
+- [x] `minecraft:blue_ice` → `asteria:blue_ice`
+- [x] `minecraft:bush` → `asteria:bush`
+- [x] `minecraft:cactus` → `asteria:cactus`
+- [x] `minecraft:carved_pumpkin` → `asteria:carved_pumpkin`
+- [x] `minecraft:cave_vines` → `asteria:cave_vines`
+- [x] `minecraft:cave_vines_plant` → `asteria:cave_vines_plant`
+- [x] `minecraft:chorus_flower` → `asteria:chorus_flower`
+- [x] `minecraft:chorus_plant` → `asteria:chorus_plant`
+- [x] `minecraft:cobweb` → `asteria:cobweb`
+- [x] `minecraft:crimson_nylium` → `asteria:crimson_nylium`
+- [x] `minecraft:dandelion` → `asteria:dandelion`
+- [x] `minecraft:dead_bush` → `asteria:dead_bush`
+- [x] `minecraft:dirt_path` → `asteria:dirt_path`
+- [x] `minecraft:dried_kelp_block` → `asteria:dried_kelp_block`
+- [x] `minecraft:end_rod` → `asteria:end_rod`
+- [x] `minecraft:farmland` → `asteria:farmland`
+- [x] `minecraft:fern` → `asteria:fern`
+- [x] `minecraft:firefly_bush` → `asteria:firefly_bush`
+- [x] `minecraft:flowering_azalea` → `asteria:flowering_azalea`
+- [x] `minecraft:glow_lichen` → `asteria:glow_lichen`
+- [x] `minecraft:glowstone` → `asteria:glowstone`
+- [x] `minecraft:hanging_roots` → `asteria:hanging_roots`
+- [x] `minecraft:hay_block` → `asteria:hay_block`
+- [x] `minecraft:jack_o_lantern` → `asteria:jack_o_lantern`
+- [x] `minecraft:kelp` → `asteria:kelp`
+- [x] `minecraft:kelp_plant` → `asteria:kelp_plant`
+- [x] `minecraft:large_fern` → `asteria:large_fern`
+- [x] `minecraft:leaf_litter` → `asteria:leaf_litter`
+- [x] `minecraft:lily_pad` → `asteria:lily_pad`
+- [x] `minecraft:magma_block` → `asteria:magma_block`
+- [x] `minecraft:mangrove_roots` → `asteria:mangrove_roots`
+- [x] `minecraft:moss_block` → `asteria:moss_block`
+- [x] `minecraft:moss_carpet` → `asteria:moss_carpet`
+- [x] `minecraft:muddy_mangrove_roots` → `asteria:muddy_mangrove_roots`
+- [x] `minecraft:nether_sprouts` → `asteria:nether_sprouts`
+- [x] `minecraft:ochre_froglight` → `asteria:ochre_froglight`
+- [x] `minecraft:packed_mud` → `asteria:packed_mud`
+- [x] `minecraft:pearlescent_froglight` → `asteria:pearlescent_froglight`
+- [x] `minecraft:powder_snow_cauldron` → `asteria:powder_snow_cauldron`
+- [x] `minecraft:pumpkin` → `asteria:pumpkin`
+- [x] `minecraft:red_shrub` → `asteria:red_shrub`
+- [x] `minecraft:resin_block` → `asteria:resin_block`
+- [x] `minecraft:resin_clump` → `asteria:resin_clump`
+- [x] `minecraft:sea_lantern` → `asteria:sea_lantern`
+- [x] `minecraft:sea_pickle` → `asteria:sea_pickle`
+- [x] `minecraft:seagrass` → `asteria:seagrass`
+- [x] `minecraft:short_dry_grass` → `asteria:short_dry_grass`
+- [x] `minecraft:short_grass` → `asteria:short_grass`
+- [x] `minecraft:small_dripleaf` → `asteria:small_dripleaf`
+- [x] `minecraft:snow` → `asteria:snow`
+- [x] `minecraft:sponge` → `asteria:sponge`
+- [x] `minecraft:spore_blossom` → `asteria:spore_blossom`
+- [x] `minecraft:tall_dry_grass` → `asteria:tall_dry_grass`
+- [x] `minecraft:tall_grass` → `asteria:tall_grass`
+- [x] `minecraft:tall_seagrass` → `asteria:tall_seagrass`
+- [x] `minecraft:twisting_vines` → `asteria:twisting_vines`
+- [x] `minecraft:twisting_vines_plant` → `asteria:twisting_vines_plant`
+- [x] `minecraft:verdant_froglight` → `asteria:verdant_froglight`
+- [x] `minecraft:vine` → `asteria:vine`
+- [x] `minecraft:warped_nylium` → `asteria:warped_nylium`
+- [x] `minecraft:weeping_vines` → `asteria:weeping_vines`
+- [x] `minecraft:weeping_vines_plant` → `asteria:weeping_vines_plant`
+- [x] `minecraft:wet_sponge` → `asteria:wet_sponge`
+- [x] `minecraft:wheat` → `asteria:wheat`
+- [x] `minecraft:wildflowers` → `asteria:wildflowers`
+
+### Coral (1)
+- [x] `minecraft:tube_coral_block` → `asteria:tube_coral_block`
+
+### Cogumelos, fungos e ametista (18)
+- [x] `minecraft:amethyst_block` → `asteria:amethyst_block`
+- [x] `minecraft:amethyst_cluster` → `asteria:amethyst_cluster`
+- [x] `minecraft:brown_mushroom` → `asteria:brown_mushroom`
+- [x] `minecraft:brown_mushroom_block` → `asteria:brown_mushroom_block`
+- [x] `minecraft:budding_amethyst` → `asteria:budding_amethyst`
+- [x] `minecraft:crimson_fungus` → `asteria:crimson_fungus`
+- [x] `minecraft:crimson_roots` → `asteria:crimson_roots`
+- [x] `minecraft:large_amethyst_bud` → `asteria:large_amethyst_bud`
+- [x] `minecraft:medium_amethyst_bud` → `asteria:medium_amethyst_bud`
+- [x] `minecraft:nether_wart_block` → `asteria:nether_wart_block`
+- [x] `minecraft:red_mushroom` → `asteria:red_mushroom`
+- [x] `minecraft:red_mushroom_block` → `asteria:red_mushroom_block`
+- [x] `minecraft:shelf_mushroom` → `asteria:shelf_mushroom`
+- [x] `minecraft:shroomlight` → `asteria:shroomlight`
+- [x] `minecraft:small_amethyst_bud` → `asteria:small_amethyst_bud`
+- [x] `minecraft:warped_fungus` → `asteria:warped_fungus`
+- [x] `minecraft:warped_roots` → `asteria:warped_roots`
+- [x] `minecraft:warped_wart_block` → `asteria:warped_wart_block`
+
+### Vasos e plantas envasadas (24)
+- [x] `minecraft:flower_pot` → `asteria:flower_pot`
+- [x] `minecraft:potted_acacia_sapling` → `asteria:potted_acacia_sapling`
+- [x] `minecraft:potted_azalea_bush` → `asteria:potted_azalea_bush`
+- [x] `minecraft:potted_bamboo` → `asteria:potted_bamboo`
+- [x] `minecraft:potted_birch_sapling` → `asteria:potted_birch_sapling`
+- [x] `minecraft:potted_brown_mushroom` → `asteria:potted_brown_mushroom`
+- [x] `minecraft:potted_cactus` → `asteria:potted_cactus`
+- [x] `minecraft:potted_cherry_sapling` → `asteria:potted_cherry_sapling`
+- [x] `minecraft:potted_crimson_fungus` → `asteria:potted_crimson_fungus`
+- [x] `minecraft:potted_crimson_roots` → `asteria:potted_crimson_roots`
+- [x] `minecraft:potted_dandelion` → `asteria:potted_dandelion`
+- [x] `minecraft:potted_dark_oak_sapling` → `asteria:potted_dark_oak_sapling`
+- [x] `minecraft:potted_dead_bush` → `asteria:potted_dead_bush`
+- [x] `minecraft:potted_fern` → `asteria:potted_fern`
+- [x] `minecraft:potted_flowering_azalea_bush` → `asteria:potted_flowering_azalea_bush`
+- [x] `minecraft:potted_jungle_sapling` → `asteria:potted_jungle_sapling`
+- [x] `minecraft:potted_mangrove_propagule` → `asteria:potted_mangrove_propagule`
+- [x] `minecraft:potted_oak_sapling` → `asteria:potted_oak_sapling`
+- [x] `minecraft:potted_pale_oak_sapling` → `asteria:potted_pale_oak_sapling`
+- [x] `minecraft:potted_poplar_sapling` → `asteria:potted_poplar_sapling`
+- [x] `minecraft:potted_red_mushroom` → `asteria:potted_red_mushroom`
+- [x] `minecraft:potted_spruce_sapling` → `asteria:potted_spruce_sapling`
+- [x] `minecraft:potted_warped_fungus` → `asteria:potted_warped_fungus`
+- [x] `minecraft:potted_warped_roots` → `asteria:potted_warped_roots`
+
+### Blocos funcionais e estações (65)
+- [x] `minecraft:acacia_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:anvil` → `asteria:workstation_anvil`
+- [x] `minecraft:bamboo_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:barrel` → `asteria:storage_barrel`
+- [x] `minecraft:beacon` → `asteria:beacon`
+- [x] `minecraft:bell` → `asteria:bell`
+- [x] `minecraft:birch_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:blast_furnace` → `asteria:workstation_blast_furnace`
+- [x] `minecraft:brewing_stand` → `asteria:workstation_brewing_stand`
+- [x] `minecraft:cake` → `asteria:cake`
+- [x] `minecraft:campfire` → `asteria:campfire`
+- [x] `minecraft:candle` → `asteria:candle`
+- [x] `minecraft:cartography_table` → `asteria:workstation_cartography_table`
+- [x] `minecraft:cauldron` → `asteria:cauldron`
+- [x] `minecraft:cherry_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:chest` → `asteria:storage_chest`
+- [x] `minecraft:composter` → `asteria:workstation_composter`
+- [x] `minecraft:conduit` → `asteria:conduit`
+- [x] `minecraft:crafting_table` → `asteria:workstation_crafting_table`
+- [x] `minecraft:crimson_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:dark_oak_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:dispenser` → `asteria:dispenser`
+- [x] `minecraft:dropper` → `asteria:dropper`
+- [x] `minecraft:enchanting_table` → `asteria:workstation_enchanting_table`
+- [x] `minecraft:ender_chest` → `asteria:storage_ender_chest`
+- [x] `minecraft:fletching_table` → `asteria:workstation_fletching_table`
+- [x] `minecraft:furnace` → `asteria:workstation_furnace`
+- [x] `minecraft:grindstone` → `asteria:workstation_grindstone`
+- [x] `minecraft:heavy_weighted_pressure_plate` → `asteria:heavy_weighted_pressure_plate`
+- [x] `minecraft:honey_block` → `asteria:honey_block`
+- [x] `minecraft:hopper` → `asteria:hopper`
+- [x] `minecraft:iron_door` → `asteria:iron_door`
+- [x] `minecraft:iron_trapdoor` → `asteria:iron_trapdoor`
+- [x] `minecraft:jukebox` → `asteria:jukebox`
+- [x] `minecraft:jungle_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:ladder` → `asteria:ladder`
+- [x] `minecraft:lantern` → `asteria:lantern`
+- [x] `minecraft:lava_cauldron` → `asteria:lava_cauldron`
+- [x] `minecraft:lectern` → `asteria:workstation_lectern`
+- [x] `minecraft:lever` → `asteria:lever`
+- [x] `minecraft:light_weighted_pressure_plate` → `asteria:light_weighted_pressure_plate`
+- [x] `minecraft:lodestone` → `asteria:lodestone`
+- [x] `minecraft:loom` → `asteria:workstation_loom`
+- [x] `minecraft:mangrove_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:note_block` → `asteria:note_block`
+- [x] `minecraft:oak_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:pale_oak_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:polished_blackstone_pressure_plate` → `asteria:polished_blackstone_pressure_plate`
+- [x] `minecraft:poplar_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:redstone_lamp` → `asteria:redstone_lamp`
+- [x] `minecraft:scaffolding` → `asteria:scaffolding`
+- [x] `minecraft:slime_block` → `asteria:slime_block`
+- [x] `minecraft:smithing_table` → `asteria:workstation_smithing_table`
+- [x] `minecraft:smoker` → `asteria:workstation_smoker`
+- [x] `minecraft:soul_campfire` → `asteria:soul_campfire`
+- [x] `minecraft:soul_lantern` → `asteria:soul_lantern`
+- [x] `minecraft:spruce_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:stone_pressure_plate` → `asteria:stone_pressure_plate`
+- [x] `minecraft:stonecutter` → `asteria:workstation_stonecutter`
+- [x] `minecraft:tnt` → `asteria:tnt`
+- [x] `minecraft:trapped_chest` → `asteria:storage_trapped_chest`
+- [x] `minecraft:tripwire` → `asteria:tripwire`
+- [x] `minecraft:tripwire_hook` → `asteria:tripwire_hook`
+- [x] `minecraft:warped_pressure_plate` → `asteria:pressure_plate`
+- [x] `minecraft:water_cauldron` → `asteria:water_cauldron`
+
+### Estruturas, fogo e portal (10)
+- [x] `minecraft:fire` → `asteria:fire_regular`
+- [x] `minecraft:jigsaw` → `asteria:jigsaw`
+- [x] `minecraft:nether_portal` → `asteria:portal`
+- [x] `minecraft:soul_fire` → `asteria:fire_soul`
+- [x] `minecraft:soul_torch` → `asteria:torch_soul`
+- [x] `minecraft:soul_wall_torch` → `asteria:torch_soul`
+- [x] `minecraft:structure_block` → `asteria:structure_block`
+- [x] `minecraft:structure_void` → `asteria:structure_void`
+- [x] `minecraft:torch` → `asteria:torch_regular`
+- [x] `minecraft:wall_torch` → `asteria:torch_regular`
+
+### Outros blocos explicitamente mantidos (4)
+- [x] `minecraft:bone_block` → `asteria:bone_block`
+- [x] `minecraft:bookshelf` → `asteria:bookshelf`
+- [x] `minecraft:chiseled_bookshelf` → `asteria:storage_chiseled_bookshelf`
+- [x] `minecraft:white_wool` → `asteria:wool_white`
+
+## Lista completa de excluídos
+
+### Itens de cobre excluídos — portas, alçapões e baús (24)
+- `minecraft:copper_chest`
+- `minecraft:copper_door`
+- `minecraft:copper_trapdoor`
+- `minecraft:exposed_copper_chest`
+- `minecraft:exposed_copper_door`
+- `minecraft:exposed_copper_trapdoor`
+- `minecraft:oxidized_copper_chest`
+- `minecraft:oxidized_copper_door`
+- `minecraft:oxidized_copper_trapdoor`
+- `minecraft:waxed_copper_chest`
+- `minecraft:waxed_copper_door`
+- `minecraft:waxed_copper_trapdoor`
+- `minecraft:waxed_exposed_copper_chest`
+- `minecraft:waxed_exposed_copper_door`
+- `minecraft:waxed_exposed_copper_trapdoor`
+- `minecraft:waxed_oxidized_copper_chest`
+- `minecraft:waxed_oxidized_copper_door`
+- `minecraft:waxed_oxidized_copper_trapdoor`
+- `minecraft:waxed_weathered_copper_chest`
+- `minecraft:waxed_weathered_copper_door`
+- `minecraft:waxed_weathered_copper_trapdoor`
+- `minecraft:weathered_copper_chest`
+- `minecraft:weathered_copper_door`
+- `minecraft:weathered_copper_trapdoor`
+
+### Blocos coloridos e variantes (253)
+- `minecraft:black_banner`
+- `minecraft:black_bed`
+- `minecraft:black_candle`
+- `minecraft:black_candle_cake`
+- `minecraft:black_carpet`
+- `minecraft:black_concrete`
+- `minecraft:black_concrete_powder`
+- `minecraft:black_concrete_slab`
+- `minecraft:black_concrete_stairs`
+- `minecraft:black_glazed_terracotta`
+- `minecraft:black_shulker_box`
+- `minecraft:black_terracotta`
+- `minecraft:black_wall_banner`
+- `minecraft:black_wool`
+- `minecraft:black_wool_slab`
+- `minecraft:black_wool_stairs`
+- `minecraft:blue_banner`
+- `minecraft:blue_bed`
+- `minecraft:blue_candle`
+- `minecraft:blue_candle_cake`
+- `minecraft:blue_carpet`
+- `minecraft:blue_concrete`
+- `minecraft:blue_concrete_powder`
+- `minecraft:blue_concrete_slab`
+- `minecraft:blue_concrete_stairs`
+- `minecraft:blue_glazed_terracotta`
+- `minecraft:blue_shulker_box`
+- `minecraft:blue_terracotta`
+- `minecraft:blue_wall_banner`
+- `minecraft:blue_wool`
+- `minecraft:blue_wool_slab`
+- `minecraft:blue_wool_stairs`
+- `minecraft:brown_banner`
+- `minecraft:brown_bed`
+- `minecraft:brown_candle`
+- `minecraft:brown_candle_cake`
+- `minecraft:brown_carpet`
+- `minecraft:brown_concrete`
+- `minecraft:brown_concrete_powder`
+- `minecraft:brown_concrete_slab`
+- `minecraft:brown_concrete_stairs`
+- `minecraft:brown_glazed_terracotta`
+- `minecraft:brown_shulker_box`
+- `minecraft:brown_terracotta`
+- `minecraft:brown_wall_banner`
+- `minecraft:brown_wool`
+- `minecraft:brown_wool_slab`
+- `minecraft:brown_wool_stairs`
+- `minecraft:cyan_banner`
+- `minecraft:cyan_bed`
+- `minecraft:cyan_candle`
+- `minecraft:cyan_candle_cake`
+- `minecraft:cyan_carpet`
+- `minecraft:cyan_concrete`
+- `minecraft:cyan_concrete_powder`
+- `minecraft:cyan_concrete_slab`
+- `minecraft:cyan_concrete_stairs`
+- `minecraft:cyan_glazed_terracotta`
+- `minecraft:cyan_shulker_box`
+- `minecraft:cyan_terracotta`
+- `minecraft:cyan_wall_banner`
+- `minecraft:cyan_wool`
+- `minecraft:cyan_wool_slab`
+- `minecraft:cyan_wool_stairs`
+- `minecraft:gray_banner`
+- `minecraft:gray_bed`
+- `minecraft:gray_candle`
+- `minecraft:gray_candle_cake`
+- `minecraft:gray_carpet`
+- `minecraft:gray_concrete`
+- `minecraft:gray_concrete_powder`
+- `minecraft:gray_concrete_slab`
+- `minecraft:gray_concrete_stairs`
+- `minecraft:gray_glazed_terracotta`
+- `minecraft:gray_shulker_box`
+- `minecraft:gray_terracotta`
+- `minecraft:gray_wall_banner`
+- `minecraft:gray_wool`
+- `minecraft:gray_wool_slab`
+- `minecraft:gray_wool_stairs`
+- `minecraft:green_banner`
+- `minecraft:green_bed`
+- `minecraft:green_candle`
+- `minecraft:green_candle_cake`
+- `minecraft:green_carpet`
+- `minecraft:green_concrete`
+- `minecraft:green_concrete_powder`
+- `minecraft:green_concrete_slab`
+- `minecraft:green_concrete_stairs`
+- `minecraft:green_glazed_terracotta`
+- `minecraft:green_shulker_box`
+- `minecraft:green_terracotta`
+- `minecraft:green_wall_banner`
+- `minecraft:green_wool`
+- `minecraft:green_wool_slab`
+- `minecraft:green_wool_stairs`
+- `minecraft:light_blue_banner`
+- `minecraft:light_blue_bed`
+- `minecraft:light_blue_candle`
+- `minecraft:light_blue_candle_cake`
+- `minecraft:light_blue_carpet`
+- `minecraft:light_blue_concrete`
+- `minecraft:light_blue_concrete_powder`
+- `minecraft:light_blue_concrete_slab`
+- `minecraft:light_blue_concrete_stairs`
+- `minecraft:light_blue_glazed_terracotta`
+- `minecraft:light_blue_shulker_box`
+- `minecraft:light_blue_terracotta`
+- `minecraft:light_blue_wall_banner`
+- `minecraft:light_blue_wool`
+- `minecraft:light_blue_wool_slab`
+- `minecraft:light_blue_wool_stairs`
+- `minecraft:light_gray_banner`
+- `minecraft:light_gray_bed`
+- `minecraft:light_gray_candle`
+- `minecraft:light_gray_candle_cake`
+- `minecraft:light_gray_carpet`
+- `minecraft:light_gray_concrete`
+- `minecraft:light_gray_concrete_powder`
+- `minecraft:light_gray_concrete_slab`
+- `minecraft:light_gray_concrete_stairs`
+- `minecraft:light_gray_glazed_terracotta`
+- `minecraft:light_gray_shulker_box`
+- `minecraft:light_gray_terracotta`
+- `minecraft:light_gray_wall_banner`
+- `minecraft:light_gray_wool`
+- `minecraft:light_gray_wool_slab`
+- `minecraft:light_gray_wool_stairs`
+- `minecraft:lime_banner`
+- `minecraft:lime_bed`
+- `minecraft:lime_candle`
+- `minecraft:lime_candle_cake`
+- `minecraft:lime_carpet`
+- `minecraft:lime_concrete`
+- `minecraft:lime_concrete_powder`
+- `minecraft:lime_concrete_slab`
+- `minecraft:lime_concrete_stairs`
+- `minecraft:lime_glazed_terracotta`
+- `minecraft:lime_shulker_box`
+- `minecraft:lime_terracotta`
+- `minecraft:lime_wall_banner`
+- `minecraft:lime_wool`
+- `minecraft:lime_wool_slab`
+- `minecraft:lime_wool_stairs`
+- `minecraft:magenta_banner`
+- `minecraft:magenta_bed`
+- `minecraft:magenta_candle`
+- `minecraft:magenta_candle_cake`
+- `minecraft:magenta_carpet`
+- `minecraft:magenta_concrete`
+- `minecraft:magenta_concrete_powder`
+- `minecraft:magenta_concrete_slab`
+- `minecraft:magenta_concrete_stairs`
+- `minecraft:magenta_glazed_terracotta`
+- `minecraft:magenta_shulker_box`
+- `minecraft:magenta_terracotta`
+- `minecraft:magenta_wall_banner`
+- `minecraft:magenta_wool`
+- `minecraft:magenta_wool_slab`
+- `minecraft:magenta_wool_stairs`
+- `minecraft:orange_banner`
+- `minecraft:orange_bed`
+- `minecraft:orange_candle`
+- `minecraft:orange_candle_cake`
+- `minecraft:orange_carpet`
+- `minecraft:orange_concrete`
+- `minecraft:orange_concrete_powder`
+- `minecraft:orange_concrete_slab`
+- `minecraft:orange_concrete_stairs`
+- `minecraft:orange_glazed_terracotta`
+- `minecraft:orange_shulker_box`
+- `minecraft:orange_terracotta`
+- `minecraft:orange_wall_banner`
+- `minecraft:orange_wool`
+- `minecraft:orange_wool_slab`
+- `minecraft:orange_wool_stairs`
+- `minecraft:pink_banner`
+- `minecraft:pink_bed`
+- `minecraft:pink_candle`
+- `minecraft:pink_candle_cake`
+- `minecraft:pink_carpet`
+- `minecraft:pink_concrete`
+- `minecraft:pink_concrete_powder`
+- `minecraft:pink_concrete_slab`
+- `minecraft:pink_concrete_stairs`
+- `minecraft:pink_glazed_terracotta`
+- `minecraft:pink_shulker_box`
+- `minecraft:pink_terracotta`
+- `minecraft:pink_wall_banner`
+- `minecraft:pink_wool`
+- `minecraft:pink_wool_slab`
+- `minecraft:pink_wool_stairs`
+- `minecraft:purple_banner`
+- `minecraft:purple_bed`
+- `minecraft:purple_candle`
+- `minecraft:purple_candle_cake`
+- `minecraft:purple_carpet`
+- `minecraft:purple_concrete`
+- `minecraft:purple_concrete_powder`
+- `minecraft:purple_concrete_slab`
+- `minecraft:purple_concrete_stairs`
+- `minecraft:purple_glazed_terracotta`
+- `minecraft:purple_shulker_box`
+- `minecraft:purple_terracotta`
+- `minecraft:purple_wall_banner`
+- `minecraft:purple_wool`
+- `minecraft:purple_wool_slab`
+- `minecraft:purple_wool_stairs`
+- `minecraft:red_banner`
+- `minecraft:red_bed`
+- `minecraft:red_candle`
+- `minecraft:red_candle_cake`
+- `minecraft:red_carpet`
+- `minecraft:red_concrete`
+- `minecraft:red_concrete_powder`
+- `minecraft:red_concrete_slab`
+- `minecraft:red_concrete_stairs`
+- `minecraft:red_glazed_terracotta`
+- `minecraft:red_shulker_box`
+- `minecraft:red_terracotta`
+- `minecraft:red_wall_banner`
+- `minecraft:red_wool`
+- `minecraft:red_wool_slab`
+- `minecraft:red_wool_stairs`
+- `minecraft:white_banner`
+- `minecraft:white_bed`
+- `minecraft:white_candle`
+- `minecraft:white_candle_cake`
+- `minecraft:white_carpet`
+- `minecraft:white_concrete`
+- `minecraft:white_concrete_powder`
+- `minecraft:white_concrete_slab`
+- `minecraft:white_concrete_stairs`
+- `minecraft:white_glazed_terracotta`
+- `minecraft:white_shulker_box`
+- `minecraft:white_terracotta`
+- `minecraft:white_wall_banner`
+- `minecraft:yellow_banner`
+- `minecraft:yellow_bed`
+- `minecraft:yellow_candle`
+- `minecraft:yellow_candle_cake`
+- `minecraft:yellow_carpet`
+- `minecraft:yellow_concrete`
+- `minecraft:yellow_concrete_powder`
+- `minecraft:yellow_concrete_slab`
+- `minecraft:yellow_concrete_stairs`
+- `minecraft:yellow_glazed_terracotta`
+- `minecraft:yellow_shulker_box`
+- `minecraft:yellow_terracotta`
+- `minecraft:yellow_wall_banner`
+- `minecraft:yellow_wool`
+- `minecraft:yellow_wool_slab`
+- `minecraft:yellow_wool_stairs`
+
+### Minérios e blocos de minério (19)
+- `minecraft:ancient_debris`
+- `minecraft:coal_ore`
+- `minecraft:copper_ore`
+- `minecraft:deepslate_coal_ore`
+- `minecraft:deepslate_copper_ore`
+- `minecraft:deepslate_diamond_ore`
+- `minecraft:deepslate_emerald_ore`
+- `minecraft:deepslate_gold_ore`
+- `minecraft:deepslate_iron_ore`
+- `minecraft:deepslate_lapis_ore`
+- `minecraft:deepslate_redstone_ore`
+- `minecraft:diamond_ore`
+- `minecraft:emerald_ore`
+- `minecraft:gold_ore`
+- `minecraft:iron_ore`
+- `minecraft:lapis_ore`
+- `minecraft:nether_gold_ore`
+- `minecraft:nether_quartz_ore`
+- `minecraft:redstone_ore`
+
+### Red sand e red sandstone (11)
+- `minecraft:chiseled_red_sandstone`
+- `minecraft:cut_red_sandstone`
+- `minecraft:cut_red_sandstone_slab`
+- `minecraft:red_sand`
+- `minecraft:red_sandstone`
+- `minecraft:red_sandstone_slab`
+- `minecraft:red_sandstone_stairs`
+- `minecraft:red_sandstone_wall`
+- `minecraft:smooth_red_sandstone`
+- `minecraft:smooth_red_sandstone_slab`
+- `minecraft:smooth_red_sandstone_stairs`
+
+### Corais — todos exceto tube_coral_block (39)
+- `minecraft:brain_coral`
+- `minecraft:brain_coral_block`
+- `minecraft:brain_coral_fan`
+- `minecraft:brain_coral_wall_fan`
+- `minecraft:bubble_coral`
+- `minecraft:bubble_coral_block`
+- `minecraft:bubble_coral_fan`
+- `minecraft:bubble_coral_wall_fan`
+- `minecraft:dead_brain_coral`
+- `minecraft:dead_brain_coral_block`
+- `minecraft:dead_brain_coral_fan`
+- `minecraft:dead_brain_coral_wall_fan`
+- `minecraft:dead_bubble_coral`
+- `minecraft:dead_bubble_coral_block`
+- `minecraft:dead_bubble_coral_fan`
+- `minecraft:dead_bubble_coral_wall_fan`
+- `minecraft:dead_fire_coral`
+- `minecraft:dead_fire_coral_block`
+- `minecraft:dead_fire_coral_fan`
+- `minecraft:dead_fire_coral_wall_fan`
+- `minecraft:dead_horn_coral`
+- `minecraft:dead_horn_coral_block`
+- `minecraft:dead_horn_coral_fan`
+- `minecraft:dead_horn_coral_wall_fan`
+- `minecraft:dead_tube_coral`
+- `minecraft:dead_tube_coral_block`
+- `minecraft:dead_tube_coral_fan`
+- `minecraft:dead_tube_coral_wall_fan`
+- `minecraft:fire_coral`
+- `minecraft:fire_coral_block`
+- `minecraft:fire_coral_fan`
+- `minecraft:fire_coral_wall_fan`
+- `minecraft:horn_coral`
+- `minecraft:horn_coral_block`
+- `minecraft:horn_coral_fan`
+- `minecraft:horn_coral_wall_fan`
+- `minecraft:tube_coral`
+- `minecraft:tube_coral_fan`
+- `minecraft:tube_coral_wall_fan`
+
+### Blocos infested (7)
+- `minecraft:infested_chiseled_stone_bricks`
+- `minecraft:infested_cobblestone`
+- `minecraft:infested_cracked_stone_bricks`
+- `minecraft:infested_deepslate`
+- `minecraft:infested_mossy_stone_bricks`
+- `minecraft:infested_stone`
+- `minecraft:infested_stone_bricks`
+
+### Redstone e mecanismos associados (18)
+- `minecraft:activator_rail`
+- `minecraft:comparator`
+- `minecraft:crafter`
+- `minecraft:daylight_detector`
+- `minecraft:detector_rail`
+- `minecraft:observer`
+- `minecraft:piston`
+- `minecraft:piston_head`
+- `minecraft:polished_blackstone_button`
+- `minecraft:powered_rail`
+- `minecraft:redstone_block`
+- `minecraft:redstone_torch`
+- `minecraft:redstone_wall_torch`
+- `minecraft:redstone_wire`
+- `minecraft:repeater`
+- `minecraft:sticky_piston`
+- `minecraft:stone_button`
+- `minecraft:target`
+
+### Família sculk (6)
+- `minecraft:calibrated_sculk_sensor`
+- `minecraft:sculk`
+- `minecraft:sculk_catalyst`
+- `minecraft:sculk_sensor`
+- `minecraft:sculk_shrieker`
+- `minecraft:sculk_vein`
+
+### Cabeças, crânios e ovo de dragão (15)
+- `minecraft:creeper_head`
+- `minecraft:creeper_wall_head`
+- `minecraft:dragon_egg`
+- `minecraft:dragon_head`
+- `minecraft:dragon_wall_head`
+- `minecraft:piglin_head`
+- `minecraft:piglin_wall_head`
+- `minecraft:player_head`
+- `minecraft:player_wall_head`
+- `minecraft:skeleton_skull`
+- `minecraft:skeleton_wall_skull`
+- `minecraft:wither_skeleton_skull`
+- `minecraft:wither_skeleton_wall_skull`
+- `minecraft:zombie_head`
+- `minecraft:zombie_wall_head`
+
+### Flores cortadas e vasos correspondentes (38)
+- `minecraft:allium`
+- `minecraft:azure_bluet`
+- `minecraft:blue_orchid`
+- `minecraft:cactus_flower`
+- `minecraft:closed_eyeblossom`
+- `minecraft:cornflower`
+- `minecraft:golden_dandelion`
+- `minecraft:lilac`
+- `minecraft:lily_of_the_valley`
+- `minecraft:open_eyeblossom`
+- `minecraft:orange_tulip`
+- `minecraft:oxeye_daisy`
+- `minecraft:peony`
+- `minecraft:pink_petals`
+- `minecraft:pink_tulip`
+- `minecraft:poppy`
+- `minecraft:potted_allium`
+- `minecraft:potted_azure_bluet`
+- `minecraft:potted_blue_orchid`
+- `minecraft:potted_closed_eyeblossom`
+- `minecraft:potted_cornflower`
+- `minecraft:potted_golden_dandelion`
+- `minecraft:potted_lily_of_the_valley`
+- `minecraft:potted_open_eyeblossom`
+- `minecraft:potted_orange_tulip`
+- `minecraft:potted_oxeye_daisy`
+- `minecraft:potted_pink_tulip`
+- `minecraft:potted_poppy`
+- `minecraft:potted_red_tulip`
+- `minecraft:potted_torchflower`
+- `minecraft:potted_white_tulip`
+- `minecraft:potted_wither_rose`
+- `minecraft:red_tulip`
+- `minecraft:rose_bush`
+- `minecraft:sunflower`
+- `minecraft:torchflower`
+- `minecraft:white_tulip`
+- `minecraft:wither_rose`
+
+### Cultivos fora de wheat e pumpkin (11)
+- `minecraft:beetroots`
+- `minecraft:carrots`
+- `minecraft:cocoa`
+- `minecraft:melon`
+- `minecraft:nether_wart`
+- `minecraft:pitcher_crop`
+- `minecraft:pitcher_plant`
+- `minecraft:potatoes`
+- `minecraft:sugar_cane`
+- `minecraft:sweet_berry_bush`
+- `minecraft:torchflower_crop`
+
+### Stems agrícolas e mushroom_stem (5)
+- `minecraft:attached_melon_stem`
+- `minecraft:attached_pumpkin_stem`
+- `minecraft:melon_stem`
+- `minecraft:mushroom_stem`
+- `minecraft:pumpkin_stem`
+
+### Variantes de bigorna excluídas (2)
+- `minecraft:chipped_anvil`
+- `minecraft:damaged_anvil`
+
+### Blocos técnicos e exceções específicas (13)
+- `minecraft:barrier`
+- `minecraft:bee_nest`
+- `minecraft:beehive`
+- `minecraft:creaking_heart`
+- `minecraft:end_portal`
+- `minecraft:end_portal_frame`
+- `minecraft:light`
+- `minecraft:respawn_anchor`
+- `minecraft:spawner`
+- `minecraft:test_block`
+- `minecraft:test_instance_block`
+- `minecraft:trial_spawner`
+- `minecraft:vault`
+
+### Estátuas de copper golem (não portar) (8)
+- `minecraft:copper_golem_statue`
+- `minecraft:exposed_copper_golem_statue`
+- `minecraft:oxidized_copper_golem_statue`
+- `minecraft:waxed_copper_golem_statue`
+- `minecraft:waxed_exposed_copper_golem_statue`
+- `minecraft:waxed_oxidized_copper_golem_statue`
+- `minecraft:waxed_weathered_copper_golem_statue`
+- `minecraft:weathered_copper_golem_statue`
+
+### Itens antes pendentes — agora excluídos (33)
+- `minecraft:bubble_column`
+- `minecraft:candle_cake`
+- `minecraft:cave_air`
+- `minecraft:chain_command_block`
+- `minecraft:command_block`
+- `minecraft:crimson_hyphae`
+- `minecraft:decorated_pot`
+- `minecraft:diamond_block`
+- `minecraft:dried_ghast`
+- `minecraft:end_gateway`
+- `minecraft:frogspawn`
+- `minecraft:frosted_ice`
+- `minecraft:heavy_core`
+- `minecraft:honeycomb_block`
+- `minecraft:lapis_block`
+- `minecraft:moving_piston`
+- `minecraft:netherite_block`
+- `minecraft:pale_hanging_moss`
+- `minecraft:pale_moss_block`
+- `minecraft:pale_moss_carpet`
+- `minecraft:rail`
+- `minecraft:repeating_command_block`
+- `minecraft:rooted_dirt`
+- `minecraft:shulker_box`
+- `minecraft:sniffer_egg`
+- `minecraft:straw_bed`
+- `minecraft:stripped_bamboo_block`
+- `minecraft:stripped_crimson_hyphae`
+- `minecraft:stripped_warped_hyphae`
+- `minecraft:suspicious_gravel`
+- `minecraft:suspicious_sand`
+- `minecraft:turtle_egg`
+- `minecraft:warped_hyphae`
