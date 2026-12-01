@@ -174,6 +174,17 @@ internal static class WallBlockChecks
             ReferenceEquals(unchangedOnBottomUpdate, state),
             "A downward neighbour update must preserve the wall state.");
 
+        BlockState updatedFromSide = wall.UpdateShape(state, level, wallPosition, Direction.NORTH);
+        Require(
+            updatedFromSide.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+            "A horizontal neighbour update must recompute wall connections.");
+
+        BlockState updatedFromAbove = wall.UpdateShape(waterlogged, level, wallPosition, Direction.UP);
+        Require(
+            updatedFromAbove.GetValue(WallBlock.WATERLOGGED) &&
+            updatedFromAbove.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+            "An upward neighbour update must recompute connections without clearing waterlogging.");
+
         RequireThrows<ArgumentException>(
             () => WallBlock.GetSideProperty(Direction.UP),
             "Vertical directions must not resolve to wall-side properties.");
