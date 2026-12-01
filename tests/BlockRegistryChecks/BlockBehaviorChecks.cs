@@ -46,6 +46,7 @@ internal static class BlockBehaviorChecks
         CheckRedstoneConductorPredicate();
         CheckDefaultDestroyTime();
         CheckSelectedBaseTerrainBlocks();
+        CheckIgneousRockBlocks();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -466,6 +467,27 @@ internal static class BlockBehaviorChecks
             soulSoil.DestroySpeed == 0.5f &&
             Blocks.SOUL_SOIL.ExplosionResistance == 0.5f,
             "Soul soil must retain its brown map color and 0.5 hardness/resistance.");
+    }
+
+    private static void CheckIgneousRockBlocks()
+    {
+        (BlockState State, MapColor Color, string Name)[] rocks =
+        [
+            (Blocks.ANDESITE.DefaultState, MapColor.STONE, "andesite"),
+            (Blocks.DIORITE.DefaultState, MapColor.QUARTZ, "diorite"),
+            (Blocks.POLISHED_ANDESITE.DefaultState, MapColor.STONE, "polished andesite"),
+            (Blocks.POLISHED_DIORITE.DefaultState, MapColor.QUARTZ, "polished diorite")
+        ];
+
+        foreach ((BlockState state, MapColor color, string name) in rocks)
+        {
+            Require(
+                ReferenceEquals(state.MapColor, color) &&
+                state.DestroySpeed == 1.5f &&
+                state.RequiresCorrectToolForDrops &&
+                state.Block.ExplosionResistance == 6.0f,
+                $"{name} must retain its 26.3 map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+        }
     }
 
     private static void CheckDefaultDestroyTime()

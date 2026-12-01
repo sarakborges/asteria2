@@ -101,6 +101,18 @@ public static class Blocks
     public static Block CALCITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
+    public static Block ANDESITE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block DIORITE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_ANDESITE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_DIORITE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block CLAY { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
 
@@ -153,6 +165,10 @@ public static class Blocks
         Register("mycelium", MYCELIUM);
         Register("podzol", PODZOL);
         Register("calcite", CALCITE);
+        Register("andesite", ANDESITE);
+        Register("diorite", DIORITE);
+        Register("andesite_polished", POLISHED_ANDESITE);
+        Register("diorite_polished", POLISHED_DIORITE);
         Register("clay", CLAY);
         Register("soul_sand", SOUL_SAND);
         Register("soul_soil", SOUL_SOIL);
