@@ -238,6 +238,29 @@ internal static class WallBlockChecks
             BuiltInBlockTags.BindSupportedValues();
         }
 
+        level.SetBlockState(wallPosition.Above(), Blocks.AIR.DefaultState);
+        level.SetBlockState(wallPosition.North(), Blocks.STONE.DefaultState);
+        Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Stone must have a built-in holder for leaf-exception tests.");
+        var leavesTag = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.Leaves,
+                new Holder<Block>[] { stoneHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(leavesTag).Apply();
+        try
+        {
+            BlockState leavesException = wall.UpdateConnections(state, level, wallPosition);
+            Require(
+                leavesException.GetValue(WallBlock.NORTH_WALL) == WallSide.NONE,
+                "A sturdy block tagged as leaves must be excluded from wall connections.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
         BlockState placedWall = wall.CreatePlacementState(level, wallPosition, waterlogged: true);
         Require(
             placedWall.GetValue(WallBlock.WATERLOGGED) &&
