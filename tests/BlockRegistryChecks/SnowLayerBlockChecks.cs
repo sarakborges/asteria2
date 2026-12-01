@@ -39,6 +39,11 @@ internal static class SnowLayerBlockChecks
             Blocks.SNOW is SnowLayerBlock && Blocks.SNOW.IsRandomlyTicking,
             "The registered snow layer block must enable random ticks for light-driven melting.");
 
+        Require(
+            Blocks.SNOW.DefaultState.Is(BlockTags.BlocksMotionInHeightmap) &&
+            Blocks.SNOW.DefaultState.Is(BlockTags.BlocksMotionInHeightmapNoLeaves),
+            "Snow layers must participate in both motion-blocking heightmap tags.");
+
         for (int layers = 1; layers <= SnowLayerBlock.MAX_HEIGHT; layers++)
         {
             BlockState state = snow.CreatePlacementState(layers);
