@@ -40,6 +40,10 @@ internal static class SnowLayerBlockChecks
             "The registered snow layer block must enable random ticks for light-driven melting.");
 
         Require(
+            Blocks.SNOW.DefaultState.CanBeReplaced(),
+            "Snow layers must be replaceable by subsequent world-generation placements.");
+
+        Require(
             Blocks.SNOW.DefaultState.Is(BlockTags.BlocksMotionInHeightmap) &&
             Blocks.SNOW.DefaultState.Is(BlockTags.BlocksMotionInHeightmapNoLeaves),
             "Snow layers must participate in both motion-blocking heightmap tags.");
