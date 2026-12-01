@@ -65,7 +65,9 @@ public sealed class SnowLayerBlock : Block
         if (belowState.Is(BlockTags.SupportOverrideSnowLayer))
             return true;
 
-        return belowState.IsFaceSturdy(level, belowPosition, Direction.UP) ||
+        return Block.IsFaceFull(
+                   belowState.GetCollisionShape(level, belowPosition),
+                   Direction.UP) ||
                belowState.Block is SnowLayerBlock &&
                belowState.GetValue(LAYERS) == MAX_HEIGHT;
     }
