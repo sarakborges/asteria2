@@ -44,7 +44,7 @@ internal static class BlockStateProviderChecks
         BlockStateProvider decoded = BlockStateProvider.TYPED_CODEC
             .Parse(
                 ops,
-                ParseJson("""{"type":"asteria:simple","state":{"id":"minecraft:stone"}}"""))
+                ParseJson("""{"type":"asteria:simple","state":{"id":"asteria:stone"}}"""))
             .GetOrThrow();
 
         Require(
@@ -57,11 +57,11 @@ internal static class BlockStateProviderChecks
             .GetOrThrow();
         Require(
             ops.Get(typed, "type").GetOrThrow().GetString() == "asteria:simple" &&
-            ops.Get(ops.Get(typed, "state").GetOrThrow(), "id").GetOrThrow().GetString() == "minecraft:stone",
+            ops.Get(ops.Get(typed, "state").GetOrThrow(), "id").GetOrThrow().GetString() == "asteria:stone",
             "The simple provider must encode as a typed provider with a full block-state object.");
 
         BlockStateProvider shorthand = BlockStateProvider.STATE_OR_PROVIDER_CODEC
-            .Parse(ops, ParseJson("""{"id":"minecraft:dirt"}"""))
+            .Parse(ops, ParseJson("""{"id":"asteria:dirt"}"""))
             .GetOrThrow();
         Require(
             shorthand is SimpleStateProvider { State: var dirt } &&
@@ -72,13 +72,13 @@ internal static class BlockStateProviderChecks
             .EncodeStart(ops, BlockStateProvider.Of(Blocks.GRASS_BLOCK.DefaultState))
             .GetOrThrow();
         Require(
-            ops.Get(stateShorthand, "id").GetOrThrow().GetString() == "minecraft:grass_block" &&
+            ops.Get(stateShorthand, "id").GetOrThrow().GetString() == "asteria:grass_block" &&
             !ops.Get(stateShorthand, "type").TryGetResult(out _),
             "A simple provider must use the inline BlockState shorthand in STATE_OR_PROVIDER_CODEC.");
 
         Require(
             BlockStateProvider.STATE_OR_PROVIDER_CODEC
-                .Parse(ops, ParseJson("""{"id":"minecraft:missing_block"}""")).IsError,
+                .Parse(ops, ParseJson("""{"id":"asteria:missing_block"}""")).IsError,
             "The inline BlockState shorthand must reject unknown block identifiers.");
     }
 
@@ -140,7 +140,7 @@ internal static class BlockStateProviderChecks
     {
         DynamicOps<JsonElement> ops = JsonOps.INSTANCE;
         JsonElement inline = ParseJson(
-            """{"type":"asteria:simple","state":{"id":"minecraft:stone"}}""");
+            """{"type":"asteria:simple","state":{"id":"asteria:stone"}}""");
 
         Holder<BlockStateProvider> holder = BlockStateProvider.CODEC
             .Parse(ops, inline)
