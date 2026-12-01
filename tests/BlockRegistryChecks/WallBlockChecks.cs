@@ -307,6 +307,9 @@ internal static class WallBlockChecks
             BuiltInBlockTags.BindSupportedValues();
         }
 
+        level.SetBlockState(wallPosition.North(), Blocks.IRON_BARS.DefaultState);
+        level.SetBlockState(wallPosition.Above(), Blocks.STONE.DefaultState);
+
         BlockState placedWall = wall.CreatePlacementState(level, wallPosition, waterlogged: true);
         Require(
             placedWall.GetValue(WallBlock.WATERLOGGED) &&
