@@ -23,6 +23,11 @@ internal static class BlockTagChecks
             BlockTags.PreventsNearbyLeafDecay.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.CannotSupportSnowLayer.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.SupportOverrideSnowLayer.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.Dirt.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.GrassBlocks.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.MossBlocks.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.Mud.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.SubstrateOverworld.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.SupportsVegetation.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.WallPostOverride.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.FallDamageResetting.Registry == BuiltInRegistries.Block.Key &&
@@ -39,6 +44,11 @@ internal static class BlockTagChecks
             BlockTags.PreventsNearbyLeafDecay.Location == ResourceLocation.Parse("asteria:prevents_nearby_leaf_decay") &&
             BlockTags.CannotSupportSnowLayer.Location == ResourceLocation.Parse("asteria:cannot_support_snow_layer") &&
             BlockTags.SupportOverrideSnowLayer.Location == ResourceLocation.Parse("asteria:support_override_snow_layer") &&
+            BlockTags.Dirt.Location == ResourceLocation.Parse("asteria:dirt") &&
+            BlockTags.GrassBlocks.Location == ResourceLocation.Parse("asteria:grass_blocks") &&
+            BlockTags.MossBlocks.Location == ResourceLocation.Parse("asteria:moss_blocks") &&
+            BlockTags.Mud.Location == ResourceLocation.Parse("asteria:mud") &&
+            BlockTags.SubstrateOverworld.Location == ResourceLocation.Parse("asteria:substrate_overworld") &&
             BlockTags.SupportsVegetation.Location == ResourceLocation.Parse("asteria:supports_vegetation") &&
             BlockTags.WallPostOverride.Location == ResourceLocation.Parse("asteria:wall_post_override") &&
             BlockTags.FallDamageResetting.Location == ResourceLocation.Parse("asteria:fall_damage_resetting") &&

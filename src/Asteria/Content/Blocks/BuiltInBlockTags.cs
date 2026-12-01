@@ -187,6 +187,44 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.IRON_BARS)
         ];
 
+        Holder<Block>[] dirt =
+        [
+            GetHolder(BuiltInBlocks.DIRT),
+            GetHolder(BuiltInBlocks.COARSE_DIRT),
+            GetHolder(BuiltInBlocks.ROOTED_DIRT)
+        ];
+
+        Holder<Block>[] grassBlocks =
+        [
+            GetHolder(BuiltInBlocks.GRASS_BLOCK),
+            GetHolder(BuiltInBlocks.MYCELIUM),
+            GetHolder(BuiltInBlocks.PODZOL)
+        ];
+
+        Holder<Block>[] mossBlocks =
+        [
+            GetHolder(BuiltInBlocks.MOSS_BLOCK)
+        ];
+
+        Holder<Block>[] mud =
+        [
+            GetHolder(BuiltInBlocks.MUD)
+        ];
+
+        Holder<Block>[] substrateOverworld =
+        [
+            .. dirt,
+            .. grassBlocks,
+            .. mossBlocks,
+            .. mud
+        ];
+
+        Holder<Block>[] supportOverrideSnowLayer =
+        [
+            GetHolder(BuiltInBlocks.MUD),
+            GetHolder(BuiltInBlocks.SOUL_SAND)
+        ];
+
         Holder<Block>[] needsStoneTool =
         [
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
@@ -254,8 +292,13 @@ public static class BuiltInBlockTags
             new(BlockTags.Fire, Array.Empty<Holder<Block>>()),
             new(BlockTags.PreventsNearbyLeafDecay, Array.Empty<Holder<Block>>()),
             new(BlockTags.CannotSupportSnowLayer, Array.Empty<Holder<Block>>()),
-            new(BlockTags.SupportOverrideSnowLayer, Array.Empty<Holder<Block>>()),
-            new(BlockTags.SupportsVegetation, Array.Empty<Holder<Block>>()),
+            new(BlockTags.SupportOverrideSnowLayer, supportOverrideSnowLayer),
+            new(BlockTags.Dirt, dirt),
+            new(BlockTags.GrassBlocks, grassBlocks),
+            new(BlockTags.MossBlocks, mossBlocks),
+            new(BlockTags.Mud, mud),
+            new(BlockTags.SubstrateOverworld, substrateOverworld),
+            new(BlockTags.SupportsVegetation, substrateOverworld),
             new(BlockTags.FallDamageResetting, Array.Empty<Holder<Block>>()),
             new(BlockTags.CausesSuffocation, motionWithoutLeaves),
             new(BlockTags.NeedsStoneTool, needsStoneTool),

@@ -84,6 +84,16 @@ internal static class SnowLayerBlockChecks
             snow.CanSurvive(snow.DefaultState, level, position),
             "Snow layers must survive on a sturdy full top face.");
 
+        Require(
+            Blocks.MUD.DefaultState.Is(BlockTags.SupportOverrideSnowLayer) &&
+            Blocks.SOUL_SAND.DefaultState.Is(BlockTags.SupportOverrideSnowLayer),
+            "Mud and soul sand must support snow layers through the override tag.");
+
+        level.SetBlockState(position.Below(), Blocks.MUD.DefaultState);
+        Require(
+            snow.CanSurvive(snow.DefaultState, level, position),
+            "Snow layers must survive on mud even when its collision face is not full.");
+
         level.SetBlockState(position.Below(), Blocks.COBBLESTONE_WALL.DefaultState);
         Require(
             !snow.CanSurvive(snow.DefaultState, level, position),

@@ -39,6 +39,21 @@ public static class BlockTags
     public static TagKey<Block> SupportOverrideSnowLayer { get; } =
         Create("support_override_snow_layer");
 
+    public static TagKey<Block> Dirt { get; } =
+        Create("dirt");
+
+    public static TagKey<Block> GrassBlocks { get; } =
+        Create("grass_blocks");
+
+    public static TagKey<Block> MossBlocks { get; } =
+        Create("moss_blocks");
+
+    public static TagKey<Block> Mud { get; } =
+        Create("mud");
+
+    public static TagKey<Block> SubstrateOverworld { get; } =
+        Create("substrate_overworld");
+
     public static TagKey<Block> SupportsVegetation { get; } =
         Create("supports_vegetation");
 

@@ -35,6 +35,21 @@ internal static class VegetationBlockChecks
         var level = new TestBlockGetter();
         BlockPos position = BlockPos.Zero;
 
+        Block[] supportedGround =
+        [
+            Blocks.DIRT,
+            Blocks.COARSE_DIRT,
+            Blocks.ROOTED_DIRT,
+            Blocks.GRASS_BLOCK,
+            Blocks.MYCELIUM,
+            Blocks.PODZOL,
+            Blocks.MOSS_BLOCK,
+            Blocks.MUD
+        ];
+        Require(
+            supportedGround.All(block => block.DefaultState.Is(BlockTags.SupportsVegetation)),
+            "The built-in supports_vegetation tag must include all registered overworld substrate blocks.");
+
         Require(
             vegetation.StateDefinition.PossibleStates.Count == 1 &&
             vegetation.PropagatesSkylightDown(vegetation.DefaultState) &&
