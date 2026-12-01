@@ -52,6 +52,7 @@ internal static class SimpleBlockFeatureChecks
         CheckSimplePlacementAndSurvival();
         CheckScheduledTickUsesWorldTimeAndRegionOrder();
         CheckFallingBlocksScheduleWhenUnsupported();
+        CheckFallingBlocksFallToSupport();
     }
 
     private static void CheckFeatureTypeRegistrationAndCodec()
@@ -164,6 +165,40 @@ internal static class SimpleBlockFeatureChecks
         Require(
             ticks.Pack(world.GetGameTime()).Count == 1,
             "Supported falling blocks must not enqueue unnecessary block ticks.");
+    }
+
+    private static void CheckFallingBlocksFallToSupport()
+    {
+        const long seed = 0x4752415649545953L;
+        LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-64, 128);
+        var world = new OverworldWorld(seed, heightAccessor);
+        NoiseBasedChunkGenerator generator = NoiseBasedChunkGenerator.CreateOverworld(seed);
+        (WorldGenRegion region, ProtoChunk center) = CreateRegion(world, generator, heightAccessor);
+
+        BlockPos position = new(9, 42, 11);
+        BlockPos support = new(9, 35, 11);
+        Require(
+            region.SetBlock(support, Blocks.COBBLESTONE_WALL.DefaultState, updateFlags: 2) &&
+            region.SetBlock(position, Blocks.SAND.DefaultState, updateFlags: 2),
+            "The falling block and its partial support must be placed before the fall operation.");
+
+        bool fell = ((FallingBlock)Blocks.SAND).TryFall(region, position);
+        Require(
+            fell &&
+            center.GetBlockState(new BlockPos(9, 36, 11)).Block is SandBlock &&
+            center.GetBlockState(position).IsAir,
+            "Falling sand must settle at the first free position above a partial solid support.");
+
+        BlockPos supportedPosition = new(10, 42, 11);
+        Require(
+            region.SetBlock(supportedPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            region.SetBlock(supportedPosition, Blocks.GRAVEL.DefaultState, updateFlags: 2),
+            "Supported gravel must be placed before checking the no-fall path.");
+
+        Require(
+            !((FallingBlock)Blocks.GRAVEL).TryFall(region, supportedPosition) &&
+            center.GetBlockState(supportedPosition).Block is ColoredFallingBlock,
+            "A supported gravel block must remain in place.");
     }
 
     private static void CheckScheduledTickUsesWorldTimeAndRegionOrder()

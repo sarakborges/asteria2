@@ -1,5 +1,6 @@
 using Asteria.Core;
 using Asteria.World;
+using Asteria.World.LevelGen;
 
 namespace Asteria.Content.Blocks;
 
@@ -32,6 +33,29 @@ public abstract class FallingBlock : Block
     }
 
     public virtual int GetDelayAfterPlace() => 2;
+
+    public bool TryFall(WorldGenLevel level, BlockPos position)
+    {
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+
+        if (!ShouldFall(level, position))
+            return false;
+
+        BlockPos landingPosition = GravitySupport.FindLandingPosition(level, position);
+        if (landingPosition.Equals(position) ||
+            !level.EnsureCanWrite(position) ||
+            !level.EnsureCanWrite(landingPosition))
+        {
+            return false;
+        }
+
+        BlockState fallingState = level.GetBlockState(position);
+        if (!level.SetBlock(landingPosition, fallingState, updateFlags: 2))
+            return false;
+
+        return level.SetBlock(position, Blocks.AIR.DefaultState, updateFlags: 2);
+    }
 
     public abstract int GetDustColor(BlockState state, BlockGetter level, BlockPos position);
 }
