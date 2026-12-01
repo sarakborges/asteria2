@@ -2,6 +2,7 @@ using Asteria.Content.Blocks;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
 using Asteria.Core;
+using Asteria.Core.Shapes;
 using Asteria.World;
 using Asteria.World.Pathfinding;
 
@@ -29,6 +30,19 @@ internal static class WallBlockChecks
         Require(
             wall.StateDefinition.PossibleStates.Count == 324,
             "Wall states must cover two post values, three values for each of four sides and two waterlogged values.");
+
+        Require(
+            wall.StateDefinition.Properties.Select(property => property.Name).SequenceEqual(
+                new[] { "up", "north", "east", "west", "south", "waterlogged" }),
+            "Wall state properties must preserve the Minecraft 26.3 declaration order.");
+
+        foreach (BlockState possibleState in wall.StateDefinition.PossibleStates)
+        {
+            VoxelShape outline = wall.GetShape(possibleState, EmptyBlockGetter.Instance, BlockPos.Zero);
+            VoxelShape collision = wall.GetCollisionShape(possibleState, EmptyBlockGetter.Instance, BlockPos.Zero);
+            Require(outline is not null && collision is not null,
+                "Every wall state must resolve precomputed outline and collision shapes.");
+        }
 
         BlockState state = wall.DefaultState;
         Require(
