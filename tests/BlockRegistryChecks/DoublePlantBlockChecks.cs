@@ -1,4 +1,9 @@
 using Asteria.Content.Blocks;
+using Asteria.World.LevelGen;
+using Asteria.World.Level;
+using Asteria.Serialization;
+using Asteria.Content.Chunks.Status;
+using Asteria.Content.Chunks;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
 using Asteria.Content.Registries;
@@ -74,11 +79,64 @@ internal static class DoublePlantBlockChecks
                 plant.UpdateShape(plant.DefaultState, level, position, Direction.UP, Blocks.AIR.DefaultState).IsAir &&
                 plant.UpdateShape(upper, level, position.Above(), Direction.DOWN, Blocks.AIR.DefaultState).IsAir,
                 "Removing either half must remove the counterpart on its matching vertical face.");
+
+            LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-64, 128);
+            var world = new OverworldWorld(0x444F55424C45504CL, heightAccessor);
+            NoiseBasedChunkGenerator generator = NoiseBasedChunkGenerator.CreateOverworld(0x444F55424C45504CL);
+            (WorldGenRegion region, ProtoChunk center) = CreateRegion(world, generator, heightAccessor);
+            BlockPos generatedLower = new(5, 40, 5);
+            Require(
+                region.SetBlock(generatedLower.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+                plant.CanPlaceAt(region, generatedLower) &&
+                DoublePlantBlock.PlaceAt(region, plant.DefaultState, generatedLower, updateFlags: 2),
+                "World generation must place both halves when the support and upper space are valid.");
+
+            BlockState generatedLowerState = center.GetBlockState(generatedLower);
+            BlockState generatedUpperState = center.GetBlockState(generatedLower.Above());
+            Require(
+                ReferenceEquals(generatedLowerState.Block, plant) &&
+                generatedLowerState.GetValue(DoublePlantBlock.HALF) == DoubleBlockHalf.LOWER &&
+                ReferenceEquals(generatedUpperState.Block, plant) &&
+                generatedUpperState.GetValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER,
+                "Double-plant placement must write matching lower and upper states.");
         }
         finally
         {
             BuiltInBlockTags.BindSupportedValues();
         }
+    }
+
+    private static (WorldGenRegion Region, ProtoChunk Center) CreateRegion(
+        OverworldWorld world,
+        NoiseBasedChunkGenerator generator,
+        LevelHeightAccessor heightAccessor)
+    {
+        PalettedContainerFactory factory = PalettedContainerFactory.CreateBuiltIn();
+        ChunkStep step = ChunkPyramid.GenerationPyramid.GetStepTo(ChunkStatus.FEATURES);
+        var chunks = new List<ProtoChunk>();
+        ProtoChunk? center = null;
+
+        for (int x = -1; x <= 1; x++)
+        for (int z = -1; z <= 1; z++)
+        {
+            var chunk = new ProtoChunk(
+                new Asteria.World.ChunkPos(x, z),
+                heightAccessor,
+                factory);
+            chunk.SetPersistedStatus(ChunkStatus.TERRAIN);
+            chunks.Add(chunk);
+            if (x == 0 && z == 0)
+                center = chunk;
+        }
+
+        ProtoChunk centerChunk = center ??
+            throw new InvalidOperationException("The center test chunk was not created.");
+        WorldGenRegion region = world.CreateWorldGenRegion(
+            step,
+            centerChunk,
+            chunks.Cast<ChunkAccess>());
+
+        return (region, centerChunk);
     }
 
     private static void Require(bool condition, string message)
