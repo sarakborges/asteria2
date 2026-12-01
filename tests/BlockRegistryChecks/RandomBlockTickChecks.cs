@@ -17,12 +17,6 @@ internal static class RandomBlockTickChecks
             BlockProperties.Of().NoOcclusion().RandomTicks().Strength(0.2f),
             createIntrusiveRegistryHolder: false);
         leaves.InitializeStateCaches();
-        var nonTickingLeavesBlock = new LeavesBlock(
-            BlockProperties.Of().NoOcclusion().Strength(0.2f),
-            createIntrusiveRegistryHolder: false);
-        nonTickingLeavesBlock.InitializeStateCaches();
-
-        BlockPos nonTickingLeaves = new(6, 20, 0);
         BlockPos decayingLeaves = new(0, 20, 0);
         BlockPos persistentLeaves = new(1, 20, 0);
         BlockPos supportedLeaves = new(2, 20, 0);
@@ -31,7 +25,6 @@ internal static class RandomBlockTickChecks
         BlockPos evaporatingIce = new(5, 20, 0);
 
         Require(
-            world.SetBlock(nonTickingLeaves, nonTickingLeavesBlock.DefaultState, updateFlags: 2) &&
             world.SetBlock(decayingLeaves, leaves.DefaultState, updateFlags: 2) &&
             world.SetBlock(
                 persistentLeaves,
@@ -48,7 +41,6 @@ internal static class RandomBlockTickChecks
 
         int processed = world.ProcessRandomBlockTicks(
         [
-            new RandomBlockTick(nonTickingLeaves, BlockLight: 0, WaterEvaporates: false),
             new RandomBlockTick(decayingLeaves, BlockLight: 0, WaterEvaporates: false),
             new RandomBlockTick(persistentLeaves, BlockLight: 0, WaterEvaporates: false),
             new RandomBlockTick(supportedLeaves, BlockLight: 0, WaterEvaporates: false),
@@ -66,7 +58,6 @@ internal static class RandomBlockTickChecks
             "Random ticks must decay unsupported leaves, melt snow, and melt ice to water or air by dimension.");
 
         Require(
-            ReferenceEquals(world.GetBlockState(nonTickingLeaves).Block, nonTickingLeavesBlock) &&
             ReferenceEquals(world.GetBlockState(persistentLeaves).Block, leaves) &&
             ReferenceEquals(world.GetBlockState(supportedLeaves).Block, leaves),
             "Persistent leaves and leaves within distance six must survive random ticks.");

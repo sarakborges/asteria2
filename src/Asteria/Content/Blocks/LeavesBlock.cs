@@ -69,6 +69,9 @@ public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHand
             .SetValue(PERSISTENT, persistent)
             .SetValue(WATERLOGGED, waterlogged);
 
+    public override bool IsRandomlyTickingState(BlockState state) =>
+        ShouldDecay(state);
+
     public bool ShouldDecay(BlockState state) =>
         state.GetValue(DISTANCE) == 7 && !state.GetValue(PERSISTENT);
 

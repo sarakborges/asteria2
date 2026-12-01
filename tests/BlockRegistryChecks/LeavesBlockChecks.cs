@@ -49,6 +49,12 @@ internal static class LeavesBlockChecks
             "Leaf placement must start at maximum distance and preserve persistence and waterlogging.");
 
         Require(
+            leaves.IsRandomlyTickingState(leaves.DefaultState) &&
+            !leaves.IsRandomlyTickingState(placedLeaves) &&
+            !leaves.IsRandomlyTickingState(leaves.DefaultState.SetValue(LeavesBlock.DISTANCE, 6)),
+            "Only non-persistent leaves at maximum distance must receive random ticks.");
+
+        Require(
             leaves.ShouldDecay(leaves.DefaultState) &&
             !leaves.ShouldDecay(leaves.DefaultState.SetValue(LeavesBlock.PERSISTENT, true)) &&
             !leaves.ShouldDecay(leaves.DefaultState.SetValue(LeavesBlock.DISTANCE, 6)),
