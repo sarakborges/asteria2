@@ -91,14 +91,14 @@ internal static class WallBlockChecks
             .SetValue(WallBlock.UP, false)
             .SetValue(WallBlock.NORTH_WALL, WallSide.LOW);
         Require(
-            NearlyEqual(wall.GetShape(lowSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.0) &&
-            NearlyEqual(wall.GetCollisionShape(lowSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 0.8125),
+            NearlyEqual(wall.GetShape(lowSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 0.875) &&
+            NearlyEqual(wall.GetCollisionShape(lowSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5),
             "Low wall sides must use separate outline and collision heights.");
 
         BlockState tallSide = lowSide.SetValue(WallBlock.NORTH_WALL, WallSide.TALL);
         Require(
-            NearlyEqual(wall.GetShape(tallSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5) &&
-            NearlyEqual(wall.GetCollisionShape(tallSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.0),
+            NearlyEqual(wall.GetShape(tallSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.0) &&
+            NearlyEqual(wall.GetCollisionShape(tallSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5),
             "Tall wall sides must use the tall outline and collision heights.");
 
         Require(
