@@ -66,6 +66,19 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
     /// Dispatches random ticks selected by the local-server tick scheduler.
     /// Position selection and light sampling remain caller responsibilities.
     /// </summary>
+    public void ScheduleFluidTick(BlockPos position, Fluid fluid, int delay)
+    {
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(fluid);
+        ProtoChunk chunk = GetChunk(ChunkPos.Containing(position));
+        chunk.GetFluidTicks().Schedule(new ScheduledTick<Fluid>(
+            fluid,
+            position,
+            unchecked(GetGameTime() + delay),
+            TickPriority.NORMAL,
+            Interlocked.Increment(ref _nextSubTickOrder) - 1));
+    }
+
     public int ProcessRandomBlockTicks(IEnumerable<RandomBlockTick> randomTicks)
     {
         ArgumentNullException.ThrowIfNull(randomTicks);

@@ -93,6 +93,18 @@ public sealed class WorldGenRegion : WorldGenLevel
             Interlocked.Increment(ref _nextSubTickOrder) - 1));
     }
 
+    public void ScheduleFluidTick(BlockPos position, Fluid fluid, int delay)
+    {
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(fluid);
+        GetChunk(position).GetFluidTicks().Schedule(new ScheduledTick<Fluid>(
+            fluid,
+            position,
+            unchecked(GetGameTime() + delay),
+            TickPriority.NORMAL,
+            Interlocked.Increment(ref _nextSubTickOrder) - 1));
+    }
+
     public ChunkStep GeneratingStep => _generatingStep;
 
     public ChunkPos GetCenter() => _center.GetPos();

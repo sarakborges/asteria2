@@ -1,5 +1,6 @@
 using Asteria.Content.Biomes;
 using Asteria.Content.Blocks;
+using Asteria.Content.Fluids;
 using Asteria.Content.Chunks;
 using Asteria.Content.Fluids;
 using Asteria.Content.Registries;
@@ -20,6 +21,7 @@ public interface WorldGenLevel : BlockGetter
     long GetGameTime();
 
     void ScheduleBlockTick(BlockPos position, Block block, int delay);
+    void ScheduleFluidTick(BlockPos position, Fluid fluid, int delay);
 
     ChunkAccess GetChunk(int chunkX, int chunkZ);
 

@@ -144,6 +144,7 @@ internal static class OverworldWorldChecks
             "The world must contain the falling block, partial support and an unrelated block before tick dispatch.");
 
         world.ScheduleBlockTick(fallingPosition, Blocks.SAND, delay: 2);
+        world.ScheduleFluidTick(fallingPosition, Fluids.WATER, delay: 3);
         world.ScheduleBlockTick(nonFallingPosition, Blocks.STONE, delay: 2);
 
         world.ScheduleBlockTick(replacedFallingPosition, Blocks.SAND, delay: 2);
@@ -160,6 +161,10 @@ internal static class OverworldWorldChecks
 
         ProtoChunk chunk = world.GetChunk(ChunkPos.Zero);
         var remainingTicks = (ProtoChunkTicks<Block>)chunk.GetBlockTicks();
+        var fluidTicks = (ProtoChunkTicks<Fluid>)chunk.GetFluidTicks();
+        Require(
+            fluidTicks.HasScheduledTick(fallingPosition, Fluids.WATER),
+            "Fluid ticks must be persisted independently from block ticks in proto chunks.");
         Require(
             remainingTicks.Count() == 1 &&
             remainingTicks.HasScheduledTick(nonFallingPosition, Blocks.STONE),
