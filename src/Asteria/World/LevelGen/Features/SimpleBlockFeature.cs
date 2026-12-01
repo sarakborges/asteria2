@@ -65,8 +65,7 @@ public sealed record SimpleBlockFeature(
 
         if (stateToPlace.Block is DoublePlantBlock doublePlant)
         {
-            return doublePlant.CanPlaceAt(level, origin) &&
-                   DoublePlantBlock.PlaceAt(level, stateToPlace, origin, updateFlags: 2);
+            return DoublePlantBlock.PlaceAt(level, stateToPlace, origin, updateFlags: 2);
         }
 
         if (!stateToPlace.CanSurvive(level, origin))
