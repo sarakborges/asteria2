@@ -225,6 +225,12 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.SOUL_SAND)
         ];
 
+        Holder<Block>[] cannotSupportSnowLayer =
+        [
+            GetHolder(BuiltInBlocks.ICE),
+            GetHolder(BuiltInBlocks.PACKED_ICE)
+        ];
+
         Holder<Block>[] needsStoneTool =
         [
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
@@ -291,7 +297,7 @@ public static class BuiltInBlockTags
             new(BlockTags.WallPostOverride, Array.Empty<Holder<Block>>()),
             new(BlockTags.Fire, Array.Empty<Holder<Block>>()),
             new(BlockTags.PreventsNearbyLeafDecay, Array.Empty<Holder<Block>>()),
-            new(BlockTags.CannotSupportSnowLayer, Array.Empty<Holder<Block>>()),
+            new(BlockTags.CannotSupportSnowLayer, cannotSupportSnowLayer),
             new(BlockTags.SupportOverrideSnowLayer, supportOverrideSnowLayer),
             new(BlockTags.Dirt, dirt),
             new(BlockTags.GrassBlocks, grassBlocks),

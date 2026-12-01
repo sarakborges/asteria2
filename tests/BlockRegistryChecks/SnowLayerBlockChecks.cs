@@ -99,6 +99,16 @@ internal static class SnowLayerBlockChecks
             !snow.CanSurvive(snow.DefaultState, level, position),
             "Snow layers must not survive on a partial wall top face.");
 
+        Require(
+            Blocks.ICE.DefaultState.Is(BlockTags.CannotSupportSnowLayer) &&
+            Blocks.PACKED_ICE.DefaultState.Is(BlockTags.CannotSupportSnowLayer),
+            "Ice and packed ice must belong to cannot_support_snow_layer.");
+
+        level.SetBlockState(position.Below(), Blocks.ICE.DefaultState);
+        Require(
+            !snow.CanSurvive(snow.DefaultState, level, position),
+            "The cannot_support_snow_layer tag must override an otherwise full collision face.");
+
         level.SetBlockState(position.Below(), snow.CreatePlacementState(8));
         Require(
             snow.CanSurvive(snow.DefaultState, level, position),
