@@ -195,6 +195,7 @@ internal static class Program
         CodecChecks.Run();
         CoordinatePositionChecks.Run();
         DirectionChecks.Run();
+        BlockStatePropertyChecks.Run();
         Vec3Checks.Run();
         AabbChecks.Run();
         DiscreteVoxelShapeChecks.Run();

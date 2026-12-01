@@ -1,0 +1,46 @@
+using Asteria.Content.Blocks.StateProperties;
+using Asteria.Core;
+
+internal static class BlockStatePropertyChecks
+{
+    public static void Run()
+    {
+        Require(
+            BlockStateProperties.HORIZONTAL_FACING.PossibleValues.SequenceEqual(
+                new[] { Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST }),
+            "Horizontal facing values must preserve the 26.3 north/south/west/east order.");
+
+        Require(
+            BlockStateProperties.HALF.PossibleValues.SequenceEqual(
+                new[] { StairHalf.TOP, StairHalf.BOTTOM }) &&
+            BlockStateProperties.HALF.PossibleValues.Select(BlockStateProperties.HALF.GetName)
+                .SequenceEqual(new[] { "top", "bottom" }),
+            "Stair half values must preserve top/bottom order and serialized names.");
+
+        Require(
+            BlockStateProperties.STAIR_SHAPE.PossibleValues.SequenceEqual(new[]
+            {
+                StairsShape.STRAIGHT,
+                StairsShape.INNER_LEFT,
+                StairsShape.INNER_RIGHT,
+                StairsShape.OUTER_LEFT,
+                StairsShape.OUTER_RIGHT
+            }) &&
+            BlockStateProperties.STAIR_SHAPE.PossibleValues.Select(BlockStateProperties.STAIR_SHAPE.GetName)
+                .SequenceEqual(new[] { "straight", "inner_left", "inner_right", "outer_left", "outer_right" }),
+            "Stair shape values must preserve the 26.3 straight/inner/outer declaration order.");
+
+        Require(
+            BlockStateProperties.HORIZONTAL_FACING.ValueCount == 4 &&
+            BlockStateProperties.HALF.ValueCount == 2 &&
+            BlockStateProperties.STAIR_SHAPE.ValueCount == 5 &&
+            BlockStateProperties.WATERLOGGED.ValueCount == 2,
+            "Stair state properties must expose four facings, two halves, five shapes and waterlogged.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}
