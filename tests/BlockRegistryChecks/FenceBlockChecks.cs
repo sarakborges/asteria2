@@ -2,6 +2,7 @@ using Asteria.Content.Blocks;
 using Asteria.Content.Fluids;
 using Asteria.Content.Registries;
 using Asteria.Core;
+using Asteria.Core.Shapes;
 using Asteria.World;
 
 internal static class FenceBlockChecks
@@ -19,28 +20,12 @@ internal static class FenceBlockChecks
         public void SetBlockState(BlockPos position, BlockState state) => _states[position.AsLong()] = state;
     }
 
-    private sealed class TestFenceBlock : FenceBlock
-    {
-        public TestFenceBlock()
-            : base(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false)
-        {
-        }
-    }
-
-    private sealed class TestFenceGateBlock : FenceGateBlock
-    {
-        public TestFenceGateBlock()
-            : base(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false)
-        {
-        }
-    }
-
     public static void Run()
     {
         _ = Blocks.AIR;
-        var fence = new TestFenceBlock();
+        var fence = new FenceBlock(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false);
         fence.InitializeStateCaches();
-        var gate = new TestFenceGateBlock();
+        var gate = new FenceGateBlock(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false);
         gate.InitializeStateCaches();
 
         Require(
@@ -67,7 +52,7 @@ internal static class FenceBlockChecks
         var level = new TestBlockGetter();
         BlockPos position = BlockPos.Zero;
         level.SetBlockState(position.North(), fence.DefaultState);
-        level.SetBlockState(position.East(), gate.DefaultState.SetValue(FenceGateBlock.FACING, Direction.EAST));
+        level.SetBlockState(position.East(), gate.DefaultState.SetValue(FenceGateBlock.FACING, Direction.NORTH));
         level.SetBlockState(position.South(), Blocks.STONE.DefaultState);
         BlockState placed = fence.CreatePlacementState(level, position, waterlogged: true);
         Require(

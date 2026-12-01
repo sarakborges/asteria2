@@ -84,7 +84,7 @@ public sealed class FenceBlock : CrossCollisionBlock
         if (neighbourState.Block is FenceGateBlock &&
             FenceGateBlock.ConnectsToDirection(
                 neighbourState,
-                directionToNeighbour.GetOpposite()))
+                directionToNeighbour))
         {
             return true;
         }
