@@ -210,7 +210,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 7666 &&
+            Block.BlockStateRegistry.Count == 8962 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -255,7 +255,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 155, "The 155 selected built-in blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 159, "The 159 selected built-in blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -294,10 +294,10 @@ internal static class Program
             ("sandstone_smooth", Blocks.SMOOTH_SANDSTONE),
             ("moss_block", Blocks.MOSS_BLOCK), ("rooted_dirt", Blocks.ROOTED_DIRT),
             ("bricks", Blocks.BRICKS), ("brick_wall", Blocks.BRICK_WALL), ("stone_smooth", Blocks.SMOOTH_STONE),
-            ("deepslate_cobbled", Blocks.COBBLED_DEEPSLATE), ("deepslate_chiseled", Blocks.CHISELED_DEEPSLATE),
-            ("deepslate_bricks", Blocks.DEEPSLATE_BRICKS), ("deepslate_bricks_cracked", Blocks.CRACKED_DEEPSLATE_BRICKS),
-            ("deepslate_tiles", Blocks.DEEPSLATE_TILES), ("deepslate_tiles_cracked", Blocks.CRACKED_DEEPSLATE_TILES),
-            ("deepslate_polished", Blocks.POLISHED_DEEPSLATE),
+            ("deepslate_cobbled", Blocks.COBBLED_DEEPSLATE), ("deepslate_cobbled_wall", Blocks.COBBLED_DEEPSLATE_WALL), ("deepslate_chiseled", Blocks.CHISELED_DEEPSLATE),
+            ("deepslate_bricks", Blocks.DEEPSLATE_BRICKS), ("deepslate_bricks_wall", Blocks.DEEPSLATE_BRICK_WALL), ("deepslate_bricks_cracked", Blocks.CRACKED_DEEPSLATE_BRICKS),
+            ("deepslate_tiles", Blocks.DEEPSLATE_TILES), ("deepslate_tiles_wall", Blocks.DEEPSLATE_TILE_WALL), ("deepslate_tiles_cracked", Blocks.CRACKED_DEEPSLATE_TILES),
+            ("deepslate_polished", Blocks.POLISHED_DEEPSLATE), ("deepslate_polished_wall", Blocks.POLISHED_DEEPSLATE_WALL),
             ("dripstone_block", Blocks.DRIPSTONE_BLOCK), ("obsidian", Blocks.OBSIDIAN),
             ("end_stone", Blocks.END_STONE), ("end_stone_bricks", Blocks.END_STONE_BRICKS), ("end_stone_brick_wall", Blocks.END_STONE_BRICK_WALL),
             ("end_stone_brick_slab", Blocks.END_STONE_BRICK_SLAB),
@@ -530,7 +530,7 @@ internal static class Program
         Require(BuiltInRegistries.AttributeType.Count == 9, "The attribute-type registry must contain the seven existing value types plus particle and ambient-particle types.");
         Require(Fluid.FluidStateRegistry.Count == 3, "The fluid-state ID map must contain every registered fluid state.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 7666, "Expected 155 built-in blocks, including 560 stair states, 6804 wall states, and six test blocks.");
+        Require(Block.BlockStateRegistry.Count == 8962, "Expected 159 built-in blocks, including 560 stair states, 8100 wall states, and six test blocks.");
         FluidChecks.Run();
         BlockTagChecks.Run();
         BlockPositionTransformChecks.Run();
@@ -867,7 +867,7 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 155 &&
+            BuiltInRegistries.Block.Count == 159 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
             "The production block registry must contain the 134 selected built-in blocks; test fixtures must stay outside it.");

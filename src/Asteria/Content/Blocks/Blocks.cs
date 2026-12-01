@@ -315,6 +315,18 @@ public static class Blocks
     public static Block CINNABAR_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block COBBLED_DEEPSLATE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block POLISHED_DEEPSLATE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block DEEPSLATE_TILE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block DEEPSLATE_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
     public static Block END_STONE_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
 
@@ -609,6 +621,10 @@ public static class Blocks
         Register("tuff_bricks_wall", TUFF_BRICK_WALL);
         Register("sulfur_wall", SULFUR_WALL);
         Register("cinnabar_wall", CINNABAR_WALL);
+        Register("deepslate_cobbled_wall", COBBLED_DEEPSLATE_WALL);
+        Register("deepslate_polished_wall", POLISHED_DEEPSLATE_WALL);
+        Register("deepslate_tiles_wall", DEEPSLATE_TILE_WALL);
+        Register("deepslate_bricks_wall", DEEPSLATE_BRICK_WALL);
         Register("end_stone_brick_wall", END_STONE_BRICK_WALL);
         Register("diorite_wall", DIORITE_WALL);
         Register("blackstone_wall", BLACKSTONE_WALL);
