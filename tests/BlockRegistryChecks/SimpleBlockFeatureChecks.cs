@@ -67,7 +67,7 @@ internal static class SimpleBlockFeatureChecks
             .Parse(
                 ops,
                 ParseJson(
-                    """{"type":"asteria:simple_block","to_place":{"type":"asteria:simple","state":{"id":"minecraft:stone"}}}"""))
+                    """{"type":"asteria:simple_block","to_place":{"type":"asteria:simple","state":{"id":"asteria:stone"}}}"""))
             .GetOrThrow();
 
         Require(
@@ -90,7 +90,7 @@ internal static class SimpleBlockFeatureChecks
             .Parse(
                 ops,
                 ParseJson(
-                    """{"type":"asteria:simple_block","to_place":{"type":"asteria:simple","state":{"id":"minecraft:stone"}},"schedule_tick":true}"""))
+                    """{"type":"asteria:simple_block","to_place":{"type":"asteria:simple","state":{"id":"asteria:stone"}},"schedule_tick":true}"""))
             .GetOrThrow();
         Require(
             scheduled is SimpleBlockFeature { ScheduleTick: true },
