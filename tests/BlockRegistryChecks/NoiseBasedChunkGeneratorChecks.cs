@@ -722,12 +722,8 @@ internal static class NoiseBasedChunkGeneratorChecks
                 .FromHashOf("minecraft:clay_bands"));
         Require(
             generatedBands.Length == 192 &&
-            generatedBands.Any(state => ReferenceEquals(state, Blocks.YELLOW_TERRACOTTA.DefaultState)) &&
-            generatedBands.Any(state => ReferenceEquals(state, Blocks.BROWN_TERRACOTTA.DefaultState)) &&
-            generatedBands.Any(state => ReferenceEquals(state, Blocks.RED_TERRACOTTA.DefaultState)) &&
-            generatedBands.Any(state => ReferenceEquals(state, Blocks.WHITE_TERRACOTTA.DefaultState)) &&
-            generatedBands.Any(state => ReferenceEquals(state, Blocks.LIGHT_GRAY_TERRACOTTA.DefaultState)),
-            "Clay-band generation must create the five colored strata alongside orange and base terracotta.");
+            generatedBands.All(state => ReferenceEquals(state, Blocks.TERRACOTTA.DefaultState)),
+            "Excluded colored clay strata must collapse to generic terracotta while retaining the vanilla 192-block band cycle.");
     }
 
     private static void CheckOreVeinMaterialRuleEvaluation()
