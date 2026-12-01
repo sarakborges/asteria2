@@ -41,6 +41,18 @@ internal static class FenceGateBlockChecks
             !FenceGateBlock.ConnectsToDirection(state, Direction.SOUTH),
             "Fence-gate connection must depend on whether its facing axis is perpendicular to the wall face.");
 
+        foreach (Direction facing in new[] { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST })
+        {
+            foreach (Direction wallFace in new[] { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST })
+            {
+                BlockState facingState = state.SetValue(FenceGateBlock.FACING, facing);
+                bool expected = facing.GetAxis() == wallFace.GetClockWise().GetAxis();
+                Require(
+                    FenceGateBlock.ConnectsToDirection(facingState, wallFace) == expected,
+                    "Fence-gate connection orientation must match the vanilla axis rule for all horizontal pairs.");
+            }
+        }
+
         Require(
             NearlyEqual(gate.GetShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.0) &&
             NearlyEqual(gate.GetCollisionShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5),
