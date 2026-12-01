@@ -52,6 +52,7 @@ internal static class BlockBehaviorChecks
         CheckCobblestoneBlocks();
         CheckStoneBrickBlocks();
         CheckEndAndNetherBaseBlocks();
+        CheckDripstoneAndObsidianBlocks();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -592,6 +593,26 @@ internal static class BlockBehaviorChecks
             netherrack.RequiresCorrectToolForDrops &&
             Blocks.NETHERRACK.ExplosionResistance == 0.4f,
             "Netherrack must retain its Nether map color, 0.4 hardness/resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckDripstoneAndObsidianBlocks()
+    {
+        BlockState dripstone = Blocks.DRIPSTONE_BLOCK.DefaultState;
+        BlockState obsidian = Blocks.OBSIDIAN.DefaultState;
+
+        Require(
+            ReferenceEquals(dripstone.MapColor, MapColor.TERRACOTTA_BROWN) &&
+            dripstone.DestroySpeed == 1.5f &&
+            dripstone.RequiresCorrectToolForDrops &&
+            Blocks.DRIPSTONE_BLOCK.ExplosionResistance == 1.0f,
+            "Dripstone block must retain its brown terracotta map color, 1.5 hardness, 1.0 blast resistance and pickaxe drop requirement.");
+
+        Require(
+            ReferenceEquals(obsidian.MapColor, MapColor.COLOR_BLACK) &&
+            obsidian.DestroySpeed == 50.0f &&
+            obsidian.RequiresCorrectToolForDrops &&
+            Blocks.OBSIDIAN.ExplosionResistance == 1200.0f,
+            "Obsidian must retain its black map color, 50.0 hardness, 1200.0 blast resistance and pickaxe drop requirement.");
     }
 
     private static void CheckDefaultDestroyTime()

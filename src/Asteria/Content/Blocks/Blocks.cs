@@ -155,6 +155,12 @@ public static class Blocks
     public static Block NETHERRACK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(0.4f, 0.4f));
 
+    public static Block DRIPSTONE_BLOCK { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_BROWN).RequiresCorrectToolForDrops().Strength(1.5f, 1.0f));
+
+    public static Block OBSIDIAN { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(50.0f, 1200.0f));
+
     public static Block CLAY { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
 
@@ -207,6 +213,8 @@ public static class Blocks
         Register("mycelium", MYCELIUM);
         Register("podzol", PODZOL);
         Register("calcite", CALCITE);
+        Register("dripstone_block", DRIPSTONE_BLOCK);
+        Register("obsidian", OBSIDIAN);
         Register("end_stone", END_STONE);
         Register("netherrack", NETHERRACK);
         Register("stone_bricks", STONE_BRICKS);
