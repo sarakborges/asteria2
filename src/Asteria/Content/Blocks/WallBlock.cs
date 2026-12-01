@@ -161,9 +161,16 @@ public sealed class WallBlock : Block
         Direction faceTowardWall)
     {
         bool faceSolid = neighbour.IsFaceSturdy(level, neighbourPosition, faceTowardWall);
-        return neighbour.Block is WallBlock || neighbour.Block is IronBarsBlock ||
-               neighbour.Is(BlockTags.Walls) || neighbour.Is(BlockTags.Bars) ||
-               !neighbour.Is(BlockTags.Leaves) && faceSolid;
+        bool connectedFenceGate =
+            neighbour.Block is FenceGateBlock &&
+            FenceGateBlock.ConnectsToDirection(neighbour, faceTowardWall);
+
+        return neighbour.Block is WallBlock ||
+               neighbour.Block is IronBarsBlock ||
+               neighbour.Is(BlockTags.Walls) ||
+               neighbour.Is(BlockTags.Bars) ||
+               !neighbour.Is(BlockTags.Leaves) && faceSolid ||
+               connectedFenceGate;
     }
 
     private BlockState UpdateConnections(

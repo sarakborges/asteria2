@@ -209,6 +209,24 @@ internal static class WallBlockChecks
             ironBarsConnection.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
             "Walls must connect to iron bars even when their side face is not sturdy.");
 
+        var gate = new FenceGateBlock(BlockProperties.Of(), createIntrusiveRegistryHolder: false);
+        gate.InitializeStateCaches();
+        level.SetBlockState(
+            wallPosition.North(),
+            gate.DefaultState.SetValue(FenceGateBlock.FACING, Direction.EAST));
+        BlockState fenceGateConnection = wall.UpdateConnections(state, level, wallPosition);
+        Require(
+            fenceGateConnection.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+            "Walls must connect to fence gates whose facing axis matches the connecting side.");
+
+        level.SetBlockState(
+            wallPosition.North(),
+            gate.DefaultState.SetValue(FenceGateBlock.FACING, Direction.NORTH));
+        BlockState parallelFenceGate = wall.UpdateConnections(state, level, wallPosition);
+        Require(
+            parallelFenceGate.GetValue(WallBlock.NORTH_WALL) == WallSide.NONE,
+            "Walls must not connect to fence gates whose facing axis is parallel to the connecting side.");
+
         BlockState unchangedOnBottomUpdate = wall.UpdateShape(state, level, wallPosition, Direction.DOWN);
         Require(
             ReferenceEquals(unchangedOnBottomUpdate, state),
