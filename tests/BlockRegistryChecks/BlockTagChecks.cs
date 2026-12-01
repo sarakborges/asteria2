@@ -53,6 +53,8 @@ internal static class BlockTagChecks
             Blocks.NETHERRACK,
             Blocks.BRICKS,
             Blocks.SMOOTH_STONE,
+            Blocks.MOSS_BLOCK,
+            Blocks.ROOTED_DIRT,
             Blocks.BEDROCK,
             Blocks.CALCITE,
             Blocks.CINNABAR,

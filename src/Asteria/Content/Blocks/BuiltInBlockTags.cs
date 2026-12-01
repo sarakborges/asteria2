@@ -37,6 +37,8 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.NETHERRACK),
             GetHolder(BuiltInBlocks.BRICKS),
             GetHolder(BuiltInBlocks.SMOOTH_STONE),
+            GetHolder(BuiltInBlocks.MOSS_BLOCK),
+            GetHolder(BuiltInBlocks.ROOTED_DIRT),
             GetHolder(BuiltInBlocks.BEDROCK),
             GetHolder(BuiltInBlocks.CALCITE),
             GetHolder(BuiltInBlocks.CINNABAR),
