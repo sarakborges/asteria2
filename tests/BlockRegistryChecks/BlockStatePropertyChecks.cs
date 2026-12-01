@@ -44,6 +44,13 @@ internal static class BlockStatePropertyChecks
             BlockStateProperties.STAIR_SHAPE.ValueCount == 5 &&
             BlockStateProperties.WATERLOGGED.ValueCount == 2,
             "Stair state properties must expose four facings, two halves, five shapes and waterlogged.");
+
+        EnumProperty<WallSide> wallSide = EnumProperty<WallSide>.Create("side");
+        Require(
+            wallSide.PossibleValues.SequenceEqual(new[] { WallSide.NONE, WallSide.LOW, WallSide.TALL }) &&
+            wallSide.PossibleValues.Select(wallSide.GetName)
+                .SequenceEqual(new[] { "none", "low", "tall" }),
+            "Wall side values must preserve the 26.3 none/low/tall order and serialized names.");
     }
 
     private static void Require(bool condition, string message)
