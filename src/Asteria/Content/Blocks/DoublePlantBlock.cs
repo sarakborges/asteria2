@@ -127,6 +127,6 @@ public class DoublePlantBlock : VegetationBlock
 
         return state.SetValue(
             BlockStateProperties.WATERLOGGED,
-            level.GetFluidState(position).IsSourceOfType(Fluids.WATER));
+            level.GetFluidState(position).Fluid.IsSame(Fluids.WATER));
     }
 }
