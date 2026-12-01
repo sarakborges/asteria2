@@ -28,8 +28,7 @@ public abstract class FallingBlock : Block
         ArgumentNullException.ThrowIfNull(level);
         ArgumentNullException.ThrowIfNull(position);
 
-        return position.GetY() >= level.GetMinY() &&
-               IsFree(level.GetBlockState(position.Below()));
+        return GravitySupport.ShouldFall(level, position);
     }
 
     public virtual int GetDelayAfterPlace() => 2;

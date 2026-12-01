@@ -46,6 +46,23 @@ internal static class FallingBlockChecks
             !fallingSand.ShouldFall(level, position),
             "Sand must remain supported by a solid block.");
 
+        level.SetBlockState(position.Below(), Blocks.AIR.DefaultState);
+        level.SetBlockState(new BlockPos(0, 3, 0), Blocks.STONE.DefaultState);
+        BlockPos landingPosition = GravitySupport.FindLandingPosition(level, position);
+        Require(
+            landingPosition.GetY() == 4,
+            "Gravity support must find the first free position above the lowest solid support.");
+
+        level.SetBlockState(position.Below(), Blocks.WATER.DefaultState);
+        Require(
+            GravitySupport.ShouldFall(level, position),
+            "Liquid blocks must not support falling blocks.");
+
+        level.SetBlockState(position.Below(), Blocks.STONE.DefaultState);
+        Require(
+            GravitySupport.FindLandingPosition(level, position).GetY() == position.GetY(),
+            "A solid block directly below must keep a gravity block at its current position.");
+
         Require(
             fallingSand.GetDelayAfterPlace() == 2 &&
             fallingSand.GetDustColor(Blocks.SAND.DefaultState, level, position) == 14406560 &&
