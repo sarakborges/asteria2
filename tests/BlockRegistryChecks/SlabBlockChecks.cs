@@ -13,6 +13,12 @@ internal static class SlabBlockChecks
         (Block Block, MapColor Color, float Hardness)[] slabMaterials =
         [
             (Blocks.ANDESITE_SLAB, MapColor.STONE, 1.5f),
+            (Blocks.BRICK_SLAB, MapColor.COLOR_RED, 2.0f),
+            (Blocks.STONE_SLAB, MapColor.STONE, 2.0f),
+            (Blocks.SMOOTH_STONE_SLAB, MapColor.STONE, 2.0f),
+            (Blocks.SANDSTONE_SLAB, MapColor.SAND, 0.8f),
+            (Blocks.CUT_SANDSTONE_SLAB, MapColor.SAND, 0.8f),
+            (Blocks.SMOOTH_SANDSTONE_SLAB, MapColor.SAND, 2.0f),
             (Blocks.DIORITE_SLAB, MapColor.QUARTZ, 1.5f),
             (Blocks.POLISHED_ANDESITE_SLAB, MapColor.STONE, 1.5f),
             (Blocks.POLISHED_DIORITE_SLAB, MapColor.QUARTZ, 1.5f),
@@ -32,7 +38,7 @@ internal static class SlabBlockChecks
                 ReferenceEquals(block.GetDefaultMapColor(), color) &&
                 block.DefaultState.DestroySpeed == hardness &&
                 block.DefaultState.RequiresCorrectToolForDrops &&
-                block.ExplosionResistance == 6.0f,
+                block.ExplosionResistance == (hardness == 0.8f ? 0.8f : 6.0f),
                 "Each slab variant must retain its material properties and six shared slab states.");
         }
 

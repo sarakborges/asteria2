@@ -101,6 +101,24 @@ public static class Blocks
     public static Block CALCITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
+    public static Block BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block STONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block SMOOTH_STONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block SANDSTONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
+
+    public static Block CUT_SANDSTONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
+
+    public static Block SMOOTH_SANDSTONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
     public static Block DIORITE_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -315,6 +333,12 @@ public static class Blocks
         Register("basalt", BASALT);
         Register("basalt_polished", POLISHED_BASALT);
         Register("basalt_smooth", SMOOTH_BASALT);
+        Register("brick_slab", BRICK_SLAB);
+        Register("stone_slab", STONE_SLAB);
+        Register("stone_smooth_slab", SMOOTH_STONE_SLAB);
+        Register("sandstone_slab", SANDSTONE_SLAB);
+        Register("sandstone_cut_slab", CUT_SANDSTONE_SLAB);
+        Register("sandstone_smooth_slab", SMOOTH_SANDSTONE_SLAB);
         Register("diorite_slab", DIORITE_SLAB);
         Register("andesite_polished_slab", POLISHED_ANDESITE_SLAB);
         Register("diorite_polished_slab", POLISHED_DIORITE_SLAB);

@@ -31,6 +31,12 @@ internal static class BlockTagChecks
 
         Block[] expectedMotionBlocks =
         [
+            Blocks.BRICK_SLAB,
+            Blocks.STONE_SLAB,
+            Blocks.SMOOTH_STONE_SLAB,
+            Blocks.SANDSTONE_SLAB,
+            Blocks.CUT_SANDSTONE_SLAB,
+            Blocks.SMOOTH_SANDSTONE_SLAB,
             Blocks.DIORITE_SLAB,
             Blocks.POLISHED_ANDESITE_SLAB,
             Blocks.POLISHED_DIORITE_SLAB,
