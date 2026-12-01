@@ -62,6 +62,28 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
     /// Executes pending falling-block ticks in loaded proto chunks. Other block ticks
     /// remain queued for their own simulation handlers.
     /// </summary>
+    /// <summary>
+    /// Dispatches random ticks selected by the local-server tick scheduler.
+    /// Position selection and light sampling remain caller responsibilities.
+    /// </summary>
+    public int ProcessRandomBlockTicks(IEnumerable<RandomBlockTick> randomTicks)
+    {
+        ArgumentNullException.ThrowIfNull(randomTicks);
+
+        int processed = 0;
+        foreach (RandomBlockTick tick in randomTicks)
+        {
+            BlockState state = GetBlockState(tick.Position);
+            if (state.Block is IRandomBlockTickHandler handler &&
+                handler.ExecuteRandomTick(this, tick))
+            {
+                processed++;
+            }
+        }
+
+        return processed;
+    }
+
     public int ProcessScheduledBlockTicks()
     {
         int processed = 0;
