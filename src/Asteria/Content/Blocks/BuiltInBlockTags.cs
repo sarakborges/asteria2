@@ -106,6 +106,8 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.BEDROCK),
             GetHolder(BuiltInBlocks.CALCITE),
             GetHolder(BuiltInBlocks.CINNABAR),
+            GetHolder(BuiltInBlocks.CHISELED_CINNABAR),
+            GetHolder(BuiltInBlocks.CHISELED_SULFUR),
             GetHolder(BuiltInBlocks.CLAY),
             GetHolder(BuiltInBlocks.COARSE_DIRT),
             GetHolder(BuiltInBlocks.DEEPSLATE),
