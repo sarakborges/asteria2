@@ -119,6 +119,16 @@ internal static class FenceGateBlockChecks
             () => gate.CreatePlacementState(Direction.UP, inWall: false),
             "Fence gates must reject vertical placement facings.");
 
+        BlockState leftRightMirror = state.Mirror(Mirror.LEFT_RIGHT);
+        Require(
+            leftRightMirror.GetValue(FenceGateBlock.FACING) == Direction.SOUTH,
+            "Left-right mirroring must reverse north/south fence-gate facing.");
+
+        BlockState frontBackMirror = state.Mirror(Mirror.FRONT_BACK);
+        Require(
+            frontBackMirror.GetValue(FenceGateBlock.FACING) == Direction.NORTH,
+            "Front-back mirroring must preserve a north-facing fence gate.");
+
         BlockState rotated = state.Rotate(Rotation.CLOCKWISE_90);
         Require(
             rotated.GetValue(FenceGateBlock.FACING) == Direction.EAST,
