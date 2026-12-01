@@ -3,6 +3,7 @@ using Asteria.Content.Fluids;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
+using Asteria.World.Pathfinding;
 
 namespace Asteria.Content.Blocks;
 
@@ -83,6 +84,8 @@ public sealed class WallBlock : Block
 
     public override VoxelShape GetCollisionShape(BlockState state, BlockGetter level, BlockPos position) =>
         CreateShape(state, COLLISION_POST, COLLISION_LOW_SIDES, COLLISION_TALL_SIDES);
+
+    public override bool IsPathfindable(BlockState state, PathComputationType type) => false;
 
     protected override BlockState Rotate(BlockState state, Rotation rotation) =>
         TransformSides(state, rotation.Rotate);
