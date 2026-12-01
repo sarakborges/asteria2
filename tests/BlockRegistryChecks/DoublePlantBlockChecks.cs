@@ -135,6 +135,23 @@ internal static class DoublePlantBlockChecks
                 ReferenceEquals(generatedUpperState.Block, plant) &&
                 generatedUpperState.GetValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER,
                 "Double-plant placement must write matching lower and upper states.");
+
+            BlockPos waterloggedPosition = new(6, 40, 5);
+            Require(
+                region.SetBlock(waterloggedPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+                region.SetBlock(waterloggedPosition, Blocks.WATER.DefaultState, updateFlags: 2) &&
+                region.SetBlock(waterloggedPosition.Above(), Blocks.WATER.DefaultState, updateFlags: 2) &&
+                DoublePlantBlock.PlaceAt(
+                    region,
+                    waterloggedPlant.DefaultState,
+                    waterloggedPosition,
+                    updateFlags: 2),
+                "World generation must place both waterlogged plant halves into replaceable water.");
+
+            Require(
+                center.GetBlockState(waterloggedPosition).GetValue(BlockStateProperties.WATERLOGGED) &&
+                center.GetBlockState(waterloggedPosition.Above()).GetValue(BlockStateProperties.WATERLOGGED),
+                "Double-plant placement must copy waterlogging independently for both halves.");
         }
         finally
         {
