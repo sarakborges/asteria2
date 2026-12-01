@@ -210,7 +210,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 11237 &&
+            Block.BlockStateRegistry.Count == 11269 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -255,7 +255,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 173, "The 173 selected built-in blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 174, "The 174 selected built-in blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -330,7 +330,7 @@ internal static class Program
             ("cobblestone", Blocks.COBBLESTONE), ("cobblestone_wall", Blocks.COBBLESTONE_WALL), ("cobblestone_stairs", Blocks.COBBLESTONE_STAIRS),
             ("cobblestone_mossy", Blocks.MOSSY_COBBLESTONE), ("cobblestone_mossy_wall", Blocks.MOSSY_COBBLESTONE_WALL), ("cobblestone_mossy_stairs", Blocks.MOSSY_COBBLESTONE_STAIRS),
             ("raw_copper_block", Blocks.RAW_COPPER_BLOCK), ("gravel", Blocks.GRAVEL),
-            ("raw_iron_block", Blocks.RAW_IRON_BLOCK), ("iron_block", Blocks.IRON_BLOCK),
+            ("raw_iron_block", Blocks.RAW_IRON_BLOCK), ("iron_block", Blocks.IRON_BLOCK), ("iron_bars", Blocks.IRON_BARS),
             ("gold_block", Blocks.GOLD_BLOCK), ("emerald_block", Blocks.EMERALD_BLOCK),
             ("raw_gold_block", Blocks.RAW_GOLD_BLOCK), ("tuff", Blocks.TUFF), ("tuff_wall", Blocks.TUFF_WALL),
             ("powder_snow", Blocks.POWDER_SNOW), ("sand", Blocks.SAND),
@@ -530,7 +530,7 @@ internal static class Program
         Require(BuiltInRegistries.AttributeType.Count == 9, "The attribute-type registry must contain the seven existing value types plus particle and ambient-particle types.");
         Require(Fluid.FluidStateRegistry.Count == 3, "The fluid-state ID map must contain every registered fluid state.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 11237, "Expected 173 built-in blocks, including 560 stair states, 10368 wall states, seven added base-material states, and six test blocks.");
+        Require(Block.BlockStateRegistry.Count == 11269, "Expected 174 built-in blocks, including 560 stair states, 10368 wall states, 32 iron-bar states, seven added base-material states, and six test blocks.");
         FluidChecks.Run();
         BlockTagChecks.Run();
         BlockPositionTransformChecks.Run();
@@ -869,7 +869,7 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 173 &&
+            BuiltInRegistries.Block.Count == 174 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
             "The production block registry must contain the 134 selected built-in blocks; test fixtures must stay outside it.");

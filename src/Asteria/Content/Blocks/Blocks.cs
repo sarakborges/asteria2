@@ -327,6 +327,9 @@ public static class Blocks
     public static Block DEEPSLATE_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
 
+    public static Block IRON_BARS { get; } = new IronBarsBlock(
+        BlockProperties.Of().RequiresCorrectToolForDrops().Strength(5.0f, 6.0f).NoOcclusion());
+
     public static Block RESIN_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -719,6 +722,7 @@ public static class Blocks
         Register("cinnabar_bricks", CINNABAR_BRICKS);
         Register("polished_cinnabar_wall", POLISHED_CINNABAR_WALL);
         Register("cinnabar_brick_wall", CINNABAR_BRICK_WALL);
+        Register("iron_bars", IRON_BARS);
     }
 
     private static void Register(string path, Block block) =>

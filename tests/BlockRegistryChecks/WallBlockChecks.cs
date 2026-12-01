@@ -203,6 +203,12 @@ internal static class WallBlockChecks
             wallToWallConnection.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
             "Adjacent wall blocks must connect even when their side face is not sturdy.");
 
+        level.SetBlockState(wallPosition.North(), Blocks.IRON_BARS.DefaultState);
+        BlockState ironBarsConnection = wall.UpdateConnections(state, level, wallPosition);
+        Require(
+            ironBarsConnection.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+            "Walls must connect to iron bars even when their side face is not sturdy.");
+
         BlockState unchangedOnBottomUpdate = wall.UpdateShape(state, level, wallPosition, Direction.DOWN);
         Require(
             ReferenceEquals(unchangedOnBottomUpdate, state),

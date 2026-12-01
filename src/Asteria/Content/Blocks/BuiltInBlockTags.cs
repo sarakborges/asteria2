@@ -182,6 +182,11 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.CINNABAR_BRICK_WALL)
         ];
 
+        Holder<Block>[] bars =
+        [
+            GetHolder(BuiltInBlocks.IRON_BARS)
+        ];
+
         Holder<Block>[] needsStoneTool =
         [
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
@@ -244,6 +249,7 @@ public static class BuiltInBlockTags
             new(BlockTags.BlocksMotionInHeightmapNoLeaves, motionWithoutLeaves),
             new(BlockTags.Leaves, Array.Empty<Holder<Block>>()),
             new(BlockTags.Walls, walls),
+            new(BlockTags.Bars, bars),
             new(BlockTags.WallPostOverride, Array.Empty<Holder<Block>>()),
             new(BlockTags.FallDamageResetting, Array.Empty<Holder<Block>>()),
             new(BlockTags.CausesSuffocation, motionWithoutLeaves),
