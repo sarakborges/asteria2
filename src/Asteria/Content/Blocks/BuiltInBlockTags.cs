@@ -59,6 +59,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.COBBLESTONE_STAIRS),
             GetHolder(BuiltInBlocks.MOSSY_COBBLESTONE),
             GetHolder(BuiltInBlocks.STONE_BRICKS),
+            GetHolder(BuiltInBlocks.STONE_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.CRACKED_STONE_BRICKS),
             GetHolder(BuiltInBlocks.CHISELED_STONE_BRICKS),
             GetHolder(BuiltInBlocks.MOSSY_STONE_BRICKS),
