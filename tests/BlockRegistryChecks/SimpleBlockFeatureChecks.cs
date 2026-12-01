@@ -55,6 +55,7 @@ internal static class SimpleBlockFeatureChecks
         CheckFallingBlocksScheduleWhenUnsupported();
         CheckFallingBlocksFallToSupport();
         CheckDoublePlantPlacement();
+        CheckLeavesPlacementDistance();
     }
 
     private static void CheckFeatureTypeRegistrationAndCodec()
@@ -249,6 +250,53 @@ internal static class SimpleBlockFeatureChecks
             !feature.Place(region, generator, new LegacyRandomSource(123L), blockedPosition) &&
             center.GetBlockState(blockedPosition).IsAir,
             "SimpleBlockFeature must reject a double plant when its upper position is occupied.");
+    }
+
+    private static void CheckLeavesPlacementDistance()
+    {
+        const long seed = 0x4C45414646454154L;
+        LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-64, 128);
+        var world = new OverworldWorld(seed, heightAccessor);
+        NoiseBasedChunkGenerator generator = NoiseBasedChunkGenerator.CreateOverworld(seed);
+        (WorldGenRegion region, ProtoChunk center) = CreateRegion(world, generator, heightAccessor);
+
+        var leaves = new LeavesBlock(
+            BlockProperties.Of().NoOcclusion().RandomTicks().Strength(0.2f),
+            createIntrusiveRegistryHolder: false);
+        leaves.InitializeStateCaches();
+
+        Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Stone must have a built-in holder for leaf feature tests.");
+        var preventsDecay = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.PreventsNearbyLeafDecay,
+                new Holder<Block>[] { stoneHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(preventsDecay).Apply();
+        try
+        {
+            BlockPos anchoredPosition = new(12, 40, 12);
+            BlockPos isolatedPosition = new(14, 40, 12);
+            Require(
+                region.SetBlock(anchoredPosition.North(), Blocks.STONE.DefaultState, updateFlags: 2),
+                "The leaf-distance anchor must be placed before the feature.");
+
+            var feature = new SimpleBlockFeature(BlockStateProvider.Of(leaves.DefaultState));
+            Require(
+                feature.Place(region, generator, new LegacyRandomSource(123L), anchoredPosition) &&
+                feature.Place(region, generator, new LegacyRandomSource(123L), isolatedPosition),
+                "SimpleBlockFeature must place anchored and isolated leaves.");
+
+            Require(
+                center.GetBlockState(anchoredPosition).GetValue(LeavesBlock.DISTANCE) == 1 &&
+                center.GetBlockState(isolatedPosition).GetValue(LeavesBlock.DISTANCE) == 7,
+                "SimpleBlockFeature must calculate leaf distance from existing anchors during world generation.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
     }
 
     private static void CheckScheduledTickUsesWorldTimeAndRegionOrder()

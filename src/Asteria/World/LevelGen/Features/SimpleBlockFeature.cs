@@ -63,6 +63,9 @@ public sealed record SimpleBlockFeature(
         if (stateToPlace is null)
             return false;
 
+        if (stateToPlace.Block is LeavesBlock leaves)
+            stateToPlace = leaves.UpdateDistance(stateToPlace, level, origin);
+
         if (stateToPlace.Block is DoublePlantBlock doublePlant)
         {
             return DoublePlantBlock.PlaceAt(level, stateToPlace, origin, updateFlags: 2);
