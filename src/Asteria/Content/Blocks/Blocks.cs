@@ -113,7 +113,7 @@ public static class Blocks
     public static Block DEEPSLATE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.0f, 6.0f));
 
-    public static Block ICE { get; } = new(
+    public static Block ICE { get; } = new IceBlock(
         BlockProperties.Of().MapColor(MapColor.ICE).Friction(0.98f).RandomTicks().Strength(0.5f).NoOcclusion());
 
     public static Block PACKED_ICE { get; } = new(
