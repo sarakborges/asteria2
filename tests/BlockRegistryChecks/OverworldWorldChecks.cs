@@ -1,5 +1,6 @@
 using Asteria.Content.Chunks;
 using Asteria.Content.Blocks;
+using Asteria.Content.Fluids;
 using Asteria.World;
 using Asteria.Content.Chunks.Status;
 using Asteria.Core;
