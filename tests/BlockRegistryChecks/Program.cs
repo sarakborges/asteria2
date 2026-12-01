@@ -614,7 +614,8 @@ internal static class Program
             TestBlocks.TEST_BLOCK,
             TestBlocks.TEST_POWERED,
             TestBlocks.TEST_STAGE);
-            SimpleBlockFeatureChecks.Run();
+        SimpleBlockFeatureChecks.Run();
+        StairBlockChecks.Run();
 }
 
     private static void CheckBuiltInRegistryRoot()
