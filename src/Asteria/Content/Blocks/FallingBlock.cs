@@ -5,8 +5,8 @@ using Asteria.World.LevelGen;
 namespace Asteria.Content.Blocks;
 
 /// <summary>
-/// Shared gravity-block classification and fall-space rules. Entity spawning and scheduled
-/// world ticks are handled by the local-server simulation layer.
+/// Shared gravity-block classification and settlement behavior. SimpleBlockFeature persists
+/// a scheduled tick for unsupported states; the server tick dispatcher must invoke TryFall.
 /// </summary>
 public abstract class FallingBlock : Block
 {

@@ -3,8 +3,8 @@ using Asteria.Content.Blocks;
 namespace Asteria.World;
 
 /// <summary>
-/// Shared support and landing-position queries for gravity-affected blocks.
-/// This class is read-only; world mutation and tick scheduling belong to the local server.
+/// Read-only support and landing-position queries for gravity-affected blocks.
+/// FallingBlock.TryFall applies the resulting move through WorldGenLevel.
 /// </summary>
 public static class GravitySupport
 {

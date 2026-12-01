@@ -8,6 +8,7 @@ namespace Asteria.World.LevelGen.Features;
 
 /// <summary>
 /// Places one state selected by a BlockStateProvider, after the state's survival check.
+/// Unsupported FallingBlock states automatically enqueue their vanilla placement delay.
 /// The DoublePlantBlock and MossyCarpetBlock special placement paths are not yet
 /// reachable because those block families have not been ported into Asteria.
 /// </summary>
