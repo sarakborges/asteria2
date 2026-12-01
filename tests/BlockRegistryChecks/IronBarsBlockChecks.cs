@@ -93,6 +93,15 @@ internal static class IronBarsBlockChecks
             updated.GetValue(CrossCollisionBlock.NORTH),
             "Horizontal neighbour updates must recalculate the matching iron-bar arm.");
 
+        BlockState unchangedVertical = bars.UpdateShape(
+            bars.DefaultState,
+            level,
+            position,
+            Direction.UP);
+        Require(
+            ReferenceEquals(unchangedVertical, bars.DefaultState),
+            "Vertical neighbour updates must leave directional iron-bar connections unchanged.");
+
         BlockState sameBlockNeighbour = bars.DefaultState.SetValue(CrossCollisionBlock.SOUTH, true);
         BlockState connectedState = bars.DefaultState.SetValue(CrossCollisionBlock.NORTH, true);
         Require(

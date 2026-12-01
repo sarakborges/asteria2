@@ -79,6 +79,15 @@ public sealed class IronBarsBlock : CrossCollisionBlock
             AttachesTo(neighbour, faceSolid));
     }
 
+    public BlockState UpdateShape(
+        BlockState state,
+        BlockGetter level,
+        BlockPos position,
+        Direction directionToNeighbour) =>
+        directionToNeighbour.GetAxis().IsHorizontal()
+            ? UpdateConnection(state, level, position, directionToNeighbour)
+            : state;
+
     public bool AttachesTo(BlockState state, bool faceSolid) =>
         (!state.Is(BlockTags.Leaves) && faceSolid) ||
         state.Block is IronBarsBlock ||
