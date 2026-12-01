@@ -122,6 +122,9 @@ public static class Blocks
     public static Block SNOW_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SNOW).RequiresCorrectToolForDrops().Strength(0.2f));
 
+    public static Block SNOW { get; } = new SnowLayerBlock(
+        BlockProperties.Of().MapColor(MapColor.SNOW).Strength(0.1f).NoOcclusion());
+
     public static Block MUD { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_CYAN).Strength(0.5f));
 
@@ -584,6 +587,7 @@ public static class Blocks
         Register("ice", ICE);
         Register("packed_ice", PACKED_ICE);
         Register("snow_block", SNOW_BLOCK);
+        Register("snow", SNOW);
         Register("mud", MUD);
         Register("mycelium", MYCELIUM);
         Register("podzol", PODZOL);

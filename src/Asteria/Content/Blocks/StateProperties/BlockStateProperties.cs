@@ -44,6 +44,8 @@ public static class BlockStateProperties
 
     public static readonly IntegerProperty DISTANCE = IntegerProperty.Create("distance", 1, 7);
 
+    public static readonly IntegerProperty LAYERS = IntegerProperty.Create("layers", 1, 8);
+
     public static readonly BooleanProperty PERSISTENT = BooleanProperty.Create("persistent");
 
     public static readonly BooleanProperty OPEN = BooleanProperty.Create("open");

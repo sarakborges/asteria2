@@ -33,6 +33,12 @@ public static class BlockTags
     public static TagKey<Block> PreventsNearbyLeafDecay { get; } =
         Create("prevents_nearby_leaf_decay");
 
+    public static TagKey<Block> CannotSupportSnowLayer { get; } =
+        Create("cannot_support_snow_layer");
+
+    public static TagKey<Block> SupportOverrideSnowLayer { get; } =
+        Create("support_override_snow_layer");
+
     public static TagKey<Block> WallPostOverride { get; } =
         Create("wall_post_override");
 

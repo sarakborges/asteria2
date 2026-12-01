@@ -57,6 +57,11 @@ internal static class BlockStatePropertyChecks
             "Cross-collision directional properties must use the four vanilla boolean names.");
 
         Require(
+            BlockStateProperties.LAYERS.Name == "layers" &&
+            BlockStateProperties.LAYERS.ValueCount == 8,
+            "Snow layers must use the vanilla integer property range 1 through 8.");
+
+        Require(
             BlockStateProperties.DISTANCE.Name == "distance" &&
             BlockStateProperties.DISTANCE.ValueCount == 7 &&
             BlockStateProperties.PERSISTENT.Name == "persistent" &&

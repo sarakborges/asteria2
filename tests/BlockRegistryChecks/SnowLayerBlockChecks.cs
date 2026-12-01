@@ -1,0 +1,157 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Registries;
+using Asteria.Core;
+using Asteria.Core.Shapes;
+using Asteria.World;
+using Asteria.World.Pathfinding;
+
+internal static class SnowLayerBlockChecks
+{
+    private sealed class TestBlockGetter : BlockGetter
+    {
+        private readonly Dictionary<long, BlockState> _states = new();
+        public int GetHeight() => 384;
+        public int GetMinY() => -64;
+        public BlockState GetBlockState(BlockPos position) =>
+            _states.TryGetValue(position.AsLong(), out BlockState? state)
+                ? state
+                : Blocks.AIR.DefaultState;
+        public FluidState GetFluidState(BlockPos position) => GetBlockState(position).GetFluidState();
+        public void SetBlockState(BlockPos position, BlockState state) => _states[position.AsLong()] = state;
+    }
+
+    public static void Run()
+    {
+        _ = Blocks.AIR;
+        var snow = new SnowLayerBlock(
+            BlockProperties.Of().MapColor(MapColor.SNOW).Strength(0.1f).NoOcclusion(),
+            createIntrusiveRegistryHolder: false);
+        snow.InitializeStateCaches();
+
+        Require(
+            snow.StateDefinition.PossibleStates.Count == 8 &&
+            snow.DefaultState.GetValue(SnowLayerBlock.LAYERS) == 1,
+            "Snow layers must expose eight states and default to one layer.");
+
+        for (int layers = 1; layers <= SnowLayerBlock.MAX_HEIGHT; layers++)
+        {
+            BlockState state = snow.CreatePlacementState(layers);
+            double expectedOutline = layers * 2.0 / 16.0;
+            double expectedCollision = (layers - 1) * 2.0 / 16.0;
+            Require(
+                NearlyEqual(snow.GetShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline) &&
+                NearlyEqual(snow.GetCollisionShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedCollision) &&
+                NearlyEqual(snow.GetBlockSupportShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline),
+                $"Snow layer {layers} must use the correct outline, collision and support heights.");
+        }
+
+        for (int layers = 1; layers <= 8; layers++)
+        {
+            BlockState state = snow.CreatePlacementState(layers);
+            Require(
+                state.IsPathfindable(PathComputationType.LAND) == (layers < SnowLayerBlock.HEIGHT_IMPASSABLE) &&
+                !state.IsPathfindable(PathComputationType.WATER) &&
+                !state.IsPathfindable(PathComputationType.AIR),
+                $"Snow layer {layers} must follow the vanilla land-pathfinding threshold.");
+        }
+
+        Require(
+            snow.UseShapeForLightOcclusion(snow.DefaultState) &&
+            NearlyEqual(snow.GetShadeBrightness(snow.DefaultState, EmptyBlockGetter.Instance, BlockPos.Zero), 1.0) &&
+            NearlyEqual(snow.GetShadeBrightness(snow.CreatePlacementState(8), EmptyBlockGetter.Instance, BlockPos.Zero), 0.2),
+            "Snow layers must use shape-based occlusion and full-layer shade brightness.");
+
+        var level = new TestBlockGetter();
+        BlockPos position = BlockPos.Zero;
+        level.SetBlockState(position.Below(), Blocks.STONE.DefaultState);
+        Require(
+            snow.CanSurvive(snow.DefaultState, level, position),
+            "Snow layers must survive on a sturdy full top face.");
+
+        level.SetBlockState(position.Below(), Blocks.COBBLESTONE_WALL.DefaultState);
+        Require(
+            !snow.CanSurvive(snow.DefaultState, level, position),
+            "Snow layers must not survive on a partial wall top face.");
+
+        level.SetBlockState(position.Below(), snow.CreatePlacementState(8));
+        Require(
+            snow.CanSurvive(snow.DefaultState, level, position),
+            "A full eight-layer snow block must support another snow layer.");
+
+        Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Stone must have a built-in holder for snow support tag tests.");
+        var cannotSupport = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.CannotSupportSnowLayer,
+                new Holder<Block>[] { stoneHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(cannotSupport).Apply();
+        try
+        {
+            level.SetBlockState(position.Below(), Blocks.STONE.DefaultState);
+            Require(
+                !snow.CanSurvive(snow.DefaultState, level, position),
+                "The cannot_support_snow_layer tag must override a sturdy top face.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
+        var supportOverride = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.SupportOverrideSnowLayer,
+                new Holder<Block>[] { Blocks.AIR.BuiltInRegistryHolder! })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(supportOverride).Apply();
+        try
+        {
+            level.SetBlockState(position.Below(), Blocks.AIR.DefaultState);
+            Require(
+                snow.CanSurvive(snow.DefaultState, level, position),
+                "The support_override_snow_layer tag must allow placement over otherwise unsupported blocks.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
+        level.SetBlockState(position.Below(), Blocks.AIR.DefaultState);
+        Require(
+            snow.UpdateShape(snow.DefaultState, level, position).IsAir,
+            "Snow layers must be removed by neighbour updates when their support disappears.");
+
+        RequireThrows<ArgumentOutOfRangeException>(
+            () => snow.CreatePlacementState(0),
+            "Snow layer placement must reject a layer count below one.");
+        RequireThrows<ArgumentOutOfRangeException>(
+            () => snow.CreatePlacementState(9),
+            "Snow layer placement must reject a layer count above eight.");
+    }
+
+    private static bool NearlyEqual(double actual, double expected) =>
+        Math.Abs(actual - expected) < 1.0E-6;
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+
+    private static void RequireThrows<TException>(Action action, string message)
+        where TException : Exception
+    {
+        try
+        {
+            action();
+        }
+        catch (TException)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(message);
+    }
+}

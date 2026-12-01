@@ -21,6 +21,8 @@ internal static class BlockTagChecks
             BlockTags.Bars.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Fire.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.PreventsNearbyLeafDecay.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.CannotSupportSnowLayer.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.SupportOverrideSnowLayer.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.WallPostOverride.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.FallDamageResetting.Registry == BuiltInRegistries.Block.Key &&
             causesSuffocation.Registry == BuiltInRegistries.Block.Key,
@@ -34,6 +36,8 @@ internal static class BlockTagChecks
             BlockTags.Bars.Location == ResourceLocation.Parse("asteria:bars") &&
             BlockTags.Fire.Location == ResourceLocation.Parse("asteria:fire") &&
             BlockTags.PreventsNearbyLeafDecay.Location == ResourceLocation.Parse("asteria:prevents_nearby_leaf_decay") &&
+            BlockTags.CannotSupportSnowLayer.Location == ResourceLocation.Parse("asteria:cannot_support_snow_layer") &&
+            BlockTags.SupportOverrideSnowLayer.Location == ResourceLocation.Parse("asteria:support_override_snow_layer") &&
             BlockTags.WallPostOverride.Location == ResourceLocation.Parse("asteria:wall_post_override") &&
             BlockTags.FallDamageResetting.Location == ResourceLocation.Parse("asteria:fall_damage_resetting") &&
             causesSuffocation.Location == ResourceLocation.Parse("asteria:causes_suffocation") &&
