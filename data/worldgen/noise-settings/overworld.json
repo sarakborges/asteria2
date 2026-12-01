@@ -99,8 +99,8 @@
       "label": "PS"
     }
   ],
-  "default_block": "minecraft:stone",
-  "default_fluid": "minecraft:water",
+  "default_block": "asteria:stone",
+  "default_fluid": "asteria:water",
   "legacy_random_source": false,
   "material_rule": "minecraft:overworld",
   "noise": {
