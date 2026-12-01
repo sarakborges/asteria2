@@ -76,10 +76,10 @@ public sealed class WallBlock : Block
     protected override void CreateBlockStateDefinition(StateDefinitionBuilder builder)
     {
         builder.Add(UP);
-        builder.Add(EAST_WALL);
         builder.Add(NORTH_WALL);
-        builder.Add(SOUTH_WALL);
+        builder.Add(EAST_WALL);
         builder.Add(WEST_WALL);
+        builder.Add(SOUTH_WALL);
         builder.Add(WATERLOGGED);
     }
 
