@@ -251,6 +251,7 @@ public static class BuiltInBlockTags
             new(BlockTags.Walls, walls),
             new(BlockTags.Bars, bars),
             new(BlockTags.WallPostOverride, Array.Empty<Holder<Block>>()),
+            new(BlockTags.Fire, Array.Empty<Holder<Block>>()),
             new(BlockTags.FallDamageResetting, Array.Empty<Holder<Block>>()),
             new(BlockTags.CausesSuffocation, motionWithoutLeaves),
             new(BlockTags.NeedsStoneTool, needsStoneTool),

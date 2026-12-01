@@ -27,6 +27,9 @@ public static class BlockTags
     public static TagKey<Block> Bars { get; } =
         Create("bars");
 
+    public static TagKey<Block> Fire { get; } =
+        Create("fire");
+
     public static TagKey<Block> WallPostOverride { get; } =
         Create("wall_post_override");
 
