@@ -769,7 +769,7 @@ internal static class NoiseBasedChunkGeneratorChecks
             "Non-positive vein density must return no material and preserve the existing block.");
 
         OreVeinRule copper = new(
-            Blocks.COPPER_ORE.DefaultState,
+            Blocks.STONE.DefaultState,
             Blocks.RAW_COPPER_BLOCK.DefaultState,
             Blocks.GRANITE.DefaultState,
             0.0F,
@@ -779,8 +779,8 @@ internal static class NoiseBasedChunkGeneratorChecks
         var copperResult = BuildChunkForRule(copper);
         RequireColumnState(
             copperResult.Chunk,
-            Blocks.COPPER_ORE,
-            "Full density/richness with a negative filler gap and zero raw chance must place copper ore.");
+            Blocks.STONE,
+            "Full density/richness with a negative filler gap and zero raw chance must place the configured stone host block.");
 
         OreVeinRule rawCopper = copper with { RawOreChance = 1.0F };
         var rawCopperResult = BuildChunkForRule(rawCopper);
@@ -804,7 +804,7 @@ internal static class NoiseBasedChunkGeneratorChecks
             "A positive filler-gap density must override otherwise full richness and select the filler block.");
 
         OreVeinRule probabilistic = new(
-            Blocks.COPPER_ORE.DefaultState,
+            Blocks.STONE.DefaultState,
             Blocks.RAW_COPPER_BLOCK.DefaultState,
             Blocks.GRANITE.DefaultState,
             0.25F,
@@ -817,7 +817,7 @@ internal static class NoiseBasedChunkGeneratorChecks
                 ResourceLocation.WithDefaultNamespace("ore"));
 
         int retainedStone = 0;
-        int copperCount = 0;
+        int oreHostStoneCount = 0;
         int rawCopperCount = 0;
         int graniteCount = 0;
         for (int x = 0; x < 16; x++)
@@ -828,16 +828,25 @@ internal static class NoiseBasedChunkGeneratorChecks
             if (random.NextFloat() > 0.5F)
             {
                 expected = Blocks.STONE;
+                retainedStone++;
             }
             else if (random.NextFloat() < 0.5F)
             {
-                expected = random.NextFloat() < 0.25F
-                    ? Blocks.RAW_COPPER_BLOCK
-                    : Blocks.COPPER_ORE;
+                if (random.NextFloat() < 0.25F)
+                {
+                    expected = Blocks.RAW_COPPER_BLOCK;
+                    rawCopperCount++;
+                }
+                else
+                {
+                    expected = Blocks.STONE;
+                    oreHostStoneCount++;
+                }
             }
             else
             {
                 expected = Blocks.GRANITE;
+                graniteCount++;
             }
 
             Block actual = probabilisticResult.Chunk
@@ -845,19 +854,11 @@ internal static class NoiseBasedChunkGeneratorChecks
             Require(
                 ReferenceEquals(actual, expected),
                 "OreVeinRule must preserve vanilla random draw order and positional decisions for density, richness and raw ore.");
-            if (ReferenceEquals(actual, Blocks.STONE))
-                retainedStone++;
-            else if (ReferenceEquals(actual, Blocks.COPPER_ORE))
-                copperCount++;
-            else if (ReferenceEquals(actual, Blocks.RAW_COPPER_BLOCK))
-                rawCopperCount++;
-            else if (ReferenceEquals(actual, Blocks.GRANITE))
-                graniteCount++;
         }
 
         Require(
-            retainedStone > 0 && copperCount > 0 && rawCopperCount > 0 && graniteCount > 0,
-            "The fixed-seed probabilistic fixture must exercise every ore-vein output state.");
+            retainedStone > 0 && oreHostStoneCount > 0 && rawCopperCount > 0 && graniteCount > 0,
+            "The fixed-seed probabilistic fixture must exercise retained host stone, ore-host replacement, raw copper and filler outcomes.");
     }
 
     private static void CheckErodedBadlandsExtension()
