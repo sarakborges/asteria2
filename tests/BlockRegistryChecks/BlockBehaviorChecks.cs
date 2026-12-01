@@ -46,6 +46,7 @@ internal static class BlockBehaviorChecks
         CheckRedstoneConductorPredicate();
         CheckDefaultDestroyTime();
         CheckSelectedBaseTerrainBlocks();
+        CheckTuffVariants();
         CheckIgneousRockBlocks();
         CheckBasaltBlocks();
         CheckBlackstoneBlocks();
@@ -703,6 +704,28 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 6.0f,
                 "Deepslate variants must retain their deepslate map color, 3.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+        }
+    }
+
+    private static void CheckTuffVariants()
+    {
+        Block[] blocks =
+        [
+            Blocks.CHISELED_TUFF,
+            Blocks.CHISELED_TUFF_BRICKS,
+            Blocks.POLISHED_TUFF,
+            Blocks.TUFF_BRICKS
+        ];
+
+        foreach (Block block in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.TUFF) &&
+                state.DestroySpeed == 1.5f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                "Tuff masonry blocks must retain their tuff map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
     }
 

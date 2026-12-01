@@ -101,6 +101,27 @@ public static class Blocks
     public static Block CALCITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
+    public static Block CHISELED_TUFF { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block CHISELED_TUFF_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_TUFF { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block TUFF_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block TUFF_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block TUFF_BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_TUFF_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.TUFF).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block COBBLED_DEEPSLATE_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
 
@@ -345,6 +366,13 @@ public static class Blocks
         Register("basalt", BASALT);
         Register("basalt_polished", POLISHED_BASALT);
         Register("basalt_smooth", SMOOTH_BASALT);
+        Register("tuff_chiseled", CHISELED_TUFF);
+        Register("tuff_bricks_chiseled", CHISELED_TUFF_BRICKS);
+        Register("tuff_polished", POLISHED_TUFF);
+        Register("tuff_bricks", TUFF_BRICKS);
+        Register("tuff_slab", TUFF_SLAB);
+        Register("tuff_brick_slab", TUFF_BRICK_SLAB);
+        Register("tuff_polished_slab", POLISHED_TUFF_SLAB);
         Register("deepslate_cobbled_slab", COBBLED_DEEPSLATE_SLAB);
         Register("deepslate_brick_slab", DEEPSLATE_BRICK_SLAB);
         Register("deepslate_tile_slab", DEEPSLATE_TILE_SLAB);
