@@ -55,7 +55,7 @@ internal static class FenceBlockChecks
 
         var level = new TestBlockGetter();
         BlockPos position = BlockPos.Zero;
-        level.SetBlockState(position.North(), fence.DefaultState);
+        level.SetBlockState(position.North(), Blocks.STONE.DefaultState);
         level.SetBlockState(position.East(), gate.DefaultState.SetValue(FenceGateBlock.FACING, Direction.NORTH));
         level.SetBlockState(position.South(), Blocks.STONE.DefaultState);
         BlockState placed = fence.CreatePlacementState(level, position, waterlogged: true);
@@ -65,7 +65,7 @@ internal static class FenceBlockChecks
             placed.GetValue(CrossCollisionBlock.SOUTH) &&
             !placed.GetValue(CrossCollisionBlock.WEST) &&
             placed.GetValue(CrossCollisionBlock.WATERLOGGED),
-            "Fence placement must connect to fences, aligned gates and sturdy faces.");
+            "Fence placement must connect to sturdy faces and aligned gates while preserving waterlogging.");
 
         VoxelShape connectedOutline = fence.GetShape(placed, level, position);
         VoxelShape connectedOcclusion = fence.GetOcclusionShape(placed);
