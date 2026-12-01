@@ -4,6 +4,7 @@ using Asteria.Core;
 using Asteria.Core.Mathematics;
 using Asteria.Core.Shapes;
 using Asteria.World;
+using Asteria.World.Pathfinding;
 
 namespace Asteria.Content.Blocks;
 
