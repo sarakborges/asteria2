@@ -177,24 +177,33 @@ internal static class MultifaceBlockChecks
         BlockPos position = new(0, 20, 0);
         BlockState state = multiface.DefaultState
             .SetValue(BlockStateProperties.NORTH, true)
+            .SetValue(BlockStateProperties.EAST, true)
             .SetValue(BlockStateProperties.WATERLOGGED, true);
 
         Require(
             world.SetBlock(position, state, updateFlags: 2),
             "The waterlogged multiface must be placed before neighbour updates.");
 
-        BlockState updated = multiface.UpdateShape(
+        BlockState oneFaceRemaining = multiface.UpdateShape(
             state,
             world,
             position,
             Direction.NORTH,
             Blocks.AIR.DefaultState);
+        BlockState noFacesRemaining = multiface.UpdateShape(
+            oneFaceRemaining,
+            world,
+            position,
+            Direction.EAST,
+            Blocks.AIR.DefaultState);
 
         var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
         Require(
-            updated.IsAir &&
+            !MultifaceBlock.HasFace(oneFaceRemaining, Direction.NORTH) &&
+            MultifaceBlock.HasFace(oneFaceRemaining, Direction.EAST) &&
+            noFacesRemaining.IsAir &&
             fluidTicks.HasScheduledTick(position, Fluids.WATER),
-            "Removing the final supported face must remove the multiface block and schedule its water tick.");
+            "Neighbour updates must remove only the unsupported face, then remove the block when its final face is lost.");
     }
 
     private static bool NearlyEqual(double actual, double expected) =>
