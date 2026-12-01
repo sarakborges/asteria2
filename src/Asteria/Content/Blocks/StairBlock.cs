@@ -12,7 +12,7 @@ namespace Asteria.Content.Blocks;
 /// Placement input is exposed as a data-level method because Asteria's item placement
 /// context is not part of the current block-content scope.
 /// </summary>
-public sealed class StairBlock : Block
+public class StairBlock : Block
 {
     public static readonly EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static readonly EnumProperty<StairHalf> HALF = BlockStateProperties.HALF;
@@ -123,7 +123,6 @@ public sealed class StairBlock : Block
         BlockPos position)
     {
         ArgumentNullException.ThrowIfNull(facing);
-        ArgumentNullException.ThrowIfNull(half);
         ArgumentNullException.ThrowIfNull(level);
         ArgumentNullException.ThrowIfNull(position);
 
