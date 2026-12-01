@@ -3,6 +3,7 @@ using Asteria.Content.Fluids;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
+using Asteria.World.LevelGen;
 using Asteria.World.Pathfinding;
 
 namespace Asteria.Content.Blocks;
@@ -140,6 +141,16 @@ public sealed class WallBlock : Block
         bool west = ConnectsTo(westState, level, westPosition, Direction.EAST);
 
         return UpdateShapeFromConnections(state, level, abovePosition, aboveState, north, east, south, west);
+    }
+
+    public BlockState UpdateShape(
+        BlockState state,
+        WorldGenLevel level,
+        BlockPos position,
+        Direction directionToNeighbour)
+    {
+        BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
+        return UpdateShape(state, (BlockGetter)level, position, directionToNeighbour);
     }
 
     public BlockState UpdateShape(

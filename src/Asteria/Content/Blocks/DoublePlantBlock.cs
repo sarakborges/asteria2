@@ -3,6 +3,7 @@ using Asteria.Content.Fluids;
 using Asteria.Core;
 using Asteria.World;
 using Asteria.World.LevelGen;
+using Asteria.World.LevelGen;
 
 namespace Asteria.Content.Blocks;
 
@@ -36,6 +37,22 @@ public class DoublePlantBlock : VegetationBlock
         BlockState belowState = level.GetBlockState(position.Below());
         return ReferenceEquals(belowState.Block, this) &&
                belowState.GetValue(HALF) == DoubleBlockHalf.LOWER;
+    }
+
+    public BlockState UpdateShape(
+        BlockState state,
+        WorldGenLevel level,
+        BlockPos position,
+        Direction directionToNeighbour,
+        BlockState neighbourState)
+    {
+        BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
+        return UpdateShape(
+            state,
+            (BlockGetter)level,
+            position,
+            directionToNeighbour,
+            neighbourState);
     }
 
     public BlockState UpdateShape(
