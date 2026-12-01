@@ -2,6 +2,7 @@ using Asteria.Content.Blocks;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
 using Asteria.Core;
+using Asteria.World.Pathfinding;
 
 internal static class WallBlockChecks
 {
@@ -99,6 +100,12 @@ internal static class WallBlockChecks
             NearlyEqual(wall.GetShape(tallSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5) &&
             NearlyEqual(wall.GetCollisionShape(tallSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.0),
             "Tall wall sides must use the tall outline and collision heights.");
+
+        Require(
+            !wall.IsPathfindable(state, PathComputationType.LAND) &&
+            !wall.IsPathfindable(state, PathComputationType.WATER) &&
+            !wall.IsPathfindable(state, PathComputationType.AIR),
+            "Walls must not be pathfindable through land, water or air navigation.");
 
         RequireThrows<ArgumentException>(
             () => WallBlock.GetSideProperty(Direction.UP),
