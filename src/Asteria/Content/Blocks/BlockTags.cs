@@ -27,6 +27,36 @@ public static class BlockTags
     public static TagKey<Block> CausesSuffocation { get; } =
         Create("causes_suffocation");
 
+    public static TagKey<Block> NeedsStoneTool { get; } =
+        Create("needs_stone_tool");
+
+    public static TagKey<Block> NeedsIronTool { get; } =
+        Create("needs_iron_tool");
+
+    public static TagKey<Block> NeedsDiamondTool { get; } =
+        Create("needs_diamond_tool");
+
+    public static TagKey<Block> IncorrectForWoodenTool { get; } =
+        Create("incorrect_for_wooden_tool");
+
+    public static TagKey<Block> IncorrectForGoldTool { get; } =
+        Create("incorrect_for_gold_tool");
+
+    public static TagKey<Block> IncorrectForStoneTool { get; } =
+        Create("incorrect_for_stone_tool");
+
+    public static TagKey<Block> IncorrectForCopperTool { get; } =
+        Create("incorrect_for_copper_tool");
+
+    public static TagKey<Block> IncorrectForIronTool { get; } =
+        Create("incorrect_for_iron_tool");
+
+    public static TagKey<Block> IncorrectForDiamondTool { get; } =
+        Create("incorrect_for_diamond_tool");
+
+    public static TagKey<Block> IncorrectForNetheriteTool { get; } =
+        Create("incorrect_for_netherite_tool");
+
     private static TagKey<Block> Create(string path) =>
         TagKey<Block>.Create(
             BuiltInRegistries.Block.Key,

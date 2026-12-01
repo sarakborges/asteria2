@@ -135,6 +135,56 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.TUFF),
         ];
 
+        Holder<Block>[] needsStoneTool =
+        [
+            GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
+            GetHolder(BuiltInBlocks.RAW_IRON_BLOCK),
+            GetHolder(BuiltInBlocks.IRON_BLOCK)
+        ];
+
+        Holder<Block>[] needsIronTool =
+        [
+            GetHolder(BuiltInBlocks.GOLD_BLOCK),
+            GetHolder(BuiltInBlocks.EMERALD_BLOCK),
+            GetHolder(BuiltInBlocks.RAW_GOLD_BLOCK)
+        ];
+
+        Holder<Block>[] needsDiamondTool =
+        [
+            GetHolder(BuiltInBlocks.OBSIDIAN)
+        ];
+
+        Holder<Block>[] incorrectForWoodenTool =
+        [
+            .. needsStoneTool,
+            .. needsIronTool,
+            .. needsDiamondTool
+        ];
+
+        Holder<Block>[] incorrectForGoldTool =
+        [
+            .. needsStoneTool,
+            .. needsIronTool,
+            .. needsDiamondTool
+        ];
+
+        Holder<Block>[] incorrectForStoneTool =
+        [
+            .. needsIronTool,
+            .. needsDiamondTool
+        ];
+
+        Holder<Block>[] incorrectForCopperTool =
+        [
+            .. needsIronTool,
+            .. needsDiamondTool
+        ];
+
+        Holder<Block>[] incorrectForIronTool =
+        [
+            .. needsDiamondTool
+        ];
+
         Holder<Block>[] uncarvable =
         [
             GetHolder(BuiltInBlocks.BEDROCK)
@@ -147,7 +197,17 @@ public static class BuiltInBlockTags
             new(BlockTags.BlocksMotionInHeightmapNoLeaves, motionWithoutLeaves),
             new(BlockTags.Leaves, Array.Empty<Holder<Block>>()),
             new(BlockTags.FallDamageResetting, Array.Empty<Holder<Block>>()),
-            new(BlockTags.CausesSuffocation, motionWithoutLeaves)
+            new(BlockTags.CausesSuffocation, motionWithoutLeaves),
+            new(BlockTags.NeedsStoneTool, needsStoneTool),
+            new(BlockTags.NeedsIronTool, needsIronTool),
+            new(BlockTags.NeedsDiamondTool, needsDiamondTool),
+            new(BlockTags.IncorrectForWoodenTool, incorrectForWoodenTool),
+            new(BlockTags.IncorrectForGoldTool, incorrectForGoldTool),
+            new(BlockTags.IncorrectForStoneTool, incorrectForStoneTool),
+            new(BlockTags.IncorrectForCopperTool, incorrectForCopperTool),
+            new(BlockTags.IncorrectForIronTool, incorrectForIronTool),
+            new(BlockTags.IncorrectForDiamondTool, Array.Empty<Holder<Block>>()),
+            new(BlockTags.IncorrectForNetheriteTool, Array.Empty<Holder<Block>>())
         ];
 
         BuiltInRegistries.Block.PrepareTagReload(definitions).Apply();

@@ -26,7 +26,17 @@ internal static class BlockTagChecks
             BlockTags.BlocksMotionInHeightmapNoLeaves.Location == ResourceLocation.Parse("minecraft:blocks_motion_in_heightmap_no_leaves") &&
             BlockTags.Leaves.Location == ResourceLocation.Parse("minecraft:leaves") &&
             BlockTags.FallDamageResetting.Location == ResourceLocation.Parse("minecraft:fall_damage_resetting") &&
-            causesSuffocation.Location == ResourceLocation.Parse("minecraft:causes_suffocation"),
+            causesSuffocation.Location == ResourceLocation.Parse("minecraft:causes_suffocation") &&
+            BlockTags.NeedsStoneTool.Location == ResourceLocation.Parse("minecraft:needs_stone_tool") &&
+            BlockTags.NeedsIronTool.Location == ResourceLocation.Parse("minecraft:needs_iron_tool") &&
+            BlockTags.NeedsDiamondTool.Location == ResourceLocation.Parse("minecraft:needs_diamond_tool") &&
+            BlockTags.IncorrectForWoodenTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_wooden_tool") &&
+            BlockTags.IncorrectForGoldTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_gold_tool") &&
+            BlockTags.IncorrectForStoneTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_stone_tool") &&
+            BlockTags.IncorrectForCopperTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_copper_tool") &&
+            BlockTags.IncorrectForIronTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_iron_tool") &&
+            BlockTags.IncorrectForDiamondTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_diamond_tool") &&
+            BlockTags.IncorrectForNetheriteTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_netherite_tool"),
             "Built-in block-tag locations must use Minecraft's canonical namespace and paths.");
 
         Block[] expectedMotionBlocks =
@@ -167,6 +177,73 @@ internal static class BlockTagChecks
             !Blocks.AIR.DefaultState.Is(BlockTags.Leaves) &&
             !Blocks.STONE.DefaultState.Is(BlockTags.FallDamageResetting),
             "The leaves and fall-damage-resetting tags must stay empty while their vanilla block types are not implemented.");
+
+        Block[] needsStoneTool =
+        [
+            Blocks.RAW_COPPER_BLOCK,
+            Blocks.RAW_IRON_BLOCK,
+            Blocks.IRON_BLOCK
+        ];
+        Block[] needsIronTool =
+        [
+            Blocks.GOLD_BLOCK,
+            Blocks.EMERALD_BLOCK,
+            Blocks.RAW_GOLD_BLOCK
+        ];
+        Block[] needsDiamondTool = [Blocks.OBSIDIAN];
+        Block[] allTierRestrictedBlocks = [.. needsStoneTool, .. needsIronTool, .. needsDiamondTool];
+        Block[] ironOrBetter = [.. needsIronTool, .. needsDiamondTool];
+
+        Require(
+            needsStoneTool.All(block => block.DefaultState.Is(BlockTags.NeedsStoneTool)) &&
+            needsStoneTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForWoodenTool)) &&
+            needsStoneTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForGoldTool)) &&
+            !needsStoneTool.Any(block => block.DefaultState.Is(BlockTags.IncorrectForStoneTool)),
+            "Stone-tier blocks must use needs_stone_tool and be incorrect for wooden/gold tools only.");
+
+        Require(
+            needsIronTool.All(block => block.DefaultState.Is(BlockTags.NeedsIronTool)) &&
+            needsIronTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForWoodenTool)) &&
+            needsIronTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForGoldTool)) &&
+            needsIronTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForStoneTool)) &&
+            needsIronTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForCopperTool)) &&
+            !needsIronTool.Any(block => block.DefaultState.Is(BlockTags.IncorrectForIronTool)),
+            "Iron-tier blocks must be incorrect for copper, stone, gold and wooden tools, but correct for iron tools.");
+
+        Require(
+            needsDiamondTool.All(block => block.DefaultState.Is(BlockTags.NeedsDiamondTool)) &&
+            needsDiamondTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForWoodenTool)) &&
+            needsDiamondTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForGoldTool)) &&
+            needsDiamondTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForStoneTool)) &&
+            needsDiamondTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForCopperTool)) &&
+            needsDiamondTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForIronTool)),
+            "Diamond-tier blocks must remain incorrect for every lower supported tool tier.");
+
+        Require(
+            allTierRestrictedBlocks.All(block => block.DefaultState.Is(BlockTags.IncorrectForWoodenTool)) &&
+            allTierRestrictedBlocks.All(block => block.DefaultState.Is(BlockTags.IncorrectForGoldTool)) &&
+            ironOrBetter.All(block => block.DefaultState.Is(BlockTags.IncorrectForStoneTool)) &&
+            ironOrBetter.All(block => block.DefaultState.Is(BlockTags.IncorrectForCopperTool)) &&
+            needsDiamondTool.All(block => block.DefaultState.Is(BlockTags.IncorrectForIronTool)) &&
+            !new[] { Blocks.STONE, Blocks.GRANITE, Blocks.OBSIDIAN }
+                .Where(block => !ReferenceEquals(block, Blocks.OBSIDIAN))
+                .Any(block => block.DefaultState.Is(BlockTags.NeedsStoneTool) ||
+                              block.DefaultState.Is(BlockTags.NeedsIronTool) ||
+                              block.DefaultState.Is(BlockTags.NeedsDiamondTool)),
+            "Tool-tier incorrect_for_* tags must match the source data tag closure for supported Asteria blocks.");
+
+        Require(
+            new[] { Blocks.STONE, Blocks.GRANITE, Blocks.OBSIDIAN }
+                .Where(block => !ReferenceEquals(block, Blocks.OBSIDIAN))
+                .All(block => !block.DefaultState.Is(BlockTags.NeedsStoneTool) &&
+                              !block.DefaultState.Is(BlockTags.NeedsIronTool) &&
+                              !block.DefaultState.Is(BlockTags.NeedsDiamondTool)),
+            "Ordinary stone blocks must not inherit a minimum tool tier.");
+
+        Require(
+            !allTierRestrictedBlocks.Any(block => block.DefaultState.Is(BlockTags.IncorrectForDiamondTool) ||
+                                                    block.DefaultState.Is(BlockTags.IncorrectForNetheriteTool)),
+            "Diamond and netherite incorrect-tool tags must remain empty in vanilla 26.3.");
 
         TagKey<Block> markerTag = TagKey<Block>.Create(
             BuiltInRegistries.Block.Key,
