@@ -94,6 +94,12 @@ public class DoublePlantBlock : VegetationBlock
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(lowerPosition);
 
+        if (state.Block is not DoublePlantBlock doublePlant ||
+            !doublePlant.CanPlaceAt(level, lowerPosition))
+        {
+            return false;
+        }
+
         BlockPos upperPosition = lowerPosition.Above();
         if (!level.EnsureCanWrite(lowerPosition) || !level.EnsureCanWrite(upperPosition))
             return false;

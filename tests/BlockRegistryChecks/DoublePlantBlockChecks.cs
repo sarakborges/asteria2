@@ -120,6 +120,14 @@ internal static class DoublePlantBlockChecks
             var world = new OverworldWorld(0x444F55424C45504CL, heightAccessor);
             NoiseBasedChunkGenerator generator = NoiseBasedChunkGenerator.CreateOverworld(0x444F55424C45504CL);
             (WorldGenRegion region, ProtoChunk center) = CreateRegion(world, generator, heightAccessor);
+            BlockPos blockedGeneratedLower = new(4, 40, 5);
+            Require(
+                region.SetBlock(blockedGeneratedLower.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+                region.SetBlock(blockedGeneratedLower.Above(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+                !DoublePlantBlock.PlaceAt(region, plant.DefaultState, blockedGeneratedLower, updateFlags: 2) &&
+                center.GetBlockState(blockedGeneratedLower).IsAir,
+                "DoublePlantBlock.PlaceAt must reject invalid placement without leaving a lower half.");
+
             BlockPos generatedLower = new(5, 40, 5);
             Require(
                 region.SetBlock(generatedLower.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
