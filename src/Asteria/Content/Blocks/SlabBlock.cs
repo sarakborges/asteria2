@@ -54,6 +54,6 @@ public sealed class SlabBlock : Block
 
     public override FluidState GetFluidState(BlockState state) =>
         state.GetValue(WATERLOGGED)
-            ? Fluids.WATER.DefaultFluidState
-            : Fluids.EMPTY.DefaultFluidState;
+            ? global::Asteria.Content.Fluids.Fluids.WATER.DefaultFluidState
+            : global::Asteria.Content.Fluids.Fluids.EMPTY.DefaultFluidState;
 }

@@ -41,8 +41,8 @@ internal static class SlabBlockChecks
             "Slab occlusion and light-shape behavior must distinguish half and double states.");
 
         Require(
-            ReferenceEquals(bottom.GetFluidState().Fluid, Fluids.EMPTY) &&
-            ReferenceEquals(waterlogged.GetFluidState().Fluid, Fluids.WATER),
+            ReferenceEquals(bottom.GetFluidState().Fluid, global::Asteria.Content.Fluids.Fluids.EMPTY) &&
+            ReferenceEquals(waterlogged.GetFluidState().Fluid, global::Asteria.Content.Fluids.Fluids.WATER),
             "Waterlogged slabs must contain water; dry slabs must contain the empty fluid.");
 
         Require(
