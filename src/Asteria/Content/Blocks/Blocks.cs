@@ -248,6 +248,10 @@ public static class Blocks
     public static Block COBBLESTONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
+    public static Block COBBLESTONE_STAIRS { get; } = new StairBlock(
+        COBBLESTONE.DefaultState,
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
     public static Block MOSSY_COBBLESTONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
@@ -496,6 +500,7 @@ public static class Blocks
         Register("stone_bricks_chiseled", CHISELED_STONE_BRICKS);
         Register("stone_bricks_mossy", MOSSY_STONE_BRICKS);
         Register("cobblestone", COBBLESTONE);
+        Register("cobblestone_stairs", COBBLESTONE_STAIRS);
         Register("cobblestone_mossy", MOSSY_COBBLESTONE);
         Register("blackstone", BLACKSTONE);
         Register("blackstone_gilded", GILDED_BLACKSTONE);
