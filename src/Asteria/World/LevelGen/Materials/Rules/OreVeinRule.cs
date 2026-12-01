@@ -104,7 +104,7 @@ public sealed record OreVeinRule(
         DensityFunction richness,
         DensityFunction fillerGap) =>
         new(
-            Blocks.COPPER_ORE.DefaultState,
+            Blocks.STONE.DefaultState,
             Blocks.RAW_COPPER_BLOCK.DefaultState,
             Blocks.GRANITE.DefaultState,
             CHANCE_OF_RAW_ORE_BLOCK,
@@ -118,7 +118,7 @@ public sealed record OreVeinRule(
         DensityFunction richness,
         DensityFunction fillerGap) =>
         new(
-            Blocks.DEEPSLATE_IRON_ORE.DefaultState,
+            Blocks.DEEPSLATE.DefaultState,
             Blocks.RAW_IRON_BLOCK.DefaultState,
             Blocks.TUFF.DefaultState,
             CHANCE_OF_RAW_ORE_BLOCK,
