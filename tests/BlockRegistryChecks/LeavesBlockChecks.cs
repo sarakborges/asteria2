@@ -56,6 +56,10 @@ internal static class LeavesBlockChecks
             "Leaf distance must increase by one from the nearest neighbouring leaf.");
 
         Require(
+            LeavesBlock.GetOptionalDistanceAt(nearbyLeaves) == 3,
+            "Leaves must expose their stored distance through the optional-distance helper.");
+
+        Require(
             LeavesBlock.GetDistanceAt(Blocks.STONE.DefaultState) == 7 &&
             LeavesBlock.GetOptionalDistanceAt(Blocks.STONE.DefaultState) is null,
             "Blocks without leaf distance or decay-prevention tags must have no optional distance.");
@@ -75,6 +79,12 @@ internal static class LeavesBlockChecks
                 LeavesBlock.GetOptionalDistanceAt(Blocks.STONE.DefaultState) == 0 &&
                 LeavesBlock.GetDistanceAt(Blocks.STONE.DefaultState) == 0,
                 "Blocks in prevents_nearby_leaf_decay must act as distance-zero leaf anchors.");
+
+            level.SetBlockState(position.Above(), Blocks.STONE.DefaultState);
+            BlockState distanceOne = leaves.UpdateDistance(leaves.DefaultState, level, position);
+            Require(
+                distanceOne.GetValue(LeavesBlock.DISTANCE) == 1,
+                "A decay-preventing block directly above leaves must reduce their distance to one.");
 
             Require(
                 !leaves.ShouldScheduleDistanceUpdate(
