@@ -210,7 +210,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 293 &&
+            Block.BlockStateRegistry.Count == 295 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -255,7 +255,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 123, "The 123 selected built-in blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 125, "The 125 selected built-in blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -333,7 +333,9 @@ internal static class Program
             ("raw_gold_block", Blocks.RAW_GOLD_BLOCK), ("tuff", Blocks.TUFF),
             ("powder_snow", Blocks.POWDER_SNOW), ("sand", Blocks.SAND),
             ("sandstone", Blocks.SANDSTONE), ("cinnabar", Blocks.CINNABAR),
-            ("sulfur", Blocks.SULFUR), ("coarse_dirt", Blocks.COARSE_DIRT),
+            ("cinnabar_chiseled", Blocks.CHISELED_CINNABAR),
+            ("sulfur", Blocks.SULFUR), ("sulfur_chiseled", Blocks.CHISELED_SULFUR),
+            ("coarse_dirt", Blocks.COARSE_DIRT),
             ("terracotta", Blocks.TERRACOTTA), ("deepslate", Blocks.DEEPSLATE),
             ("ice", Blocks.ICE), ("packed_ice", Blocks.PACKED_ICE),
             ("snow_block", Blocks.SNOW_BLOCK), ("mud", Blocks.MUD),
@@ -522,7 +524,7 @@ internal static class Program
         Require(BuiltInRegistries.AttributeType.Count == 9, "The attribute-type registry must contain the seven existing value types plus particle and ambient-particle types.");
         Require(Fluid.FluidStateRegistry.Count == 3, "The fluid-state ID map must contain every registered fluid state.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 293, "Expected 123 built-in block states and six test states.");
+        Require(Block.BlockStateRegistry.Count == 295, "Expected 123 built-in block states and six test states.");
         FluidChecks.Run();
         BlockTagChecks.Run();
         BlockPositionTransformChecks.Run();
