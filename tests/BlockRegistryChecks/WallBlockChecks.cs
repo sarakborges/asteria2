@@ -207,6 +207,36 @@ internal static class WallBlockChecks
             ReferenceEquals(unchangedOnBottomUpdate, state),
             "A downward neighbour update must preserve the wall state.");
 
+        level.SetBlockState(wallPosition.Above(), wall.DefaultState);
+        BlockState stackedWall = wall.UpdateConnections(state, level, wallPosition);
+        Require(
+            stackedWall.GetValue(WallBlock.UP),
+            "A wall directly above with its post enabled must force the lower wall post.");
+
+        level.SetBlockState(wallPosition.Above(), Blocks.AIR.DefaultState);
+        level.SetBlockState(wallPosition.North(), Blocks.STONE.DefaultState);
+        level.SetBlockState(wallPosition.South(), Blocks.STONE.DefaultState);
+        Holder<Block>.Reference airHolder = Blocks.AIR.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Air must have a built-in holder for tag override tests.");
+        var wallPostOverride = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.WallPostOverride,
+                new Holder<Block>[] { airHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(wallPostOverride).Apply();
+        try
+        {
+            BlockState overriddenPost = wall.UpdateConnections(state, level, wallPosition);
+            Require(
+                overriddenPost.GetValue(WallBlock.UP),
+                "A block in wall_post_override must force the center post even without a covering shape.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
         BlockState placedWall = wall.CreatePlacementState(level, wallPosition, waterlogged: true);
         Require(
             placedWall.GetValue(WallBlock.WATERLOGGED) &&
