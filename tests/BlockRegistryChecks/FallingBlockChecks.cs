@@ -46,6 +46,11 @@ internal static class FallingBlockChecks
             !fallingSand.ShouldFall(level, position),
             "Sand must remain supported by a solid block.");
 
+        level.SetBlockState(position.Below(), Blocks.COBBLESTONE_WALL.DefaultState);
+        Require(
+            !fallingSand.ShouldFall(level, position),
+            "Non-replaceable partial collision blocks such as walls must support falling blocks.");
+
         level.SetBlockState(position.Below(), Blocks.AIR.DefaultState);
         level.SetBlockState(new BlockPos(0, 3, 0), Blocks.STONE.DefaultState);
         BlockPos landingPosition = GravitySupport.FindLandingPosition(level, position);
