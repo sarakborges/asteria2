@@ -48,6 +48,7 @@ internal static class BlockBehaviorChecks
         CheckSelectedBaseTerrainBlocks();
         CheckIgneousRockBlocks();
         CheckBasaltBlocks();
+        CheckBlackstoneBlocks();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -509,6 +510,27 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 4.2f,
                 "Basalt variants must retain their 26.3 black map color, 1.25 hardness, 4.2 blast resistance and pickaxe drop requirement.");
+        }
+    }
+
+    private static void CheckBlackstoneBlocks()
+    {
+        (Block Block, float Hardness, string Name)[] blocks =
+        [
+            (Blocks.BLACKSTONE, 1.5f, "blackstone"),
+            (Blocks.GILDED_BLACKSTONE, 1.5f, "gilded blackstone"),
+            (Blocks.POLISHED_BLACKSTONE, 2.0f, "polished blackstone")
+        ];
+
+        foreach ((Block block, float hardness, string name) in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(state.MapColor, MapColor.COLOR_BLACK) &&
+                state.DestroySpeed == hardness &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                $"{name} must retain its 26.3 black map color, {hardness} hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
     }
 

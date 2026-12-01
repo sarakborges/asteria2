@@ -122,6 +122,15 @@ public static class Blocks
     public static Block SMOOTH_BASALT { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
 
+    public static Block BLACKSTONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block GILDED_BLACKSTONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_BLACKSTONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
     public static Block CLAY { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
 
@@ -174,6 +183,9 @@ public static class Blocks
         Register("mycelium", MYCELIUM);
         Register("podzol", PODZOL);
         Register("calcite", CALCITE);
+        Register("blackstone", BLACKSTONE);
+        Register("blackstone_gilded", GILDED_BLACKSTONE);
+        Register("blackstone_polished", POLISHED_BLACKSTONE);
         Register("basalt", BASALT);
         Register("basalt_polished", POLISHED_BASALT);
         Register("basalt_smooth", SMOOTH_BASALT);
