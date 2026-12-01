@@ -50,6 +50,7 @@ internal static class BlockBehaviorChecks
         CheckIgneousRockBlocks();
         CheckBasaltBlocks();
         CheckBlackstoneBlocks();
+        CheckPolishedBlackstoneBrickBlocks();
         CheckCobblestoneBlocks();
         CheckStoneBrickBlocks();
         CheckEndAndNetherBaseBlocks();
@@ -546,6 +547,27 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 6.0f,
                 $"{name} must retain its 26.3 black map color, {hardness} hardness, 6.0 blast resistance and pickaxe drop requirement.");
+        }
+    }
+
+    private static void CheckPolishedBlackstoneBrickBlocks()
+    {
+        Block[] blocks =
+        [
+            Blocks.CHISELED_POLISHED_BLACKSTONE,
+            Blocks.POLISHED_BLACKSTONE_BRICKS,
+            Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS
+        ];
+
+        foreach (Block block in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.COLOR_BLACK) &&
+                state.DestroySpeed == 1.5f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                "Polished blackstone brick variants must retain their black map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
     }
 
