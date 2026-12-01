@@ -1,5 +1,6 @@
 using Asteria.Content.Blocks;
 using Asteria.Content.Fluids;
+using Asteria.Content.Registries;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
@@ -101,6 +102,33 @@ internal static class IronBarsBlockChecks
         Require(
             ReferenceEquals(unchangedVertical, bars.DefaultState),
             "Vertical neighbour updates must leave directional iron-bar connections unchanged.");
+
+        Require(
+            bars.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true) &&
+            !bars.AttachesTo(Blocks.STONE.DefaultState, faceSolid: false) &&
+            bars.AttachesTo(Blocks.IRON_BARS.DefaultState, faceSolid: false) &&
+            bars.AttachesTo(Blocks.COBBLESTONE_WALL.DefaultState, faceSolid: false),
+            "Iron bars must attach to sturdy faces, other bars and wall-tagged blocks.");
+
+        Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Stone must have a built-in holder for leaf-exception tests.");
+        var leavesTag = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.Leaves,
+                new Holder<Block>[] { stoneHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(leavesTag).Apply();
+        try
+        {
+            Require(
+                !bars.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true),
+                "Iron bars must not attach to blocks in the leaves tag.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
 
         BlockState sameBlockNeighbour = bars.DefaultState.SetValue(CrossCollisionBlock.SOUTH, true);
         BlockState connectedState = bars.DefaultState.SetValue(CrossCollisionBlock.NORTH, true);
