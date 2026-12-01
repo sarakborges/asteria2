@@ -93,6 +93,16 @@ internal static class FenceGateBlockChecks
             wallUpdated.GetValue(FenceGateBlock.IN_WALL),
             "Neighbour updates across the gate's width must recalculate its in-wall state.");
 
+        BlockState unchangedAlongGate = gate.UpdateShape(
+            state,
+            level,
+            position,
+            Direction.NORTH,
+            Blocks.COBBLESTONE_WALL.DefaultState);
+        Require(
+            ReferenceEquals(unchangedAlongGate, state),
+            "Neighbour updates along the gate plane must not change its in-wall state.");
+
         RequireThrows<ArgumentException>(
             () => gate.CreatePlacementState(Direction.UP, inWall: false),
             "Fence gates must reject vertical placement facings.");
