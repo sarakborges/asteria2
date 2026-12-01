@@ -103,6 +103,12 @@ internal static class LeavesBlockChecks
             BuiltInBlockTags.BindSupportedValues();
         }
 
+        level.SetBlockState(position.South(), leaves.DefaultState.SetValue(LeavesBlock.DISTANCE, 1));
+        BlockState nearestDistance = leaves.UpdateDistance(leaves.DefaultState, level, position);
+        Require(
+            nearestDistance.GetValue(LeavesBlock.DISTANCE) == 2,
+            "Leaf distance must use the minimum across all neighbouring leaf distances.");
+
         Require(
             leaves.ShouldScheduleDistanceUpdate(
                 leaves.DefaultState,
