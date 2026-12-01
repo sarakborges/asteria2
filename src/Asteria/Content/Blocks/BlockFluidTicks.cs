@@ -22,7 +22,7 @@ public static class BlockFluidTicks
         if (state.Definition.Properties.Contains(BlockStateProperties.WATERLOGGED) &&
             state.GetValue(BlockStateProperties.WATERLOGGED))
         {
-            level.ScheduleFluidTick(position, Fluids.WATER, delay: 1);
+            level.ScheduleFluidTick(position, Fluids.WATER, delay: Fluids.WATER.GetTickDelay(level));
         }
     }
 }

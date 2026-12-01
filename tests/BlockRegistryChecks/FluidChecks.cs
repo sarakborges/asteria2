@@ -81,6 +81,11 @@ internal static class FluidChecks
             Fluid.FluidStateRegistry.GetId(Fluids.EMPTY.DefaultFluidState) == 0,
             "The empty fluid state must receive the first fluid-state ID.");
 
+        Require(
+            Fluids.WATER.GetTickDelay(EmptyBlockGetter.Instance) == 5 &&
+            Fluids.LAVA.GetTickDelay(EmptyBlockGetter.Instance) == 30,
+            "Water and lava must expose their Overworld scheduled-tick delays.");
+
         FluidState empty = Fluids.EMPTY.DefaultFluidState;
         Require(empty.IsEmpty(), "The empty fluid state must report empty.");
         Require(!empty.Fluid.Is(FluidTags.Water), "The empty fluid must not be a member of the water tag by default.");

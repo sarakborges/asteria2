@@ -44,6 +44,8 @@ public abstract class Fluid
 
     public virtual bool IsRandomlyTicking => false;
 
+    public virtual int GetTickDelay(BlockGetter level) => 1;
+
     public abstract bool IsSource(FluidState state);
 
     public abstract int GetAmount(FluidState state);
