@@ -55,6 +55,7 @@ internal static class BlockBehaviorChecks
         CheckEndAndNetherBaseBlocks();
         CheckEndStoneBrickBlocks();
         CheckQuartzBlocks();
+        CheckPurpurBlocks();
         CheckNetherBrickBlocks();
         CheckRedNetherBrickBlock();
         CheckDripstoneAndObsidianBlocks();
@@ -635,6 +636,26 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == resistance,
                 $"{name} must retain its quartz map color, {hardness} hardness, {resistance} blast resistance and pickaxe drop requirement.");
+        }
+    }
+
+    private static void CheckPurpurBlocks()
+    {
+        (Block Block, string Name)[] blocks =
+        [
+            (Blocks.PURPUR_BLOCK, "purpur block"),
+            (Blocks.PURPUR_PILLAR, "purpur pillar")
+        ];
+
+        foreach ((Block block, string name) in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.COLOR_MAGENTA) &&
+                state.DestroySpeed == 1.5f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                $"{name} must retain its magenta map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
     }
 

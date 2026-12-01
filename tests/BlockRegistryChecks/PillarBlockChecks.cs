@@ -7,6 +7,16 @@ internal static class PillarBlockChecks
 {
     public static void Run()
     {
+        Block[] pillars = [Blocks.QUARTZ_PILLAR, Blocks.PURPUR_PILLAR];
+        foreach (Block registeredPillar in pillars)
+        {
+            Require(
+                registeredPillar is PillarBlock &&
+                registeredPillar.StateDefinition.PossibleStates.Count == 3 &&
+                registeredPillar.DefaultState.GetValue(PillarBlock.AXIS) == Direction.Axis.Y,
+                "Every axis-oriented pillar block must expose three states and default to Y.");
+        }
+
         Block pillar = Blocks.QUARTZ_PILLAR;
         BlockState vertical = pillar.DefaultState;
         BlockState alongX = vertical.SetValue(PillarBlock.AXIS, Direction.Axis.X);
@@ -37,6 +47,14 @@ internal static class PillarBlockChecks
             vertical.RequiresCorrectToolForDrops &&
             pillar.ExplosionResistance == 0.8f,
             "Quartz pillar must retain quartz map color, 0.8 hardness/resistance and pickaxe drop requirement.");
+
+        BlockState purpurPillar = Blocks.PURPUR_PILLAR.DefaultState;
+        Require(
+            ReferenceEquals(Blocks.PURPUR_PILLAR.GetDefaultMapColor(), MapColor.COLOR_MAGENTA) &&
+            purpurPillar.DestroySpeed == 1.5f &&
+            purpurPillar.RequiresCorrectToolForDrops &&
+            Blocks.PURPUR_PILLAR.ExplosionResistance == 6.0f,
+            "Purpur pillar must retain magenta map color, 1.5 hardness, 6.0 resistance and pickaxe drop requirement.");
     }
 
     private static void Require(bool condition, string message)
