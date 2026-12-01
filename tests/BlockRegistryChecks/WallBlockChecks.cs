@@ -95,6 +95,18 @@ internal static class WallBlockChecks
             rotated.GetValue(WallBlock.WEST_WALL) == WallSide.NONE,
             "Clockwise rotation must move each wall connection to the rotated direction.");
 
+        BlockState counterClockwise = directional.Rotate(Rotation.COUNTERCLOCKWISE_90);
+        Require(
+            counterClockwise.GetValue(WallBlock.NORTH_WALL) == WallSide.LOW &&
+            counterClockwise.GetValue(WallBlock.WEST_WALL) == WallSide.TALL,
+            "Counterclockwise rotation must move wall connections to the counter-rotated directions.");
+
+        BlockState halfTurn = directional.Rotate(Rotation.CLOCKWISE_180);
+        Require(
+            halfTurn.GetValue(WallBlock.WEST_WALL) == WallSide.LOW &&
+            halfTurn.GetValue(WallBlock.SOUTH_WALL) == WallSide.TALL,
+            "A half-turn must exchange both pairs of opposite wall connections.");
+
         BlockState leftRightMirrored = directional.Mirror(Mirror.LEFT_RIGHT);
         Require(
             leftRightMirrored.GetValue(WallBlock.EAST_WALL) == WallSide.LOW &&
