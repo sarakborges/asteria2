@@ -1,13 +1,14 @@
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
 using Asteria.Core;
+using Asteria.Core.Shapes;
 using Asteria.World;
 
 namespace Asteria.Content.Blocks;
 
 /// <summary>
-/// Minecraft Java 26.3 wall state model. Geometry and neighbour updates are implemented
-/// separately so the complete state contract can be validated first.
+/// Minecraft Java 26.3 wall state and shape behavior. Neighbour-derived connections
+/// are handled by the level update pipeline.
 /// </summary>
 public sealed class WallBlock : Block
 {
@@ -26,6 +27,18 @@ public sealed class WallBlock : Block
             [Direction.SOUTH] = SOUTH_WALL,
             [Direction.WEST] = WEST_WALL
         };
+
+    private static readonly VoxelShape POST = Shapes.Box(0.25, 0.0, 0.25, 0.75, 1.5, 0.75);
+    private static readonly IReadOnlyDictionary<Direction, VoxelShape> LOW_SIDES =
+        CreateSideShapes(1.0);
+    private static readonly IReadOnlyDictionary<Direction, VoxelShape> TALL_SIDES =
+        CreateSideShapes(1.5);
+    private static readonly VoxelShape COLLISION_POST =
+        Shapes.Box(0.25, 0.0, 0.25, 0.75, 1.0, 0.75);
+    private static readonly IReadOnlyDictionary<Direction, VoxelShape> COLLISION_LOW_SIDES =
+        CreateSideShapes(0.8125);
+    private static readonly IReadOnlyDictionary<Direction, VoxelShape> COLLISION_TALL_SIDES =
+        CreateSideShapes(1.0);
 
     public WallBlock(BlockProperties properties)
         : this(properties, createIntrusiveRegistryHolder: true)
@@ -65,6 +78,12 @@ public sealed class WallBlock : Block
             ? global::Asteria.Content.Fluids.Fluids.WATER.DefaultFluidState
             : global::Asteria.Content.Fluids.Fluids.EMPTY.DefaultFluidState;
 
+    public override VoxelShape GetShape(BlockState state, BlockGetter level, BlockPos position) =>
+        CreateShape(state, POST, LOW_SIDES, TALL_SIDES);
+
+    public override VoxelShape GetCollisionShape(BlockState state, BlockGetter level, BlockPos position) =>
+        CreateShape(state, COLLISION_POST, COLLISION_LOW_SIDES, COLLISION_TALL_SIDES);
+
     protected override BlockState Rotate(BlockState state, Rotation rotation) =>
         TransformSides(state, rotation.Rotate);
 
@@ -84,5 +103,39 @@ public sealed class WallBlock : Block
         }
 
         return result;
+    }
+
+    private static IReadOnlyDictionary<Direction, VoxelShape> CreateSideShapes(double height) =>
+        new Dictionary<Direction, VoxelShape>
+        {
+            [Direction.NORTH] = Shapes.Box(0.25, 0.0, 0.0, 0.75, height, 0.5),
+            [Direction.EAST] = Shapes.Box(0.5, 0.0, 0.25, 1.0, height, 0.75),
+            [Direction.SOUTH] = Shapes.Box(0.25, 0.0, 0.5, 0.75, height, 1.0),
+            [Direction.WEST] = Shapes.Box(0.0, 0.0, 0.25, 0.5, height, 0.75)
+        };
+
+    private static VoxelShape CreateShape(
+        BlockState state,
+        VoxelShape post,
+        IReadOnlyDictionary<Direction, VoxelShape> lowSides,
+        IReadOnlyDictionary<Direction, VoxelShape> tallSides)
+    {
+        VoxelShape shape = state.GetValue(UP) ? post : Shapes.Empty();
+
+        foreach (Direction direction in PROPERTY_BY_DIRECTION.Keys)
+        {
+            WallSide side = state.GetValue(PROPERTY_BY_DIRECTION[direction]);
+            VoxelShape sideShape = side switch
+            {
+                WallSide.NONE => Shapes.Empty(),
+                WallSide.LOW => lowSides[direction],
+                WallSide.TALL => tallSides[direction],
+                _ => throw new ArgumentOutOfRangeException(nameof(state))
+            };
+
+            shape = Shapes.Or(shape, sideShape);
+        }
+
+        return shape;
     }
 }
