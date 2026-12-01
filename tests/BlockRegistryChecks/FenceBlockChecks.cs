@@ -42,12 +42,16 @@ internal static class FenceBlockChecks
             NearlyEqual(post.Bounds().MinX, 0.375) &&
             NearlyEqual(post.Bounds().MaxX, 0.625) &&
             NearlyEqual(post.Bounds().MinY, 0.0) &&
-            NearlyEqual(post.Bounds().MaxY, 1.5),
-            "A disconnected fence must use the 4/16-wide, 24/16-high post.");
+            NearlyEqual(post.Bounds().MaxY, 1.0) &&
+            NearlyEqual(fence.GetCollisionShape(fence.DefaultState, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5),
+            "A fence must use a 4/16-wide, 16/16-high outline post and a 24/16-high collision post.");
 
         Require(
-            fence.GetVisualShape(fence.DefaultState, EmptyBlockGetter.Instance, BlockPos.Zero).IsEmpty,
-            "Fence visual shape must remain empty.");
+            NearlyEqual(
+                fence.GetVisualShape(fence.DefaultState, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY,
+                1.0) &&
+            NearlyEqual(fence.GetOcclusionShape(fence.DefaultState).Bounds().MaxY, 1.0),
+            "Fence visual and occlusion shapes must use the one-block outline post.");
 
         var level = new TestBlockGetter();
         BlockPos position = BlockPos.Zero;
@@ -74,25 +78,13 @@ internal static class FenceBlockChecks
                 Fluids.WATER.DefaultFluidState),
             "Waterlogged fences must expose source water.");
 
-        Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
-            throw new InvalidOperationException("Stone must have a built-in holder for fence leaf-exception tests.");
-        var leavesTag = new[]
-        {
-            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
-                BlockTags.Leaves,
-                new Holder<Block>[] { stoneHolder })
-        };
-        BuiltInRegistries.Block.PrepareTagReload(leavesTag).Apply();
-        try
-        {
-            Require(
-                !fence.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true, Direction.NORTH),
-                "Fences must not connect to blocks in the leaves tag solely because their face is sturdy.");
-        }
-        finally
-        {
-            BuiltInBlockTags.BindSupportedValues();
-        }
+        var leaves = new LeavesBlock(
+            BlockProperties.Of().NoOcclusion(),
+            createIntrusiveRegistryHolder: false);
+        leaves.InitializeStateCaches();
+        Require(
+            !fence.AttachesTo(leaves.DefaultState, faceSolid: true, Direction.NORTH),
+            "Fences must not connect to leaves solely because their face is sturdy.");
 
         Require(
             fence.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true, Direction.NORTH),

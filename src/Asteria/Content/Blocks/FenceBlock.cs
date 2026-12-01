@@ -1,4 +1,3 @@
-using Asteria.Content.Blocks.StateProperties;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
@@ -6,7 +5,7 @@ using Asteria.World;
 namespace Asteria.Content.Blocks;
 
 /// <summary>
-/// Four-way fence connections, gate alignment and waterlogging.
+/// Four-way fence connections, gate alignment, collision and waterlogging.
 /// Wood-specific sounds and item interactions are excluded.
 /// </summary>
 public sealed class FenceBlock : CrossCollisionBlock
@@ -19,6 +18,8 @@ public sealed class FenceBlock : CrossCollisionBlock
         Direction.WEST
     ];
 
+    private readonly IReadOnlyDictionary<BlockState, VoxelShape> _occlusionShapes;
+
     public FenceBlock(BlockProperties properties)
         : this(properties, createIntrusiveRegistryHolder: true)
     {
@@ -27,9 +28,9 @@ public sealed class FenceBlock : CrossCollisionBlock
     internal FenceBlock(BlockProperties properties, bool createIntrusiveRegistryHolder)
         : base(
             postWidth: 4.0f / 16.0f,
-            postHeight: 24.0f / 16.0f,
-            wallWidth: 3.0f / 16.0f,
-            wallHeight: 24.0f / 16.0f,
+            postHeight: 16.0f / 16.0f,
+            wallWidth: 4.0f / 16.0f,
+            wallHeight: 16.0f / 16.0f,
             collisionHeight: 24.0f / 16.0f,
             properties,
             createIntrusiveRegistryHolder)
@@ -41,6 +42,8 @@ public sealed class FenceBlock : CrossCollisionBlock
                 .SetValue(SOUTH, false)
                 .SetValue(WEST, false)
                 .SetValue(WATERLOGGED, false));
+
+        _occlusionShapes = CreateOcclusionShapes();
     }
 
     public BlockState CreatePlacementState(BlockGetter level, BlockPos position, bool waterlogged)
@@ -63,33 +66,29 @@ public sealed class FenceBlock : CrossCollisionBlock
 
         BlockPos neighbourPosition = position.Relative(directionToNeighbour);
         BlockState neighbourState = level.GetBlockState(neighbourPosition);
+        Direction faceTowardFence = directionToNeighbour.GetOpposite();
         bool faceSolid = neighbourState.IsFaceSturdy(
             level,
             neighbourPosition,
-            directionToNeighbour.GetOpposite());
+            faceTowardFence);
 
         return state.SetValue(
             PROPERTY_BY_DIRECTION[directionToNeighbour],
-            AttachesTo(neighbourState, faceSolid, directionToNeighbour));
+            AttachesTo(neighbourState, faceSolid, faceTowardFence));
     }
 
     public bool AttachesTo(
         BlockState neighbourState,
         bool faceSolid,
-        Direction directionToNeighbour)
+        Direction faceTowardFence)
     {
-        if (neighbourState.Block is FenceBlock)
-            return true;
+        bool sameFence = neighbourState.Block is FenceBlock;
+        bool gate = neighbourState.Block is FenceGateBlock &&
+                    FenceGateBlock.ConnectsToDirection(neighbourState, faceTowardFence);
 
-        if (neighbourState.Block is FenceGateBlock &&
-            FenceGateBlock.ConnectsToDirection(
-                neighbourState,
-                directionToNeighbour))
-        {
-            return true;
-        }
-
-        return !neighbourState.Is(BlockTags.Leaves) && faceSolid;
+        return (!IsExceptionForConnection(neighbourState) && faceSolid) ||
+               sameFence ||
+               gate;
     }
 
     public BlockState UpdateShape(
@@ -104,6 +103,47 @@ public sealed class FenceBlock : CrossCollisionBlock
         return UpdateConnection(state, level, position, directionToNeighbour);
     }
 
+    public override VoxelShape GetOcclusionShape(BlockState state) =>
+        _occlusionShapes[state];
+
     public override VoxelShape GetVisualShape(BlockState state, BlockGetter level, BlockPos position) =>
-        Shapes.Empty;
+        GetShape(state, level, position);
+
+    private static bool IsExceptionForConnection(BlockState state) =>
+        state.Block is LeavesBlock;
+
+    private IReadOnlyDictionary<BlockState, VoxelShape> CreateOcclusionShapes()
+    {
+        const double postWidth = 4.0 / 16.0;
+        const double armWidth = 2.0 / 16.0;
+        const double armBottom = 6.0 / 16.0;
+        const double armTop = 15.0 / 16.0;
+        double postMin = (1.0 - postWidth) / 2.0;
+        double postMax = (1.0 + postWidth) / 2.0;
+        double armMin = 0.5 - armWidth / 2.0;
+        double armMax = 0.5 + armWidth / 2.0;
+
+        VoxelShape post = Shapes.Box(postMin, 0.0, postMin, postMax, 1.0, postMax);
+        IReadOnlyDictionary<Direction, VoxelShape> arms = new Dictionary<Direction, VoxelShape>
+        {
+            [Direction.NORTH] = Shapes.Box(armMin, armBottom, 0.0, armMax, armTop, 0.5),
+            [Direction.EAST] = Shapes.Box(0.5, armBottom, armMin, 1.0, armTop, armMax),
+            [Direction.SOUTH] = Shapes.Box(armMin, armBottom, 0.5, armMax, armTop, 1.0),
+            [Direction.WEST] = Shapes.Box(0.0, armBottom, armMin, 0.5, armTop, armMax)
+        };
+
+        return StateDefinition.PossibleStates.ToDictionary(
+            static state => state,
+            state =>
+            {
+                VoxelShape shape = post;
+                foreach (Direction direction in HORIZONTAL_DIRECTIONS)
+                {
+                    if (state.GetValue(PROPERTY_BY_DIRECTION[direction]))
+                        shape = Shapes.Or(shape, arms[direction]);
+                }
+
+                return shape;
+            });
+    }
 }
