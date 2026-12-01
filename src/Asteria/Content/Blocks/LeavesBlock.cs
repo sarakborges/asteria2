@@ -11,7 +11,7 @@ namespace Asteria.Content.Blocks;
 /// Leaf distance, persistence, waterlogging and decay classification.
 /// Random-tick scheduling and resource drops remain local-server responsibilities.
 /// </summary>
-public sealed class LeavesBlock : Block, IBlockTickHandler
+public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHandler
 {
     public static readonly IntegerProperty DISTANCE = BlockStateProperties.DISTANCE;
     public static readonly BooleanProperty PERSISTENT = BlockStateProperties.PERSISTENT;
@@ -89,6 +89,15 @@ public sealed class LeavesBlock : Block, IBlockTickHandler
 
         if (ShouldScheduleDistanceUpdate(state, neighbourState))
             level.ScheduleBlockTick(position, this, delay: 1);
+    }
+
+    public bool ExecuteRandomTick(WorldGenLevel level, RandomBlockTick tick)
+    {
+        BlockState state = level.GetBlockState(tick.Position);
+        if (!ReferenceEquals(state.Block, this) || !ShouldDecay(state))
+            return false;
+
+        return level.SetBlock(tick.Position, Blocks.AIR.DefaultState, updateFlags: 3);
     }
 
     public bool ExecuteScheduledTick(WorldGenLevel level, BlockPos position)

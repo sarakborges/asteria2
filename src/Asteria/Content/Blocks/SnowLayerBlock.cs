@@ -3,6 +3,8 @@ using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
 using Asteria.World.Pathfinding;
+using Asteria.World.LevelGen;
+using Asteria.World.Ticks;
 
 namespace Asteria.Content.Blocks;
 
@@ -10,7 +12,7 @@ namespace Asteria.Content.Blocks;
 /// Layered snow geometry, support and pathfinding behavior. Item replacement and
 /// light-driven random melting are handled by later interaction/tick systems.
 /// </summary>
-public sealed class SnowLayerBlock : Block
+public sealed class SnowLayerBlock : Block, IRandomBlockTickHandler
 {
     public const int MAX_HEIGHT = 8;
     public const int HEIGHT_IMPASSABLE = 5;
@@ -73,6 +75,18 @@ public sealed class SnowLayerBlock : Block
     }
 
     public bool ShouldMelt(int blockLight) => blockLight > 11;
+
+    public bool ExecuteRandomTick(WorldGenLevel level, RandomBlockTick tick)
+    {
+        BlockState state = level.GetBlockState(tick.Position);
+        if (!ReferenceEquals(state.Block, this) ||
+            !ShouldMelt(tick.BlockLight - state.GetLightDampening()))
+        {
+            return false;
+        }
+
+        return level.SetBlock(tick.Position, Blocks.AIR.DefaultState, updateFlags: 3);
+    }
 
     public BlockState UpdateShape(BlockState state, BlockGetter level, BlockPos position) =>
         CanSurvive(state, level, position)
