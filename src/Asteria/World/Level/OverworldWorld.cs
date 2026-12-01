@@ -74,7 +74,8 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
         foreach (RandomBlockTick tick in randomTicks)
         {
             BlockState state = GetBlockState(tick.Position);
-            if (state.Block is IRandomBlockTickHandler handler &&
+            if (state.IsRandomlyTicking &&
+                state.Block is IRandomBlockTickHandler handler &&
                 handler.ExecuteRandomTick(this, tick))
             {
                 processed++;
