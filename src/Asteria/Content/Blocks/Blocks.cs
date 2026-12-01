@@ -223,6 +223,10 @@ public static class Blocks
     public static Block POLISHED_ANDESITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block POLISHED_ANDESITE_STAIRS { get; } = new StairBlock(
+        POLISHED_ANDESITE.DefaultState,
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block POLISHED_DIORITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -566,6 +570,7 @@ public static class Blocks
         Register("andesite", ANDESITE);
         Register("diorite", DIORITE);
         Register("andesite_polished", POLISHED_ANDESITE);
+        Register("andesite_polished_stairs", POLISHED_ANDESITE_STAIRS);
         Register("diorite_polished", POLISHED_DIORITE);
         Register("clay", CLAY);
         Register("soul_sand", SOUL_SAND);
