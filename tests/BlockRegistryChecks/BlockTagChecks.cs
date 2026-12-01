@@ -84,6 +84,7 @@ internal static class BlockTagChecks
             Blocks.COBBLESTONE,
             Blocks.COBBLESTONE_STAIRS,
             Blocks.MOSSY_COBBLESTONE,
+            Blocks.MOSSY_COBBLESTONE_STAIRS,
             Blocks.STONE_BRICKS,
             Blocks.STONE_BRICK_STAIRS,
             Blocks.CRACKED_STONE_BRICKS,
