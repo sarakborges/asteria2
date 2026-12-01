@@ -53,6 +53,7 @@ internal static class SimpleBlockFeatureChecks
         CheckScheduledTickUsesWorldTimeAndRegionOrder();
         CheckFallingBlocksScheduleWhenUnsupported();
         CheckFallingBlocksFallToSupport();
+        CheckDoublePlantPlacement();
     }
 
     private static void CheckFeatureTypeRegistrationAndCodec()
@@ -208,6 +209,45 @@ internal static class SimpleBlockFeatureChecks
             !((FallingBlock)Blocks.SAND).TryFall(region, bottomPosition) &&
             center.GetBlockState(bottomPosition).Block is SandBlock,
             "Falling blocks must not move below the world's minimum build height.");
+    }
+
+    private static void CheckDoublePlantPlacement()
+    {
+        const long seed = 0x444F55424C45464CL;
+        LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-64, 128);
+        var world = new OverworldWorld(seed, heightAccessor);
+        NoiseBasedChunkGenerator generator = NoiseBasedChunkGenerator.CreateOverworld(seed);
+        (WorldGenRegion region, ProtoChunk center) = CreateRegion(world, generator, heightAccessor);
+
+        var plant = new DoublePlantBlock(
+            BlockProperties.Of().NoCollision(),
+            createIntrusiveRegistryHolder: false);
+        plant.InitializeStateCaches();
+
+        BlockPos position = new(12, 40, 12);
+        Require(
+            region.SetBlock(position.Below(), Blocks.DIRT.DefaultState, updateFlags: 2),
+            "The vegetation support must be placed before testing double-plant features.");
+
+        var feature = new SimpleBlockFeature(BlockStateProvider.Of(plant.DefaultState));
+        Require(
+            feature.Place(region, generator, new LegacyRandomSource(123L), position),
+            "SimpleBlockFeature must place a double plant when both positions are available.");
+
+        Require(
+            center.GetBlockState(position).GetValue(DoublePlantBlock.HALF) == DoubleBlockHalf.LOWER &&
+            center.GetBlockState(position.Above()).GetValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER,
+            "SimpleBlockFeature must place both double-plant halves.");
+
+        BlockPos blockedPosition = new(13, 40, 12);
+        Require(
+            region.SetBlock(blockedPosition.Below(), Blocks.DIRT.DefaultState, updateFlags: 2) &&
+            region.SetBlock(blockedPosition.Above(), Blocks.STONE.DefaultState, updateFlags: 2),
+            "The blocked double-plant test positions must be prepared.");
+        Require(
+            !feature.Place(region, generator, new LegacyRandomSource(123L), blockedPosition) &&
+            center.GetBlockState(blockedPosition).IsAir,
+            "SimpleBlockFeature must reject a double plant when its upper position is occupied.");
     }
 
     private static void CheckScheduledTickUsesWorldTimeAndRegionOrder()

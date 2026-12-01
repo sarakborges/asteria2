@@ -9,8 +9,8 @@ namespace Asteria.World.LevelGen.Features;
 /// <summary>
 /// Places one state selected by a BlockStateProvider, after the state's survival check.
 /// Unsupported FallingBlock states automatically enqueue their vanilla placement delay.
-/// The DoublePlantBlock and MossyCarpetBlock special placement paths are not yet
-/// reachable because those block families have not been ported into Asteria.
+/// DoublePlantBlock placement writes both halves; MossyCarpetBlock remains outside
+/// this generic feature.
 /// </summary>
 public sealed record SimpleBlockFeature(
     Holder<BlockStateProvider> ToPlace,
@@ -60,7 +60,16 @@ public sealed record SimpleBlockFeature(
         ArgumentNullException.ThrowIfNull(origin);
 
         BlockState? stateToPlace = ToPlace.Value.GetOptionalState(level, random, origin);
-        if (stateToPlace is null || !stateToPlace.CanSurvive(level, origin))
+        if (stateToPlace is null)
+            return false;
+
+        if (stateToPlace.Block is DoublePlantBlock doublePlant)
+        {
+            return doublePlant.CanPlaceAt(level, origin) &&
+                   DoublePlantBlock.PlaceAt(level, stateToPlace, origin, updateFlags: 2);
+        }
+
+        if (!stateToPlace.CanSurvive(level, origin))
             return false;
 
         _ = level.SetBlock(origin, stateToPlace, updateFlags: 2);
