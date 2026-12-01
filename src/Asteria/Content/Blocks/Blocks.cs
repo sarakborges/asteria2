@@ -281,6 +281,15 @@ public static class Blocks
     public static Block PRISMARINE_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DIAMOND).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block PRISMARINE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_CYAN).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block DARK_PRISMARINE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.DIAMOND).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block PRISMARINE_BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.DIAMOND).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block NETHERRACK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(0.4f, 0.4f));
 
@@ -422,6 +431,9 @@ public static class Blocks
         Register("prismarine", PRISMARINE);
         Register("dark_prismarine", DARK_PRISMARINE);
         Register("prismarine_bricks", PRISMARINE_BRICKS);
+        Register("prismarine_slab", PRISMARINE_SLAB);
+        Register("dark_prismarine_slab", DARK_PRISMARINE_SLAB);
+        Register("prismarine_brick_slab", PRISMARINE_BRICK_SLAB);
         Register("netherrack", NETHERRACK);
         Register("nether_bricks", NETHER_BRICKS);
         Register("nether_bricks_cracked", CRACKED_NETHER_BRICKS);

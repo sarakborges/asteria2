@@ -14,6 +14,9 @@ internal static class SlabBlockChecks
         [
             (Blocks.ANDESITE_SLAB, MapColor.STONE, 1.5f, 6.0f),
             (Blocks.END_STONE_BRICK_SLAB, MapColor.SAND, 3.0f, 9.0f),
+            (Blocks.PRISMARINE_SLAB, MapColor.COLOR_CYAN, 1.5f, 6.0f),
+            (Blocks.DARK_PRISMARINE_SLAB, MapColor.DIAMOND, 1.5f, 6.0f),
+            (Blocks.PRISMARINE_BRICK_SLAB, MapColor.DIAMOND, 1.5f, 6.0f),
             (Blocks.PURPUR_SLAB, MapColor.COLOR_MAGENTA, 2.0f, 6.0f),
             (Blocks.TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
             (Blocks.RED_NETHER_BRICK_SLAB, MapColor.NETHER, 2.0f, 6.0f),
