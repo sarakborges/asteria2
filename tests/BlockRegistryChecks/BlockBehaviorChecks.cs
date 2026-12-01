@@ -47,6 +47,7 @@ internal static class BlockBehaviorChecks
         CheckDefaultDestroyTime();
         CheckSelectedBaseTerrainBlocks();
         CheckIgneousRockBlocks();
+        CheckBasaltBlocks();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -487,6 +488,27 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops &&
                 state.Block.ExplosionResistance == 6.0f,
                 $"{name} must retain its 26.3 map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+        }
+    }
+
+    private static void CheckBasaltBlocks()
+    {
+        Block[] basaltBlocks =
+        [
+            Blocks.BASALT,
+            Blocks.POLISHED_BASALT,
+            Blocks.SMOOTH_BASALT
+        ];
+
+        foreach (Block block in basaltBlocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(state.MapColor, MapColor.COLOR_BLACK) &&
+                state.DestroySpeed == 1.25f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 4.2f,
+                "Basalt variants must retain their 26.3 black map color, 1.25 hardness, 4.2 blast resistance and pickaxe drop requirement.");
         }
     }
 

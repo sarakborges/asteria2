@@ -113,6 +113,15 @@ public static class Blocks
     public static Block POLISHED_DIORITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block BASALT { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
+
+    public static Block POLISHED_BASALT { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
+
+    public static Block SMOOTH_BASALT { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
+
     public static Block CLAY { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
 
@@ -165,6 +174,9 @@ public static class Blocks
         Register("mycelium", MYCELIUM);
         Register("podzol", PODZOL);
         Register("calcite", CALCITE);
+        Register("basalt", BASALT);
+        Register("basalt_polished", POLISHED_BASALT);
+        Register("basalt_smooth", SMOOTH_BASALT);
         Register("andesite", ANDESITE);
         Register("diorite", DIORITE);
         Register("andesite_polished", POLISHED_ANDESITE);
