@@ -1,5 +1,6 @@
 using Asteria.Content.Blocks;
 using Asteria.Content.Blocks.StateProperties;
+using Asteria.Content.Fluids;
 using BuiltInFluids = Asteria.Content.Fluids.Fluids;
 using Asteria.Core;
 using Asteria.Core.Shapes;
