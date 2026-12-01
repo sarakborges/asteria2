@@ -60,6 +60,12 @@ internal static class DoublePlantBlockChecks
                 plant.CanPlaceAt(level, position),
                 "A double plant must place when its lower support is valid and the upper position is replaceable.");
 
+            level.SetBlockState(position.Above(), Blocks.STONE.DefaultState);
+            Require(
+                !plant.CanPlaceAt(level, position),
+                "A double plant must reject placement when the upper block cannot be replaced.");
+            level.SetBlockState(position.Above(), Blocks.AIR.DefaultState);
+
             BlockState upper = plant.DefaultState.SetValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER);
             Require(
                 !plant.CanSurvive(upper, level, position.Above()),
@@ -79,6 +85,11 @@ internal static class DoublePlantBlockChecks
                 plant.UpdateShape(plant.DefaultState, level, position, Direction.UP, Blocks.AIR.DefaultState).IsAir &&
                 plant.UpdateShape(upper, level, position.Above(), Direction.DOWN, Blocks.AIR.DefaultState).IsAir,
                 "Removing either half must remove the counterpart on its matching vertical face.");
+
+            level.SetBlockState(position.Below(), Blocks.AIR.DefaultState);
+            Require(
+                plant.UpdateShape(plant.DefaultState, level, position, Direction.DOWN, Blocks.AIR.DefaultState).IsAir,
+                "The lower half must be removed when its vegetation support disappears.");
 
             LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-64, 128);
             var world = new OverworldWorld(0x444F55424C45504CL, heightAccessor);
