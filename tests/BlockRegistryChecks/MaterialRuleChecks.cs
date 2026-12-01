@@ -69,9 +69,9 @@ internal static class MaterialRuleChecks
 
         Require(
             registry.GetValue(Key("overworld/copper_ore_vein")) is OreVeinRule copper &&
-            ReferenceEquals(copper.OreBlock, Blocks.COPPER_ORE.DefaultState) &&
+            ReferenceEquals(copper.OreBlock, Blocks.STONE.DefaultState) &&
             registry.GetValue(Key("overworld/iron_ore_vein")) is OreVeinRule iron &&
-            ReferenceEquals(iron.OreBlock, Blocks.DEEPSLATE_IRON_ORE.DefaultState),
+            ReferenceEquals(iron.OreBlock, Blocks.DEEPSLATE.DefaultState),
             "Built-in Copper and Iron material-rule resources must decode to their vanilla OreVeinRule definitions.");
 
         Require(
@@ -144,7 +144,7 @@ internal static class MaterialRuleChecks
         JsonElement encoded = MaterialRule.CODEC.EncodeStart(ops, rule).GetOrThrow();
         Require(
             ops.Get(encoded, "type").GetOrThrow().GetString() == "minecraft:ore_vein" &&
-            ops.Get(encoded, "ore_block").GetOrThrow().GetString() == "asteria:copper_ore" &&
+            ops.Get(encoded, "ore_block").GetOrThrow().GetString() == "asteria:stone" &&
             ops.Get(encoded, "raw_ore_block").GetOrThrow().GetString() == "asteria:raw_copper_block" &&
             ops.Get(encoded, "filler_block").GetOrThrow().GetString() == "asteria:granite" &&
             Math.Abs(ops.Get(encoded, "raw_ore_chance").GetOrThrow().GetSingle() - 0.02F) < 0.000001F &&

@@ -40,9 +40,6 @@ public static class Blocks
     public static Block BEDROCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).Strength(-1.0f, 3_600_000.0f));
 
-    public static Block COPPER_ORE { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(3.0f, 3.0f));
-
     public static Block GRANITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DIRT).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -51,9 +48,6 @@ public static class Blocks
 
     public static Block GRAVEL { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).Strength(0.6f));
-
-    public static Block DEEPSLATE_IRON_ORE { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(4.5f, 3.0f));
 
     public static Block RAW_IRON_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.RAW_IRON).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
@@ -163,11 +157,9 @@ public static class Blocks
         Register("lava", LAVA);
 
         Register("bedrock", BEDROCK);
-        Register("copper_ore", COPPER_ORE);
         Register("granite", GRANITE);
         Register("raw_copper_block", RAW_COPPER_BLOCK);
         Register("gravel", GRAVEL);
-        Register("deepslate_iron_ore", DEEPSLATE_IRON_ORE);
         Register("raw_iron_block", RAW_IRON_BLOCK);
         Register("tuff", TUFF);
         Register("powder_snow", POWDER_SNOW);
