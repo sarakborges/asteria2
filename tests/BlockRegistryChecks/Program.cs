@@ -210,7 +210,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 8962 &&
+            Block.BlockStateRegistry.Count == 11237 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -255,7 +255,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 159, "The 159 selected built-in blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 173, "The 173 selected built-in blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -290,7 +290,7 @@ internal static class Program
             ("andesite_slab", Blocks.ANDESITE_SLAB),
             ("andesite", Blocks.ANDESITE), ("andesite_wall", Blocks.ANDESITE_WALL), ("diorite", Blocks.DIORITE), ("diorite_wall", Blocks.DIORITE_WALL),
             ("andesite_polished", Blocks.POLISHED_ANDESITE), ("andesite_polished_stairs", Blocks.POLISHED_ANDESITE_STAIRS), ("diorite_polished", Blocks.POLISHED_DIORITE),
-            ("sandstone_wall", Blocks.SANDSTONE_WALL), ("sandstone_chiseled", Blocks.CHISELED_SANDSTONE), ("sandstone_cut", Blocks.CUT_SANDSTONE),
+            ("sandstone_wall", Blocks.SANDSTONE_WALL), ("red_sandstone", Blocks.RED_SANDSTONE), ("red_sandstone_wall", Blocks.RED_SANDSTONE_WALL), ("sandstone_chiseled", Blocks.CHISELED_SANDSTONE), ("sandstone_cut", Blocks.CUT_SANDSTONE),
             ("sandstone_smooth", Blocks.SMOOTH_SANDSTONE),
             ("moss_block", Blocks.MOSS_BLOCK), ("rooted_dirt", Blocks.ROOTED_DIRT),
             ("bricks", Blocks.BRICKS), ("brick_wall", Blocks.BRICK_WALL), ("stone_smooth", Blocks.SMOOTH_STONE),
@@ -334,15 +334,15 @@ internal static class Program
             ("gold_block", Blocks.GOLD_BLOCK), ("emerald_block", Blocks.EMERALD_BLOCK),
             ("raw_gold_block", Blocks.RAW_GOLD_BLOCK), ("tuff", Blocks.TUFF), ("tuff_wall", Blocks.TUFF_WALL),
             ("powder_snow", Blocks.POWDER_SNOW), ("sand", Blocks.SAND),
-            ("sandstone", Blocks.SANDSTONE), ("cinnabar", Blocks.CINNABAR), ("cinnabar_wall", Blocks.CINNABAR_WALL),
+            ("sandstone", Blocks.SANDSTONE), ("cinnabar", Blocks.CINNABAR), ("cinnabar_wall", Blocks.CINNABAR_WALL), ("polished_cinnabar", Blocks.POLISHED_CINNABAR), ("cinnabar_bricks", Blocks.CINNABAR_BRICKS), ("polished_cinnabar_wall", Blocks.POLISHED_CINNABAR_WALL), ("cinnabar_brick_wall", Blocks.CINNABAR_BRICK_WALL),
             ("cinnabar_chiseled", Blocks.CHISELED_CINNABAR),
-            ("sulfur", Blocks.SULFUR), ("sulfur_wall", Blocks.SULFUR_WALL), ("sulfur_chiseled", Blocks.CHISELED_SULFUR),
+            ("sulfur", Blocks.SULFUR), ("sulfur_wall", Blocks.SULFUR_WALL), ("polished_sulfur", Blocks.POLISHED_SULFUR), ("sulfur_bricks", Blocks.SULFUR_BRICKS), ("polished_sulfur_wall", Blocks.POLISHED_SULFUR_WALL), ("sulfur_brick_wall", Blocks.SULFUR_BRICK_WALL), ("sulfur_chiseled", Blocks.CHISELED_SULFUR),
             ("coarse_dirt", Blocks.COARSE_DIRT),
             ("terracotta", Blocks.TERRACOTTA), ("deepslate", Blocks.DEEPSLATE),
             ("ice", Blocks.ICE), ("packed_ice", Blocks.PACKED_ICE),
-            ("snow_block", Blocks.SNOW_BLOCK), ("mud", Blocks.MUD),
+            ("snow_block", Blocks.SNOW_BLOCK), ("mud", Blocks.MUD), ("mud_bricks", Blocks.MUD_BRICKS), ("mud_brick_wall", Blocks.MUD_BRICK_WALL),
             ("mycelium", Blocks.MYCELIUM), ("podzol", Blocks.PODZOL), ("calcite", Blocks.CALCITE),
-            ("clay", Blocks.CLAY), ("soul_sand", Blocks.SOUL_SAND), ("soul_soil", Blocks.SOUL_SOIL)
+            ("clay", Blocks.CLAY), ("resin_bricks", Blocks.RESIN_BRICKS), ("resin_brick_wall", Blocks.RESIN_BRICK_WALL), ("soul_sand", Blocks.SOUL_SAND), ("soul_soil", Blocks.SOUL_SOIL)
         ];
         foreach ((string key, Block block) in overworldMaterialBlocks)
         {
@@ -530,7 +530,7 @@ internal static class Program
         Require(BuiltInRegistries.AttributeType.Count == 9, "The attribute-type registry must contain the seven existing value types plus particle and ambient-particle types.");
         Require(Fluid.FluidStateRegistry.Count == 3, "The fluid-state ID map must contain every registered fluid state.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 8962, "Expected 159 built-in blocks, including 560 stair states, 8100 wall states, and six test blocks.");
+        Require(Block.BlockStateRegistry.Count == 11237, "Expected 173 built-in blocks, including 560 stair states, 10368 wall states, seven added base-material states, and six test blocks.");
         FluidChecks.Run();
         BlockTagChecks.Run();
         BlockPositionTransformChecks.Run();
@@ -867,7 +867,7 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 159 &&
+            BuiltInRegistries.Block.Count == 173 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
             "The production block registry must contain the 134 selected built-in blocks; test fixtures must stay outside it.");

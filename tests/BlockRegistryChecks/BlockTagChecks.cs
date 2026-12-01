@@ -64,6 +64,13 @@ internal static class BlockTagChecks
             Blocks.POLISHED_DEEPSLATE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.DEEPSLATE_TILE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.DEEPSLATE_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.RESIN_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.RED_SANDSTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.MUD_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.POLISHED_SULFUR_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.SULFUR_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.POLISHED_CINNABAR_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.CINNABAR_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.END_STONE_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.DIORITE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.BLACKSTONE_WALL.DefaultState.Is(BlockTags.Walls) &&

@@ -327,6 +327,36 @@ public static class Blocks
     public static Block DEEPSLATE_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
 
+    public static Block RESIN_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block RESIN_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block RED_SANDSTONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(0.8f));
+
+    public static Block RED_SANDSTONE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(0.8f));
+
+    public static Block MUD_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_LIGHT_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 3.0f));
+
+    public static Block MUD_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_LIGHT_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 3.0f));
+
+    public static Block POLISHED_SULFUR { get; } = new(BlockProperties.OfFullCopy(SULFUR));
+    public static Block SULFUR_BRICKS { get; } = new(BlockProperties.OfFullCopy(SULFUR));
+
+    public static Block POLISHED_SULFUR_WALL { get; } = new WallBlock(BlockProperties.OfFullCopy(SULFUR));
+    public static Block SULFUR_BRICK_WALL { get; } = new WallBlock(BlockProperties.OfFullCopy(SULFUR));
+
+    public static Block POLISHED_CINNABAR { get; } = new(BlockProperties.OfFullCopy(CINNABAR));
+    public static Block CINNABAR_BRICKS { get; } = new(BlockProperties.OfFullCopy(CINNABAR));
+
+    public static Block POLISHED_CINNABAR_WALL { get; } = new WallBlock(BlockProperties.OfFullCopy(CINNABAR));
+    public static Block CINNABAR_BRICK_WALL { get; } = new WallBlock(BlockProperties.OfFullCopy(CINNABAR));
+
     public static Block END_STONE_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
 
@@ -675,6 +705,20 @@ public static class Blocks
         Register("clay", CLAY);
         Register("soul_sand", SOUL_SAND);
         Register("soul_soil", SOUL_SOIL);
+        Register("resin_bricks", RESIN_BRICKS);
+        Register("resin_brick_wall", RESIN_BRICK_WALL);
+        Register("red_sandstone", RED_SANDSTONE);
+        Register("red_sandstone_wall", RED_SANDSTONE_WALL);
+        Register("mud_bricks", MUD_BRICKS);
+        Register("mud_brick_wall", MUD_BRICK_WALL);
+        Register("polished_sulfur", POLISHED_SULFUR);
+        Register("sulfur_bricks", SULFUR_BRICKS);
+        Register("polished_sulfur_wall", POLISHED_SULFUR_WALL);
+        Register("sulfur_brick_wall", SULFUR_BRICK_WALL);
+        Register("polished_cinnabar", POLISHED_CINNABAR);
+        Register("cinnabar_bricks", CINNABAR_BRICKS);
+        Register("polished_cinnabar_wall", POLISHED_CINNABAR_WALL);
+        Register("cinnabar_brick_wall", CINNABAR_BRICK_WALL);
     }
 
     private static void Register(string path, Block block) =>
