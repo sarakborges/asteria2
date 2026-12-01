@@ -17,6 +17,8 @@ internal static class BlockTagChecks
             BlockTags.BlocksMotionInHeightmap.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.BlocksMotionInHeightmapNoLeaves.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Leaves.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.Walls.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.WallPostOverride.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.FallDamageResetting.Registry == BuiltInRegistries.Block.Key &&
             causesSuffocation.Registry == BuiltInRegistries.Block.Key,
             "Heightmap block tags must target the built-in block registry.");
@@ -25,6 +27,8 @@ internal static class BlockTagChecks
             BlockTags.BlocksMotionInHeightmap.Location == ResourceLocation.Parse("asteria:blocks_motion_in_heightmap") &&
             BlockTags.BlocksMotionInHeightmapNoLeaves.Location == ResourceLocation.Parse("asteria:blocks_motion_in_heightmap_no_leaves") &&
             BlockTags.Leaves.Location == ResourceLocation.Parse("asteria:leaves") &&
+            BlockTags.Walls.Location == ResourceLocation.Parse("asteria:walls") &&
+            BlockTags.WallPostOverride.Location == ResourceLocation.Parse("asteria:wall_post_override") &&
             BlockTags.FallDamageResetting.Location == ResourceLocation.Parse("asteria:fall_damage_resetting") &&
             causesSuffocation.Location == ResourceLocation.Parse("asteria:causes_suffocation") &&
             BlockTags.NeedsStoneTool.Location == ResourceLocation.Parse("asteria:needs_stone_tool") &&
@@ -38,6 +42,12 @@ internal static class BlockTagChecks
             BlockTags.IncorrectForDiamondTool.Location == ResourceLocation.Parse("asteria:incorrect_for_diamond_tool") &&
             BlockTags.IncorrectForNetheriteTool.Location == ResourceLocation.Parse("asteria:incorrect_for_netherite_tool"),
             "Built-in block-tag locations must use Minecraft's canonical namespace and paths.");
+
+        Require(
+            Blocks.COBBLESTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.MOSSY_COBBLESTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
+            !Blocks.COBBLESTONE_WALL.DefaultState.Is(BlockTags.WallPostOverride),
+            "Registered wall variants must bind to the walls tag while wall-post override remains empty.");
 
         Block[] expectedMotionBlocks =
         [
