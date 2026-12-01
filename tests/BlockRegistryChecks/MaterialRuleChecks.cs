@@ -201,7 +201,7 @@ internal static class MaterialRuleChecks
 
         Require(
             ops.Get(encoded, "type").GetOrThrow().GetString() == "minecraft:block" &&
-            ops.Get(encoded, "result_state").GetOrThrow().GetString() == "minecraft:stone",
+            ops.Get(encoded, "result_state").GetOrThrow().GetString() == "asteria:stone",
             "BlockRule must serialize with the vanilla block discriminator and result_state field.");
 
         MaterialRule decoded = MaterialRule.CODEC.Parse(ops, encoded).GetOrThrow();
@@ -259,7 +259,7 @@ internal static class MaterialRuleChecks
     private static void CheckUnknownMaterialRuleType()
     {
         JsonElement invalid = JsonDocument.Parse("""
-            { "type": "not_registered", "result_state": "minecraft:stone" }
+            { "type": "not_registered", "result_state": "asteria:stone" }
             """).RootElement.Clone();
 
         Require(
