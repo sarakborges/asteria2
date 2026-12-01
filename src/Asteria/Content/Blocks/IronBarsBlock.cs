@@ -2,6 +2,7 @@ using Asteria.Content.Blocks.StateProperties;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
+using Asteria.World.LevelGen;
 
 namespace Asteria.Content.Blocks;
 
@@ -77,6 +78,16 @@ public sealed class IronBarsBlock : CrossCollisionBlock
         return state.SetValue(
             PROPERTY_BY_DIRECTION[direction],
             AttachesTo(neighbour, faceSolid));
+    }
+
+    public BlockState UpdateShape(
+        BlockState state,
+        WorldGenLevel level,
+        BlockPos position,
+        Direction directionToNeighbour)
+    {
+        BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
+        return UpdateShape(state, (BlockGetter)level, position, directionToNeighbour);
     }
 
     public BlockState UpdateShape(

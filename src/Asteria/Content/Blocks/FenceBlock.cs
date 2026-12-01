@@ -1,6 +1,7 @@
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
+using Asteria.World.LevelGen;
 
 namespace Asteria.Content.Blocks;
 
@@ -89,6 +90,16 @@ public sealed class FenceBlock : CrossCollisionBlock
         return (!Block.IsExceptionForConnection(neighbourState) && faceSolid) ||
                sameFence ||
                gate;
+    }
+
+    public BlockState UpdateShape(
+        BlockState state,
+        WorldGenLevel level,
+        BlockPos position,
+        Direction directionToNeighbour)
+    {
+        BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
+        return UpdateShape(state, (BlockGetter)level, position, directionToNeighbour);
     }
 
     public BlockState UpdateShape(
