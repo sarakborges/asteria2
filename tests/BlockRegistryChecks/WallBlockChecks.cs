@@ -120,6 +120,10 @@ internal static class WallBlockChecks
             !wall.IsPathfindable(state, PathComputationType.WATER) &&
             !wall.IsPathfindable(state, PathComputationType.AIR),
             "Walls must not be pathfindable through land, water or air navigation.");
+        Require(
+            wall.PropagatesSkylightDown(state) &&
+            !wall.PropagatesSkylightDown(waterlogged),
+            "Dry walls must propagate skylight while waterlogged walls must not.");
 
         BlockPos wallPosition = BlockPos.Zero;
         var level = new TestBlockGetter();
