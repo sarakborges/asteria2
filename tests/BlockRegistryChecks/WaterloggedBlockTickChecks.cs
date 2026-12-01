@@ -1,0 +1,90 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Blocks.StateProperties;
+using Asteria.Content.Fluids;
+using Asteria.Core;
+using Asteria.World;
+using Asteria.World.Level;
+using Asteria.World.Ticks;
+
+internal static class WaterloggedBlockTickChecks
+{
+    private sealed class WaterloggedDoublePlantBlock : DoublePlantBlock
+    {
+        public WaterloggedDoublePlantBlock()
+            : base(BlockProperties.Of().NoCollision(), createIntrusiveRegistryHolder: false)
+        {
+        }
+
+        protected override void CreateBlockStateDefinition(StateDefinitionBuilder builder)
+        {
+            base.CreateBlockStateDefinition(builder);
+            builder.Add(BlockStateProperties.WATERLOGGED);
+        }
+    }
+
+    public static void Run()
+    {
+        _ = Blocks.AIR;
+        var world = new OverworldWorld(
+            0x5741544552544943L,
+            LevelHeightAccessor.Create(-16, 48));
+
+        var fence = new FenceBlock(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false);
+        var bars = new IronBarsBlock(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false);
+        var wall = new WallBlock(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false);
+        var plant = new WaterloggedDoublePlantBlock();
+        fence.InitializeStateCaches();
+        bars.InitializeStateCaches();
+        wall.InitializeStateCaches();
+        plant.InitializeStateCaches();
+
+        BlockPos fencePosition = new(0, 20, 0);
+        BlockPos barsPosition = new(1, 20, 0);
+        BlockPos wallPosition = new(2, 20, 0);
+        BlockPos plantPosition = new(3, 20, 0);
+
+        Require(
+            world.SetBlock(fencePosition, fence.DefaultState.SetValue(CrossCollisionBlock.WATERLOGGED, true), 2) &&
+            world.SetBlock(barsPosition, bars.DefaultState.SetValue(CrossCollisionBlock.WATERLOGGED, true), 2) &&
+            world.SetBlock(wallPosition, wall.DefaultState.SetValue(WallBlock.WATERLOGGED, true), 2) &&
+            world.SetBlock(plantPosition.Below(), Blocks.DIRT.DefaultState, 2) &&
+            world.SetBlock(plantPosition, plant.DefaultState.SetValue(BlockStateProperties.WATERLOGGED, true), 2),
+            "Waterlogged block fixtures must be placed before testing neighbour updates.");
+
+        _ = fence.UpdateShape(
+            world.GetBlockState(fencePosition),
+            world,
+            fencePosition,
+            Direction.NORTH);
+        _ = bars.UpdateShape(
+            world.GetBlockState(barsPosition),
+            world,
+            barsPosition,
+            Direction.NORTH);
+        _ = wall.UpdateShape(
+            world.GetBlockState(wallPosition),
+            world,
+            wallPosition,
+            Direction.NORTH);
+        _ = plant.UpdateShape(
+            world.GetBlockState(plantPosition),
+            world,
+            plantPosition,
+            Direction.NORTH,
+            Blocks.AIR.DefaultState);
+
+        var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
+        Require(
+            fluidTicks.HasScheduledTick(fencePosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(barsPosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(wallPosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(plantPosition, Fluids.WATER),
+            "Waterlogged fences, bars, walls and double plants must schedule water ticks after neighbour updates.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}
