@@ -233,6 +233,12 @@ public static class Blocks
     public static Block END_STONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
 
+    public static Block END_STONE_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
+
+    public static Block END_STONE_BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
+
     public static Block NETHERRACK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(0.4f, 0.4f));
 
@@ -361,6 +367,8 @@ public static class Blocks
         Register("dripstone_block", DRIPSTONE_BLOCK);
         Register("obsidian", OBSIDIAN);
         Register("end_stone", END_STONE);
+        Register("end_stone_bricks", END_STONE_BRICKS);
+        Register("end_stone_brick_slab", END_STONE_BRICK_SLAB);
         Register("netherrack", NETHERRACK);
         Register("nether_bricks", NETHER_BRICKS);
         Register("nether_bricks_cracked", CRACKED_NETHER_BRICKS);

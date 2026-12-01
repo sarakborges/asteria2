@@ -10,35 +10,36 @@ internal static class SlabBlockChecks
 {
     public static void Run()
     {
-        (Block Block, MapColor Color, float Hardness)[] slabMaterials =
+        (Block Block, MapColor Color, float Hardness, float Resistance)[] slabMaterials =
         [
-            (Blocks.ANDESITE_SLAB, MapColor.STONE, 1.5f),
-            (Blocks.TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f),
-            (Blocks.RED_NETHER_BRICK_SLAB, MapColor.NETHER, 2.0f),
-            (Blocks.TUFF_BRICK_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f),
-            (Blocks.POLISHED_TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f),
-            (Blocks.COBBLED_DEEPSLATE_SLAB, MapColor.DEEPSLATE, 3.5f),
-            (Blocks.DEEPSLATE_BRICK_SLAB, MapColor.DEEPSLATE, 3.5f),
-            (Blocks.DEEPSLATE_TILE_SLAB, MapColor.DEEPSLATE, 3.5f),
-            (Blocks.POLISHED_DEEPSLATE_SLAB, MapColor.DEEPSLATE, 3.5f),
-            (Blocks.BRICK_SLAB, MapColor.COLOR_RED, 2.0f),
-            (Blocks.STONE_SLAB, MapColor.STONE, 2.0f),
-            (Blocks.SMOOTH_STONE_SLAB, MapColor.STONE, 2.0f),
-            (Blocks.SANDSTONE_SLAB, MapColor.SAND, 0.8f),
-            (Blocks.CUT_SANDSTONE_SLAB, MapColor.SAND, 0.8f),
-            (Blocks.SMOOTH_SANDSTONE_SLAB, MapColor.SAND, 2.0f),
-            (Blocks.DIORITE_SLAB, MapColor.QUARTZ, 1.5f),
-            (Blocks.POLISHED_ANDESITE_SLAB, MapColor.STONE, 1.5f),
-            (Blocks.POLISHED_DIORITE_SLAB, MapColor.QUARTZ, 1.5f),
-            (Blocks.BLACKSTONE_SLAB, MapColor.COLOR_BLACK, 1.5f),
-            (Blocks.POLISHED_BLACKSTONE_SLAB, MapColor.COLOR_BLACK, 1.5f),
-            (Blocks.COBBLESTONE_SLAB, MapColor.STONE, 2.0f),
-            (Blocks.MOSSY_COBBLESTONE_SLAB, MapColor.STONE, 2.0f),
-            (Blocks.STONE_BRICK_SLAB, MapColor.STONE, 1.5f),
-            (Blocks.MOSSY_STONE_BRICK_SLAB, MapColor.STONE, 1.5f)
+            (Blocks.ANDESITE_SLAB, MapColor.STONE, 1.5f, 6.0f),
+            (Blocks.END_STONE_BRICK_SLAB, MapColor.SAND, 3.0f, 9.0f),
+            (Blocks.TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
+            (Blocks.RED_NETHER_BRICK_SLAB, MapColor.NETHER, 2.0f, 6.0f),
+            (Blocks.TUFF_BRICK_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
+            (Blocks.POLISHED_TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
+            (Blocks.COBBLED_DEEPSLATE_SLAB, MapColor.DEEPSLATE, 3.5f, 6.0f),
+            (Blocks.DEEPSLATE_BRICK_SLAB, MapColor.DEEPSLATE, 3.5f, 6.0f),
+            (Blocks.DEEPSLATE_TILE_SLAB, MapColor.DEEPSLATE, 3.5f, 6.0f),
+            (Blocks.POLISHED_DEEPSLATE_SLAB, MapColor.DEEPSLATE, 3.5f, 6.0f),
+            (Blocks.BRICK_SLAB, MapColor.COLOR_RED, 2.0f, 6.0f),
+            (Blocks.STONE_SLAB, MapColor.STONE, 2.0f, 6.0f),
+            (Blocks.SMOOTH_STONE_SLAB, MapColor.STONE, 2.0f, 6.0f),
+            (Blocks.SANDSTONE_SLAB, MapColor.SAND, 0.8f, 0.8f),
+            (Blocks.CUT_SANDSTONE_SLAB, MapColor.SAND, 0.8f, 0.8f),
+            (Blocks.SMOOTH_SANDSTONE_SLAB, MapColor.SAND, 2.0f, 6.0f),
+            (Blocks.DIORITE_SLAB, MapColor.QUARTZ, 1.5f, 6.0f),
+            (Blocks.POLISHED_ANDESITE_SLAB, MapColor.STONE, 1.5f, 6.0f),
+            (Blocks.POLISHED_DIORITE_SLAB, MapColor.QUARTZ, 1.5f, 6.0f),
+            (Blocks.BLACKSTONE_SLAB, MapColor.COLOR_BLACK, 1.5f, 6.0f),
+            (Blocks.POLISHED_BLACKSTONE_SLAB, MapColor.COLOR_BLACK, 1.5f, 6.0f),
+            (Blocks.COBBLESTONE_SLAB, MapColor.STONE, 2.0f, 6.0f),
+            (Blocks.MOSSY_COBBLESTONE_SLAB, MapColor.STONE, 2.0f, 6.0f),
+            (Blocks.STONE_BRICK_SLAB, MapColor.STONE, 1.5f, 6.0f),
+            (Blocks.MOSSY_STONE_BRICK_SLAB, MapColor.STONE, 1.5f, 6.0f)
         ];
 
-        foreach ((Block block, MapColor color, float hardness) in slabMaterials)
+        foreach ((Block block, MapColor color, float hardness, float resistance) in slabMaterials)
         {
             Require(
                 block is SlabBlock &&
@@ -46,7 +47,7 @@ internal static class SlabBlockChecks
                 ReferenceEquals(block.GetDefaultMapColor(), color) &&
                 block.DefaultState.DestroySpeed == hardness &&
                 block.DefaultState.RequiresCorrectToolForDrops &&
-                block.ExplosionResistance == (hardness == 0.8f ? 0.8f : 6.0f),
+                block.ExplosionResistance == resistance,
                 "Each slab variant must retain its material properties and six shared slab states.");
         }
 

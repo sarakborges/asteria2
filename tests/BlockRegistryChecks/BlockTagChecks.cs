@@ -77,6 +77,8 @@ internal static class BlockTagChecks
             Blocks.DRIPSTONE_BLOCK,
             Blocks.OBSIDIAN,
             Blocks.END_STONE,
+            Blocks.END_STONE_BRICKS,
+            Blocks.END_STONE_BRICK_SLAB,
             Blocks.NETHERRACK,
             Blocks.NETHER_BRICKS,
             Blocks.CRACKED_NETHER_BRICKS,

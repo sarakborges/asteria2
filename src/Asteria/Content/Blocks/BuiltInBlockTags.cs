@@ -61,6 +61,8 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.DRIPSTONE_BLOCK),
             GetHolder(BuiltInBlocks.OBSIDIAN),
             GetHolder(BuiltInBlocks.END_STONE),
+            GetHolder(BuiltInBlocks.END_STONE_BRICKS),
+            GetHolder(BuiltInBlocks.END_STONE_BRICK_SLAB),
             GetHolder(BuiltInBlocks.NETHERRACK),
             GetHolder(BuiltInBlocks.NETHER_BRICKS),
             GetHolder(BuiltInBlocks.CRACKED_NETHER_BRICKS),

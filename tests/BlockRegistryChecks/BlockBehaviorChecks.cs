@@ -53,6 +53,7 @@ internal static class BlockBehaviorChecks
         CheckCobblestoneBlocks();
         CheckStoneBrickBlocks();
         CheckEndAndNetherBaseBlocks();
+        CheckEndStoneBrickBlocks();
         CheckNetherBrickBlocks();
         CheckRedNetherBrickBlock();
         CheckDripstoneAndObsidianBlocks();
@@ -601,6 +602,17 @@ internal static class BlockBehaviorChecks
             netherrack.RequiresCorrectToolForDrops &&
             Blocks.NETHERRACK.ExplosionResistance == 0.4f,
             "Netherrack must retain its Nether map color, 0.4 hardness/resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckEndStoneBrickBlocks()
+    {
+        BlockState state = Blocks.END_STONE_BRICKS.DefaultState;
+        Require(
+            ReferenceEquals(Blocks.END_STONE_BRICKS.GetDefaultMapColor(), MapColor.SAND) &&
+            state.DestroySpeed == 3.0f &&
+            state.RequiresCorrectToolForDrops &&
+            Blocks.END_STONE_BRICKS.ExplosionResistance == 9.0f,
+            "End stone bricks must retain their sand map color, 3.0 hardness, 9.0 blast resistance and pickaxe drop requirement.");
     }
 
     private static void CheckNetherBrickBlocks()
