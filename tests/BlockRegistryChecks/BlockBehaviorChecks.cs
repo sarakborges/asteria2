@@ -55,6 +55,7 @@ internal static class BlockBehaviorChecks
         CheckDripstoneAndObsidianBlocks();
         CheckBrickAndSmoothStoneBlocks();
         CheckMossAndRootedDirtBlocks();
+        CheckSandstoneVariants();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -656,6 +657,27 @@ internal static class BlockBehaviorChecks
             !rootedDirt.RequiresCorrectToolForDrops &&
             Blocks.ROOTED_DIRT.ExplosionResistance == 0.5f,
             "Rooted dirt must retain its dirt map color, 0.5 hardness/resistance and no correct-tool drop requirement.");
+    }
+
+    private static void CheckSandstoneVariants()
+    {
+        (Block Block, float Hardness, float Resistance, string Name)[] blocks =
+        [
+            (Blocks.CHISELED_SANDSTONE, 0.8f, 0.8f, "chiseled sandstone"),
+            (Blocks.CUT_SANDSTONE, 0.8f, 0.8f, "cut sandstone"),
+            (Blocks.SMOOTH_SANDSTONE, 2.0f, 6.0f, "smooth sandstone")
+        ];
+
+        foreach ((Block block, float hardness, float resistance, string name) in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.SAND) &&
+                state.DestroySpeed == hardness &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == resistance,
+                $"{name} must retain its sand map color, {hardness} hardness, {resistance} blast resistance and pickaxe drop requirement.");
+        }
     }
 
     private static void CheckDefaultDestroyTime()

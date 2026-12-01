@@ -173,6 +173,15 @@ public static class Blocks
     public static Block ROOTED_DIRT { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DIRT).Strength(0.5f, 0.5f));
 
+    public static Block CHISELED_SANDSTONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
+
+    public static Block CUT_SANDSTONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
+
+    public static Block SMOOTH_SANDSTONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
     public static Block CLAY { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
 
@@ -229,6 +238,9 @@ public static class Blocks
         Register("obsidian", OBSIDIAN);
         Register("end_stone", END_STONE);
         Register("netherrack", NETHERRACK);
+        Register("sandstone_chiseled", CHISELED_SANDSTONE);
+        Register("sandstone_cut", CUT_SANDSTONE);
+        Register("sandstone_smooth", SMOOTH_SANDSTONE);
         Register("moss_block", MOSS_BLOCK);
         Register("rooted_dirt", ROOTED_DIRT);
         Register("bricks", BRICKS);
