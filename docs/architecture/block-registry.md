@@ -2,6 +2,10 @@
 
 ## Reference and scope
 
+**Content inventory:** [Minecraft 26.3 block porting registry](minecraft-block-porting-registry.md) is the authoritative inventory of selected/excluded block IDs, Asteria target identifiers, and planned metadata migrations. Every future block reference introduced by biome, surface-rule, feature, carver, structure, or dimension-generation ports must consult it.
+
+When a future system references a block excluded from that inventory (for example `minecraft:red_sand`), do not add or substitute it silently. Record the concrete source dependency and decide it in the context of that system port; see **References to excluded blocks** in the inventory.
+
 Minecraft Java Edition 26.3 is the reference for architecture, contracts, and behavior. Asteria keeps its own block content; this port follows vanilla systems rather than substituting project-specific designs.
 
 Block-color contracts are checked against the 26.3 sources for [MapColor](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/mapcolor/), [ARGB](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/util/argb/), [BlockBehaviour](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/block/state/blockbehaviour/) and the `Block` default-map-color accessor.
