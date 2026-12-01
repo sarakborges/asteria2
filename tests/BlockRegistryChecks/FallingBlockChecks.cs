@@ -1,4 +1,6 @@
 using Asteria.Content.Blocks;
+using Asteria.Content.Fluids;
+using Asteria.Content.Materials;
 using Asteria.Content.Registries;
 using Asteria.World;
 
@@ -71,7 +73,7 @@ internal static class FallingBlockChecks
             BuiltInBlockTags.BindSupportedValues();
         }
 
-        BlockPos minimumPosition = new(0, level.GetMinY(), 0);
+        BlockPos minimumPosition = new(0, level.GetMinY() - 1, 0);
         Require(
             !fallingSand.ShouldFall(level, minimumPosition),
             "Falling blocks must not attempt to move below the world's minimum Y.");
