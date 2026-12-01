@@ -67,6 +67,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.CHISELED_QUARTZ_BLOCK),
             GetHolder(BuiltInBlocks.QUARTZ_BRICKS),
             GetHolder(BuiltInBlocks.SMOOTH_QUARTZ),
+            GetHolder(BuiltInBlocks.QUARTZ_PILLAR),
             GetHolder(BuiltInBlocks.NETHERRACK),
             GetHolder(BuiltInBlocks.NETHER_BRICKS),
             GetHolder(BuiltInBlocks.CRACKED_NETHER_BRICKS),

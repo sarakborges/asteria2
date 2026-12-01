@@ -251,6 +251,9 @@ public static class Blocks
     public static Block SMOOTH_QUARTZ { get; } = new(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
+    public static Block QUARTZ_PILLAR { get; } = new PillarBlock(
+        BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
+
     public static Block NETHERRACK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(0.4f, 0.4f));
 
@@ -385,6 +388,7 @@ public static class Blocks
         Register("quartz_block_chiseled", CHISELED_QUARTZ_BLOCK);
         Register("quartz_bricks", QUARTZ_BRICKS);
         Register("quartz_smooth", SMOOTH_QUARTZ);
+        Register("quartz_pillar", QUARTZ_PILLAR);
         Register("netherrack", NETHERRACK);
         Register("nether_bricks", NETHER_BRICKS);
         Register("nether_bricks_cracked", CRACKED_NETHER_BRICKS);
