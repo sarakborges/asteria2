@@ -9,7 +9,7 @@ namespace Asteria.Content.Blocks;
 
 /// <summary>
 /// Leaf distance, persistence, waterlogging and decay classification.
-/// Random-tick scheduling and resource drops remain local-server responsibilities.
+/// Random ticks execute through the local dispatcher; item drops are excluded.
 /// </summary>
 public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHandler
 {
@@ -53,12 +53,6 @@ public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHand
         state.GetValue(WATERLOGGED)
             ? Fluids.WATER.DefaultFluidState
             : base.GetFluidState(state);
-
-    public BlockState CreatePlacementState(bool persistent, bool waterlogged) =>
-        DefaultState
-            .SetValue(DISTANCE, 7)
-            .SetValue(PERSISTENT, persistent)
-            .SetValue(WATERLOGGED, waterlogged);
 
     public BlockState CreatePlacementState(bool persistent, bool waterlogged) =>
         DefaultState
