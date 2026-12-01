@@ -86,28 +86,32 @@ public sealed class MaterialSystem
         ArgumentNullException.ThrowIfNull(random);
 
         BlockState[] bands = new BlockState[192];
-        Array.Fill(bands, Blocks.TERRACOTTA.DefaultState);
+        BlockState terracotta = Blocks.TERRACOTTA.DefaultState;
+        Array.Fill(bands, terracotta);
+
+        // Keep the vanilla 26.3 random draws and band-placement passes. Excluded color variants
+        // collapse to the selected generic terracotta block without changing RNG consumption.
 
         for (int index = 0; index < bands.Length; index++)
         {
             index += random.NextInt(5) + 1;
             if (index < bands.Length)
-                bands[index] = Blocks.ORANGE_TERRACOTTA.DefaultState;
+                bands[index] = terracotta;
         }
 
-        MakeClayBands(random, bands, 1, Blocks.YELLOW_TERRACOTTA.DefaultState);
-        MakeClayBands(random, bands, 2, Blocks.BROWN_TERRACOTTA.DefaultState);
-        MakeClayBands(random, bands, 1, Blocks.RED_TERRACOTTA.DefaultState);
+        MakeClayBands(random, bands, 1, terracotta);
+        MakeClayBands(random, bands, 2, terracotta);
+        MakeClayBands(random, bands, 1, terracotta);
 
         int whiteBandCount = random.NextIntBetweenInclusive(9, 15);
         int start = 0;
         for (int band = 0; band < whiteBandCount && start < bands.Length; band++)
         {
-            bands[start] = Blocks.WHITE_TERRACOTTA.DefaultState;
+            bands[start] = terracotta;
             if (start - 1 > 0 && random.NextBoolean())
-                bands[start - 1] = Blocks.LIGHT_GRAY_TERRACOTTA.DefaultState;
+                bands[start - 1] = terracotta;
             if (start + 1 < bands.Length && random.NextBoolean())
-                bands[start + 1] = Blocks.LIGHT_GRAY_TERRACOTTA.DefaultState;
+                bands[start + 1] = terracotta;
 
             start += random.NextInt(16) + 4;
         }
