@@ -130,6 +130,26 @@ internal static class IronBarsBlockChecks
             BuiltInBlockTags.BindSupportedValues();
         }
 
+        Holder<Block>.Reference airHolder = Blocks.AIR.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Air must have a built-in holder for bars-tag tests.");
+        var barsTag = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.Bars,
+                new Holder<Block>[] { airHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(barsTag).Apply();
+        try
+        {
+            Require(
+                bars.AttachesTo(Blocks.AIR.DefaultState, faceSolid: false),
+                "Iron bars must attach to blocks in the bars tag without a sturdy face.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
         BlockState sameBlockNeighbour = bars.DefaultState.SetValue(CrossCollisionBlock.SOUTH, true);
         BlockState connectedState = bars.DefaultState.SetValue(CrossCollisionBlock.NORTH, true);
         Require(
