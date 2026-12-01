@@ -50,6 +50,20 @@ internal static class CrossCollisionBlockChecks
             !rotated.GetValue(CrossCollisionBlock.WEST),
             "Cross-collision directional properties must rotate with the block.");
 
+        BlockState leftRightMirrored = connected.Mirror(Mirror.LEFT_RIGHT);
+        Require(
+            leftRightMirrored.GetValue(CrossCollisionBlock.SOUTH) &&
+            leftRightMirrored.GetValue(CrossCollisionBlock.EAST) &&
+            !leftRightMirrored.GetValue(CrossCollisionBlock.NORTH),
+            "Cross-collision left-right mirroring must exchange north/south arms.");
+
+        BlockState frontBackMirrored = connected.Mirror(Mirror.FRONT_BACK);
+        Require(
+            frontBackMirrored.GetValue(CrossCollisionBlock.NORTH) &&
+            frontBackMirrored.GetValue(CrossCollisionBlock.WEST) &&
+            !frontBackMirrored.GetValue(CrossCollisionBlock.EAST),
+            "Cross-collision front-back mirroring must exchange east/west arms.");
+
         BlockState waterlogged = connected.SetValue(CrossCollisionBlock.WATERLOGGED, true);
         Require(
             ReferenceEquals(waterlogged.GetFluidState(), Fluids.WATER.DefaultFluidState) &&
