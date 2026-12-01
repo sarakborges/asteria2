@@ -37,6 +37,38 @@ internal static class IronBarsBlockChecks
             !bars.DefaultState.GetValue(CrossCollisionBlock.WEST),
             "Iron bars must default to four disconnected arms.");
 
+        var expectedBounds = new Dictionary<Direction, (double MinX, double MaxX, double MinZ, double MaxZ)>
+        {
+            [Direction.NORTH] = (0.4375, 0.5625, 0.0, 0.5625),
+            [Direction.EAST] = (0.4375, 1.0, 0.4375, 0.5625),
+            [Direction.SOUTH] = (0.4375, 0.5625, 0.4375, 1.0),
+            [Direction.WEST] = (0.0, 0.5625, 0.4375, 0.5625)
+        };
+        foreach (var (direction, bounds) in expectedBounds)
+        {
+            BlockState connected = bars.DefaultState.SetValue(
+                CrossCollisionBlock.PROPERTY_BY_DIRECTION[direction],
+                true);
+            var actual = bars.GetShape(connected, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds();
+            Require(
+                NearlyEqual(actual.MinX, bounds.MinX) &&
+                NearlyEqual(actual.MaxX, bounds.MaxX) &&
+                NearlyEqual(actual.MinZ, bounds.MinZ) &&
+                NearlyEqual(actual.MaxZ, bounds.MaxZ) &&
+                NearlyEqual(actual.MaxY, 1.0),
+                $"The {direction} iron-bar arm must preserve the 2/16 width and 8/16 reach.");
+        }
+
+        BlockState directional = bars.DefaultState
+            .SetValue(CrossCollisionBlock.NORTH, true)
+            .SetValue(CrossCollisionBlock.EAST, true);
+        BlockState mirrored = directional.Mirror(Mirror.LEFT_RIGHT);
+        Require(
+            mirrored.GetValue(CrossCollisionBlock.SOUTH) &&
+            mirrored.GetValue(CrossCollisionBlock.EAST) &&
+            !mirrored.GetValue(CrossCollisionBlock.NORTH),
+            "Left-right mirroring must exchange north/south iron-bar arms.");
+
         BlockState waterlogged = bars.DefaultState.SetValue(CrossCollisionBlock.WATERLOGGED, true);
         Require(
             ReferenceEquals(waterlogged.GetFluidState(), Fluids.WATER.DefaultFluidState) &&
@@ -70,6 +102,9 @@ internal static class IronBarsBlockChecks
             bars.SkipRendering(connectedState, sameBlockNeighbour, Direction.UP),
             "Iron bars of the same block type must skip vertical internal faces.");
     }
+
+    private static bool NearlyEqual(double actual, double expected) =>
+        Math.Abs(actual - expected) < 1.0E-6;
 
     private static void Require(bool condition, string message)
     {
