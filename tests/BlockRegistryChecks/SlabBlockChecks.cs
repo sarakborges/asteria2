@@ -1,0 +1,61 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Blocks.StateProperties;
+using Asteria.Content.Fluids;
+using Asteria.Content.Materials;
+using Asteria.Core;
+using Asteria.Core.Shapes;
+using Asteria.World;
+
+namespace BlockRegistryChecks;
+
+internal static class SlabBlockChecks
+{
+    public static void Run()
+    {
+        Block slab = Blocks.ANDESITE_SLAB;
+        BlockState bottom = slab.DefaultState;
+        BlockState top = bottom.SetValue(SlabBlock.TYPE, SlabType.TOP);
+        BlockState doubled = bottom.SetValue(SlabBlock.TYPE, SlabType.DOUBLE);
+        BlockState waterlogged = bottom.SetValue(SlabBlock.WATERLOGGED, true);
+
+        Require(
+            slab.StateDefinition.Properties.Count == 2 &&
+            slab.StateDefinition.PossibleStates.Count == 6 &&
+            bottom.GetValue(SlabBlock.TYPE) == SlabType.BOTTOM &&
+            !bottom.GetValue(SlabBlock.WATERLOGGED),
+            "Slabs must expose type and waterlogged properties with six states and a bottom, dry default.");
+
+        Require(
+            Shapes.Equal(Shapes.Box(0.0, 0.0, 0.0, 1.0, 0.5, 1.0), bottom.GetShape(EmptyBlockGetter.Instance, BlockPos.Zero)) &&
+            Shapes.Equal(Shapes.Box(0.0, 0.5, 0.0, 1.0, 1.0, 1.0), top.GetShape(EmptyBlockGetter.Instance, BlockPos.Zero)) &&
+            Shapes.Equal(Shapes.Block(), doubled.GetShape(EmptyBlockGetter.Instance, BlockPos.Zero)),
+            "Slab collision shapes must match bottom, top and double variants.");
+
+        Require(
+            bottom.OcclusionShape.IsEmpty() &&
+            top.OcclusionShape.IsEmpty() &&
+            Shapes.Equal(Shapes.Block(), doubled.OcclusionShape) &&
+            bottom.UseShapeForLightOcclusion &&
+            top.UseShapeForLightOcclusion &&
+            !doubled.UseShapeForLightOcclusion,
+            "Slab occlusion and light-shape behavior must distinguish half and double states.");
+
+        Require(
+            ReferenceEquals(bottom.GetFluidState().Fluid, Fluids.EMPTY) &&
+            ReferenceEquals(waterlogged.GetFluidState().Fluid, Fluids.WATER),
+            "Waterlogged slabs must contain water; dry slabs must contain the empty fluid.");
+
+        Require(
+            ReferenceEquals(slab.GetDefaultMapColor(), MapColor.STONE) &&
+            bottom.DestroySpeed == 1.5f &&
+            bottom.RequiresCorrectToolForDrops &&
+            slab.ExplosionResistance == 6.0f,
+            "Andesite slabs must retain the parent material's map color, hardness, resistance and tool requirement.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}

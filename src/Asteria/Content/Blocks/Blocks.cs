@@ -101,6 +101,9 @@ public static class Blocks
     public static Block CALCITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
+    public static Block ANDESITE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block ANDESITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -285,6 +288,7 @@ public static class Blocks
         Register("basalt", BASALT);
         Register("basalt_polished", POLISHED_BASALT);
         Register("basalt_smooth", SMOOTH_BASALT);
+        Register("andesite_slab", ANDESITE_SLAB);
         Register("andesite", ANDESITE);
         Register("diorite", DIORITE);
         Register("andesite_polished", POLISHED_ANDESITE);
