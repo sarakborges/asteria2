@@ -22,21 +22,21 @@ internal static class BlockTagChecks
             "Heightmap block tags must target the built-in block registry.");
 
         Require(
-            BlockTags.BlocksMotionInHeightmap.Location == ResourceLocation.Parse("minecraft:blocks_motion_in_heightmap") &&
-            BlockTags.BlocksMotionInHeightmapNoLeaves.Location == ResourceLocation.Parse("minecraft:blocks_motion_in_heightmap_no_leaves") &&
-            BlockTags.Leaves.Location == ResourceLocation.Parse("minecraft:leaves") &&
-            BlockTags.FallDamageResetting.Location == ResourceLocation.Parse("minecraft:fall_damage_resetting") &&
-            causesSuffocation.Location == ResourceLocation.Parse("minecraft:causes_suffocation") &&
-            BlockTags.NeedsStoneTool.Location == ResourceLocation.Parse("minecraft:needs_stone_tool") &&
-            BlockTags.NeedsIronTool.Location == ResourceLocation.Parse("minecraft:needs_iron_tool") &&
-            BlockTags.NeedsDiamondTool.Location == ResourceLocation.Parse("minecraft:needs_diamond_tool") &&
-            BlockTags.IncorrectForWoodenTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_wooden_tool") &&
-            BlockTags.IncorrectForGoldTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_gold_tool") &&
-            BlockTags.IncorrectForStoneTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_stone_tool") &&
-            BlockTags.IncorrectForCopperTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_copper_tool") &&
-            BlockTags.IncorrectForIronTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_iron_tool") &&
-            BlockTags.IncorrectForDiamondTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_diamond_tool") &&
-            BlockTags.IncorrectForNetheriteTool.Location == ResourceLocation.Parse("minecraft:incorrect_for_netherite_tool"),
+            BlockTags.BlocksMotionInHeightmap.Location == ResourceLocation.Parse("asteria:blocks_motion_in_heightmap") &&
+            BlockTags.BlocksMotionInHeightmapNoLeaves.Location == ResourceLocation.Parse("asteria:blocks_motion_in_heightmap_no_leaves") &&
+            BlockTags.Leaves.Location == ResourceLocation.Parse("asteria:leaves") &&
+            BlockTags.FallDamageResetting.Location == ResourceLocation.Parse("asteria:fall_damage_resetting") &&
+            causesSuffocation.Location == ResourceLocation.Parse("asteria:causes_suffocation") &&
+            BlockTags.NeedsStoneTool.Location == ResourceLocation.Parse("asteria:needs_stone_tool") &&
+            BlockTags.NeedsIronTool.Location == ResourceLocation.Parse("asteria:needs_iron_tool") &&
+            BlockTags.NeedsDiamondTool.Location == ResourceLocation.Parse("asteria:needs_diamond_tool") &&
+            BlockTags.IncorrectForWoodenTool.Location == ResourceLocation.Parse("asteria:incorrect_for_wooden_tool") &&
+            BlockTags.IncorrectForGoldTool.Location == ResourceLocation.Parse("asteria:incorrect_for_gold_tool") &&
+            BlockTags.IncorrectForStoneTool.Location == ResourceLocation.Parse("asteria:incorrect_for_stone_tool") &&
+            BlockTags.IncorrectForCopperTool.Location == ResourceLocation.Parse("asteria:incorrect_for_copper_tool") &&
+            BlockTags.IncorrectForIronTool.Location == ResourceLocation.Parse("asteria:incorrect_for_iron_tool") &&
+            BlockTags.IncorrectForDiamondTool.Location == ResourceLocation.Parse("asteria:incorrect_for_diamond_tool") &&
+            BlockTags.IncorrectForNetheriteTool.Location == ResourceLocation.Parse("asteria:incorrect_for_netherite_tool"),
             "Built-in block-tag locations must use Minecraft's canonical namespace and paths.");
 
         Block[] expectedMotionBlocks =
