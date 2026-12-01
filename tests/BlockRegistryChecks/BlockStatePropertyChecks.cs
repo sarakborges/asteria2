@@ -93,6 +93,8 @@ internal static class BlockStatePropertyChecks
             BlockStateProperties.SOUTH_WALL.Name == "south" &&
             BlockStateProperties.WEST_WALL.Name == "west" &&
             BlockStateProperties.UP.Name == "up" &&
+            BlockStateProperties.DOWN.Name == "down" &&
+            BlockStateProperties.DOWN.ValueCount == 2 &&
             BlockStateProperties.EAST_WALL.ValueCount == 3 &&
             BlockStateProperties.NORTH_WALL.ValueCount == 3 &&
             BlockStateProperties.SOUTH_WALL.ValueCount == 3 &&
