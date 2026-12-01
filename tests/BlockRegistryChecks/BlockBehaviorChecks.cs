@@ -56,6 +56,7 @@ internal static class BlockBehaviorChecks
         CheckBrickAndSmoothStoneBlocks();
         CheckMossAndRootedDirtBlocks();
         CheckSandstoneVariants();
+        CheckDeepslateVariants();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -677,6 +678,31 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == resistance,
                 $"{name} must retain its sand map color, {hardness} hardness, {resistance} blast resistance and pickaxe drop requirement.");
+        }
+    }
+
+    private static void CheckDeepslateVariants()
+    {
+        Block[] blocks =
+        [
+            Blocks.COBBLED_DEEPSLATE,
+            Blocks.CHISELED_DEEPSLATE,
+            Blocks.DEEPSLATE_BRICKS,
+            Blocks.CRACKED_DEEPSLATE_BRICKS,
+            Blocks.DEEPSLATE_TILES,
+            Blocks.CRACKED_DEEPSLATE_TILES,
+            Blocks.POLISHED_DEEPSLATE
+        ];
+
+        foreach (Block block in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.DEEPSLATE) &&
+                state.DestroySpeed == 3.5f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                "Deepslate variants must retain their deepslate map color, 3.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
     }
 

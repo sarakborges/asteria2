@@ -155,6 +155,27 @@ public static class Blocks
     public static Block NETHERRACK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(0.4f, 0.4f));
 
+    public static Block COBBLED_DEEPSLATE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block CHISELED_DEEPSLATE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block DEEPSLATE_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block CRACKED_DEEPSLATE_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block DEEPSLATE_TILES { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block CRACKED_DEEPSLATE_TILES { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block POLISHED_DEEPSLATE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
     public static Block DRIPSTONE_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_BROWN).RequiresCorrectToolForDrops().Strength(1.5f, 1.0f));
 
@@ -234,6 +255,13 @@ public static class Blocks
         Register("mycelium", MYCELIUM);
         Register("podzol", PODZOL);
         Register("calcite", CALCITE);
+        Register("deepslate_cobbled", COBBLED_DEEPSLATE);
+        Register("deepslate_chiseled", CHISELED_DEEPSLATE);
+        Register("deepslate_bricks", DEEPSLATE_BRICKS);
+        Register("deepslate_bricks_cracked", CRACKED_DEEPSLATE_BRICKS);
+        Register("deepslate_tiles", DEEPSLATE_TILES);
+        Register("deepslate_tiles_cracked", CRACKED_DEEPSLATE_TILES);
+        Register("deepslate_polished", POLISHED_DEEPSLATE);
         Register("dripstone_block", DRIPSTONE_BLOCK);
         Register("obsidian", OBSIDIAN);
         Register("end_stone", END_STONE);
