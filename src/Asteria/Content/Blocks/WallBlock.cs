@@ -91,6 +91,9 @@ public sealed class WallBlock : Block
 
     public override bool IsPathfindable(BlockState state, PathComputationType type) => false;
 
+    public override bool PropagatesSkylightDown(BlockState state) =>
+        !state.GetValue(WATERLOGGED);
+
     public BlockState UpdateConnections(BlockState state, BlockGetter level, BlockPos position)
     {
         ArgumentNullException.ThrowIfNull(state);
@@ -136,7 +139,7 @@ public sealed class WallBlock : Block
         Direction faceTowardWall)
     {
         bool faceSolid = neighbour.IsFaceSturdy(level, neighbourPosition, faceTowardWall);
-        return neighbour.Is(BlockTags.Walls) ||
+        return neighbour.Block is WallBlock || neighbour.Is(BlockTags.Walls) ||
                !neighbour.Is(BlockTags.Leaves) && faceSolid;
     }
 
