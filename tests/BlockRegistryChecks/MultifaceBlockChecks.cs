@@ -110,6 +110,10 @@ internal static class MultifaceBlockChecks
             mirrored.GetValue(BlockStateProperties.SOUTH),
             "Multiface face flags must rotate and mirror with their block orientation.");
 
+        Require(
+            MultifaceBlock.AvailableFaces(Blocks.STONE.DefaultState).Count == 0,
+            "AvailableFaces must return an empty set for non-multiface blocks.");
+
         IReadOnlySet<Direction> faces = MultifaceBlock.AvailableFaces(placed);
         byte packed = MultifaceBlock.Pack(faces);
         Require(

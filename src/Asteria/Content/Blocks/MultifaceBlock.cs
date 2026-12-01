@@ -76,6 +76,10 @@ public class MultifaceBlock : Block
 
     public static IReadOnlySet<Direction> AvailableFaces(BlockState state)
     {
+        ArgumentNullException.ThrowIfNull(state);
+        if (state.Block is not MultifaceBlock)
+            return new HashSet<Direction>();
+
         var faces = new HashSet<Direction>();
         foreach (Direction direction in DIRECTIONS)
         {
