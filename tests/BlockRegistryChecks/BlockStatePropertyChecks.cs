@@ -57,6 +57,11 @@ internal static class BlockStatePropertyChecks
             "Cross-collision directional properties must use the four vanilla boolean names.");
 
         Require(
+            BlockStateProperties.DOUBLE_BLOCK_HALF.Name == "half" &&
+            BlockStateProperties.DOUBLE_BLOCK_HALF.ValueCount == 2,
+            "Double-plant halves must use the vanilla enum property.");
+
+        Require(
             BlockStateProperties.LAYERS.Name == "layers" &&
             BlockStateProperties.LAYERS.ValueCount == 8,
             "Snow layers must use the vanilla integer property range 1 through 8.");
