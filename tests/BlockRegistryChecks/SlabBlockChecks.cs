@@ -13,6 +13,9 @@ internal static class SlabBlockChecks
         (Block Block, MapColor Color, float Hardness)[] slabMaterials =
         [
             (Blocks.ANDESITE_SLAB, MapColor.STONE, 1.5f),
+            (Blocks.DIORITE_SLAB, MapColor.QUARTZ, 1.5f),
+            (Blocks.POLISHED_ANDESITE_SLAB, MapColor.STONE, 1.5f),
+            (Blocks.POLISHED_DIORITE_SLAB, MapColor.QUARTZ, 1.5f),
             (Blocks.BLACKSTONE_SLAB, MapColor.COLOR_BLACK, 1.5f),
             (Blocks.POLISHED_BLACKSTONE_SLAB, MapColor.COLOR_BLACK, 1.5f),
             (Blocks.COBBLESTONE_SLAB, MapColor.STONE, 2.0f),

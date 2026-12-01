@@ -101,6 +101,15 @@ public static class Blocks
     public static Block CALCITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
+    public static Block DIORITE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_ANDESITE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_DIORITE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block BLACKSTONE_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -306,6 +315,9 @@ public static class Blocks
         Register("basalt", BASALT);
         Register("basalt_polished", POLISHED_BASALT);
         Register("basalt_smooth", SMOOTH_BASALT);
+        Register("diorite_slab", DIORITE_SLAB);
+        Register("andesite_polished_slab", POLISHED_ANDESITE_SLAB);
+        Register("diorite_polished_slab", POLISHED_DIORITE_SLAB);
         Register("blackstone_slab", BLACKSTONE_SLAB);
         Register("blackstone_polished_slab", POLISHED_BLACKSTONE_SLAB);
         Register("cobblestone_slab", COBBLESTONE_SLAB);
