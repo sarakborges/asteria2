@@ -22,6 +22,18 @@ internal static class MultifaceBlockChecks
         public void SetBlockState(BlockPos position, BlockState state) => _states[position.AsLong()] = state;
     }
 
+    private sealed class VerticalMultifaceBlock : MultifaceBlock
+    {
+        public VerticalMultifaceBlock()
+            : base(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false)
+        {
+        }
+
+        protected override bool IsFaceSupported(Direction faceDirection) =>
+            ReferenceEquals(faceDirection, Direction.UP) ||
+            ReferenceEquals(faceDirection, Direction.DOWN);
+    }
+
     public static void Run()
     {
         _ = Blocks.AIR;
@@ -122,6 +134,30 @@ internal static class MultifaceBlockChecks
             "Multiface face sets must round-trip through their packed six-bit representation.");
 
         CheckNeighbourRemovalAndFluidTick(multiface);
+
+        var vertical = new VerticalMultifaceBlock();
+        vertical.InitializeStateCaches();
+        var verticalLevel = new TestBlockGetter();
+        verticalLevel.SetBlockState(BlockPos.Zero.Above(), Blocks.STONE.DefaultState);
+        BlockState verticalPlacement = vertical.GetStateForPlacement(
+            Blocks.AIR.DefaultState,
+            verticalLevel,
+            BlockPos.Zero,
+            Direction.UP) ??
+            throw new InvalidOperationException("A supported vertical face must accept placement.");
+
+        Require(
+            vertical.StateDefinition.PossibleStates.Count == 8 &&
+            verticalPlacement.GetValue(BlockStateProperties.UP) &&
+            !MultifaceBlock.HasFace(verticalPlacement, Direction.NORTH) &&
+            verticalPlacement.Rotate(Rotation.CLOCKWISE_90) == verticalPlacement &&
+            verticalPlacement.Mirror(Mirror.LEFT_RIGHT) == verticalPlacement &&
+            vertical.GetStateForPlacement(
+                Blocks.AIR.DefaultState,
+                verticalLevel,
+                BlockPos.Zero,
+                Direction.NORTH) is null,
+            "Restricted multiface subclasses must expose only supported directions and avoid invalid transforms.");
     }
 
     private static void CheckNeighbourRemovalAndFluidTick(MultifaceBlock multiface)
