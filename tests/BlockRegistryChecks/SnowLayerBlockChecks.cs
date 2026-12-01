@@ -73,8 +73,7 @@ internal static class SnowLayerBlockChecks
             "Only a full eight-layer snow block may stop downward skylight propagation.");
 
         Require(
-            !snow.ShouldMelt(11, 0) && snow.ShouldMelt(12, 0) &&
-            !snow.ShouldMelt(10, 1) && snow.ShouldMelt(11, 1),
+            !snow.ShouldMelt(11) && snow.ShouldMelt(12),
             "Snow layers must melt only when block-light exceeds eleven.");
 
         Require(

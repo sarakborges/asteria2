@@ -74,13 +74,13 @@ public sealed class SnowLayerBlock : Block, IRandomBlockTickHandler
                belowState.GetValue(LAYERS) == MAX_HEIGHT;
     }
 
-    public bool ShouldMelt(int blockLight, int lightDampening) => blockLight > 11 - lightDampening;
+    public bool ShouldMelt(int blockLight) => blockLight > 11;
 
     public bool ExecuteRandomTick(WorldGenLevel level, RandomBlockTick tick)
     {
         BlockState state = level.GetBlockState(tick.Position);
         if (!ReferenceEquals(state.Block, this) ||
-            !ShouldMelt(tick.BlockLight, state.GetLightDampening()))
+            !ShouldMelt(tick.BlockLight))
         {
             return false;
         }
