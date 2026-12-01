@@ -174,6 +174,12 @@ internal static class WallBlockChecks
             ReferenceEquals(unchangedOnBottomUpdate, state),
             "A downward neighbour update must preserve the wall state.");
 
+        BlockState placedWall = wall.CreatePlacementState(level, wallPosition, waterlogged: true);
+        Require(
+            placedWall.GetValue(WallBlock.WATERLOGGED) &&
+            placedWall.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+            "Placement must preserve waterlogging and derive neighbour connections.");
+
         BlockState updatedFromSide = wall.UpdateShape(state, level, wallPosition, Direction.NORTH);
         Require(
             updatedFromSide.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
