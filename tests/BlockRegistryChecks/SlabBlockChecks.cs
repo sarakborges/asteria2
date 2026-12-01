@@ -14,6 +14,7 @@ internal static class SlabBlockChecks
         [
             (Blocks.ANDESITE_SLAB, MapColor.STONE, 1.5f),
             (Blocks.TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f),
+            (Blocks.RED_NETHER_BRICK_SLAB, MapColor.NETHER, 2.0f),
             (Blocks.TUFF_BRICK_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f),
             (Blocks.POLISHED_TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f),
             (Blocks.COBBLED_DEEPSLATE_SLAB, MapColor.DEEPSLATE, 3.5f),

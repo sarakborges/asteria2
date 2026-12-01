@@ -54,6 +54,7 @@ internal static class BlockBehaviorChecks
         CheckStoneBrickBlocks();
         CheckEndAndNetherBaseBlocks();
         CheckNetherBrickBlocks();
+        CheckRedNetherBrickBlock();
         CheckDripstoneAndObsidianBlocks();
         CheckBrickAndSmoothStoneBlocks();
         CheckMossAndRootedDirtBlocks();
@@ -621,6 +622,17 @@ internal static class BlockBehaviorChecks
                 block.ExplosionResistance == 6.0f,
                 "Nether brick variants must retain their Nether map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
+    }
+
+    private static void CheckRedNetherBrickBlock()
+    {
+        BlockState state = Blocks.RED_NETHER_BRICKS.DefaultState;
+        Require(
+            ReferenceEquals(Blocks.RED_NETHER_BRICKS.GetDefaultMapColor(), MapColor.NETHER) &&
+            state.DestroySpeed == 2.0f &&
+            state.RequiresCorrectToolForDrops &&
+            Blocks.RED_NETHER_BRICKS.ExplosionResistance == 6.0f,
+            "Red Nether bricks must retain their Nether map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
     }
 
     private static void CheckDripstoneAndObsidianBlocks()

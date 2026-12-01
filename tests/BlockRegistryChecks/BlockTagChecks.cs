@@ -81,6 +81,8 @@ internal static class BlockTagChecks
             Blocks.NETHER_BRICKS,
             Blocks.CRACKED_NETHER_BRICKS,
             Blocks.CHISELED_NETHER_BRICKS,
+            Blocks.RED_NETHER_BRICKS,
+            Blocks.RED_NETHER_BRICK_SLAB,
             Blocks.BRICKS,
             Blocks.SMOOTH_STONE,
             Blocks.MOSS_BLOCK,
