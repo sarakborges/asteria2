@@ -633,6 +633,7 @@ internal static class Program
         VegetationBlockChecks.Run();
         DoublePlantBlockChecks.Run();
         FenceBlockChecks.Run();
+        RandomBlockTickChecks.Run();
 }
 
     private static void CheckBuiltInRegistryRoot()
