@@ -51,6 +51,7 @@ internal static class BlockBehaviorChecks
         CheckBlackstoneBlocks();
         CheckCobblestoneBlocks();
         CheckStoneBrickBlocks();
+        CheckEndAndNetherBaseBlocks();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -571,6 +572,26 @@ internal static class BlockBehaviorChecks
                 block.ExplosionResistance == 6.0f,
                 "Stone-brick variants must retain their stone map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
+    }
+
+    private static void CheckEndAndNetherBaseBlocks()
+    {
+        BlockState endStone = Blocks.END_STONE.DefaultState;
+        BlockState netherrack = Blocks.NETHERRACK.DefaultState;
+
+        Require(
+            ReferenceEquals(endStone.MapColor, MapColor.SAND) &&
+            endStone.DestroySpeed == 3.0f &&
+            endStone.RequiresCorrectToolForDrops &&
+            Blocks.END_STONE.ExplosionResistance == 9.0f,
+            "End stone must retain its sand map color, 3.0 hardness, 9.0 blast resistance and pickaxe drop requirement.");
+
+        Require(
+            ReferenceEquals(netherrack.MapColor, MapColor.NETHER) &&
+            netherrack.DestroySpeed == 0.4f &&
+            netherrack.RequiresCorrectToolForDrops &&
+            Blocks.NETHERRACK.ExplosionResistance == 0.4f,
+            "Netherrack must retain its Nether map color, 0.4 hardness/resistance and pickaxe drop requirement.");
     }
 
     private static void CheckDefaultDestroyTime()

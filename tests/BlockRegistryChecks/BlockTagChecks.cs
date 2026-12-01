@@ -47,6 +47,8 @@ internal static class BlockTagChecks
             Blocks.CRACKED_STONE_BRICKS,
             Blocks.CHISELED_STONE_BRICKS,
             Blocks.MOSSY_STONE_BRICKS,
+            Blocks.END_STONE,
+            Blocks.NETHERRACK,
             Blocks.BEDROCK,
             Blocks.CALCITE,
             Blocks.CINNABAR,

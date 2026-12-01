@@ -31,6 +31,8 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.CRACKED_STONE_BRICKS),
             GetHolder(BuiltInBlocks.CHISELED_STONE_BRICKS),
             GetHolder(BuiltInBlocks.MOSSY_STONE_BRICKS),
+            GetHolder(BuiltInBlocks.END_STONE),
+            GetHolder(BuiltInBlocks.NETHERRACK),
             GetHolder(BuiltInBlocks.BEDROCK),
             GetHolder(BuiltInBlocks.CALCITE),
             GetHolder(BuiltInBlocks.CINNABAR),
