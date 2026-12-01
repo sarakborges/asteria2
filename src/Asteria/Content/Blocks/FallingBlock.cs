@@ -1,6 +1,7 @@
 using Asteria.Core;
 using Asteria.World;
 using Asteria.World.LevelGen;
+using Asteria.World.Ticks;
 
 namespace Asteria.Content.Blocks;
 
