@@ -51,7 +51,7 @@ internal static class RandomBlockTickChecks
         ]);
 
         Require(
-            processed == 3 &&
+            processed == 4 &&
             world.GetBlockState(decayingLeaves).IsAir &&
             world.GetBlockState(meltingSnow).IsAir &&
             world.GetBlockState(meltingIce).Block == Blocks.WATER &&
