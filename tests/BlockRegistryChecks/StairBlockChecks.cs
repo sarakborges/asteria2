@@ -8,6 +8,25 @@ using Asteria.World.Pathfinding;
 
 internal static class StairBlockChecks
 {
+    private sealed class TestBlockGetter : BlockGetter
+    {
+        private readonly Dictionary<long, BlockState> _states = new();
+
+        public int GetHeight() => 384;
+        public int GetMinY() => -64;
+
+        public BlockState GetBlockState(BlockPos position) =>
+            _states.TryGetValue(position.AsLong(), out BlockState? state)
+                ? state
+                : Blocks.AIR.DefaultState;
+
+        public FluidState GetFluidState(BlockPos position) =>
+            GetBlockState(position).GetFluidState();
+
+        public void SetBlockState(BlockPos position, BlockState state) =>
+            _states[position.AsLong()] = state;
+    }
+
     public static void Run()
     {
         _ = Blocks.AIR;
@@ -76,6 +95,53 @@ internal static class StairBlockChecks
             placementState.GetValue(StairBlock.SHAPE) == StairsShape.STRAIGHT &&
             placementState.GetValue(StairBlock.WATERLOGGED),
             "Placement state must retain facing, half and fluid state and derive a straight shape without stair neighbours.");
+
+        BlockPos stairPosition = BlockPos.Zero;
+        BlockState currentNorthStair = stairs.DefaultState
+            .SetValue(StairBlock.FACING, Direction.NORTH)
+            .SetValue(StairBlock.HALF, StairHalf.BOTTOM);
+        var neighbours = new TestBlockGetter();
+        neighbours.SetBlockState(
+            stairPosition.North(),
+            stairs.DefaultState
+                .SetValue(StairBlock.FACING, Direction.WEST)
+                .SetValue(StairBlock.HALF, StairHalf.BOTTOM));
+        Require(
+            StairBlock.GetStairsShape(currentNorthStair, neighbours, stairPosition) == StairsShape.OUTER_LEFT,
+            "A same-half stair in front with counter-clockwise facing must form an outer-left corner.");
+
+        neighbours.SetBlockState(stairPosition.North(), Blocks.AIR.DefaultState);
+        neighbours.SetBlockState(
+            stairPosition.South(),
+            stairs.DefaultState
+                .SetValue(StairBlock.FACING, Direction.WEST)
+                .SetValue(StairBlock.HALF, StairHalf.BOTTOM));
+        Require(
+            StairBlock.GetStairsShape(currentNorthStair, neighbours, stairPosition) == StairsShape.INNER_LEFT,
+            "A same-half stair behind with counter-clockwise facing must form an inner-left corner.");
+
+        neighbours.SetBlockState(
+            stairPosition.South(),
+            stairs.DefaultState
+                .SetValue(StairBlock.FACING, Direction.WEST)
+                .SetValue(StairBlock.HALF, StairHalf.TOP));
+        Require(
+            StairBlock.GetStairsShape(currentNorthStair, neighbours, stairPosition) == StairsShape.STRAIGHT,
+            "Stairs on opposite halves must not form corners.");
+
+        neighbours.SetBlockState(
+            stairPosition.North(),
+            stairs.DefaultState
+                .SetValue(StairBlock.FACING, Direction.WEST)
+                .SetValue(StairBlock.HALF, StairHalf.BOTTOM));
+        neighbours.SetBlockState(
+            stairPosition.East(),
+            stairs.DefaultState
+                .SetValue(StairBlock.FACING, Direction.NORTH)
+                .SetValue(StairBlock.HALF, StairHalf.BOTTOM));
+        Require(
+            StairBlock.GetStairsShape(currentNorthStair, neighbours, stairPosition) == StairsShape.STRAIGHT,
+            "A matching stair in the side position must prevent the outer corner from forming.");
 
         BlockState shapedState = stairs.DefaultState.SetValue(StairBlock.SHAPE, StairsShape.OUTER_LEFT);
         BlockState mirrored = shapedState.Mirror(Mirror.LEFT_RIGHT);
