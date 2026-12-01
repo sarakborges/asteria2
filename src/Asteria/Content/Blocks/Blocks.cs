@@ -60,7 +60,7 @@ public static class Blocks
     public static Block RAW_COPPER_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
 
-    public static Block GRAVEL { get; } = new GravelBlock(
+    public static Block GRAVEL { get; } = new ColoredFallingBlock(-8356741,
         BlockProperties.Of().MapColor(MapColor.STONE).Strength(0.6f));
 
     public static Block RAW_IRON_BLOCK { get; } = new(
@@ -86,6 +86,7 @@ public static class Blocks
             .IsRedstoneConductor(static (_, _, _) => false));
 
     public static Block SAND { get; } = new SandBlock(
+        14406560,
         BlockProperties.Of().MapColor(MapColor.SAND).Strength(0.5f));
 
     public static Block SANDSTONE { get; } = new(

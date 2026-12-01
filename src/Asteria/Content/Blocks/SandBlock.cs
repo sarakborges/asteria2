@@ -1,15 +1,12 @@
-using Asteria.Content.Materials;
-using Asteria.World;
-
 namespace Asteria.Content.Blocks;
 
-public sealed class SandBlock : FallingBlock
+/// <summary>
+/// Sand's colored falling-block type. Ambient sound behavior is excluded from Asteria.
+/// </summary>
+public sealed class SandBlock : ColoredFallingBlock
 {
-    public SandBlock(BlockProperties properties)
-        : base(properties)
+    public SandBlock(int dustColor, BlockProperties properties)
+        : base(dustColor, properties)
     {
     }
-
-    public override int GetDustColor(BlockState state, BlockGetter level, BlockPos position) =>
-        MapColor.SAND.Col;
 }

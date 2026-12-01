@@ -23,7 +23,7 @@ internal static class FallingBlockChecks
     {
         Require(
             Blocks.SAND is SandBlock &&
-            Blocks.GRAVEL is GravelBlock,
+            Blocks.GRAVEL is ColoredFallingBlock,
             "Sand and gravel must use the FallingBlock hierarchy.");
 
         Require(
@@ -48,8 +48,8 @@ internal static class FallingBlockChecks
 
         Require(
             fallingSand.GetDelayAfterPlace() == 2 &&
-            fallingSand.GetDustColor(Blocks.SAND.DefaultState, level, position) == MapColor.SAND.Col &&
-            ((FallingBlock)Blocks.GRAVEL).GetDustColor(Blocks.GRAVEL.DefaultState, level, position) == MapColor.STONE.Col,
+            fallingSand.GetDustColor(Blocks.SAND.DefaultState, level, position) == 14406560 &&
+            ((FallingBlock)Blocks.GRAVEL).GetDustColor(Blocks.GRAVEL.DefaultState, level, position) == -8356741,
             "Falling blocks must preserve the vanilla delay and material dust colors.");
 
         level.SetBlockState(position.Below(), Blocks.STONE.DefaultState);
