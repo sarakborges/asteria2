@@ -104,6 +104,18 @@ public sealed class WallBlock : Block
     public override bool PropagatesSkylightDown(BlockState state) =>
         !state.GetValue(WATERLOGGED);
 
+    public BlockState CreatePlacementState(
+        BlockGetter level,
+        BlockPos position,
+        bool waterlogged)
+    {
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+
+        BlockState state = DefaultState.SetValue(WATERLOGGED, waterlogged);
+        return UpdateConnections(state, level, position);
+    }
+
     public BlockState UpdateConnections(BlockState state, BlockGetter level, BlockPos position)
     {
         ArgumentNullException.ThrowIfNull(state);
