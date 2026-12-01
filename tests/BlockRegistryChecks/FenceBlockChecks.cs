@@ -73,6 +73,13 @@ internal static class FenceBlockChecks
             "Fence neighbour updates must recalculate the affected connection arm.");
 
         Require(
+            !fence.AttachesTo(
+                gate.DefaultState.SetValue(FenceGateBlock.FACING, Direction.EAST),
+                faceSolid: false,
+                faceTowardFence: Direction.WEST),
+            "Fences must not connect to gates whose facing axis is not aligned.");
+
+        Require(
             ReferenceEquals(
                 fence.GetFluidState(placed),
                 Fluids.WATER.DefaultFluidState),
