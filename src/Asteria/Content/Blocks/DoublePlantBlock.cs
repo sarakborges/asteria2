@@ -80,7 +80,8 @@ public class DoublePlantBlock : VegetationBlock
         if (lowerPosition.GetY() + 1 >= maxYExclusive)
             return false;
 
-        return level.GetBlockState(lowerPosition.Above()).CanBeReplaced() &&
+        return level.GetBlockState(lowerPosition).CanBeReplaced() &&
+               level.GetBlockState(lowerPosition.Above()).CanBeReplaced() &&
                CanSurvive(DefaultState, level, lowerPosition);
     }
 

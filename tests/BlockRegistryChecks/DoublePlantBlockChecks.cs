@@ -85,6 +85,12 @@ internal static class DoublePlantBlockChecks
                 plant.CanPlaceAt(level, position),
                 "A double plant must place when its lower support is valid and the upper position is replaceable.");
 
+            level.SetBlockState(position, Blocks.STONE.DefaultState);
+            Require(
+                !plant.CanPlaceAt(level, position),
+                "A double plant must reject placement when its lower position cannot be replaced.");
+            level.SetBlockState(position, Blocks.AIR.DefaultState);
+
             level.SetBlockState(position.Above(), Blocks.STONE.DefaultState);
             Require(
                 !plant.CanPlaceAt(level, position),
