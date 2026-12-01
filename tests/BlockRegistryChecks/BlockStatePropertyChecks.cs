@@ -56,6 +56,13 @@ internal static class BlockStatePropertyChecks
             BlockStateProperties.WEST.ValueCount == 2,
             "Cross-collision directional properties must use the four vanilla boolean names.");
 
+        Require(
+            BlockStateProperties.OPEN.Name == "open" &&
+            BlockStateProperties.IN_WALL.Name == "in_wall" &&
+            BlockStateProperties.OPEN.ValueCount == 2 &&
+            BlockStateProperties.IN_WALL.ValueCount == 2,
+            "Fence-gate open and in-wall properties must use the vanilla boolean names.");
+
         EnumProperty<WallSide> wallSide = EnumProperty<WallSide>.Create("side");
         Require(
             wallSide.PossibleValues.SequenceEqual(new[] { WallSide.NONE, WallSide.LOW, WallSide.TALL }) &&
