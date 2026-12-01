@@ -71,12 +71,12 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
                 continue;
 
             IReadOnlyList<SavedTick<Block>> fallingTicks =
-                ticks.Drain(static tick => tick.Type is FallingBlock);
+                ticks.Drain(static tick => tick.Type is IBlockTickHandler);
 
             foreach (SavedTick<Block> tick in fallingTicks)
             {
-                if (tick.Type is FallingBlock fallingBlock &&
-                    fallingBlock.TryFall(this, tick.Pos))
+                if (tick.Type is IBlockTickHandler handler &&
+                    handler.ExecuteScheduledTick(this, tick.Pos))
                 {
                     processed++;
                 }
