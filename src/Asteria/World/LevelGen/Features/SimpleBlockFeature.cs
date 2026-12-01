@@ -63,11 +63,16 @@ public sealed record SimpleBlockFeature(
             return false;
 
         _ = level.SetBlock(origin, stateToPlace, updateFlags: 2);
-        if (ScheduleTick)
-            level.ScheduleBlockTick(
-                origin,
-                level.GetBlockState(origin).Block,
-                delay: 1);
+        Block placedBlock = level.GetBlockState(origin).Block;
+        int? scheduledDelay = ScheduleTick ? 1 : null;
+        if (placedBlock is FallingBlock fallingBlock &&
+            fallingBlock.ShouldFall(level, origin))
+        {
+            scheduledDelay = fallingBlock.GetDelayAfterPlace();
+        }
+
+        if (scheduledDelay is int delay)
+            level.ScheduleBlockTick(origin, placedBlock, delay);
 
         return true;
     }

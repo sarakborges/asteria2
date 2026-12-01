@@ -51,6 +51,7 @@ internal static class SimpleBlockFeatureChecks
         CheckFeatureTypeRegistrationAndCodec();
         CheckSimplePlacementAndSurvival();
         CheckScheduledTickUsesWorldTimeAndRegionOrder();
+        CheckFallingBlocksScheduleWhenUnsupported();
     }
 
     private static void CheckFeatureTypeRegistrationAndCodec()
@@ -129,6 +130,40 @@ internal static class SimpleBlockFeatureChecks
             !nullProviderFeature.Place(region, generator, new LegacyRandomSource(1L), nullPosition) &&
             center.GetBlockState(nullPosition).IsAir,
             "SimpleBlockFeature must return false without writing when the provider returns no optional state.");
+    }
+
+    private static void CheckFallingBlocksScheduleWhenUnsupported()
+    {
+        const long seed = 0x46414C4C494E474CL;
+        LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-64, 128);
+        var world = new OverworldWorld(seed, heightAccessor);
+        NoiseBasedChunkGenerator generator = NoiseBasedChunkGenerator.CreateOverworld(seed);
+        (WorldGenRegion region, ProtoChunk center) = CreateRegion(world, generator, heightAccessor);
+
+        BlockPos fallingPosition = new(9, 42, 11);
+        var sandFeature = new SimpleBlockFeature(BlockStateProvider.Of(Blocks.SAND));
+        Require(
+            sandFeature.Place(region, generator, new LegacyRandomSource(123L), fallingPosition),
+            "SimpleBlockFeature must place unsupported sand.");
+
+        var ticks = (ProtoChunkTicks<Block>)center.GetBlockTicks();
+        SavedTick<Block> fallingTick = ticks.Pack(world.GetGameTime()).Single();
+        Require(
+            ReferenceEquals(fallingTick.Type, Blocks.SAND) &&
+            fallingTick.Pos.Equals(fallingPosition),
+            "Unsupported falling blocks must schedule a block tick even when schedule_tick is false.");
+
+        BlockPos supportedPosition = new(10, 42, 11);
+        Require(
+            region.SetBlock(supportedPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2),
+            "The support block must be written before testing supported gravel.");
+        var gravelFeature = new SimpleBlockFeature(BlockStateProvider.Of(Blocks.GRAVEL));
+        Require(
+            gravelFeature.Place(region, generator, new LegacyRandomSource(123L), supportedPosition),
+            "SimpleBlockFeature must place supported gravel.");
+        Require(
+            ticks.Pack(world.GetGameTime()).Count == 1,
+            "Supported falling blocks must not enqueue unnecessary block ticks.");
     }
 
     private static void CheckScheduledTickUsesWorldTimeAndRegionOrder()
