@@ -1,5 +1,6 @@
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
+using Asteria.Core;
 using Asteria.World;
 
 namespace Asteria.Content.Blocks;
@@ -16,6 +17,15 @@ public sealed class WallBlock : Block
     public static readonly EnumProperty<WallSide> WEST_WALL = BlockStateProperties.WEST_WALL;
     public static readonly BooleanProperty UP = BlockStateProperties.UP;
     public static readonly BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+
+    public static readonly IReadOnlyDictionary<Direction, EnumProperty<WallSide>> PROPERTY_BY_DIRECTION =
+        new Dictionary<Direction, EnumProperty<WallSide>>
+        {
+            [Direction.EAST] = EAST_WALL,
+            [Direction.NORTH] = NORTH_WALL,
+            [Direction.SOUTH] = SOUTH_WALL,
+            [Direction.WEST] = WEST_WALL
+        };
 
     public WallBlock(BlockProperties properties)
         : this(properties, createIntrusiveRegistryHolder: true)
@@ -45,8 +55,26 @@ public sealed class WallBlock : Block
         builder.Add(WATERLOGGED);
     }
 
+    public static EnumProperty<WallSide> GetSideProperty(Direction direction) =>
+        PROPERTY_BY_DIRECTION.TryGetValue(direction, out EnumProperty<WallSide>? property)
+            ? property
+            : throw new ArgumentException("Wall connections require a horizontal direction.", nameof(direction));
+
     public override FluidState GetFluidState(BlockState state) =>
         state.GetValue(WATERLOGGED)
             ? global::Asteria.Content.Fluids.Fluids.WATER.DefaultFluidState
             : global::Asteria.Content.Fluids.Fluids.EMPTY.DefaultFluidState;
+
+    protected override BlockState Rotate(BlockState state, Rotation rotation)
+    {
+        BlockState result = state;
+        foreach (Direction direction in PROPERTY_BY_DIRECTION.Keys)
+        {
+            result = result.SetValue(
+                PROPERTY_BY_DIRECTION[rotation.Rotate(direction)],
+                state.GetValue(PROPERTY_BY_DIRECTION[direction]));
+        }
+
+        return result;
+    }
 }

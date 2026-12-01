@@ -1,6 +1,7 @@
 using Asteria.Content.Blocks;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
+using Asteria.Core;
 
 internal static class WallBlockChecks
 {
@@ -46,11 +47,48 @@ internal static class WallBlockChecks
         Require(
             ReferenceEquals(connected.GetFluidState(), Fluids.EMPTY.DefaultFluidState),
             "Dry walls must expose the empty fluid state.");
+
+        Require(
+            ReferenceEquals(WallBlock.GetSideProperty(Direction.EAST), WallBlock.EAST_WALL) &&
+            ReferenceEquals(WallBlock.GetSideProperty(Direction.NORTH), WallBlock.NORTH_WALL) &&
+            ReferenceEquals(WallBlock.GetSideProperty(Direction.SOUTH), WallBlock.SOUTH_WALL) &&
+            ReferenceEquals(WallBlock.GetSideProperty(Direction.WEST), WallBlock.WEST_WALL),
+            "Each horizontal direction must resolve to its matching wall-side property.");
+
+        BlockState directional = state
+            .SetValue(WallBlock.EAST_WALL, WallSide.LOW)
+            .SetValue(WallBlock.NORTH_WALL, WallSide.TALL);
+        BlockState rotated = directional.Rotate(Rotation.CLOCKWISE_90);
+        Require(
+            rotated.GetValue(WallBlock.SOUTH_WALL) == WallSide.LOW &&
+            rotated.GetValue(WallBlock.EAST_WALL) == WallSide.TALL &&
+            rotated.GetValue(WallBlock.NORTH_WALL) == WallSide.NONE &&
+            rotated.GetValue(WallBlock.WEST_WALL) == WallSide.NONE,
+            "Clockwise rotation must move each wall connection to the rotated direction.");
+
+        RequireThrows<ArgumentException>(
+            () => WallBlock.GetSideProperty(Direction.UP),
+            "Vertical directions must not resolve to wall-side properties.");
     }
 
     private static void Require(bool condition, string message)
     {
         if (!condition)
             throw new InvalidOperationException(message);
+    }
+
+    private static void RequireThrows<TException>(Action action, string message)
+        where TException : Exception
+    {
+        try
+        {
+            action();
+        }
+        catch (TException)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException(message);
     }
 }
