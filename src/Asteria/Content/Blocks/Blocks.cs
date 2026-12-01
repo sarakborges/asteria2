@@ -300,6 +300,21 @@ public static class Blocks
     public static Block SANDSTONE_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
 
+    public static Block END_STONE_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
+
+    public static Block DIORITE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block BLACKSTONE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_BLACKSTONE_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_BLACKSTONE_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
     public static Block MOSSY_COBBLESTONE_STAIRS { get; } = new StairBlock(
         MOSSY_COBBLESTONE.DefaultState,
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
@@ -574,6 +589,11 @@ public static class Blocks
         Register("andesite_wall", ANDESITE_WALL);
         Register("red_nether_brick_wall", RED_NETHER_BRICK_WALL);
         Register("sandstone_wall", SANDSTONE_WALL);
+        Register("end_stone_brick_wall", END_STONE_BRICK_WALL);
+        Register("diorite_wall", DIORITE_WALL);
+        Register("blackstone_wall", BLACKSTONE_WALL);
+        Register("blackstone_polished_brick_wall", POLISHED_BLACKSTONE_BRICK_WALL);
+        Register("blackstone_polished_wall", POLISHED_BLACKSTONE_WALL);
         Register("cobblestone_mossy_stairs", MOSSY_COBBLESTONE_STAIRS);
         Register("blackstone", BLACKSTONE);
         Register("blackstone_gilded", GILDED_BLACKSTONE);
