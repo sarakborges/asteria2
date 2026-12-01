@@ -163,7 +163,16 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.DIORITE_WALL),
             GetHolder(BuiltInBlocks.BLACKSTONE_WALL),
             GetHolder(BuiltInBlocks.POLISHED_BLACKSTONE_BRICK_WALL),
-            GetHolder(BuiltInBlocks.POLISHED_BLACKSTONE_WALL)
+            GetHolder(BuiltInBlocks.POLISHED_BLACKSTONE_WALL),
+            GetHolder(BuiltInBlocks.TUFF_WALL),
+            GetHolder(BuiltInBlocks.POLISHED_TUFF_WALL),
+            GetHolder(BuiltInBlocks.TUFF_BRICK_WALL),
+            GetHolder(BuiltInBlocks.SULFUR_WALL),
+            GetHolder(BuiltInBlocks.CINNABAR_WALL),
+            GetHolder(BuiltInBlocks.COBBLED_DEEPSLATE_WALL),
+            GetHolder(BuiltInBlocks.POLISHED_DEEPSLATE_WALL),
+            GetHolder(BuiltInBlocks.DEEPSLATE_TILE_WALL),
+            GetHolder(BuiltInBlocks.DEEPSLATE_BRICK_WALL)
         ];
 
         Holder<Block>[] needsStoneTool =
