@@ -57,6 +57,7 @@ internal static class BlockBehaviorChecks
         CheckEndStoneBrickBlocks();
         CheckQuartzBlocks();
         CheckPurpurBlocks();
+        CheckPrismarineBlocks();
         CheckNetherBrickBlocks();
         CheckRedNetherBrickBlock();
         CheckDripstoneAndObsidianBlocks();
@@ -678,6 +679,27 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 6.0f,
                 $"{name} must retain its magenta map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+        }
+    }
+
+    private static void CheckPrismarineBlocks()
+    {
+        (Block Block, MapColor Color, string Name)[] variants =
+        [
+            (Blocks.PRISMARINE, MapColor.COLOR_CYAN, "prismarine"),
+            (Blocks.DARK_PRISMARINE, MapColor.DIAMOND, "dark prismarine"),
+            (Blocks.PRISMARINE_BRICKS, MapColor.DIAMOND, "prismarine bricks")
+        ];
+
+        foreach ((Block block, MapColor color, string name) in variants)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), color) &&
+                state.DestroySpeed == 1.5f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                $"{name} must retain its map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
     }
 
