@@ -1,8 +1,10 @@
 using Asteria.Content.Chunks;
+using Asteria.Content.Blocks;
 using Asteria.World;
 using Asteria.Content.Chunks.Status;
 using Asteria.Core;
 using Asteria.World.Level;
+using Asteria.World.Ticks;
 
 internal static class OverworldWorldChecks
 {
@@ -10,6 +12,7 @@ internal static class OverworldWorldChecks
     {
         CheckGetChunkRunsTheGenerationPyramid();
         CheckGenerationCachePruning();
+        CheckScheduledFallingBlockTicks();
     }
 
     private static void CheckGetChunkRunsTheGenerationPyramid()
@@ -119,6 +122,39 @@ internal static class OverworldWorldChecks
             regenerated.IsLightCorrect() &&
             world.CachedGenerationChunkCount == 23 * 23,
             "A chunk requested after its entire dependency window was released must be regenerated.");
+    }
+
+    private static void CheckScheduledFallingBlockTicks()
+    {
+        const long seed = 0x46414C4C5449434BL;
+        LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-16, 48);
+        var world = new OverworldWorld(seed, heightAccessor);
+
+        BlockPos supportPosition = new(0, 3, 0);
+        BlockPos fallingPosition = new(0, 10, 0);
+        BlockPos nonFallingPosition = new(1, 10, 0);
+
+        Require(
+            world.SetBlock(supportPosition, Blocks.COBBLESTONE_WALL.DefaultState, updateFlags: 2) &&
+            world.SetBlock(fallingPosition, Blocks.SAND.DefaultState, updateFlags: 2) &&
+            world.SetBlock(nonFallingPosition, Blocks.STONE.DefaultState, updateFlags: 2),
+            "The world must contain the falling block, partial support and an unrelated block before tick dispatch.");
+
+        world.ScheduleBlockTick(fallingPosition, Blocks.SAND, delay: 2);
+        world.ScheduleBlockTick(nonFallingPosition, Blocks.STONE, delay: 2);
+
+        Require(
+            world.ProcessScheduledBlockTicks() == 1 &&
+            world.GetBlockState(fallingPosition).IsAir &&
+            world.GetBlockState(new BlockPos(0, 4, 0)).Block is SandBlock,
+            "The local world tick dispatcher must settle scheduled sand above partial collision support.");
+
+        ProtoChunk chunk = world.GetChunk(ChunkPos.Zero);
+        var remainingTicks = (ProtoChunkTicks<Block>)chunk.GetBlockTicks();
+        Require(
+            remainingTicks.Count() == 1 &&
+            remainingTicks.HasScheduledTick(nonFallingPosition, Blocks.STONE),
+            "The falling-block dispatcher must leave unrelated block ticks queued for their own handlers.");
     }
 
     private static void Require(bool condition, string message)

@@ -58,6 +58,34 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
             Interlocked.Increment(ref _nextSubTickOrder) - 1));
     }
 
+    /// <summary>
+    /// Executes pending falling-block ticks in loaded proto chunks. Other block ticks
+    /// remain queued for their own simulation handlers.
+    /// </summary>
+    public int ProcessScheduledBlockTicks()
+    {
+        int processed = 0;
+        foreach (ProtoChunk chunk in GetLoadedChunks())
+        {
+            if (chunk.GetBlockTicks() is not ProtoChunkTicks<Block> ticks)
+                continue;
+
+            IReadOnlyList<SavedTick<Block>> fallingTicks =
+                ticks.Drain(static tick => tick.Type is FallingBlock);
+
+            foreach (SavedTick<Block> tick in fallingTicks)
+            {
+                if (tick.Type is FallingBlock fallingBlock &&
+                    fallingBlock.TryFall(this, tick.Pos))
+                {
+                    processed++;
+                }
+            }
+        }
+
+        return processed;
+    }
+
     public int MinY => _heightAccessor.GetMinY();
 
     public int Height => _heightAccessor.GetHeight();
