@@ -43,7 +43,8 @@ internal static class SnowLayerBlockChecks
             Require(
                 NearlyEqual(snow.GetShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline) &&
                 NearlyEqual(snow.GetCollisionShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedCollision) &&
-                NearlyEqual(snow.GetBlockSupportShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline),
+                NearlyEqual(snow.GetBlockSupportShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline) &&
+                NearlyEqual(snow.GetVisualShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline),
                 $"Snow layer {layers} must use the correct outline, collision and support heights.");
         }
 
@@ -56,6 +57,11 @@ internal static class SnowLayerBlockChecks
                 !state.IsPathfindable(PathComputationType.AIR),
                 $"Snow layer {layers} must follow the vanilla land-pathfinding threshold.");
         }
+
+        Require(
+            snow.PropagatesSkylightDown(snow.CreatePlacementState(1)) &&
+            !snow.PropagatesSkylightDown(snow.CreatePlacementState(8)),
+            "Only a full eight-layer snow block may stop downward skylight propagation.");
 
         Require(
             snow.UseShapeForLightOcclusion(snow.DefaultState) &&
