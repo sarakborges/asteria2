@@ -131,6 +131,15 @@ public static class Blocks
     public static Block CALCITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
+    public static Block CLAY { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
+
+    public static Block SOUL_SAND { get; } = new SoulSandBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BROWN).Strength(0.5f).SpeedFactor(0.4f));
+
+    public static Block SOUL_SOIL { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BROWN).Strength(0.5f));
+
     private static BlockProperties CreateLiquidProperties(MapColor mapColor)
     {
 #pragma warning disable CS0618
@@ -184,6 +193,9 @@ public static class Blocks
         Register("mycelium", MYCELIUM);
         Register("podzol", PODZOL);
         Register("calcite", CALCITE);
+        Register("clay", CLAY);
+        Register("soul_sand", SOUL_SAND);
+        Register("soul_soil", SOUL_SOIL);
     }
 
     private static void Register(string path, Block block) =>

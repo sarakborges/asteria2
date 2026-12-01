@@ -45,6 +45,7 @@ internal static class BlockBehaviorChecks
         CheckDefaultViewBlockingTracksSuffocationProperty();
         CheckRedstoneConductorPredicate();
         CheckDefaultDestroyTime();
+        CheckSelectedBaseTerrainBlocks();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -429,6 +430,42 @@ internal static class BlockBehaviorChecks
         {
             InitializeStateCaches();
         }
+    }
+
+    private static void CheckSelectedBaseTerrainBlocks()
+    {
+        BlockState clay = Blocks.CLAY.DefaultState;
+        BlockState soulSand = Blocks.SOUL_SAND.DefaultState;
+        BlockState soulSoil = Blocks.SOUL_SOIL.DefaultState;
+
+        Require(
+            ReferenceEquals(clay.MapColor, MapColor.CLAY) &&
+            clay.DestroySpeed == 0.6f &&
+            Blocks.CLAY.ExplosionResistance == 0.6f,
+            "Clay must retain its 26.3 clay map color and 0.6 hardness/resistance.");
+
+        Require(
+            ReferenceEquals(soulSand.MapColor, MapColor.COLOR_BROWN) &&
+            soulSand.DestroySpeed == 0.5f &&
+            Blocks.SOUL_SAND.ExplosionResistance == 0.5f &&
+            Blocks.SOUL_SAND.SpeedFactor == 0.4f,
+            "Soul sand must retain its brown map color, 0.5 hardness/resistance and 0.4 movement speed factor.");
+
+        Require(
+            Shapes.Equal(Shapes.Block(), soulSand.GetShape(EmptyBlockGetter.Instance, BlockPos.Zero)) &&
+            Shapes.Equal(
+                Shapes.Box(0.0, 0.0, 0.0, 1.0, 0.875, 1.0),
+                soulSand.GetCollisionShape(EmptyBlockGetter.Instance, BlockPos.Zero)) &&
+            Shapes.Equal(
+                Shapes.Block(),
+                soulSand.GetBlockSupportShape(EmptyBlockGetter.Instance, BlockPos.Zero)),
+            "Soul sand must use a full normal/support shape and a seven-eighths collision shape.");
+
+        Require(
+            ReferenceEquals(soulSoil.MapColor, MapColor.COLOR_BROWN) &&
+            soulSoil.DestroySpeed == 0.5f &&
+            Blocks.SOUL_SOIL.ExplosionResistance == 0.5f,
+            "Soul soil must retain its brown map color and 0.5 hardness/resistance.");
     }
 
     private static void CheckDefaultDestroyTime()
