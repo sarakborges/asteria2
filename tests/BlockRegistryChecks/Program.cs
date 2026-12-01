@@ -210,7 +210,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 289 &&
+            Block.BlockStateRegistry.Count == 293 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -255,7 +255,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 119, "The 119 selected built-in blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 123, "The 123 selected built-in blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -328,7 +328,9 @@ internal static class Program
             ("stone_bricks_chiseled", Blocks.CHISELED_STONE_BRICKS), ("stone_bricks_mossy", Blocks.MOSSY_STONE_BRICKS),
             ("cobblestone", Blocks.COBBLESTONE), ("cobblestone_mossy", Blocks.MOSSY_COBBLESTONE),
             ("raw_copper_block", Blocks.RAW_COPPER_BLOCK), ("gravel", Blocks.GRAVEL),
-            ("raw_iron_block", Blocks.RAW_IRON_BLOCK), ("tuff", Blocks.TUFF),
+            ("raw_iron_block", Blocks.RAW_IRON_BLOCK), ("iron_block", Blocks.IRON_BLOCK),
+            ("gold_block", Blocks.GOLD_BLOCK), ("emerald_block", Blocks.EMERALD_BLOCK),
+            ("raw_gold_block", Blocks.RAW_GOLD_BLOCK), ("tuff", Blocks.TUFF),
             ("powder_snow", Blocks.POWDER_SNOW), ("sand", Blocks.SAND),
             ("sandstone", Blocks.SANDSTONE), ("cinnabar", Blocks.CINNABAR),
             ("sulfur", Blocks.SULFUR), ("coarse_dirt", Blocks.COARSE_DIRT),
@@ -352,6 +354,10 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sulfur")), Blocks.SULFUR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate")), Blocks.DEEPSLATE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:calcite")), Blocks.CALCITE) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:iron_block")), Blocks.IRON_BLOCK) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:gold_block")), Blocks.GOLD_BLOCK) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:emerald_block")), Blocks.EMERALD_BLOCK) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:raw_gold_block")), Blocks.RAW_GOLD_BLOCK) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_chiseled")), Blocks.CHISELED_SANDSTONE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_cut")), Blocks.CUT_SANDSTONE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_smooth")), Blocks.SMOOTH_SANDSTONE) &&
@@ -516,7 +522,7 @@ internal static class Program
         Require(BuiltInRegistries.AttributeType.Count == 9, "The attribute-type registry must contain the seven existing value types plus particle and ambient-particle types.");
         Require(Fluid.FluidStateRegistry.Count == 3, "The fluid-state ID map must contain every registered fluid state.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 289, "Expected 119 built-in block states and six test states.");
+        Require(Block.BlockStateRegistry.Count == 293, "Expected 123 built-in block states and six test states.");
         FluidChecks.Run();
         BlockTagChecks.Run();
         BlockPositionTransformChecks.Run();
@@ -851,10 +857,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 119 &&
+            BuiltInRegistries.Block.Count == 123 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain the 119 selected built-in blocks; test fixtures must stay outside it.");
+            "The production block registry must contain the 123 selected built-in blocks; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(

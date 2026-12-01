@@ -52,6 +52,18 @@ public static class Blocks
     public static Block RAW_IRON_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.RAW_IRON).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
 
+    public static Block IRON_BLOCK { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.METAL).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
+
+    public static Block GOLD_BLOCK { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.GOLD).RequiresCorrectToolForDrops().Strength(3.0f, 6.0f));
+
+    public static Block EMERALD_BLOCK { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.EMERALD).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
+
+    public static Block RAW_GOLD_BLOCK { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.GOLD).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
+
     public static Block TUFF { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -401,6 +413,10 @@ public static class Blocks
         Register("raw_copper_block", RAW_COPPER_BLOCK);
         Register("gravel", GRAVEL);
         Register("raw_iron_block", RAW_IRON_BLOCK);
+        Register("iron_block", IRON_BLOCK);
+        Register("gold_block", GOLD_BLOCK);
+        Register("emerald_block", EMERALD_BLOCK);
+        Register("raw_gold_block", RAW_GOLD_BLOCK);
         Register("tuff", TUFF);
         Register("powder_snow", POWDER_SNOW);
         Register("sand", SAND);

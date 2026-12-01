@@ -47,6 +47,7 @@ internal static class BlockBehaviorChecks
         CheckDefaultDestroyTime();
         CheckSelectedBaseTerrainBlocks();
         CheckTuffVariants();
+        CheckMetalStorageBlocks();
         CheckIgneousRockBlocks();
         CheckBasaltBlocks();
         CheckBlackstoneBlocks();
@@ -485,6 +486,28 @@ internal static class BlockBehaviorChecks
             soulSoil.DestroySpeed == 0.5f &&
             Blocks.SOUL_SOIL.ExplosionResistance == 0.5f,
             "Soul soil must retain its brown map color and 0.5 hardness/resistance.");
+    }
+
+    private static void CheckMetalStorageBlocks()
+    {
+        (Block Block, MapColor Color, float Hardness, float Resistance, string Name)[] blocks =
+        [
+            (Blocks.IRON_BLOCK, MapColor.METAL, 5.0f, 6.0f, "iron block"),
+            (Blocks.GOLD_BLOCK, MapColor.GOLD, 3.0f, 6.0f, "gold block"),
+            (Blocks.EMERALD_BLOCK, MapColor.EMERALD, 5.0f, 6.0f, "emerald block"),
+            (Blocks.RAW_GOLD_BLOCK, MapColor.GOLD, 5.0f, 6.0f, "raw gold block")
+        ];
+
+        foreach ((Block block, MapColor color, float hardness, float resistance, string name) in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), color) &&
+                state.DestroySpeed == hardness &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == resistance,
+                $"{name} must retain its map color, {hardness} hardness, {resistance} blast resistance and correct-tool drop requirement.");
+        }
     }
 
     private static void CheckIgneousRockBlocks()
