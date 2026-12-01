@@ -91,7 +91,7 @@ public sealed class WallBlock : Block
     public override FluidState GetFluidState(BlockState state) =>
         state.GetValue(WATERLOGGED)
             ? global::Asteria.Content.Fluids.Fluids.WATER.DefaultFluidState
-            : global::Asteria.Content.Fluids.Fluids.EMPTY.DefaultFluidState;
+            : base.GetFluidState(state);
 
     public override VoxelShape GetShape(BlockState state, BlockGetter level, BlockPos position) =>
         _shapes[state];
