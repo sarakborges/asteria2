@@ -53,6 +53,7 @@ internal static class BlockBehaviorChecks
         CheckStoneBrickBlocks();
         CheckEndAndNetherBaseBlocks();
         CheckDripstoneAndObsidianBlocks();
+        CheckBrickAndSmoothStoneBlocks();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -614,6 +615,26 @@ internal static class BlockBehaviorChecks
             obsidian.RequiresCorrectToolForDrops &&
             Blocks.OBSIDIAN.ExplosionResistance == 1200.0f,
             "Obsidian must retain its black map color, 50.0 hardness, 1200.0 blast resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckBrickAndSmoothStoneBlocks()
+    {
+        BlockState bricks = Blocks.BRICKS.DefaultState;
+        BlockState smoothStone = Blocks.SMOOTH_STONE.DefaultState;
+
+        Require(
+            ReferenceEquals(Blocks.BRICKS.GetDefaultMapColor(), MapColor.COLOR_RED) &&
+            bricks.DestroySpeed == 2.0f &&
+            bricks.RequiresCorrectToolForDrops &&
+            Blocks.BRICKS.ExplosionResistance == 6.0f,
+            "Bricks must retain their red map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+
+        Require(
+            ReferenceEquals(Blocks.SMOOTH_STONE.GetDefaultMapColor(), MapColor.STONE) &&
+            smoothStone.DestroySpeed == 2.0f &&
+            smoothStone.RequiresCorrectToolForDrops &&
+            Blocks.SMOOTH_STONE.ExplosionResistance == 6.0f,
+            "Smooth stone must retain its stone map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
     }
 
     private static void CheckDefaultDestroyTime()

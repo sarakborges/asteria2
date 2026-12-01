@@ -161,6 +161,12 @@ public static class Blocks
     public static Block OBSIDIAN { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(50.0f, 1200.0f));
 
+    public static Block BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block SMOOTH_STONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
     public static Block CLAY { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
 
@@ -217,6 +223,8 @@ public static class Blocks
         Register("obsidian", OBSIDIAN);
         Register("end_stone", END_STONE);
         Register("netherrack", NETHERRACK);
+        Register("bricks", BRICKS);
+        Register("stone_smooth", SMOOTH_STONE);
         Register("stone_bricks", STONE_BRICKS);
         Register("stone_bricks_cracked", CRACKED_STONE_BRICKS);
         Register("stone_bricks_chiseled", CHISELED_STONE_BRICKS);

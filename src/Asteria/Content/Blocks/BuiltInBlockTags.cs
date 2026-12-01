@@ -35,6 +35,8 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.OBSIDIAN),
             GetHolder(BuiltInBlocks.END_STONE),
             GetHolder(BuiltInBlocks.NETHERRACK),
+            GetHolder(BuiltInBlocks.BRICKS),
+            GetHolder(BuiltInBlocks.SMOOTH_STONE),
             GetHolder(BuiltInBlocks.BEDROCK),
             GetHolder(BuiltInBlocks.CALCITE),
             GetHolder(BuiltInBlocks.CINNABAR),

@@ -51,6 +51,8 @@ internal static class BlockTagChecks
             Blocks.OBSIDIAN,
             Blocks.END_STONE,
             Blocks.NETHERRACK,
+            Blocks.BRICKS,
+            Blocks.SMOOTH_STONE,
             Blocks.BEDROCK,
             Blocks.CALCITE,
             Blocks.CINNABAR,
