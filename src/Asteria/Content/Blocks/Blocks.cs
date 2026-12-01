@@ -236,6 +236,15 @@ public static class Blocks
     public static Block NETHERRACK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(0.4f, 0.4f));
 
+    public static Block NETHER_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block CRACKED_NETHER_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block CHISELED_NETHER_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
     public static Block COBBLED_DEEPSLATE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
 
@@ -347,6 +356,9 @@ public static class Blocks
         Register("obsidian", OBSIDIAN);
         Register("end_stone", END_STONE);
         Register("netherrack", NETHERRACK);
+        Register("nether_bricks", NETHER_BRICKS);
+        Register("nether_bricks_cracked", CRACKED_NETHER_BRICKS);
+        Register("nether_bricks_chiseled", CHISELED_NETHER_BRICKS);
         Register("sandstone_chiseled", CHISELED_SANDSTONE);
         Register("sandstone_cut", CUT_SANDSTONE);
         Register("sandstone_smooth", SMOOTH_SANDSTONE);
