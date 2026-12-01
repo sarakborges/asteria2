@@ -101,6 +101,18 @@ public static class Blocks
     public static Block CALCITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
+    public static Block COBBLED_DEEPSLATE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block DEEPSLATE_BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block DEEPSLATE_TILE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
+    public static Block POLISHED_DEEPSLATE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
+
     public static Block BRICK_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
@@ -333,6 +345,10 @@ public static class Blocks
         Register("basalt", BASALT);
         Register("basalt_polished", POLISHED_BASALT);
         Register("basalt_smooth", SMOOTH_BASALT);
+        Register("deepslate_cobbled_slab", COBBLED_DEEPSLATE_SLAB);
+        Register("deepslate_brick_slab", DEEPSLATE_BRICK_SLAB);
+        Register("deepslate_tile_slab", DEEPSLATE_TILE_SLAB);
+        Register("deepslate_polished_slab", POLISHED_DEEPSLATE_SLAB);
         Register("brick_slab", BRICK_SLAB);
         Register("stone_slab", STONE_SLAB);
         Register("stone_smooth_slab", SMOOTH_STONE_SLAB);
