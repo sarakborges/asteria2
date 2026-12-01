@@ -623,6 +623,7 @@ internal static class Program
         SimpleBlockFeatureChecks.Run();
         StairBlockChecks.Run();
         WallBlockChecks.Run();
+        CrossCollisionBlockChecks.Run();
 }
 
     private static void CheckBuiltInRegistryRoot()
