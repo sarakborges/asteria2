@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Asteria.Content.Blocks;
+using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Chunks;
 using Asteria.Content.Chunks.Status;
 using Asteria.Content.Identifiers;
