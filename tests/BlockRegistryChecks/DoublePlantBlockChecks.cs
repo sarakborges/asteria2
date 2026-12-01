@@ -12,6 +12,20 @@ using Asteria.World;
 
 internal static class DoublePlantBlockChecks
 {
+    private sealed class WaterloggedDoublePlantBlock : DoublePlantBlock
+    {
+        public WaterloggedDoublePlantBlock()
+            : base(BlockProperties.Of().NoCollision(), createIntrusiveRegistryHolder: false)
+        {
+        }
+
+        protected override void CreateBlockStateDefinition(StateDefinitionBuilder builder)
+        {
+            base.CreateBlockStateDefinition(builder);
+            builder.Add(BlockStateProperties.WATERLOGGED);
+        }
+    }
+
     private sealed class TestBlockGetter : BlockGetter
     {
         private readonly Dictionary<long, BlockState> _states = new();
@@ -40,6 +54,17 @@ internal static class DoublePlantBlockChecks
 
         var level = new TestBlockGetter();
         BlockPos position = BlockPos.Zero;
+        var waterloggedPlant = new WaterloggedDoublePlantBlock();
+        waterloggedPlant.InitializeStateCaches();
+        level.SetBlockState(position, Blocks.WATER.DefaultState);
+        BlockState copiedWater = DoublePlantBlock.CopyWaterloggedFrom(
+            level,
+            position,
+            waterloggedPlant.DefaultState);
+        Require(
+            copiedWater.GetValue(BlockStateProperties.WATERLOGGED),
+            "Double-plant waterlogging must copy water at the target position when the state exposes WATERLOGGED.");
+
         level.SetBlockState(position.Below(), Blocks.STONE.DefaultState);
         Require(
             !plant.CanSurvive(plant.DefaultState, level, position),
