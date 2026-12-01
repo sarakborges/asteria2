@@ -33,8 +33,6 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.PODZOL),
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
             GetHolder(BuiltInBlocks.RAW_IRON_BLOCK),
-            GetHolder(BuiltInBlocks.RED_SAND),
-            GetHolder(BuiltInBlocks.RED_SANDSTONE),
             GetHolder(BuiltInBlocks.RED_TERRACOTTA),
             GetHolder(BuiltInBlocks.SAND),
             GetHolder(BuiltInBlocks.SANDSTONE),

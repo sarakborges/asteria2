@@ -89,12 +89,6 @@ public static class Blocks
     public static Block LIGHT_GRAY_TERRACOTTA { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_LIGHT_GRAY).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
 
-    public static Block RED_SAND { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).Strength(0.5f));
-
-    public static Block RED_SANDSTONE { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(0.8f));
-
     public static Block TERRACOTTA { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
 
@@ -173,8 +167,6 @@ public static class Blocks
         Register("brown_terracotta", BROWN_TERRACOTTA);
         Register("red_terracotta", RED_TERRACOTTA);
         Register("light_gray_terracotta", LIGHT_GRAY_TERRACOTTA);
-        Register("red_sand", RED_SAND);
-        Register("red_sandstone", RED_SANDSTONE);
         Register("terracotta", TERRACOTTA);
         Register("white_terracotta", WHITE_TERRACOTTA);
         Register("deepslate", DEEPSLATE);

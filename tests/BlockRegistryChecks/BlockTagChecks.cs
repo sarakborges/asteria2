@@ -49,8 +49,6 @@ internal static class BlockTagChecks
             Blocks.PODZOL,
             Blocks.RAW_COPPER_BLOCK,
             Blocks.RAW_IRON_BLOCK,
-            Blocks.RED_SAND,
-            Blocks.RED_SANDSTONE,
             Blocks.RED_TERRACOTTA,
             Blocks.SAND,
             Blocks.SANDSTONE,
