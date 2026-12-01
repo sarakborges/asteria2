@@ -6,8 +6,6 @@ using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
 
-namespace BlockRegistryChecks;
-
 internal static class SlabBlockChecks
 {
     public static void Run()
