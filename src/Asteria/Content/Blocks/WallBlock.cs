@@ -45,6 +45,9 @@ public sealed class WallBlock : Block
     private static readonly IReadOnlyDictionary<Direction, VoxelShape> COLLISION_TALL_SIDES =
         CreateSideShapes(1.5);
 
+    private readonly IReadOnlyDictionary<BlockState, VoxelShape> _shapes;
+    private readonly IReadOnlyDictionary<BlockState, VoxelShape> _collisionShapes;
+
     public WallBlock(BlockProperties properties)
         : this(properties, createIntrusiveRegistryHolder: true)
     {
@@ -61,6 +64,13 @@ public sealed class WallBlock : Block
                 .SetValue(SOUTH_WALL, WallSide.NONE)
                 .SetValue(WEST_WALL, WallSide.NONE)
                 .SetValue(WATERLOGGED, false));
+
+        _shapes = StateDefinition.PossibleStates.ToDictionary(
+            static state => state,
+            static state => CreateShape(state, POST, LOW_SIDES, TALL_SIDES));
+        _collisionShapes = StateDefinition.PossibleStates.ToDictionary(
+            static state => state,
+            static state => CreateShape(state, COLLISION_POST, COLLISION_LOW_SIDES, COLLISION_TALL_SIDES));
     }
 
     protected override void CreateBlockStateDefinition(StateDefinitionBuilder builder)
@@ -84,10 +94,10 @@ public sealed class WallBlock : Block
             : global::Asteria.Content.Fluids.Fluids.EMPTY.DefaultFluidState;
 
     public override VoxelShape GetShape(BlockState state, BlockGetter level, BlockPos position) =>
-        CreateShape(state, POST, LOW_SIDES, TALL_SIDES);
+        _shapes[state];
 
     public override VoxelShape GetCollisionShape(BlockState state, BlockGetter level, BlockPos position) =>
-        CreateShape(state, COLLISION_POST, COLLISION_LOW_SIDES, COLLISION_TALL_SIDES);
+        _collisionShapes[state];
 
     public override bool IsPathfindable(BlockState state, PathComputationType type) => false;
 
