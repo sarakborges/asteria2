@@ -105,6 +105,17 @@ internal static class FenceGateBlockChecks
             wallUpdated.GetValue(FenceGateBlock.IN_WALL),
             "Neighbour updates across the gate's width must recalculate its in-wall state.");
 
+        level.SetBlockState(position.East(), Blocks.AIR.DefaultState);
+        BlockState wallRemoved = gate.UpdateShape(
+            contextPlacement,
+            level,
+            position,
+            Direction.EAST,
+            Blocks.AIR.DefaultState);
+        Require(
+            !wallRemoved.GetValue(FenceGateBlock.IN_WALL),
+            "A gate must leave its in-wall state when both side neighbours stop being walls.");
+
         BlockState unchangedAlongGate = gate.UpdateShape(
             state,
             level,
