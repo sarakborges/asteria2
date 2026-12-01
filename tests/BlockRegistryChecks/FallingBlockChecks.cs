@@ -36,6 +36,7 @@ internal static class FallingBlockChecks
         var level = new TestBlockGetter();
         BlockPos position = new(0, 10, 0);
         var fallingSand = (FallingBlock)Blocks.SAND;
+        level.SetBlockState(position, Blocks.SAND.DefaultState);
         Require(
             fallingSand.ShouldFall(level, position),
             "Sand must fall when the block below is free.");
@@ -95,6 +96,7 @@ internal static class FallingBlockChecks
         }
 
         BlockPos minimumPosition = new(0, level.GetMinY() - 1, 0);
+        level.SetBlockState(minimumPosition, Blocks.SAND.DefaultState);
         Require(
             !fallingSand.ShouldFall(level, minimumPosition),
             "Falling blocks must not attempt to move below the world's minimum Y.");

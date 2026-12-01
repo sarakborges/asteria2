@@ -134,19 +134,28 @@ internal static class OverworldWorldChecks
         BlockPos fallingPosition = new(0, 10, 0);
         BlockPos nonFallingPosition = new(1, 10, 0);
 
+        BlockPos replacedFallingPosition = new(2, 10, 0);
+
         Require(
             world.SetBlock(supportPosition, Blocks.COBBLESTONE_WALL.DefaultState, updateFlags: 2) &&
             world.SetBlock(fallingPosition, Blocks.SAND.DefaultState, updateFlags: 2) &&
-            world.SetBlock(nonFallingPosition, Blocks.STONE.DefaultState, updateFlags: 2),
+            world.SetBlock(nonFallingPosition, Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(replacedFallingPosition, Blocks.SAND.DefaultState, updateFlags: 2),
             "The world must contain the falling block, partial support and an unrelated block before tick dispatch.");
 
         world.ScheduleBlockTick(fallingPosition, Blocks.SAND, delay: 2);
         world.ScheduleBlockTick(nonFallingPosition, Blocks.STONE, delay: 2);
 
+        world.ScheduleBlockTick(replacedFallingPosition, Blocks.SAND, delay: 2);
+        Require(
+            world.SetBlock(replacedFallingPosition, Blocks.STONE.DefaultState, updateFlags: 2),
+            "The scheduled falling block must be replaceable before its stale tick is dispatched.");
+
         Require(
             world.ProcessScheduledBlockTicks() == 1 &&
             world.GetBlockState(fallingPosition).IsAir &&
-            world.GetBlockState(new BlockPos(0, 4, 0)).Block is SandBlock,
+            world.GetBlockState(new BlockPos(0, 4, 0)).Block is SandBlock &&
+            ReferenceEquals(world.GetBlockState(replacedFallingPosition).Block, Blocks.STONE),
             "The local world tick dispatcher must settle scheduled sand above partial collision support.");
 
         ProtoChunk chunk = world.GetChunk(ChunkPos.Zero);
