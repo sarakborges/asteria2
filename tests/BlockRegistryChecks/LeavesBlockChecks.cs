@@ -64,6 +64,12 @@ internal static class LeavesBlockChecks
             LeavesBlock.GetOptionalDistanceAt(Blocks.STONE.DefaultState) is null,
             "Blocks without leaf distance or decay-prevention tags must have no optional distance.");
 
+        BlockPos isolatedPosition = new(20, 40, 20);
+        Require(
+            leaves.UpdateDistance(leaves.DefaultState, level, isolatedPosition)
+                .GetValue(LeavesBlock.DISTANCE) == 7,
+            "Leaves without nearby decay-preventing blocks must retain the maximum distance.");
+
         Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
             throw new InvalidOperationException("Stone must have a built-in holder for leaf-distance tests.");
         var preventsDecay = new[]
