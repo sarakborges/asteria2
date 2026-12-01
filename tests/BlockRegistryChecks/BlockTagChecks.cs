@@ -139,6 +139,7 @@ internal static class BlockTagChecks
             Blocks.DEEPSLATE,
             Blocks.DIRT,
             Blocks.GRANITE,
+            Blocks.POLISHED_GRANITE,
             Blocks.GRASS_BLOCK,
             Blocks.GRAVEL,
             Blocks.ICE,

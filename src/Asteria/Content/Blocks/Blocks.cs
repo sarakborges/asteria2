@@ -43,6 +43,9 @@ public static class Blocks
     public static Block GRANITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DIRT).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block POLISHED_GRANITE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DIRT).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block RAW_COPPER_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
 
@@ -416,6 +419,7 @@ public static class Blocks
 
         Register("bedrock", BEDROCK);
         Register("granite", GRANITE);
+        Register("granite_polished", POLISHED_GRANITE);
         Register("raw_copper_block", RAW_COPPER_BLOCK);
         Register("gravel", GRAVEL);
         Register("raw_iron_block", RAW_IRON_BLOCK);

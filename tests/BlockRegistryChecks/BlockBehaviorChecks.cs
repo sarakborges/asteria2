@@ -49,6 +49,7 @@ internal static class BlockBehaviorChecks
         CheckTuffVariants();
         CheckMetalStorageBlocks();
         CheckIgneousRockBlocks();
+        CheckPolishedGranite();
         CheckBasaltBlocks();
         CheckBlackstoneBlocks();
         CheckPolishedBlackstoneBrickBlocks();
@@ -530,6 +531,17 @@ internal static class BlockBehaviorChecks
                 state.Block.ExplosionResistance == 6.0f,
                 $"{name} must retain its 26.3 map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
+    }
+
+    private static void CheckPolishedGranite()
+    {
+        BlockState state = Blocks.POLISHED_GRANITE.DefaultState;
+        Require(
+            ReferenceEquals(Blocks.POLISHED_GRANITE.GetDefaultMapColor(), MapColor.DIRT) &&
+            state.DestroySpeed == 1.5f &&
+            state.RequiresCorrectToolForDrops &&
+            Blocks.POLISHED_GRANITE.ExplosionResistance == 6.0f,
+            "Polished granite must retain its dirt map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
     }
 
     private static void CheckBasaltBlocks()
