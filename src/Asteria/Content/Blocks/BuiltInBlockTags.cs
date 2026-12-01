@@ -28,12 +28,10 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.ICE),
             GetHolder(BuiltInBlocks.MUD),
             GetHolder(BuiltInBlocks.MYCELIUM),
-            GetHolder(BuiltInBlocks.ORANGE_TERRACOTTA),
             GetHolder(BuiltInBlocks.PACKED_ICE),
             GetHolder(BuiltInBlocks.PODZOL),
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
             GetHolder(BuiltInBlocks.RAW_IRON_BLOCK),
-            GetHolder(BuiltInBlocks.RED_TERRACOTTA),
             GetHolder(BuiltInBlocks.SAND),
             GetHolder(BuiltInBlocks.SANDSTONE),
             GetHolder(BuiltInBlocks.SOUL_SAND),
@@ -43,10 +41,6 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.SULFUR),
             GetHolder(BuiltInBlocks.TERRACOTTA),
             GetHolder(BuiltInBlocks.TUFF),
-            GetHolder(BuiltInBlocks.WHITE_TERRACOTTA),
-            GetHolder(BuiltInBlocks.YELLOW_TERRACOTTA),
-            GetHolder(BuiltInBlocks.BROWN_TERRACOTTA),
-            GetHolder(BuiltInBlocks.LIGHT_GRAY_TERRACOTTA)
         ];
 
         Holder<Block>[] uncarvable =

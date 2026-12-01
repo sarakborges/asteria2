@@ -44,12 +44,10 @@ internal static class BlockTagChecks
             Blocks.ICE,
             Blocks.MUD,
             Blocks.MYCELIUM,
-            Blocks.ORANGE_TERRACOTTA,
             Blocks.PACKED_ICE,
             Blocks.PODZOL,
             Blocks.RAW_COPPER_BLOCK,
             Blocks.RAW_IRON_BLOCK,
-            Blocks.RED_TERRACOTTA,
             Blocks.SAND,
             Blocks.SANDSTONE,
             Blocks.SOUL_SAND,
@@ -59,10 +57,6 @@ internal static class BlockTagChecks
             Blocks.SULFUR,
             Blocks.TERRACOTTA,
             Blocks.TUFF,
-            Blocks.WHITE_TERRACOTTA,
-            Blocks.YELLOW_TERRACOTTA,
-            Blocks.BROWN_TERRACOTTA,
-            Blocks.LIGHT_GRAY_TERRACOTTA
         ];
         Require(
             expectedMotionBlocks.All(block =>

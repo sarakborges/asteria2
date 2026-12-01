@@ -74,26 +74,8 @@ public static class Blocks
     public static Block COARSE_DIRT { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DIRT).Strength(0.5f));
 
-    public static Block ORANGE_TERRACOTTA { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
-
-    public static Block YELLOW_TERRACOTTA { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_YELLOW).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
-
-    public static Block BROWN_TERRACOTTA { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_BROWN).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
-
-    public static Block RED_TERRACOTTA { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_RED).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
-
-    public static Block LIGHT_GRAY_TERRACOTTA { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_LIGHT_GRAY).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
-
     public static Block TERRACOTTA { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
-
-    public static Block WHITE_TERRACOTTA { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(1.25f, 4.2f));
 
     public static Block DEEPSLATE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.0f, 6.0f));
@@ -162,13 +144,7 @@ public static class Blocks
         Register("cinnabar", CINNABAR);
         Register("sulfur", SULFUR);
         Register("coarse_dirt", COARSE_DIRT);
-        Register("orange_terracotta", ORANGE_TERRACOTTA);
-        Register("yellow_terracotta", YELLOW_TERRACOTTA);
-        Register("brown_terracotta", BROWN_TERRACOTTA);
-        Register("red_terracotta", RED_TERRACOTTA);
-        Register("light_gray_terracotta", LIGHT_GRAY_TERRACOTTA);
         Register("terracotta", TERRACOTTA);
-        Register("white_terracotta", WHITE_TERRACOTTA);
         Register("deepslate", DEEPSLATE);
         Register("ice", ICE);
         Register("packed_ice", PACKED_ICE);

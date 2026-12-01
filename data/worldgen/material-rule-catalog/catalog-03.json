@@ -242,7 +242,7 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": "asteria:orange_terracotta"
+                      "result_state": "asteria:terracotta"
                     }
                   },
                   {
@@ -334,7 +334,7 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": "asteria:orange_terracotta"
+                      "result_state": "asteria:terracotta"
                     }
                   },
                   {
@@ -342,7 +342,7 @@
                     "if_true": "minecraft:not_under_deep_water",
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": "asteria:white_terracotta"
+                      "result_state": "asteria:terracotta"
                     }
                   },
                   "minecraft:overworld/gravel_or_stone_if_ceiling"
@@ -387,7 +387,7 @@
                       },
                       "then_run": {
                         "type": "minecraft:block",
-                        "result_state": "asteria:orange_terracotta"
+                        "result_state": "asteria:terracotta"
                       }
                     }
                   },
@@ -405,7 +405,7 @@
                 "if_true": "minecraft:not_under_deep_water",
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": "asteria:white_terracotta"
+                  "result_state": "asteria:terracotta"
                 }
               }
             }
