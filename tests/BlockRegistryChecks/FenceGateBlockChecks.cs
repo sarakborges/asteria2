@@ -1,4 +1,5 @@
 using Asteria.Content.Blocks;
+using Asteria.Content.Fluids;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
