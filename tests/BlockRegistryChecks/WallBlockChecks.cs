@@ -129,6 +129,27 @@ internal static class WallBlockChecks
             NearlyEqual(wall.GetCollisionShape(tallSide, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5),
             "Tall wall sides must use the tall outline and collision heights.");
 
+        var expectedBounds = new Dictionary<Direction, (double MinX, double MaxX, double MinZ, double MaxZ)>
+        {
+            [Direction.NORTH] = (0.3125, 0.6875, 0.0, 0.6875),
+            [Direction.EAST] = (0.3125, 1.0, 0.3125, 0.6875),
+            [Direction.SOUTH] = (0.3125, 0.6875, 0.3125, 1.0),
+            [Direction.WEST] = (0.0, 0.6875, 0.3125, 0.6875)
+        };
+        foreach (var (direction, bounds) in expectedBounds)
+        {
+            BlockState sideOnly = state
+                .SetValue(WallBlock.UP, false)
+                .SetValue(WallBlock.GetSideProperty(direction), WallSide.LOW);
+            var actual = wall.GetShape(sideOnly, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds();
+            Require(
+                NearlyEqual(actual.MinX, bounds.MinX) &&
+                NearlyEqual(actual.MaxX, bounds.MaxX) &&
+                NearlyEqual(actual.MinZ, bounds.MinZ) &&
+                NearlyEqual(actual.MaxZ, bounds.MaxZ),
+                $"The {direction} wall arm must match the vanilla 6/16 width and 11/16 reach.");
+        }
+
         Require(
             !wall.IsPathfindable(state, PathComputationType.LAND) &&
             !wall.IsPathfindable(state, PathComputationType.WATER) &&
