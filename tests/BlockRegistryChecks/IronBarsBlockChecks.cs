@@ -158,6 +158,10 @@ internal static class IronBarsBlockChecks
         Require(
             bars.SkipRendering(connectedState, sameBlockNeighbour, Direction.UP),
             "Iron bars of the same block type must skip vertical internal faces.");
+
+        Require(
+            !bars.SkipRendering(connectedState, bars.DefaultState, Direction.NORTH),
+            "Iron bars must retain a shared face when the matching arms are not connected.");
     }
 
     private static bool NearlyEqual(double actual, double expected) =>
