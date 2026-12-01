@@ -101,6 +101,24 @@ public static class Blocks
     public static Block CALCITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).RequiresCorrectToolForDrops().Strength(0.75f));
 
+    public static Block BLACKSTONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_BLACKSTONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block COBBLESTONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block MOSSY_COBBLESTONE_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
+
+    public static Block STONE_BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block MOSSY_STONE_BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block ANDESITE_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -288,6 +306,12 @@ public static class Blocks
         Register("basalt", BASALT);
         Register("basalt_polished", POLISHED_BASALT);
         Register("basalt_smooth", SMOOTH_BASALT);
+        Register("blackstone_slab", BLACKSTONE_SLAB);
+        Register("blackstone_polished_slab", POLISHED_BLACKSTONE_SLAB);
+        Register("cobblestone_slab", COBBLESTONE_SLAB);
+        Register("cobblestone_mossy_slab", MOSSY_COBBLESTONE_SLAB);
+        Register("stone_brick_slab", STONE_BRICK_SLAB);
+        Register("stone_bricks_mossy_slab", MOSSY_STONE_BRICK_SLAB);
         Register("andesite_slab", ANDESITE_SLAB);
         Register("andesite", ANDESITE);
         Register("diorite", DIORITE);

@@ -15,6 +15,12 @@ public static class BuiltInBlockTags
     {
         Holder<Block>[] motionWithoutLeaves =
         [
+            GetHolder(BuiltInBlocks.BLACKSTONE_SLAB),
+            GetHolder(BuiltInBlocks.POLISHED_BLACKSTONE_SLAB),
+            GetHolder(BuiltInBlocks.COBBLESTONE_SLAB),
+            GetHolder(BuiltInBlocks.MOSSY_COBBLESTONE_SLAB),
+            GetHolder(BuiltInBlocks.STONE_BRICK_SLAB),
+            GetHolder(BuiltInBlocks.MOSSY_STONE_BRICK_SLAB),
             GetHolder(BuiltInBlocks.ANDESITE_SLAB),
             GetHolder(BuiltInBlocks.ANDESITE),
             GetHolder(BuiltInBlocks.DIORITE),

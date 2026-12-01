@@ -10,6 +10,29 @@ internal static class SlabBlockChecks
 {
     public static void Run()
     {
+        (Block Block, MapColor Color, float Hardness)[] slabMaterials =
+        [
+            (Blocks.ANDESITE_SLAB, MapColor.STONE, 1.5f),
+            (Blocks.BLACKSTONE_SLAB, MapColor.COLOR_BLACK, 1.5f),
+            (Blocks.POLISHED_BLACKSTONE_SLAB, MapColor.COLOR_BLACK, 1.5f),
+            (Blocks.COBBLESTONE_SLAB, MapColor.STONE, 2.0f),
+            (Blocks.MOSSY_COBBLESTONE_SLAB, MapColor.STONE, 2.0f),
+            (Blocks.STONE_BRICK_SLAB, MapColor.STONE, 1.5f),
+            (Blocks.MOSSY_STONE_BRICK_SLAB, MapColor.STONE, 1.5f)
+        ];
+
+        foreach ((Block block, MapColor color, float hardness) in slabMaterials)
+        {
+            Require(
+                block is SlabBlock &&
+                block.StateDefinition.PossibleStates.Count == 6 &&
+                ReferenceEquals(block.GetDefaultMapColor(), color) &&
+                block.DefaultState.DestroySpeed == hardness &&
+                block.DefaultState.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                "Each slab variant must retain its material properties and six shared slab states.");
+        }
+
         Block slab = Blocks.ANDESITE_SLAB;
         BlockState bottom = slab.DefaultState;
         BlockState top = bottom.SetValue(SlabBlock.TYPE, SlabType.TOP);
