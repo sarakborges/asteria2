@@ -351,6 +351,27 @@ internal static class WallBlockChecks
         level.SetBlockState(wallPosition.North(), Blocks.IRON_BARS.DefaultState);
         level.SetBlockState(wallPosition.Above(), Blocks.STONE.DefaultState);
 
+        Holder<Block>.Reference taggedBarHolder = Blocks.AIR.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Air must have a built-in holder for wall bars-tag tests.");
+        var barsTag = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.Bars,
+                new Holder<Block>[] { taggedBarHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(barsTag).Apply();
+        try
+        {
+            BlockState taggedBarsConnection = wall.UpdateConnections(state, level, wallPosition);
+            Require(
+                taggedBarsConnection.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+                "Walls must connect to neighbours in the bars tag without requiring a sturdy face.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
         BlockState placedWall = wall.CreatePlacementState(level, wallPosition, waterlogged: true);
         Require(
             placedWall.GetValue(WallBlock.WATERLOGGED) &&
