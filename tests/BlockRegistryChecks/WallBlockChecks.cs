@@ -24,6 +24,47 @@ internal static class WallBlockChecks
 
     public static void Run()
     {
+        Block[] registeredWalls =
+        [
+            Blocks.COBBLESTONE_WALL,
+            Blocks.MOSSY_COBBLESTONE_WALL,
+            Blocks.BRICK_WALL,
+            Blocks.PRISMARINE_WALL,
+            Blocks.MOSSY_STONE_BRICK_WALL,
+            Blocks.GRANITE_WALL,
+            Blocks.STONE_BRICK_WALL,
+            Blocks.NETHER_BRICK_WALL,
+            Blocks.ANDESITE_WALL,
+            Blocks.RED_NETHER_BRICK_WALL,
+            Blocks.SANDSTONE_WALL,
+            Blocks.END_STONE_BRICK_WALL,
+            Blocks.DIORITE_WALL,
+            Blocks.BLACKSTONE_WALL,
+            Blocks.POLISHED_BLACKSTONE_BRICK_WALL,
+            Blocks.POLISHED_BLACKSTONE_WALL,
+            Blocks.TUFF_WALL,
+            Blocks.POLISHED_TUFF_WALL,
+            Blocks.TUFF_BRICK_WALL,
+            Blocks.SULFUR_WALL,
+            Blocks.CINNABAR_WALL,
+            Blocks.COBBLED_DEEPSLATE_WALL,
+            Blocks.POLISHED_DEEPSLATE_WALL,
+            Blocks.DEEPSLATE_TILE_WALL,
+            Blocks.DEEPSLATE_BRICK_WALL,
+            Blocks.RESIN_BRICK_WALL,
+            Blocks.RED_SANDSTONE_WALL,
+            Blocks.MUD_BRICK_WALL,
+            Blocks.POLISHED_SULFUR_WALL,
+            Blocks.SULFUR_BRICK_WALL,
+            Blocks.POLISHED_CINNABAR_WALL,
+            Blocks.CINNABAR_BRICK_WALL
+        ];
+        Require(
+            registeredWalls.Length == 32 &&
+            registeredWalls.All(block =>
+                block is WallBlock && block.StateDefinition.PossibleStates.Count == 324),
+            "All 32 registered wall variants must use WallBlock and expose 324 states.");
+
         _ = Blocks.AIR;
         var wall = new WallBlock(BlockProperties.Of(), createIntrusiveRegistryHolder: false);
         wall.InitializeStateCaches();
