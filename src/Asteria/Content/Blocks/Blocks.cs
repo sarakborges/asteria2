@@ -300,6 +300,21 @@ public static class Blocks
     public static Block SANDSTONE_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
 
+    public static Block TUFF_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block POLISHED_TUFF_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block TUFF_BRICK_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block SULFUR_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_YELLOW).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block CINNABAR_WALL { get; } = new WallBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block END_STONE_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
 
@@ -589,6 +604,11 @@ public static class Blocks
         Register("andesite_wall", ANDESITE_WALL);
         Register("red_nether_brick_wall", RED_NETHER_BRICK_WALL);
         Register("sandstone_wall", SANDSTONE_WALL);
+        Register("tuff_wall", TUFF_WALL);
+        Register("tuff_polished_wall", POLISHED_TUFF_WALL);
+        Register("tuff_bricks_wall", TUFF_BRICK_WALL);
+        Register("sulfur_wall", SULFUR_WALL);
+        Register("cinnabar_wall", CINNABAR_WALL);
         Register("end_stone_brick_wall", END_STONE_BRICK_WALL);
         Register("diorite_wall", DIORITE_WALL);
         Register("blackstone_wall", BLACKSTONE_WALL);

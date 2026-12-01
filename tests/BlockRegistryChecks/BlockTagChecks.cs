@@ -55,6 +55,11 @@ internal static class BlockTagChecks
             Blocks.ANDESITE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.RED_NETHER_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.SANDSTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.TUFF_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.POLISHED_TUFF_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.TUFF_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.SULFUR_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.CINNABAR_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.END_STONE_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.DIORITE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.BLACKSTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
