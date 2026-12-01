@@ -42,6 +42,9 @@ public static class BlockStateProperties
     public static readonly BooleanProperty UP =
         BooleanProperty.Create("up");
 
+    public static readonly BooleanProperty DOWN =
+        BooleanProperty.Create("down");
+
     public static readonly IntegerProperty DISTANCE = IntegerProperty.Create("distance", 1, 7);
 
     public static readonly IntegerProperty LAYERS = IntegerProperty.Create("layers", 1, 8);
