@@ -72,6 +72,8 @@ public sealed class SnowLayerBlock : Block
                belowState.GetValue(LAYERS) == MAX_HEIGHT;
     }
 
+    public bool ShouldMelt(int blockLight) => blockLight > 11;
+
     public BlockState UpdateShape(BlockState state, BlockGetter level, BlockPos position) =>
         CanSurvive(state, level, position)
             ? state
