@@ -114,6 +114,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.DIRT),
             GetHolder(BuiltInBlocks.GRANITE),
             GetHolder(BuiltInBlocks.POLISHED_GRANITE),
+            GetHolder(BuiltInBlocks.POLISHED_GRANITE_SLAB),
             GetHolder(BuiltInBlocks.GRASS_BLOCK),
             GetHolder(BuiltInBlocks.GRAVEL),
             GetHolder(BuiltInBlocks.ICE),
