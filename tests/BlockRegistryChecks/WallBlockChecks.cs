@@ -318,6 +318,31 @@ internal static class WallBlockChecks
             updatedFromSide.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
             "A horizontal neighbour update must recompute wall connections.");
 
+        BlockState preservedEast = state.SetValue(WallBlock.EAST_WALL, WallSide.TALL);
+        BlockState updatedSingleSide = wall.UpdateShape(
+            preservedEast,
+            level,
+            wallPosition,
+            Direction.NORTH);
+        Require(
+            updatedSingleSide.GetValue(WallBlock.EAST_WALL) == WallSide.TALL &&
+            updatedSingleSide.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+            "A horizontal wall update must preserve unrelated connection flags.");
+
+        BlockState oppositeLowSides = state
+            .SetValue(WallBlock.NORTH_WALL, WallSide.LOW)
+            .SetValue(WallBlock.SOUTH_WALL, WallSide.LOW);
+        BlockState updatedTop = wall.UpdateShape(
+            oppositeLowSides,
+            level,
+            wallPosition,
+            Direction.UP);
+        Require(
+            updatedTop.GetValue(WallBlock.NORTH_WALL) == WallSide.TALL &&
+            updatedTop.GetValue(WallBlock.SOUTH_WALL) == WallSide.TALL &&
+            !updatedTop.GetValue(WallBlock.UP),
+            "An upward update must recalculate side heights and suppress the post for opposite tall sides.");
+
         BlockState updatedFromAbove = wall.UpdateShape(waterlogged, level, wallPosition, Direction.UP);
         Require(
             updatedFromAbove.GetValue(WallBlock.WATERLOGGED) &&
