@@ -46,6 +46,10 @@ internal static class BlockTagChecks
         Require(
             Blocks.COBBLESTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.MOSSY_COBBLESTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.PRISMARINE_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.MOSSY_STONE_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
+            Blocks.GRANITE_WALL.DefaultState.Is(BlockTags.Walls) &&
             !Blocks.COBBLESTONE_WALL.DefaultState.Is(BlockTags.WallPostOverride),
             "Registered wall variants must bind to the walls tag while wall-post override remains empty.");
 

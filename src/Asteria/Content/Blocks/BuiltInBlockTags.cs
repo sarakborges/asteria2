@@ -149,7 +149,11 @@ public static class BuiltInBlockTags
         Holder<Block>[] walls =
         [
             GetHolder(BuiltInBlocks.COBBLESTONE_WALL),
-            GetHolder(BuiltInBlocks.MOSSY_COBBLESTONE_WALL)
+            GetHolder(BuiltInBlocks.MOSSY_COBBLESTONE_WALL),
+            GetHolder(BuiltInBlocks.BRICK_WALL),
+            GetHolder(BuiltInBlocks.PRISMARINE_WALL),
+            GetHolder(BuiltInBlocks.MOSSY_STONE_BRICK_WALL),
+            GetHolder(BuiltInBlocks.GRANITE_WALL)
         ];
 
         Holder<Block>[] needsStoneTool =
