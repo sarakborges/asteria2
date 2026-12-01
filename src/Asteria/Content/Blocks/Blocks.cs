@@ -275,6 +275,10 @@ public static class Blocks
     public static Block MOSSY_STONE_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block MOSSY_STONE_BRICK_STAIRS { get; } = new StairBlock(
+        MOSSY_STONE_BRICKS.DefaultState,
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block END_STONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
 
@@ -508,6 +512,7 @@ public static class Blocks
         Register("stone_bricks_cracked", CRACKED_STONE_BRICKS);
         Register("stone_bricks_chiseled", CHISELED_STONE_BRICKS);
         Register("stone_bricks_mossy", MOSSY_STONE_BRICKS);
+        Register("stone_bricks_mossy_stairs", MOSSY_STONE_BRICK_STAIRS);
         Register("cobblestone", COBBLESTONE);
         Register("cobblestone_stairs", COBBLESTONE_STAIRS);
         Register("cobblestone_mossy", MOSSY_COBBLESTONE);
