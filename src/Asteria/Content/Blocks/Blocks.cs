@@ -50,6 +50,10 @@ public static class Blocks
     public static Block POLISHED_GRANITE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DIRT).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block POLISHED_GRANITE_STAIRS { get; } = new StairBlock(
+        POLISHED_GRANITE.DefaultState,
+        BlockProperties.Of().MapColor(MapColor.DIRT).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block POLISHED_GRANITE_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.DIRT).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -444,6 +448,7 @@ public static class Blocks
         Register("granite", GRANITE);
         Register("granite_stairs", GRANITE_STAIRS);
         Register("granite_polished", POLISHED_GRANITE);
+        Register("granite_polished_stairs", POLISHED_GRANITE_STAIRS);
         Register("granite_polished_slab", POLISHED_GRANITE_SLAB);
         Register("raw_copper_block", RAW_COPPER_BLOCK);
         Register("gravel", GRAVEL);
