@@ -1,8 +1,24 @@
 using Asteria.Content.Blocks;
 using Asteria.Core;
+using Asteria.Core.Shapes;
+using Asteria.World;
+using Asteria.World.Pathfinding;
 
 internal static class FenceGateBlockChecks
 {
+    private sealed class TestBlockGetter : BlockGetter
+    {
+        private readonly Dictionary<long, BlockState> _states = new();
+        public int GetHeight() => 384;
+        public int GetMinY() => -64;
+        public BlockState GetBlockState(BlockPos position) =>
+            _states.TryGetValue(position.AsLong(), out BlockState? state)
+                ? state
+                : Blocks.AIR.DefaultState;
+        public FluidState GetFluidState(BlockPos position) => GetBlockState(position).GetFluidState();
+        public void SetBlockState(BlockPos position, BlockState state) => _states[position.AsLong()] = state;
+    }
+
     public static void Run()
     {
         var gate = new FenceGateBlock(BlockProperties.Of(), createIntrusiveRegistryHolder: false);
@@ -24,11 +40,48 @@ internal static class FenceGateBlockChecks
             !FenceGateBlock.ConnectsToDirection(state, Direction.SOUTH),
             "Fence-gate connection must depend on whether its facing axis is perpendicular to the wall face.");
 
+        Require(
+            NearlyEqual(gate.GetShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.0) &&
+            NearlyEqual(gate.GetCollisionShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5),
+            "Closed fence gates must have a one-block outline and 1.5-block collision height.");
+
+        BlockState inWallState = state.SetValue(FenceGateBlock.IN_WALL, true);
+        Require(
+            NearlyEqual(gate.GetShape(inWallState, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 0.8125),
+            "Fence gates embedded in walls must have their upper outline trimmed by 3/16.");
+
+        BlockState openState = state.SetValue(FenceGateBlock.OPEN, true);
+        Require(
+            gate.GetCollisionShape(openState, EmptyBlockGetter.Instance, BlockPos.Zero).IsEmpty() &&
+            gate.GetBlockSupportShape(openState, EmptyBlockGetter.Instance, BlockPos.Zero).IsEmpty() &&
+            openState.IsPathfindable(PathComputationType.LAND) &&
+            !openState.IsPathfindable(PathComputationType.WATER) &&
+            openState.IsPathfindable(PathComputationType.AIR),
+            "Open fence gates must remove collision and support while allowing land and air pathfinding.");
+
         BlockState placed = gate.CreatePlacementState(Direction.EAST, inWall: true);
         Require(
             placed.GetValue(FenceGateBlock.FACING) == Direction.EAST &&
             placed.GetValue(FenceGateBlock.IN_WALL),
             "Fence-gate placement must preserve horizontal facing and in-wall state.");
+
+        var level = new TestBlockGetter();
+        BlockPos position = BlockPos.Zero;
+        level.SetBlockState(position.East(), Blocks.COBBLESTONE_WALL.DefaultState);
+        BlockState contextPlacement = gate.CreatePlacementState(level, position, Direction.NORTH);
+        Require(
+            contextPlacement.GetValue(FenceGateBlock.IN_WALL),
+            "A north/south gate must detect walls on its east/west sides during placement.");
+
+        BlockState wallUpdated = gate.UpdateShape(
+            state,
+            level,
+            position,
+            Direction.EAST,
+            Blocks.COBBLESTONE_WALL.DefaultState);
+        Require(
+            wallUpdated.GetValue(FenceGateBlock.IN_WALL),
+            "Neighbour updates across the gate's width must recalculate its in-wall state.");
 
         RequireThrows<ArgumentException>(
             () => gate.CreatePlacementState(Direction.UP, inWall: false),
@@ -39,6 +92,9 @@ internal static class FenceGateBlockChecks
             rotated.GetValue(FenceGateBlock.FACING) == Direction.EAST,
             "Fence-gate facing must rotate with the block.");
     }
+
+    private static bool NearlyEqual(double actual, double expected) =>
+        Math.Abs(actual - expected) < 1.0E-6;
 
     private static void Require(bool condition, string message)
     {
