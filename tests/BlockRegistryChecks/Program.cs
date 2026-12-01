@@ -625,6 +625,7 @@ internal static class Program
         WallBlockChecks.Run();
         CrossCollisionBlockChecks.Run();
         IronBarsBlockChecks.Run();
+        FenceGateBlockChecks.Run();
 }
 
     private static void CheckBuiltInRegistryRoot()

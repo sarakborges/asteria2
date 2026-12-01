@@ -42,6 +42,10 @@ public static class BlockStateProperties
     public static readonly BooleanProperty UP =
         BooleanProperty.Create("up");
 
+    public static readonly BooleanProperty OPEN = BooleanProperty.Create("open");
+
+    public static readonly BooleanProperty IN_WALL = BooleanProperty.Create("in_wall");
+
     public static readonly EnumProperty<StairHalf> HALF =
         EnumProperty<StairHalf>.Create("half");
 
