@@ -281,29 +281,29 @@ internal static class Program
         {
             Require(
                 ReferenceEquals(
-                    BuiltInRegistries.Block.GetValue(ResourceLocation.FromNamespaceAndPath("minecraft", key)),
+                    BuiltInRegistries.Block.GetValue(ResourceLocation.FromNamespaceAndPath("asteria", key)),
                     block),
-                $"minecraft:{key} must resolve to its registered Overworld material block.");
+                $"asteria:{key} must resolve to its registered block definition.");
         }
         Require(
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:bedrock")), Blocks.BEDROCK) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:copper_ore")), Blocks.COPPER_ORE) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:powder_snow")), Blocks.POWDER_SNOW) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:orange_terracotta")), Blocks.ORANGE_TERRACOTTA) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:yellow_terracotta")), Blocks.YELLOW_TERRACOTTA) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:brown_terracotta")), Blocks.BROWN_TERRACOTTA) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:red_terracotta")), Blocks.RED_TERRACOTTA) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:light_gray_terracotta")), Blocks.LIGHT_GRAY_TERRACOTTA) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:sulfur")), Blocks.SULFUR) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:deepslate")), Blocks.DEEPSLATE) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:calcite")), Blocks.CALCITE),
-            "The Overworld material-rule dependency blocks must be registered under their vanilla Minecraft keys.");
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:bedrock")), Blocks.BEDROCK) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:copper_ore")), Blocks.COPPER_ORE) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:powder_snow")), Blocks.POWDER_SNOW) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:orange_terracotta")), Blocks.ORANGE_TERRACOTTA) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:yellow_terracotta")), Blocks.YELLOW_TERRACOTTA) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:brown_terracotta")), Blocks.BROWN_TERRACOTTA) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:red_terracotta")), Blocks.RED_TERRACOTTA) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:light_gray_terracotta")), Blocks.LIGHT_GRAY_TERRACOTTA) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sulfur")), Blocks.SULFUR) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate")), Blocks.DEEPSLATE) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:calcite")), Blocks.CALCITE),
+            "The Overworld material-rule dependency blocks must be registered under their Asteria content identifiers.");
         Require(
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:stone")), Blocks.STONE) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:dirt")), Blocks.DIRT) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:grass_block")), Blocks.GRASS_BLOCK) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:water")), Blocks.WATER) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:lava")), Blocks.LAVA),
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:stone")), Blocks.STONE) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:dirt")), Blocks.DIRT) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:grass_block")), Blocks.GRASS_BLOCK) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:water")), Blocks.WATER) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:lava")), Blocks.LAVA),
             "Stone, dirt, grass block, water and lava must be present in the production block registry.");
         Require(BuiltInRegistries.Item.Count == 1, "The built-in item registry must contain only the air sentinel.");
         Require(BuiltInRegistries.Fluid.Count == 3, "The empty, water and lava fluid types should be registered.");
@@ -538,31 +538,31 @@ internal static class Program
     private static void CheckResourceLocations()
     {
         Require(
-            ResourceLocation.Parse("stone") == ResourceLocation.Parse("minecraft:stone"),
+            ResourceLocation.Parse("stone") == ResourceLocation.Parse("asteria:stone"),
             "Identifier.parse must apply the default namespace when none is supplied.");
         Require(
-            ResourceLocation.Parse(":stone") == ResourceLocation.Parse("minecraft:stone"),
+            ResourceLocation.Parse(":stone") == ResourceLocation.Parse("asteria:stone"),
             "Identifier.parse must apply the default namespace when the separator is first.");
         Require(
             ResourceLocation.TryParse("stone") is ResourceLocation parsed &&
-            parsed == ResourceLocation.Parse("minecraft:stone"),
+            parsed == ResourceLocation.Parse("asteria:stone"),
             "Identifier.tryParse must accept valid identifiers without an explicit namespace.");
         Require(
-            ResourceLocation.WithDefaultNamespace("stone/slab") == ResourceLocation.Parse("minecraft:stone/slab"),
+            ResourceLocation.WithDefaultNamespace("stone/slab") == ResourceLocation.Parse("asteria:stone/slab"),
             "Identifier.withDefaultNamespace must validate a path and apply the default namespace.");
         Require(
             ResourceLocation.BySeparator("asteria|stone/slab", '|') ==
                 ResourceLocation.FromNamespaceAndPath("asteria", "stone/slab"),
             "Identifier.bySeparator must parse using the supplied separator.");
         Require(
-            ResourceLocation.BySeparator("|stone", '|') == ResourceLocation.Parse("minecraft:stone") &&
-            ResourceLocation.BySeparator("stone", '|') == ResourceLocation.Parse("minecraft:stone"),
+            ResourceLocation.BySeparator("|stone", '|') == ResourceLocation.Parse("asteria:stone") &&
+            ResourceLocation.BySeparator("stone", '|') == ResourceLocation.Parse("asteria:stone"),
             "Identifier.bySeparator must apply the default namespace when no namespace is supplied.");
         Require(
             ResourceLocation.TryBySeparator("asteria|stone", '|') ==
                 ResourceLocation.FromNamespaceAndPath("asteria", "stone") &&
-            ResourceLocation.TryBySeparator("|stone", '|') == ResourceLocation.Parse("minecraft:stone") &&
-            ResourceLocation.TryBySeparator("stone", '|') == ResourceLocation.Parse("minecraft:stone"),
+            ResourceLocation.TryBySeparator("|stone", '|') == ResourceLocation.Parse("asteria:stone") &&
+            ResourceLocation.TryBySeparator("stone", '|') == ResourceLocation.Parse("asteria:stone"),
             "Identifier.tryBySeparator must parse explicit, default, and omitted namespaces.");
         Require(
             ResourceLocation.TryBySeparator("Bad|stone", '|') is null &&
@@ -662,8 +662,8 @@ internal static class Program
 
     private static void CheckDefaultedBlockRegistry()
     {
-        ResourceLocation airId = ResourceLocation.Parse("minecraft:air");
-        ResourceLocation missingId = ResourceLocation.Parse("minecraft:not_registered");
+        ResourceLocation airId = ResourceLocation.Parse("asteria:air");
+        ResourceLocation missingId = ResourceLocation.Parse("asteria:not_registered");
 
         Require(
             BuiltInRegistries.Block.Location == ResourceLocation.Parse("asteria:block") &&
@@ -673,7 +673,7 @@ internal static class Program
         Require(ReferenceEquals(BuiltInRegistries.Block.GetValue(airId), Blocks.AIR), "The air block must be registered.");
         Require(
             ReferenceEquals(
-                BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("minecraft:void_air")),
+                BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:void_air")),
                 Blocks.VOID_AIR) &&
             Blocks.VOID_AIR.DefaultState.IsAir &&
             !ReferenceEquals(Blocks.VOID_AIR, Blocks.AIR),

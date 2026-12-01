@@ -50,7 +50,7 @@ public static class BuiltInRegistries
     public static DefaultedRegistry<Block> Block { get; } =
         RegisterDefaultedWithIntrusiveHolders<Block>(
             ResourceLocation.FromNamespaceAndPath("asteria", "block"),
-            ResourceLocation.FromNamespaceAndPath("minecraft", "air"),
+            ResourceLocation.FromNamespaceAndPath("asteria", "air"),
             static () => BuiltInBlocks.RegisterAll());
 
     public static DefaultedRegistry<Fluid> Fluid { get; } =

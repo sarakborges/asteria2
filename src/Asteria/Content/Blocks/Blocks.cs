@@ -189,7 +189,7 @@ public static class Blocks
     private static void Register(string path, Block block) =>
         Registry.Register(
             BuiltInRegistries.Block,
-            ResourceLocation.FromNamespaceAndPath("minecraft", path),
+            ResourceLocation.FromNamespaceAndPath("asteria", path),
             block);
 
     private sealed class AirBlock : Block
