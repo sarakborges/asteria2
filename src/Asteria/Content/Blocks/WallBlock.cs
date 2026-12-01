@@ -139,7 +139,7 @@ public sealed class WallBlock : Block
         bool south = ConnectsTo(southState, level, southPosition, Direction.NORTH);
         bool west = ConnectsTo(westState, level, westPosition, Direction.EAST);
 
-        return UpdateConnections(state, level, abovePosition, aboveState, north, east, south, west);
+        return UpdateShapeFromConnections(state, level, abovePosition, aboveState, north, east, south, west);
     }
 
     public BlockState UpdateShape(
@@ -148,11 +148,65 @@ public sealed class WallBlock : Block
         BlockPos position,
         Direction directionToNeighbour)
     {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
         ArgumentNullException.ThrowIfNull(directionToNeighbour);
-        return ReferenceEquals(directionToNeighbour, Direction.DOWN)
-            ? state
-            : UpdateConnections(state, level, position);
+
+        if (ReferenceEquals(directionToNeighbour, Direction.DOWN))
+            return state;
+
+        BlockPos abovePosition = position.Above();
+        BlockState aboveState = level.GetBlockState(abovePosition);
+
+        if (ReferenceEquals(directionToNeighbour, Direction.UP))
+        {
+            return UpdateShapeFromConnections(
+                state,
+                level,
+                abovePosition,
+                aboveState,
+                IsConnected(state, NORTH_WALL),
+                IsConnected(state, EAST_WALL),
+                IsConnected(state, SOUTH_WALL),
+                IsConnected(state, WEST_WALL));
+        }
+
+        BlockPos neighbourPosition = position.Relative(directionToNeighbour);
+        BlockState neighbourState = level.GetBlockState(neighbourPosition);
+        Direction opposite = directionToNeighbour.GetOpposite();
+        bool connected = ConnectsTo(
+            neighbourState,
+            level,
+            neighbourPosition,
+            opposite);
+
+        bool north = ReferenceEquals(directionToNeighbour, Direction.NORTH)
+            ? connected
+            : IsConnected(state, NORTH_WALL);
+        bool east = ReferenceEquals(directionToNeighbour, Direction.EAST)
+            ? connected
+            : IsConnected(state, EAST_WALL);
+        bool south = ReferenceEquals(directionToNeighbour, Direction.SOUTH)
+            ? connected
+            : IsConnected(state, SOUTH_WALL);
+        bool west = ReferenceEquals(directionToNeighbour, Direction.WEST)
+            ? connected
+            : IsConnected(state, WEST_WALL);
+
+        return UpdateShapeFromConnections(
+            state,
+            level,
+            abovePosition,
+            aboveState,
+            north,
+            east,
+            south,
+            west);
     }
+
+    private static bool IsConnected(BlockState state, EnumProperty<WallSide> property) =>
+        state.GetValue(property) != WallSide.NONE;
 
     private bool ConnectsTo(
         BlockState neighbour,
@@ -173,7 +227,7 @@ public sealed class WallBlock : Block
                connectedFenceGate;
     }
 
-    private BlockState UpdateConnections(
+    private BlockState UpdateShapeFromConnections(
         BlockState state,
         BlockGetter level,
         BlockPos abovePosition,
