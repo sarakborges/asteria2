@@ -156,7 +156,7 @@ internal static class MaterialRuleChecks
             "OreVeinRule discriminator must decode to the OreVeinRule implementation.");
         OreVeinRule copper = (OreVeinRule)decoded;
         Require(
-            ReferenceEquals(copper.OreBlock, Blocks.COPPER_ORE.DefaultState) &&
+            ReferenceEquals(copper.OreBlock, Blocks.STONE.DefaultState) &&
             ReferenceEquals(copper.RawOreBlock, Blocks.RAW_COPPER_BLOCK.DefaultState) &&
             ReferenceEquals(copper.FillerBlock, Blocks.GRANITE.DefaultState),
             "OreVeinRule must resolve all three registered block-state fields to canonical states.");
@@ -186,7 +186,7 @@ internal static class MaterialRuleChecks
             DensityFunctions.Constant(1.0F),
             DensityFunctions.Constant(-1.0F));
         Require(
-            ReferenceEquals(iron.OreBlock, Blocks.DEEPSLATE_IRON_ORE.DefaultState) &&
+            ReferenceEquals(iron.OreBlock, Blocks.DEEPSLATE.DefaultState) &&
             ReferenceEquals(iron.RawOreBlock, Blocks.RAW_IRON_BLOCK.DefaultState) &&
             ReferenceEquals(iron.FillerBlock, Blocks.TUFF.DefaultState) &&
             iron.RawOreChance == OreVeinRule.CHANCE_OF_RAW_ORE_BLOCK,

@@ -446,13 +446,13 @@ internal static class BlockBehaviorChecks
         BlockState soulSoil = Blocks.SOUL_SOIL.DefaultState;
 
         Require(
-            ReferenceEquals(clay.MapColor, MapColor.CLAY) &&
+            ReferenceEquals(Blocks.CLAY.GetDefaultMapColor(), MapColor.CLAY) &&
             clay.DestroySpeed == 0.6f &&
             Blocks.CLAY.ExplosionResistance == 0.6f,
             "Clay must retain its 26.3 clay map color and 0.6 hardness/resistance.");
 
         Require(
-            ReferenceEquals(soulSand.MapColor, MapColor.COLOR_BROWN) &&
+            ReferenceEquals(Blocks.SOUL_SAND.GetDefaultMapColor(), MapColor.COLOR_BROWN) &&
             soulSand.DestroySpeed == 0.5f &&
             Blocks.SOUL_SAND.ExplosionResistance == 0.5f &&
             Blocks.SOUL_SAND.SpeedFactor == 0.4f,
@@ -469,7 +469,7 @@ internal static class BlockBehaviorChecks
             "Soul sand must use a full normal/support shape and a seven-eighths collision shape.");
 
         Require(
-            ReferenceEquals(soulSoil.MapColor, MapColor.COLOR_BROWN) &&
+            ReferenceEquals(Blocks.SOUL_SOIL.GetDefaultMapColor(), MapColor.COLOR_BROWN) &&
             soulSoil.DestroySpeed == 0.5f &&
             Blocks.SOUL_SOIL.ExplosionResistance == 0.5f,
             "Soul soil must retain its brown map color and 0.5 hardness/resistance.");
@@ -477,18 +477,19 @@ internal static class BlockBehaviorChecks
 
     private static void CheckIgneousRockBlocks()
     {
-        (BlockState State, MapColor Color, string Name)[] rocks =
+        (Block Block, MapColor Color, string Name)[] rocks =
         [
-            (Blocks.ANDESITE.DefaultState, MapColor.STONE, "andesite"),
-            (Blocks.DIORITE.DefaultState, MapColor.QUARTZ, "diorite"),
-            (Blocks.POLISHED_ANDESITE.DefaultState, MapColor.STONE, "polished andesite"),
-            (Blocks.POLISHED_DIORITE.DefaultState, MapColor.QUARTZ, "polished diorite")
+            (Blocks.ANDESITE, MapColor.STONE, "andesite"),
+            (Blocks.DIORITE, MapColor.QUARTZ, "diorite"),
+            (Blocks.POLISHED_ANDESITE, MapColor.STONE, "polished andesite"),
+            (Blocks.POLISHED_DIORITE, MapColor.QUARTZ, "polished diorite")
         ];
 
-        foreach ((BlockState state, MapColor color, string name) in rocks)
+        foreach ((Block block, MapColor color, string name) in rocks)
         {
+            BlockState state = block.DefaultState;
             Require(
-                ReferenceEquals(state.MapColor, color) &&
+                ReferenceEquals(block.GetDefaultMapColor(), color) &&
                 state.DestroySpeed == 1.5f &&
                 state.RequiresCorrectToolForDrops &&
                 state.Block.ExplosionResistance == 6.0f,
@@ -509,7 +510,7 @@ internal static class BlockBehaviorChecks
         {
             BlockState state = block.DefaultState;
             Require(
-                ReferenceEquals(state.MapColor, MapColor.COLOR_BLACK) &&
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.COLOR_BLACK) &&
                 state.DestroySpeed == 1.25f &&
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 4.2f,
@@ -530,7 +531,7 @@ internal static class BlockBehaviorChecks
         {
             BlockState state = block.DefaultState;
             Require(
-                ReferenceEquals(state.MapColor, MapColor.COLOR_BLACK) &&
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.COLOR_BLACK) &&
                 state.DestroySpeed == hardness &&
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 6.0f,
@@ -545,7 +546,7 @@ internal static class BlockBehaviorChecks
         {
             BlockState state = block.DefaultState;
             Require(
-                ReferenceEquals(state.MapColor, MapColor.STONE) &&
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.STONE) &&
                 state.DestroySpeed == 2.0f &&
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 6.0f,
@@ -567,7 +568,7 @@ internal static class BlockBehaviorChecks
         {
             BlockState state = block.DefaultState;
             Require(
-                ReferenceEquals(state.MapColor, MapColor.STONE) &&
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.STONE) &&
                 state.DestroySpeed == 1.5f &&
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 6.0f,
@@ -581,14 +582,14 @@ internal static class BlockBehaviorChecks
         BlockState netherrack = Blocks.NETHERRACK.DefaultState;
 
         Require(
-            ReferenceEquals(endStone.MapColor, MapColor.SAND) &&
+            ReferenceEquals(Blocks.END_STONE.GetDefaultMapColor(), MapColor.SAND) &&
             endStone.DestroySpeed == 3.0f &&
             endStone.RequiresCorrectToolForDrops &&
             Blocks.END_STONE.ExplosionResistance == 9.0f,
             "End stone must retain its sand map color, 3.0 hardness, 9.0 blast resistance and pickaxe drop requirement.");
 
         Require(
-            ReferenceEquals(netherrack.MapColor, MapColor.NETHER) &&
+            ReferenceEquals(Blocks.NETHERRACK.GetDefaultMapColor(), MapColor.NETHER) &&
             netherrack.DestroySpeed == 0.4f &&
             netherrack.RequiresCorrectToolForDrops &&
             Blocks.NETHERRACK.ExplosionResistance == 0.4f,
@@ -601,14 +602,14 @@ internal static class BlockBehaviorChecks
         BlockState obsidian = Blocks.OBSIDIAN.DefaultState;
 
         Require(
-            ReferenceEquals(dripstone.MapColor, MapColor.TERRACOTTA_BROWN) &&
+            ReferenceEquals(Blocks.DRIPSTONE_BLOCK.GetDefaultMapColor(), MapColor.TERRACOTTA_BROWN) &&
             dripstone.DestroySpeed == 1.5f &&
             dripstone.RequiresCorrectToolForDrops &&
             Blocks.DRIPSTONE_BLOCK.ExplosionResistance == 1.0f,
             "Dripstone block must retain its brown terracotta map color, 1.5 hardness, 1.0 blast resistance and pickaxe drop requirement.");
 
         Require(
-            ReferenceEquals(obsidian.MapColor, MapColor.COLOR_BLACK) &&
+            ReferenceEquals(Blocks.OBSIDIAN.GetDefaultMapColor(), MapColor.COLOR_BLACK) &&
             obsidian.DestroySpeed == 50.0f &&
             obsidian.RequiresCorrectToolForDrops &&
             Blocks.OBSIDIAN.ExplosionResistance == 1200.0f,
