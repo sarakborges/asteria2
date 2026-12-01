@@ -161,10 +161,10 @@ internal static class LeavesBlockChecks
             world.SetBlock(neighbourPosition, nearbyLeaf, updateFlags: 2),
             "Leaves must be placed before scheduling a distance update.");
 
-        leaves.ScheduleDistanceUpdate(
+        leaves.UpdateShape(
+            world.GetBlockState(position),
             world,
             position,
-            world.GetBlockState(position),
             world.GetBlockState(neighbourPosition));
 
         Require(

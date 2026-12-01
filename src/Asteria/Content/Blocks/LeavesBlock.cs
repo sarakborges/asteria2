@@ -1,6 +1,7 @@
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
 using Asteria.Core;
+using Asteria.Core.Shapes;
 using Asteria.World;
 using Asteria.World.LevelGen;
 using Asteria.World.Ticks;
@@ -49,6 +50,14 @@ public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHand
         builder.Add(WATERLOGGED);
     }
 
+    public override VoxelShape GetBlockSupportShape(
+        BlockState state,
+        BlockGetter level,
+        BlockPos position) =>
+        Shapes.Empty;
+
+    public override int GetLightDampening(BlockState state) => 1;
+
     public override FluidState GetFluidState(BlockState state) =>
         state.GetValue(WATERLOGGED)
             ? Fluids.WATER.DefaultFluidState
@@ -68,6 +77,16 @@ public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHand
         int distanceFromNeighbour = GetDistanceAt(neighbourState) + 1;
         return distanceFromNeighbour != 1 ||
                state.GetValue(DISTANCE) != distanceFromNeighbour;
+    }
+
+    public BlockState UpdateShape(
+        BlockState state,
+        WorldGenLevel level,
+        BlockPos position,
+        BlockState neighbourState)
+    {
+        ScheduleDistanceUpdate(level, position, state, neighbourState);
+        return state;
     }
 
     public void ScheduleDistanceUpdate(
