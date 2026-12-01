@@ -10,8 +10,8 @@ namespace Asteria.Content.Blocks;
 /// </summary>
 public abstract class VegetationBlock : Block
 {
-    protected VegetationBlock(BlockProperties properties)
-        : base(properties)
+    protected VegetationBlock(BlockProperties properties, bool createIntrusiveRegistryHolder = true)
+        : base(properties, createIntrusiveRegistryHolder)
     {
     }
 

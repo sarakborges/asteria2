@@ -9,7 +9,7 @@ internal static class VegetationBlockChecks
     private sealed class TestVegetationBlock : VegetationBlock
     {
         public TestVegetationBlock()
-            : base(BlockProperties.Of().NoCollision())
+            : base(BlockProperties.Of().NoCollision(), createIntrusiveRegistryHolder: false)
         {
         }
     }

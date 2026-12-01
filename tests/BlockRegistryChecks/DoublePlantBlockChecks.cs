@@ -4,11 +4,6 @@ using Asteria.Content.Fluids;
 using Asteria.Content.Registries;
 using Asteria.Core;
 using Asteria.World;
-using Asteria.World.LevelGen;
-using Asteria.World.LevelGen.Noise;
-using Asteria.World.LevelGen.Features;
-using Asteria.World.Terrain;
-using Asteria.World.Chunks;
 
 internal static class DoublePlantBlockChecks
 {

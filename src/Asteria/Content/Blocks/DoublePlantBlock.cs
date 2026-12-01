@@ -20,7 +20,7 @@ public class DoublePlantBlock : VegetationBlock
     }
 
     internal DoublePlantBlock(BlockProperties properties, bool createIntrusiveRegistryHolder)
-        : base(properties)
+        : base(properties, createIntrusiveRegistryHolder)
     {
         RegisterDefaultState(DefaultState.SetValue(HALF, DoubleBlockHalf.LOWER));
     }
@@ -34,7 +34,7 @@ public class DoublePlantBlock : VegetationBlock
             return base.CanSurvive(state, level, position);
 
         BlockState belowState = level.GetBlockState(position.Below());
-        return belowState.Block is DoublePlantBlock &&
+        return ReferenceEquals(belowState.Block, this) &&
                belowState.GetValue(HALF) == DoubleBlockHalf.LOWER;
     }
 
@@ -51,7 +51,7 @@ public class DoublePlantBlock : VegetationBlock
         {
             if (half == DoubleBlockHalf.LOWER && directionToNeighbour == Direction.UP)
             {
-                return neighbourState.Block is DoublePlantBlock &&
+                return ReferenceEquals(neighbourState.Block, this) &&
                        neighbourState.GetValue(HALF) == DoubleBlockHalf.UPPER
                     ? state
                     : Blocks.AIR.DefaultState;
