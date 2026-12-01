@@ -13,7 +13,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:cinnabar"
+          "result_state": "asteria:cinnabar"
         }
       },
       {
@@ -27,7 +27,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:sulfur"
+          "result_state": "asteria:sulfur"
         }
       },
       {
@@ -41,7 +41,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:cinnabar"
+          "result_state": "asteria:cinnabar"
         }
       }
     ]
@@ -84,7 +84,7 @@
                       },
                       "then_run": {
                         "type": "minecraft:block",
-                        "result_state": "minecraft:coarse_dirt"
+                        "result_state": "asteria:coarse_dirt"
                       }
                     },
                     {
@@ -97,7 +97,7 @@
                       },
                       "then_run": {
                         "type": "minecraft:block",
-                        "result_state": "minecraft:coarse_dirt"
+                        "result_state": "asteria:coarse_dirt"
                       }
                     },
                     {
@@ -110,7 +110,7 @@
                       },
                       "then_run": {
                         "type": "minecraft:block",
-                        "result_state": "minecraft:coarse_dirt"
+                        "result_state": "asteria:coarse_dirt"
                       }
                     },
                     "minecraft:overworld/biome_surface/default"
@@ -157,7 +157,7 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": "minecraft:water"
+                      "result_state": "asteria:water"
                     }
                   }
                 }
@@ -202,7 +202,7 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": "minecraft:water"
+                      "result_state": "asteria:water"
                     }
                   }
                 }
@@ -242,7 +242,7 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": "minecraft:orange_terracotta"
+                      "result_state": "asteria:orange_terracotta"
                     }
                   },
                   {
@@ -268,7 +268,7 @@
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:terracotta"
+                            "result_state": "asteria:terracotta"
                           }
                         },
                         {
@@ -281,7 +281,7 @@
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:terracotta"
+                            "result_state": "asteria:terracotta"
                           }
                         },
                         {
@@ -294,7 +294,7 @@
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:terracotta"
+                            "result_state": "asteria:terracotta"
                           }
                         },
                         {
@@ -314,12 +314,12 @@
                           "if_true": "minecraft:on_ceiling",
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:red_sandstone"
+                            "result_state": "asteria:red_sandstone"
                           }
                         },
                         {
                           "type": "minecraft:block",
-                          "result_state": "minecraft:red_sand"
+                          "result_state": "asteria:red_sand"
                         }
                       ]
                     }
@@ -334,7 +334,7 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": "minecraft:orange_terracotta"
+                      "result_state": "asteria:orange_terracotta"
                     }
                   },
                   {
@@ -342,7 +342,7 @@
                     "if_true": "minecraft:not_under_deep_water",
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": "minecraft:white_terracotta"
+                      "result_state": "asteria:white_terracotta"
                     }
                   },
                   "minecraft:overworld/gravel_or_stone_if_ceiling"
@@ -387,7 +387,7 @@
                       },
                       "then_run": {
                         "type": "minecraft:block",
-                        "result_state": "minecraft:orange_terracotta"
+                        "result_state": "asteria:orange_terracotta"
                       }
                     }
                   },
@@ -405,7 +405,7 @@
                 "if_true": "minecraft:not_under_deep_water",
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": "minecraft:white_terracotta"
+                  "result_state": "asteria:white_terracotta"
                 }
               }
             }
@@ -437,7 +437,7 @@
                   },
                   "then_run": {
                     "type": "minecraft:block",
-                    "result_state": "minecraft:air"
+                    "result_state": "asteria:air"
                   }
                 }
               },
@@ -471,7 +471,7 @@
                   },
                   "then_run": {
                     "type": "minecraft:block",
-                    "result_state": "minecraft:water"
+                    "result_state": "asteria:water"
                   }
                 }
               }
@@ -496,7 +496,7 @@
                 "if_true": "minecraft:deep_under_floor",
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": "minecraft:sandstone"
+                  "result_state": "asteria:sandstone"
                 }
               }
             },
@@ -511,7 +511,7 @@
                 "if_true": "minecraft:very_deep_under_floor",
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": "minecraft:sandstone"
+                  "result_state": "asteria:sandstone"
                 }
               }
             }
@@ -535,7 +535,7 @@
               },
               "then_run": {
                 "type": "minecraft:block",
-                "result_state": "minecraft:stone"
+                "result_state": "asteria:stone"
               }
             },
             {
@@ -685,7 +685,7 @@
   },
   "minecraft:overworld/under_biome_surface/default": {
     "type": "minecraft:block",
-    "result_state": "minecraft:dirt"
+    "result_state": "asteria:dirt"
   },
   "minecraft:overworld/under_biome_surface/frozen_peaks": {
     "type": "minecraft:sequence",
@@ -697,7 +697,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:packed_ice"
+          "result_state": "asteria:packed_ice"
         }
       },
       {
@@ -710,7 +710,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:packed_ice"
+          "result_state": "asteria:packed_ice"
         }
       },
       {
@@ -723,7 +723,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:ice"
+          "result_state": "asteria:ice"
         }
       },
       {
@@ -731,7 +731,7 @@
         "if_true": "minecraft:not_underwater",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:snow_block"
+          "result_state": "asteria:snow_block"
         }
       }
     ]
@@ -742,13 +742,13 @@
       "minecraft:overworld/powder_snow_under_surface",
       {
         "type": "minecraft:block",
-        "result_state": "minecraft:dirt"
+        "result_state": "asteria:dirt"
       }
     ]
   },
   "minecraft:overworld/under_biome_surface/jagged_peaks": {
     "type": "minecraft:block",
-    "result_state": "minecraft:stone"
+    "result_state": "asteria:stone"
   },
   "minecraft:overworld/under_biome_surface/snowy_slopes": {
     "type": "minecraft:sequence",
@@ -760,7 +760,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:stone"
+          "result_state": "asteria:stone"
         }
       },
       "minecraft:overworld/powder_snow_under_surface",
@@ -769,7 +769,7 @@
         "if_true": "minecraft:not_underwater",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:snow_block"
+          "result_state": "asteria:snow_block"
         }
       }
     ]
@@ -797,7 +797,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:stone"
+          "result_state": "asteria:stone"
         }
       },
       {
@@ -810,7 +810,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:dirt"
+          "result_state": "asteria:dirt"
         }
       },
       "minecraft:overworld/gravel_or_stone_if_ceiling"
@@ -826,7 +826,7 @@
     },
     "then_run": {
       "type": "minecraft:block",
-      "result_state": "minecraft:stone"
+      "result_state": "asteria:stone"
     }
   },
   "minecraft:overworld/underground": {
@@ -854,7 +854,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:deepslate"
+          "result_state": "asteria:deepslate"
         }
       }
     ]

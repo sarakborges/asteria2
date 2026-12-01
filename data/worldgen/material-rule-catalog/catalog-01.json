@@ -13,7 +13,7 @@
     },
     "then_run": {
       "type": "minecraft:block",
-      "result_state": "minecraft:bedrock"
+      "result_state": "asteria:bedrock"
     }
   },
   "minecraft:overworld": {
@@ -204,7 +204,7 @@
     },
     "then_run": {
       "type": "minecraft:block",
-      "result_state": "minecraft:coarse_dirt"
+      "result_state": "asteria:coarse_dirt"
     }
   },
   "minecraft:overworld/biome_surface/default": {
@@ -215,18 +215,18 @@
         "if_true": "minecraft:not_underwater",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:grass_block"
+          "result_state": "asteria:grass_block"
         }
       },
       {
         "type": "minecraft:block",
-        "result_state": "minecraft:dirt"
+        "result_state": "asteria:dirt"
       }
     ]
   },
   "minecraft:overworld/biome_surface/dripstone_caves": {
     "type": "minecraft:block",
-    "result_state": "minecraft:stone"
+    "result_state": "asteria:stone"
   },
   "minecraft:overworld/biome_surface/frozen_peaks": {
     "type": "minecraft:sequence",
@@ -238,7 +238,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:packed_ice"
+          "result_state": "asteria:packed_ice"
         }
       },
       {
@@ -251,7 +251,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:packed_ice"
+          "result_state": "asteria:packed_ice"
         }
       },
       {
@@ -264,7 +264,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:ice"
+          "result_state": "asteria:ice"
         }
       },
       {
@@ -272,7 +272,7 @@
         "if_true": "minecraft:not_underwater",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:snow_block"
+          "result_state": "asteria:snow_block"
         }
       }
     ]
@@ -286,7 +286,7 @@
         "if_true": "minecraft:not_underwater",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:snow_block"
+          "result_state": "asteria:snow_block"
         }
       }
     ]
@@ -296,7 +296,7 @@
     "if_true": "minecraft:not_underwater",
     "then_run": {
       "type": "minecraft:block",
-      "result_state": "minecraft:snow_block"
+      "result_state": "asteria:snow_block"
     }
   },
   "minecraft:overworld/biome_surface/jagged_peaks": {
@@ -309,7 +309,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:stone"
+          "result_state": "asteria:stone"
         }
       },
       {
@@ -317,18 +317,18 @@
         "if_true": "minecraft:not_underwater",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:snow_block"
+          "result_state": "asteria:snow_block"
         }
       }
     ]
   },
   "minecraft:overworld/biome_surface/mangrove_swamp": {
     "type": "minecraft:block",
-    "result_state": "minecraft:mud"
+    "result_state": "asteria:mud"
   },
   "minecraft:overworld/biome_surface/mushroom_fields": {
     "type": "minecraft:block",
-    "result_state": "minecraft:mycelium"
+    "result_state": "asteria:mycelium"
   },
   "minecraft:overworld/biome_surface/old_growth_pine_taiga": {
     "type": "minecraft:sequence",
@@ -343,7 +343,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:coarse_dirt"
+          "result_state": "asteria:coarse_dirt"
         }
       },
       {
@@ -356,7 +356,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:podzol"
+          "result_state": "asteria:podzol"
         }
       }
     ]

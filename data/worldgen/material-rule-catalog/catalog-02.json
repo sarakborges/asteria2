@@ -9,7 +9,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:stone"
+          "result_state": "asteria:stone"
         }
       },
       "minecraft:overworld/powder_snow_surface",
@@ -18,7 +18,7 @@
         "if_true": "minecraft:not_underwater",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:snow_block"
+          "result_state": "asteria:snow_block"
         }
       }
     ]
@@ -36,12 +36,12 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:calcite"
+          "result_state": "asteria:calcite"
         }
       },
       {
         "type": "minecraft:block",
-        "result_state": "minecraft:stone"
+        "result_state": "asteria:stone"
       }
     ]
   },
@@ -60,7 +60,7 @@
       },
       {
         "type": "minecraft:block",
-        "result_state": "minecraft:stone"
+        "result_state": "asteria:stone"
       }
     ]
   },
@@ -70,7 +70,7 @@
       "minecraft:overworld/sulfur_cave_bands",
       {
         "type": "minecraft:block",
-        "result_state": "minecraft:stone"
+        "result_state": "asteria:stone"
       }
     ]
   },
@@ -97,7 +97,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:stone"
+          "result_state": "asteria:stone"
         }
       },
       {
@@ -123,7 +123,7 @@
     },
     "then_run": {
       "type": "minecraft:block",
-      "result_state": "minecraft:stone"
+      "result_state": "asteria:stone"
     }
   },
   "minecraft:overworld/biome_surface/windswept_savanna": {
@@ -139,7 +139,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:stone"
+          "result_state": "asteria:stone"
         }
       },
       {
@@ -152,7 +152,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:coarse_dirt"
+          "result_state": "asteria:coarse_dirt"
         }
       }
     ]
@@ -160,10 +160,10 @@
   "minecraft:overworld/copper_ore_vein": {
     "type": "minecraft:ore_vein",
     "density": "minecraft:overworld/ore_vein/copper_density",
-    "filler_block": "minecraft:granite",
+    "filler_block": "asteria:granite",
     "filler_gap": "minecraft:overworld/ore_vein/gap",
-    "ore_block": "minecraft:copper_ore",
-    "raw_ore_block": "minecraft:raw_copper_block",
+    "ore_block": "asteria:copper_ore",
+    "raw_ore_block": "asteria:raw_copper_block",
     "raw_ore_chance": 0.02,
     "richness": "minecraft:overworld/ore_vein/richness"
   },
@@ -175,22 +175,22 @@
         "if_true": "minecraft:on_ceiling",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:stone"
+          "result_state": "asteria:stone"
         }
       },
       {
         "type": "minecraft:block",
-        "result_state": "minecraft:gravel"
+        "result_state": "asteria:gravel"
       }
     ]
   },
   "minecraft:overworld/iron_ore_vein": {
     "type": "minecraft:ore_vein",
     "density": "minecraft:overworld/ore_vein/iron_density",
-    "filler_block": "minecraft:tuff",
+    "filler_block": "asteria:tuff",
     "filler_gap": "minecraft:overworld/ore_vein/gap",
-    "ore_block": "minecraft:deepslate_iron_ore",
-    "raw_ore_block": "minecraft:raw_iron_block",
+    "ore_block": "asteria:deepslate_iron_ore",
+    "raw_ore_block": "asteria:raw_iron_block",
     "raw_ore_chance": 0.02,
     "richness": "minecraft:overworld/ore_vein/richness"
   },
@@ -207,7 +207,7 @@
       "if_true": "minecraft:not_underwater",
       "then_run": {
         "type": "minecraft:block",
-        "result_state": "minecraft:powder_snow"
+        "result_state": "asteria:powder_snow"
       }
     }
   },
@@ -224,7 +224,7 @@
       "if_true": "minecraft:not_underwater",
       "then_run": {
         "type": "minecraft:block",
-        "result_state": "minecraft:powder_snow"
+        "result_state": "asteria:powder_snow"
       }
     }
   },
@@ -236,12 +236,12 @@
         "if_true": "minecraft:on_ceiling",
         "then_run": {
           "type": "minecraft:block",
-          "result_state": "minecraft:sandstone"
+          "result_state": "asteria:sandstone"
         }
       },
       {
         "type": "minecraft:block",
-        "result_state": "minecraft:sand"
+        "result_state": "asteria:sand"
       }
     ]
   }
