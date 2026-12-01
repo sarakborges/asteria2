@@ -144,9 +144,9 @@ internal static class MaterialRuleChecks
         JsonElement encoded = MaterialRule.CODEC.EncodeStart(ops, rule).GetOrThrow();
         Require(
             ops.Get(encoded, "type").GetOrThrow().GetString() == "minecraft:ore_vein" &&
-            ops.Get(encoded, "ore_block").GetOrThrow().GetString() == "minecraft:copper_ore" &&
-            ops.Get(encoded, "raw_ore_block").GetOrThrow().GetString() == "minecraft:raw_copper_block" &&
-            ops.Get(encoded, "filler_block").GetOrThrow().GetString() == "minecraft:granite" &&
+            ops.Get(encoded, "ore_block").GetOrThrow().GetString() == "asteria:copper_ore" &&
+            ops.Get(encoded, "raw_ore_block").GetOrThrow().GetString() == "asteria:raw_copper_block" &&
+            ops.Get(encoded, "filler_block").GetOrThrow().GetString() == "asteria:granite" &&
             Math.Abs(ops.Get(encoded, "raw_ore_chance").GetOrThrow().GetSingle() - 0.02F) < 0.000001F &&
             encoded.EnumerateObject().Count() == 8,
             "OreVeinRule must serialize all seven payload fields using the vanilla field names and discriminator.");
