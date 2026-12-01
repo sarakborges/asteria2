@@ -21,6 +21,12 @@ public static class BlockTags
     public static TagKey<Block> Leaves { get; } =
         Create("leaves");
 
+    public static TagKey<Block> Walls { get; } =
+        Create("walls");
+
+    public static TagKey<Block> WallPostOverride { get; } =
+        Create("wall_post_override");
+
     public static TagKey<Block> FallDamageResetting { get; } =
         Create("fall_damage_resetting");
 
