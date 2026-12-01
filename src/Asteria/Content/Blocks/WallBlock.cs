@@ -65,13 +65,21 @@ public sealed class WallBlock : Block
             ? global::Asteria.Content.Fluids.Fluids.WATER.DefaultFluidState
             : global::Asteria.Content.Fluids.Fluids.EMPTY.DefaultFluidState;
 
-    protected override BlockState Rotate(BlockState state, Rotation rotation)
+    protected override BlockState Rotate(BlockState state, Rotation rotation) =>
+        TransformSides(state, rotation.Rotate);
+
+    protected override BlockState Mirror(BlockState state, Mirror mirror) =>
+        TransformSides(state, mirror.MirrorDirection);
+
+    private static BlockState TransformSides(
+        BlockState state,
+        Func<Direction, Direction> transform)
     {
         BlockState result = state;
         foreach (Direction direction in PROPERTY_BY_DIRECTION.Keys)
         {
             result = result.SetValue(
-                PROPERTY_BY_DIRECTION[rotation.Rotate(direction)],
+                PROPERTY_BY_DIRECTION[transform(direction)],
                 state.GetValue(PROPERTY_BY_DIRECTION[direction]));
         }
 

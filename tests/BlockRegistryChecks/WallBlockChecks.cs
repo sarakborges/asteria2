@@ -66,6 +66,20 @@ internal static class WallBlockChecks
             rotated.GetValue(WallBlock.WEST_WALL) == WallSide.NONE,
             "Clockwise rotation must move each wall connection to the rotated direction.");
 
+        BlockState leftRightMirrored = directional.Mirror(Mirror.LEFT_RIGHT);
+        Require(
+            leftRightMirrored.GetValue(WallBlock.EAST_WALL) == WallSide.LOW &&
+            leftRightMirrored.GetValue(WallBlock.SOUTH_WALL) == WallSide.TALL &&
+            leftRightMirrored.GetValue(WallBlock.NORTH_WALL) == WallSide.NONE,
+            "Left-right mirroring must exchange north/south connections.");
+
+        BlockState frontBackMirrored = directional.Mirror(Mirror.FRONT_BACK);
+        Require(
+            frontBackMirrored.GetValue(WallBlock.WEST_WALL) == WallSide.LOW &&
+            frontBackMirrored.GetValue(WallBlock.NORTH_WALL) == WallSide.TALL &&
+            frontBackMirrored.GetValue(WallBlock.EAST_WALL) == WallSide.NONE,
+            "Front-back mirroring must exchange east/west connections.");
+
         RequireThrows<ArgumentException>(
             () => WallBlock.GetSideProperty(Direction.UP),
             "Vertical directions must not resolve to wall-side properties.");
