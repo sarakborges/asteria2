@@ -2,10 +2,24 @@ using Asteria.Content.Blocks;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
 using Asteria.Core;
+using Asteria.World;
 using Asteria.World.Pathfinding;
 
 internal static class WallBlockChecks
 {
+    private sealed class TestBlockGetter : BlockGetter
+    {
+        private readonly Dictionary<long, BlockState> _states = new();
+        public int GetHeight() => 384;
+        public int GetMinY() => -64;
+        public BlockState GetBlockState(BlockPos position) =>
+            _states.TryGetValue(position.AsLong(), out BlockState? state)
+                ? state
+                : Blocks.AIR.DefaultState;
+        public FluidState GetFluidState(BlockPos position) => GetBlockState(position).GetFluidState();
+        public void SetBlockState(BlockPos position, BlockState state) => _states[position.AsLong()] = state;
+    }
+
     public static void Run()
     {
         _ = Blocks.AIR;
@@ -106,6 +120,41 @@ internal static class WallBlockChecks
             !wall.IsPathfindable(state, PathComputationType.WATER) &&
             !wall.IsPathfindable(state, PathComputationType.AIR),
             "Walls must not be pathfindable through land, water or air navigation.");
+
+        BlockPos wallPosition = BlockPos.Zero;
+        var level = new TestBlockGetter();
+        level.SetBlockState(wallPosition.North(), Blocks.STONE.DefaultState);
+        BlockState northConnection = wall.UpdateConnections(state, level, wallPosition);
+        Require(
+            northConnection.GetValue(WallBlock.NORTH_WALL) == WallSide.LOW &&
+            northConnection.GetValue(WallBlock.EAST_WALL) == WallSide.NONE &&
+            northConnection.GetValue(WallBlock.UP),
+            "An uncovered sturdy north neighbour must create a low connection and retain the post.");
+
+        level.SetBlockState(wallPosition.Above(), Blocks.STONE.DefaultState);
+        BlockState coveredNorthConnection = wall.UpdateConnections(state, level, wallPosition);
+        Require(
+            coveredNorthConnection.GetValue(WallBlock.NORTH_WALL) == WallSide.TALL,
+            "A fully covered connection test region must promote the side to tall.");
+
+        level.SetBlockState(wallPosition.South(), Blocks.STONE.DefaultState);
+        BlockState oppositeConnections = wall.UpdateConnections(state, level, wallPosition);
+        Require(
+            oppositeConnections.GetValue(WallBlock.NORTH_WALL) == WallSide.TALL &&
+            oppositeConnections.GetValue(WallBlock.SOUTH_WALL) == WallSide.TALL &&
+            !oppositeConnections.GetValue(WallBlock.UP),
+            "Two opposite tall wall sides must suppress the center post.");
+
+        level.SetBlockState(wallPosition.North(), wall.DefaultState);
+        BlockState wallToWallConnection = wall.UpdateConnections(state, level, wallPosition);
+        Require(
+            wallToWallConnection.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+            "Adjacent wall blocks must connect even when their side face is not sturdy.");
+
+        BlockState unchangedOnBottomUpdate = wall.UpdateShape(state, level, wallPosition, Direction.DOWN);
+        Require(
+            ReferenceEquals(unchangedOnBottomUpdate, state),
+            "A downward neighbour update must preserve the wall state.");
 
         RequireThrows<ArgumentException>(
             () => WallBlock.GetSideProperty(Direction.UP),
