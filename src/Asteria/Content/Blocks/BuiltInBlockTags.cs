@@ -25,6 +25,8 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.BLACKSTONE),
             GetHolder(BuiltInBlocks.GILDED_BLACKSTONE),
             GetHolder(BuiltInBlocks.POLISHED_BLACKSTONE),
+            GetHolder(BuiltInBlocks.COBBLESTONE),
+            GetHolder(BuiltInBlocks.MOSSY_COBBLESTONE),
             GetHolder(BuiltInBlocks.BEDROCK),
             GetHolder(BuiltInBlocks.CALCITE),
             GetHolder(BuiltInBlocks.CINNABAR),

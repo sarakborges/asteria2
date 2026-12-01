@@ -41,6 +41,8 @@ internal static class BlockTagChecks
             Blocks.BLACKSTONE,
             Blocks.GILDED_BLACKSTONE,
             Blocks.POLISHED_BLACKSTONE,
+            Blocks.COBBLESTONE,
+            Blocks.MOSSY_COBBLESTONE,
             Blocks.BEDROCK,
             Blocks.CALCITE,
             Blocks.CINNABAR,
