@@ -261,6 +261,28 @@ internal static class WallBlockChecks
             BuiltInBlockTags.BindSupportedValues();
         }
 
+        level.SetBlockState(wallPosition.North(), Blocks.AIR.DefaultState);
+        Holder<Block>.Reference wallHolder = Blocks.AIR.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Air must have a built-in holder for wall-tag tests.");
+        var wallsTag = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.Walls,
+                new Holder<Block>[] { wallHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(wallsTag).Apply();
+        try
+        {
+            BlockState taggedWallConnection = wall.UpdateConnections(state, level, wallPosition);
+            Require(
+                taggedWallConnection.GetValue(WallBlock.NORTH_WALL) == WallSide.LOW,
+                "A neighbour in the walls tag must connect even without a sturdy face.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
         BlockState placedWall = wall.CreatePlacementState(level, wallPosition, waterlogged: true);
         Require(
             placedWall.GetValue(WallBlock.WATERLOGGED) &&
