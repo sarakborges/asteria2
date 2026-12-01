@@ -2,6 +2,8 @@ using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
 using Asteria.Core;
 using Asteria.World;
+using Asteria.World.LevelGen;
+using Asteria.World.Ticks;
 
 namespace Asteria.Content.Blocks;
 
@@ -9,7 +11,7 @@ namespace Asteria.Content.Blocks;
 /// Leaf distance, persistence, waterlogging and decay classification.
 /// Random-tick scheduling and resource drops remain local-server responsibilities.
 /// </summary>
-public sealed class LeavesBlock : Block
+public sealed class LeavesBlock : Block, IBlockTickHandler
 {
     public static readonly IntegerProperty DISTANCE = BlockStateProperties.DISTANCE;
     public static readonly BooleanProperty PERSISTENT = BlockStateProperties.PERSISTENT;
@@ -72,6 +74,37 @@ public sealed class LeavesBlock : Block
         int distanceFromNeighbour = GetDistanceAt(neighbourState) + 1;
         return distanceFromNeighbour != 1 ||
                state.GetValue(DISTANCE) != distanceFromNeighbour;
+    }
+
+    public void ScheduleDistanceUpdate(
+        WorldGenLevel level,
+        BlockPos position,
+        BlockState state,
+        BlockState neighbourState)
+    {
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(neighbourState);
+
+        if (ShouldScheduleDistanceUpdate(state, neighbourState))
+            level.ScheduleBlockTick(position, this, delay: 1);
+    }
+
+    public bool ExecuteScheduledTick(WorldGenLevel level, BlockPos position)
+    {
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+
+        BlockState state = level.GetBlockState(position);
+        if (!ReferenceEquals(state.Block, this))
+            return false;
+
+        BlockState updated = UpdateDistance(state, level, position);
+        if (updated.GetValue(DISTANCE) == state.GetValue(DISTANCE))
+            return false;
+
+        return level.SetBlock(position, updated, updateFlags: 3);
     }
 
     public BlockState UpdateDistance(BlockState state, BlockGetter level, BlockPos position)

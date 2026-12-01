@@ -3,6 +3,8 @@ using Asteria.Content.Fluids;
 using Asteria.Content.Registries;
 using Asteria.Core;
 using Asteria.World;
+using Asteria.World.Level;
+using Asteria.World.Ticks;
 
 internal static class LeavesBlockChecks
 {
@@ -136,11 +138,39 @@ internal static class LeavesBlockChecks
             nearestDistance.GetValue(LeavesBlock.DISTANCE) == 2,
             "Leaf distance must use the minimum across all neighbouring leaf distances.");
 
+        CheckScheduledDistanceUpdate(leaves);
+
         Require(
             leaves.ShouldScheduleDistanceUpdate(
                 leaves.DefaultState,
                 Blocks.STONE.DefaultState),
             "Leaves with a stale distance must schedule a distance recalculation after neighbour changes.");
+    }
+
+    private static void CheckScheduledDistanceUpdate(LeavesBlock leaves)
+    {
+        LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-16, 48);
+        var world = new OverworldWorld(0x4C4541465449434BL, heightAccessor);
+        BlockPos position = new(0, 10, 0);
+        BlockPos neighbourPosition = position.North();
+
+        BlockState leafState = leaves.CreatePlacementState(persistent: false, waterlogged: false);
+        BlockState nearbyLeaf = leafState.SetValue(LeavesBlock.DISTANCE, 1);
+        Require(
+            world.SetBlock(position, leafState, updateFlags: 2) &&
+            world.SetBlock(neighbourPosition, nearbyLeaf, updateFlags: 2),
+            "Leaves must be placed before scheduling a distance update.");
+
+        leaves.ScheduleDistanceUpdate(
+            world,
+            position,
+            world.GetBlockState(position),
+            world.GetBlockState(neighbourPosition));
+
+        Require(
+            world.ProcessScheduledBlockTicks() == 1 &&
+            world.GetBlockState(position).GetValue(LeavesBlock.DISTANCE) == 2,
+            "The local scheduled-tick dispatcher must recalculate leaf distance from neighbouring leaves.");
     }
 
     private static void Require(bool condition, string message)
