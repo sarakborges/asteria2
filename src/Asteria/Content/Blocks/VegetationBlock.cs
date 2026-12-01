@@ -30,7 +30,7 @@ public abstract class VegetationBlock : Block
             : Blocks.AIR.DefaultState;
 
     public override bool PropagatesSkylightDown(BlockState state) =>
-        state.GetFluidState().IsEmpty;
+        state.GetFluidState().IsEmpty();
 
     public override bool IsPathfindable(BlockState state, PathComputationType type) =>
         type == PathComputationType.AIR && !HasCollision ||
