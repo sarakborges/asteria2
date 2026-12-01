@@ -199,6 +199,15 @@ internal static class SimpleBlockFeatureChecks
             !((FallingBlock)Blocks.GRAVEL).TryFall(region, supportedPosition) &&
             center.GetBlockState(supportedPosition).Block is ColoredFallingBlock,
             "A supported gravel block must remain in place.");
+
+        BlockPos bottomPosition = new(11, heightAccessor.GetMinY(), 11);
+        Require(
+            region.SetBlock(bottomPosition, Blocks.SAND.DefaultState, updateFlags: 2),
+            "Sand at the minimum build height must be placed for boundary validation.");
+        Require(
+            !((FallingBlock)Blocks.SAND).TryFall(region, bottomPosition) &&
+            center.GetBlockState(bottomPosition).Block is SandBlock,
+            "Falling blocks must not move below the world's minimum build height.");
     }
 
     private static void CheckScheduledTickUsesWorldTimeAndRegionOrder()
