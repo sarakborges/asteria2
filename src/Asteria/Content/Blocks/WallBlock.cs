@@ -136,7 +136,7 @@ public sealed class WallBlock : Block
         Direction faceTowardWall)
     {
         bool faceSolid = neighbour.IsFaceSturdy(level, neighbourPosition, faceTowardWall);
-        return neighbour.Block is WallBlock ||
+        return neighbour.Is(BlockTags.Walls) ||
                !neighbour.Is(BlockTags.Leaves) && faceSolid;
     }
 
@@ -205,7 +205,8 @@ public sealed class WallBlock : Block
             north == WallSide.TALL && south == WallSide.TALL ||
             east == WallSide.TALL && west == WallSide.TALL;
 
-        return !hasHighWall && IsCovered(aboveShape, TEST_SHAPE_POST);
+        return !hasHighWall &&
+               (aboveState.Is(BlockTags.WallPostOverride) || IsCovered(aboveShape, TEST_SHAPE_POST));
     }
 
     protected override BlockState Rotate(BlockState state, Rotation rotation) =>
