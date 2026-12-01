@@ -54,6 +54,7 @@ internal static class BlockBehaviorChecks
         CheckStoneBrickBlocks();
         CheckEndAndNetherBaseBlocks();
         CheckEndStoneBrickBlocks();
+        CheckQuartzBlocks();
         CheckNetherBrickBlocks();
         CheckRedNetherBrickBlock();
         CheckDripstoneAndObsidianBlocks();
@@ -613,6 +614,28 @@ internal static class BlockBehaviorChecks
             state.RequiresCorrectToolForDrops &&
             Blocks.END_STONE_BRICKS.ExplosionResistance == 9.0f,
             "End stone bricks must retain their sand map color, 3.0 hardness, 9.0 blast resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckQuartzBlocks()
+    {
+        (Block Block, float Hardness, float Resistance, string Name)[] variants =
+        [
+            (Blocks.QUARTZ_BLOCK, 0.8f, 0.8f, "quartz block"),
+            (Blocks.CHISELED_QUARTZ_BLOCK, 0.8f, 0.8f, "chiseled quartz"),
+            (Blocks.QUARTZ_BRICKS, 0.8f, 0.8f, "quartz bricks"),
+            (Blocks.SMOOTH_QUARTZ, 2.0f, 6.0f, "smooth quartz")
+        ];
+
+        foreach ((Block block, float hardness, float resistance, string name) in variants)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.QUARTZ) &&
+                state.DestroySpeed == hardness &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == resistance,
+                $"{name} must retain its quartz map color, {hardness} hardness, {resistance} blast resistance and pickaxe drop requirement.");
+        }
     }
 
     private static void CheckNetherBrickBlocks()
