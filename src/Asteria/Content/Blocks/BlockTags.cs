@@ -39,6 +39,9 @@ public static class BlockTags
     public static TagKey<Block> SupportOverrideSnowLayer { get; } =
         Create("support_override_snow_layer");
 
+    public static TagKey<Block> SupportsVegetation { get; } =
+        Create("supports_vegetation");
+
     public static TagKey<Block> WallPostOverride { get; } =
         Create("wall_post_override");
 

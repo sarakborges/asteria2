@@ -255,6 +255,7 @@ public static class BuiltInBlockTags
             new(BlockTags.PreventsNearbyLeafDecay, Array.Empty<Holder<Block>>()),
             new(BlockTags.CannotSupportSnowLayer, Array.Empty<Holder<Block>>()),
             new(BlockTags.SupportOverrideSnowLayer, Array.Empty<Holder<Block>>()),
+            new(BlockTags.SupportsVegetation, Array.Empty<Holder<Block>>()),
             new(BlockTags.FallDamageResetting, Array.Empty<Holder<Block>>()),
             new(BlockTags.CausesSuffocation, motionWithoutLeaves),
             new(BlockTags.NeedsStoneTool, needsStoneTool),
