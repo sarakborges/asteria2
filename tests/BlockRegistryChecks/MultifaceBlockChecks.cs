@@ -95,6 +95,15 @@ internal static class MultifaceBlockChecks
             multiface.CanSurvive(placed, level, position),
             "Multiface placement must attach to a sturdy neighbour face and survive.");
 
+        BlockState unsupportedAdditionalFace = placed.SetValue(BlockStateProperties.EAST, true);
+        Require(
+            !multiface.CanSurvive(unsupportedAdditionalFace, level, position),
+            "Every attached multiface must retain support; one unsupported face invalidates the state.");
+        level.SetBlockState(position.East(), Blocks.STONE.DefaultState);
+        Require(
+            multiface.CanSurvive(unsupportedAdditionalFace, level, position),
+            "A multiface with all attached faces supported must survive.");
+
         BlockState waterlogged = multiface.GetStateForPlacement(
             Blocks.WATER.DefaultState,
             level,
