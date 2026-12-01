@@ -67,6 +67,16 @@ internal static class FenceBlockChecks
             placed.GetValue(CrossCollisionBlock.WATERLOGGED),
             "Fence placement must connect to fences, aligned gates and sturdy faces.");
 
+        VoxelShape connectedOutline = fence.GetShape(placed, level, position);
+        VoxelShape connectedOcclusion = fence.GetOcclusionShape(placed);
+        Require(
+            NearlyEqual(connectedOutline.Bounds().MinX, 0.0) &&
+            NearlyEqual(connectedOutline.Bounds().MaxX, 1.0) &&
+            NearlyEqual(connectedOutline.Bounds().MinZ, 0.0) &&
+            NearlyEqual(connectedOutline.Bounds().MaxZ, 1.0) &&
+            NearlyEqual(connectedOcclusion.Bounds().MaxY, 1.0),
+            "Connected fence arms must extend to all four block edges while retaining the one-block occlusion height.");
+
         Require(
             fence.UpdateConnection(fence.DefaultState, level, position, Direction.NORTH)
                 .GetValue(CrossCollisionBlock.NORTH),
