@@ -34,6 +34,10 @@ public sealed class WallBlock : Block
         CreateSideShapes(0.875);
     private static readonly IReadOnlyDictionary<Direction, VoxelShape> TALL_SIDES =
         CreateSideShapes(1.0);
+    private static readonly VoxelShape TEST_SHAPE_POST = Shapes.Box(0.4375, 0.0, 0.4375, 0.5625, 1.0, 0.5625);
+    private static readonly IReadOnlyDictionary<Direction, VoxelShape> TEST_SHAPES_WALL =
+        CreateSideTestShapes();
+
     private static readonly VoxelShape COLLISION_POST =
         Shapes.Box(0.25, 0.0, 0.25, 0.75, 1.5, 0.75);
     private static readonly IReadOnlyDictionary<Direction, VoxelShape> COLLISION_LOW_SIDES =
@@ -87,6 +91,123 @@ public sealed class WallBlock : Block
 
     public override bool IsPathfindable(BlockState state, PathComputationType type) => false;
 
+    public BlockState UpdateConnections(BlockState state, BlockGetter level, BlockPos position)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+
+        BlockPos northPosition = position.North();
+        BlockPos eastPosition = position.East();
+        BlockPos southPosition = position.South();
+        BlockPos westPosition = position.West();
+        BlockPos abovePosition = position.Above();
+
+        BlockState northState = level.GetBlockState(northPosition);
+        BlockState eastState = level.GetBlockState(eastPosition);
+        BlockState southState = level.GetBlockState(southPosition);
+        BlockState westState = level.GetBlockState(westPosition);
+        BlockState aboveState = level.GetBlockState(abovePosition);
+
+        bool north = ConnectsTo(northState, level, northPosition, Direction.SOUTH);
+        bool east = ConnectsTo(eastState, level, eastPosition, Direction.WEST);
+        bool south = ConnectsTo(southState, level, southPosition, Direction.NORTH);
+        bool west = ConnectsTo(westState, level, westPosition, Direction.EAST);
+
+        return UpdateConnections(state, level, abovePosition, aboveState, north, east, south, west);
+    }
+
+    public BlockState UpdateShape(
+        BlockState state,
+        BlockGetter level,
+        BlockPos position,
+        Direction directionToNeighbour)
+    {
+        ArgumentNullException.ThrowIfNull(directionToNeighbour);
+        return ReferenceEquals(directionToNeighbour, Direction.DOWN)
+            ? state
+            : UpdateConnections(state, level, position);
+    }
+
+    private bool ConnectsTo(
+        BlockState neighbour,
+        BlockGetter level,
+        BlockPos neighbourPosition,
+        Direction faceTowardWall)
+    {
+        bool faceSolid = neighbour.IsFaceSturdy(level, neighbourPosition, faceTowardWall);
+        return neighbour.Block is WallBlock ||
+               !neighbour.Is(BlockTags.Leaves) && faceSolid;
+    }
+
+    private BlockState UpdateConnections(
+        BlockState state,
+        BlockGetter level,
+        BlockPos abovePosition,
+        BlockState aboveState,
+        bool north,
+        bool east,
+        bool south,
+        bool west)
+    {
+        VoxelShape aboveShape = aboveState.GetCollisionShape(level, abovePosition)
+            .GetFaceShape(Direction.DOWN);
+
+        BlockState updated = state
+            .SetValue(NORTH_WALL, MakeWallState(north, aboveShape, TEST_SHAPES_WALL[Direction.NORTH]))
+            .SetValue(EAST_WALL, MakeWallState(east, aboveShape, TEST_SHAPES_WALL[Direction.EAST]))
+            .SetValue(SOUTH_WALL, MakeWallState(south, aboveShape, TEST_SHAPES_WALL[Direction.SOUTH]))
+            .SetValue(WEST_WALL, MakeWallState(west, aboveShape, TEST_SHAPES_WALL[Direction.WEST]));
+
+        return updated.SetValue(UP, ShouldRaisePost(updated, aboveState, aboveShape));
+    }
+
+    private static WallSide MakeWallState(
+        bool connectsToSide,
+        VoxelShape aboveShape,
+        VoxelShape testShape)
+    {
+        if (!connectsToSide)
+            return WallSide.NONE;
+
+        return IsCovered(aboveShape, testShape) ? WallSide.TALL : WallSide.LOW;
+    }
+
+    private static bool IsCovered(VoxelShape aboveShape, VoxelShape testShape) =>
+        !Shapes.JoinIsNotEmpty(testShape, aboveShape, BooleanOp.ONLY_FIRST);
+
+    private static bool ShouldRaisePost(
+        BlockState state,
+        BlockState aboveState,
+        VoxelShape aboveShape)
+    {
+        if (aboveState.Block is WallBlock && aboveState.GetValue(UP))
+            return true;
+
+        WallSide north = state.GetValue(NORTH_WALL);
+        WallSide south = state.GetValue(SOUTH_WALL);
+        WallSide east = state.GetValue(EAST_WALL);
+        WallSide west = state.GetValue(WEST_WALL);
+
+        bool northNone = north == WallSide.NONE;
+        bool southNone = south == WallSide.NONE;
+        bool eastNone = east == WallSide.NONE;
+        bool westNone = west == WallSide.NONE;
+        bool hasCorner =
+            northNone && southNone && westNone && eastNone ||
+            northNone != southNone ||
+            westNone != eastNone;
+
+        if (hasCorner)
+            return true;
+
+        bool hasHighWall =
+            north == WallSide.TALL && south == WallSide.TALL ||
+            east == WallSide.TALL && west == WallSide.TALL;
+
+        return !hasHighWall && IsCovered(aboveShape, TEST_SHAPE_POST);
+    }
+
     protected override BlockState Rotate(BlockState state, Rotation rotation) =>
         TransformSides(state, rotation.Rotate);
 
@@ -107,6 +228,15 @@ public sealed class WallBlock : Block
 
         return result;
     }
+
+    private static IReadOnlyDictionary<Direction, VoxelShape> CreateSideTestShapes() =>
+        new Dictionary<Direction, VoxelShape>
+        {
+            [Direction.NORTH] = Shapes.Box(0.4375, 0.0, 0.0, 0.5625, 1.0, 0.5625),
+            [Direction.EAST] = Shapes.Box(0.4375, 0.0, 0.4375, 1.0, 1.0, 0.5625),
+            [Direction.SOUTH] = Shapes.Box(0.4375, 0.0, 0.4375, 0.5625, 1.0, 1.0),
+            [Direction.WEST] = Shapes.Box(0.0, 0.0, 0.4375, 0.5625, 1.0, 0.5625)
+        };
 
     private static IReadOnlyDictionary<Direction, VoxelShape> CreateSideShapes(double height) =>
         new Dictionary<Direction, VoxelShape>
