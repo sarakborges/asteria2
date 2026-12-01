@@ -29,17 +29,17 @@ public sealed class WallBlock : Block
             [Direction.WEST] = WEST_WALL
         };
 
-    private static readonly VoxelShape POST = Shapes.Box(0.25, 0.0, 0.25, 0.75, 1.5, 0.75);
+    private static readonly VoxelShape POST = Shapes.Box(0.25, 0.0, 0.25, 0.75, 1.0, 0.75);
     private static readonly IReadOnlyDictionary<Direction, VoxelShape> LOW_SIDES =
-        CreateSideShapes(1.0);
+        CreateSideShapes(0.875);
     private static readonly IReadOnlyDictionary<Direction, VoxelShape> TALL_SIDES =
-        CreateSideShapes(1.5);
-    private static readonly VoxelShape COLLISION_POST =
-        Shapes.Box(0.25, 0.0, 0.25, 0.75, 1.0, 0.75);
-    private static readonly IReadOnlyDictionary<Direction, VoxelShape> COLLISION_LOW_SIDES =
-        CreateSideShapes(0.8125);
-    private static readonly IReadOnlyDictionary<Direction, VoxelShape> COLLISION_TALL_SIDES =
         CreateSideShapes(1.0);
+    private static readonly VoxelShape COLLISION_POST =
+        Shapes.Box(0.25, 0.0, 0.25, 0.75, 1.5, 0.75);
+    private static readonly IReadOnlyDictionary<Direction, VoxelShape> COLLISION_LOW_SIDES =
+        CreateSideShapes(1.5);
+    private static readonly IReadOnlyDictionary<Direction, VoxelShape> COLLISION_TALL_SIDES =
+        CreateSideShapes(1.5);
 
     public WallBlock(BlockProperties properties)
         : this(properties, createIntrusiveRegistryHolder: true)
@@ -111,10 +111,10 @@ public sealed class WallBlock : Block
     private static IReadOnlyDictionary<Direction, VoxelShape> CreateSideShapes(double height) =>
         new Dictionary<Direction, VoxelShape>
         {
-            [Direction.NORTH] = Shapes.Box(0.25, 0.0, 0.0, 0.75, height, 0.5),
-            [Direction.EAST] = Shapes.Box(0.5, 0.0, 0.25, 1.0, height, 0.75),
-            [Direction.SOUTH] = Shapes.Box(0.25, 0.0, 0.5, 0.75, height, 1.0),
-            [Direction.WEST] = Shapes.Box(0.0, 0.0, 0.25, 0.5, height, 0.75)
+            [Direction.NORTH] = Shapes.Box(0.3125, 0.0, 0.0, 0.6875, height, 0.6875),
+            [Direction.EAST] = Shapes.Box(0.3125, 0.0, 0.3125, 1.0, height, 0.6875),
+            [Direction.SOUTH] = Shapes.Box(0.3125, 0.0, 0.3125, 0.6875, height, 1.0),
+            [Direction.WEST] = Shapes.Box(0.0, 0.0, 0.3125, 0.6875, height, 0.6875)
         };
 
     private static VoxelShape CreateShape(
