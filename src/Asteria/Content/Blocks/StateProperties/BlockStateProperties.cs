@@ -4,6 +4,12 @@ namespace Asteria.Content.Blocks.StateProperties;
 
 public static class BlockStateProperties
 {
+    public static readonly EnumProperty<Direction.Axis> AXIS =
+        EnumProperty<Direction.Axis>.Create(
+            "axis",
+            new[] { Direction.Axis.X, Direction.Axis.Y, Direction.Axis.Z },
+            static axis => axis.GetName());
+
     public static readonly EnumProperty<SlabType> SLAB_TYPE =
         EnumProperty<SlabType>.Create("type");
 

@@ -6,6 +6,13 @@ internal static class BlockStatePropertyChecks
     public static void Run()
     {
         Require(
+            BlockStateProperties.AXIS.PossibleValues.SequenceEqual(
+                new[] { Direction.Axis.X, Direction.Axis.Y, Direction.Axis.Z }) &&
+            BlockStateProperties.AXIS.PossibleValues.Select(BlockStateProperties.AXIS.GetName)
+                .SequenceEqual(new[] { "x", "y", "z" }),
+            "Axis values must preserve the 26.3 x/y/z order and serialized names.");
+
+        Require(
             BlockStateProperties.HORIZONTAL_FACING.PossibleValues.SequenceEqual(
                 new[] { Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST }),
             "Horizontal facing values must preserve the 26.3 north/south/west/east order.");
@@ -31,6 +38,7 @@ internal static class BlockStatePropertyChecks
             "Stair shape values must preserve the 26.3 straight/inner/outer declaration order.");
 
         Require(
+            BlockStateProperties.AXIS.ValueCount == 3 &&
             BlockStateProperties.HORIZONTAL_FACING.ValueCount == 4 &&
             BlockStateProperties.HALF.ValueCount == 2 &&
             BlockStateProperties.STAIR_SHAPE.ValueCount == 5 &&
