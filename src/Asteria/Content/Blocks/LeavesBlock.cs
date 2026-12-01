@@ -88,6 +88,7 @@ public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHand
         BlockPos position,
         BlockState neighbourState)
     {
+        BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
         ScheduleDistanceUpdate(level, position, state, neighbourState);
         return state;
     }

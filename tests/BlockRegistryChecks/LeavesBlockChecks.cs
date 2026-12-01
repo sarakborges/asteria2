@@ -1,5 +1,6 @@
 using Asteria.Content.Blocks;
 using Asteria.Content.Fluids;
+using Asteria.Content.Fluids;
 using Asteria.Content.Registries;
 using Asteria.Core;
 using Asteria.World;
@@ -182,6 +183,25 @@ internal static class LeavesBlockChecks
             world.ProcessScheduledBlockTicks() == 1 &&
             world.GetBlockState(position).GetValue(LeavesBlock.DISTANCE) == 2,
             "The local scheduled-tick dispatcher must recalculate leaf distance from neighbouring leaves.");
+
+        BlockPos waterloggedPosition = new(1, 10, 0);
+        Require(
+            world.SetBlock(
+                waterloggedPosition,
+                leaves.CreatePlacementState(persistent: false, waterlogged: true),
+                updateFlags: 2),
+            "A waterlogged leaf must be placed before testing fluid tick scheduling.");
+
+        leaves.UpdateShape(
+            world.GetBlockState(waterloggedPosition),
+            world,
+            waterloggedPosition,
+            Blocks.STONE.DefaultState);
+
+        var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
+        Require(
+            fluidTicks.HasScheduledTick(waterloggedPosition, Fluids.WATER),
+            "Waterlogged leaves must schedule a water fluid tick after neighbour updates.");
     }
 
     private static void Require(bool condition, string message)
