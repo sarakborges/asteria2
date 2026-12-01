@@ -123,7 +123,7 @@ public static class Blocks
         BlockProperties.Of().MapColor(MapColor.SNOW).RequiresCorrectToolForDrops().Strength(0.2f));
 
     public static Block SNOW { get; } = new SnowLayerBlock(
-        BlockProperties.Of().MapColor(MapColor.SNOW).Strength(0.1f).NoOcclusion());
+        BlockProperties.Of().MapColor(MapColor.SNOW).Strength(0.1f).NoOcclusion().RandomTicks());
 
     public static Block MUD { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_CYAN).Strength(0.5f));

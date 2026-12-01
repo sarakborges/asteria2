@@ -35,6 +35,10 @@ internal static class SnowLayerBlockChecks
             snow.DefaultState.GetValue(SnowLayerBlock.LAYERS) == 1,
             "Snow layers must expose eight states and default to one layer.");
 
+        Require(
+            Blocks.SNOW is SnowLayerBlock && Blocks.SNOW.IsRandomlyTicking,
+            "The registered snow layer block must enable random ticks for light-driven melting.");
+
         for (int layers = 1; layers <= SnowLayerBlock.MAX_HEIGHT; layers++)
         {
             BlockState state = snow.CreatePlacementState(layers);
