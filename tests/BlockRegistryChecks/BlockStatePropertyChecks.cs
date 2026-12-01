@@ -51,6 +51,19 @@ internal static class BlockStatePropertyChecks
             wallSide.PossibleValues.Select(wallSide.GetName)
                 .SequenceEqual(new[] { "none", "low", "tall" }),
             "Wall side values must preserve the 26.3 none/low/tall order and serialized names.");
+
+        Require(
+            BlockStateProperties.EAST_WALL.Name == "east" &&
+            BlockStateProperties.NORTH_WALL.Name == "north" &&
+            BlockStateProperties.SOUTH_WALL.Name == "south" &&
+            BlockStateProperties.WEST_WALL.Name == "west" &&
+            BlockStateProperties.UP.Name == "up" &&
+            BlockStateProperties.EAST_WALL.ValueCount == 3 &&
+            BlockStateProperties.NORTH_WALL.ValueCount == 3 &&
+            BlockStateProperties.SOUTH_WALL.ValueCount == 3 &&
+            BlockStateProperties.WEST_WALL.ValueCount == 3 &&
+            BlockStateProperties.UP.ValueCount == 2,
+            "Wall properties must expose four directional side values and the up boolean with vanilla serialized names.");
     }
 
     private static void Require(bool condition, string message)
