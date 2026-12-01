@@ -46,7 +46,15 @@ public sealed class StairBlock : Block
     public Block BaseBlock => BaseState.Block;
 
     public StairBlock(BlockState baseState, BlockProperties properties)
-        : base(properties)
+        : this(baseState, properties, createIntrusiveRegistryHolder: true)
+    {
+    }
+
+    internal StairBlock(
+        BlockState baseState,
+        BlockProperties properties,
+        bool createIntrusiveRegistryHolder)
+        : base(properties, createIntrusiveRegistryHolder)
     {
         BaseState = baseState ?? throw new ArgumentNullException(nameof(baseState));
 
