@@ -95,17 +95,29 @@ internal static class FenceBlockChecks
                 Fluids.WATER.DefaultFluidState),
             "Waterlogged fences must expose source water.");
 
-        var leaves = new LeavesBlock(
-            BlockProperties.Of().NoOcclusion(),
-            createIntrusiveRegistryHolder: false);
-        leaves.InitializeStateCaches();
-        Require(
-            !fence.AttachesTo(leaves.DefaultState, faceSolid: true, Direction.NORTH),
-            "Fences must not connect to leaves solely because their face is sturdy.");
+        Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Stone must have a built-in holder for fence connection tests.");
+        var leavesTag = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.Leaves,
+                new Holder<Block>[] { stoneHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(leavesTag).Apply();
+        try
+        {
+            Require(
+                !fence.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true, Direction.NORTH),
+                "Fences must not connect to blocks in the leaves tag.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
 
         Require(
             fence.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true, Direction.NORTH),
-            "Fences must connect to sturdy non-leaf faces.");
+            "Fences must connect to sturdy blocks outside the leaves tag.");
     }
 
     private static bool NearlyEqual(double actual, double expected) =>

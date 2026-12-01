@@ -110,14 +110,29 @@ internal static class IronBarsBlockChecks
             bars.AttachesTo(Blocks.COBBLESTONE_WALL.DefaultState, faceSolid: false),
             "Iron bars must attach to sturdy faces, other bars and wall-tagged blocks.");
 
-        var leaves = new LeavesBlock(
-            BlockProperties.Of().NoOcclusion(),
-            createIntrusiveRegistryHolder: false);
-        leaves.InitializeStateCaches();
+        Holder<Block>.Reference stoneHolder = Blocks.STONE.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Stone must have a built-in holder for iron-bar connection tests.");
+        var leavesTag = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.Leaves,
+                new Holder<Block>[] { stoneHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(leavesTag).Apply();
+        try
+        {
+            Require(
+                !bars.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true),
+                "Iron bars must not attach to blocks in the leaves tag.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
+
         Require(
-            !bars.AttachesTo(leaves.DefaultState, faceSolid: true) &&
             bars.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true),
-            "Iron bars must exclude leaves by block type while continuing to attach to sturdy blocks.");
+            "Iron bars must attach to sturdy blocks outside the leaves tag.");
 
         Require(
             !bars.AttachesTo(Blocks.AIR.DefaultState, faceSolid: false),

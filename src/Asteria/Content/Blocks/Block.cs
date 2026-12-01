@@ -204,7 +204,7 @@ public class Block
     public static bool IsExceptionForConnection(BlockState state)
     {
         ArgumentNullException.ThrowIfNull(state);
-        return state.Block is LeavesBlock;
+        return state.Is(BlockTags.Leaves);
     }
 
     public static bool IsFaceFull(VoxelShape shape, Direction direction)
