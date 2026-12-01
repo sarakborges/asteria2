@@ -60,5 +60,5 @@ public static class BlockTags
     private static TagKey<Block> Create(string path) =>
         TagKey<Block>.Create(
             BuiltInRegistries.Block.Key,
-            ResourceLocation.WithDefaultNamespace(path));
+            ResourceLocation.FromNamespaceAndPath("asteria", path));
 }
