@@ -55,6 +55,26 @@ internal static class LeavesBlockChecks
             distanceFour.GetValue(LeavesBlock.DISTANCE) == 4,
             "Leaf distance must increase by one from the nearest neighbouring leaf.");
 
+        foreach (Direction direction in new[]
+        {
+            Direction.DOWN,
+            Direction.UP,
+            Direction.NORTH,
+            Direction.SOUTH,
+            Direction.WEST,
+            Direction.EAST
+        })
+        {
+            var directionalLevel = new TestBlockGetter();
+            directionalLevel.SetBlockState(
+                position.Relative(direction),
+                leaves.DefaultState.SetValue(LeavesBlock.DISTANCE, 2));
+            Require(
+                leaves.UpdateDistance(leaves.DefaultState, directionalLevel, position)
+                    .GetValue(LeavesBlock.DISTANCE) == 3,
+                $"Leaf distance propagation must include the {direction} neighbour.");
+        }
+
         Require(
             LeavesBlock.GetOptionalDistanceAt(nearbyLeaves) == 3,
             "Leaves must expose their stored distance through the optional-distance helper.");
