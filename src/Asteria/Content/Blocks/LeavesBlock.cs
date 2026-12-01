@@ -58,6 +58,12 @@ public sealed class LeavesBlock : Block
             .SetValue(PERSISTENT, persistent)
             .SetValue(WATERLOGGED, waterlogged);
 
+    public BlockState CreatePlacementState(bool persistent, bool waterlogged) =>
+        DefaultState
+            .SetValue(DISTANCE, 7)
+            .SetValue(PERSISTENT, persistent)
+            .SetValue(WATERLOGGED, waterlogged);
+
     public bool ShouldDecay(BlockState state) =>
         state.GetValue(DISTANCE) == 7 && !state.GetValue(PERSISTENT);
 

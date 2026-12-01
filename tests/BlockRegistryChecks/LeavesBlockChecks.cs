@@ -34,6 +34,13 @@ internal static class LeavesBlockChecks
             !leaves.DefaultState.GetValue(LeavesBlock.WATERLOGGED),
             "Leaves must expose 7 distance values, persistence and waterlogging with vanilla defaults.");
 
+        BlockState placedLeaves = leaves.CreatePlacementState(persistent: true, waterlogged: true);
+        Require(
+            placedLeaves.GetValue(LeavesBlock.DISTANCE) == 7 &&
+            placedLeaves.GetValue(LeavesBlock.PERSISTENT) &&
+            placedLeaves.GetValue(LeavesBlock.WATERLOGGED),
+            "Leaf placement must start at maximum distance and preserve persistence and waterlogging.");
+
         Require(
             leaves.ShouldDecay(leaves.DefaultState) &&
             !leaves.ShouldDecay(leaves.DefaultState.SetValue(LeavesBlock.PERSISTENT, true)) &&
