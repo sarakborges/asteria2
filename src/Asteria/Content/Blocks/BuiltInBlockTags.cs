@@ -146,6 +146,12 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.TUFF),
         ];
 
+        Holder<Block>[] walls =
+        [
+            GetHolder(BuiltInBlocks.COBBLESTONE_WALL),
+            GetHolder(BuiltInBlocks.MOSSY_COBBLESTONE_WALL)
+        ];
+
         Holder<Block>[] needsStoneTool =
         [
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
@@ -207,6 +213,8 @@ public static class BuiltInBlockTags
             new(BlockTags.BlocksMotionInHeightmap, motionWithoutLeaves),
             new(BlockTags.BlocksMotionInHeightmapNoLeaves, motionWithoutLeaves),
             new(BlockTags.Leaves, Array.Empty<Holder<Block>>()),
+            new(BlockTags.Walls, walls),
+            new(BlockTags.WallPostOverride, Array.Empty<Holder<Block>>()),
             new(BlockTags.FallDamageResetting, Array.Empty<Holder<Block>>()),
             new(BlockTags.CausesSuffocation, motionWithoutLeaves),
             new(BlockTags.NeedsStoneTool, needsStoneTool),
