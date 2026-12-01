@@ -1,5 +1,5 @@
 using Asteria.Content.Blocks.StateProperties;
-using Asteria.Content.Fluids;
+using BuiltInFluids = Asteria.Content.Fluids.Fluids;
 using Asteria.Core;
 using Asteria.Core.Mathematics;
 using Asteria.Core.Shapes;
@@ -106,7 +106,7 @@ public class StairBlock : Block
 
     public override FluidState GetFluidState(BlockState state) =>
         state.GetValue(WATERLOGGED)
-            ? Fluids.WATER.DefaultFluidState
+            ? BuiltInFluids.WATER.DefaultFluidState
             : base.GetFluidState(state);
 
     public override bool IsPathfindable(BlockState state, PathComputationType type) => false;

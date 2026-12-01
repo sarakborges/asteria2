@@ -1,6 +1,6 @@
 using Asteria.Content.Blocks;
 using Asteria.Content.Blocks.StateProperties;
-using Asteria.Content.Fluids;
+using BuiltInFluids = Asteria.Content.Fluids.Fluids;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
@@ -75,7 +75,7 @@ internal static class StairBlockChecks
 
         BlockState wetState = stairs.DefaultState.SetValue(StairBlock.WATERLOGGED, true);
         Require(
-            ReferenceEquals(wetState.GetFluidState(), Fluids.WATER.DefaultFluidState),
+            ReferenceEquals(wetState.GetFluidState(), BuiltInFluids.WATER.DefaultFluidState),
             "Waterlogged stairs must expose the water source fluid state.");
         Require(
             !stairs.IsPathfindable(stairs.DefaultState, PathComputationType.LAND) &&
