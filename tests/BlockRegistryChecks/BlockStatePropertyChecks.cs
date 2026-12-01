@@ -45,6 +45,17 @@ internal static class BlockStatePropertyChecks
             BlockStateProperties.WATERLOGGED.ValueCount == 2,
             "Stair state properties must expose four facings, two halves, five shapes and waterlogged.");
 
+        Require(
+            BlockStateProperties.NORTH.Name == "north" &&
+            BlockStateProperties.EAST.Name == "east" &&
+            BlockStateProperties.SOUTH.Name == "south" &&
+            BlockStateProperties.WEST.Name == "west" &&
+            BlockStateProperties.NORTH.ValueCount == 2 &&
+            BlockStateProperties.EAST.ValueCount == 2 &&
+            BlockStateProperties.SOUTH.ValueCount == 2 &&
+            BlockStateProperties.WEST.ValueCount == 2,
+            "Cross-collision directional properties must use the four vanilla boolean names.");
+
         EnumProperty<WallSide> wallSide = EnumProperty<WallSide>.Create("side");
         Require(
             wallSide.PossibleValues.SequenceEqual(new[] { WallSide.NONE, WallSide.LOW, WallSide.TALL }) &&

@@ -19,6 +19,14 @@ public static class BlockStateProperties
             new[] { Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST },
             static direction => direction.GetName());
 
+    public static readonly BooleanProperty NORTH = BooleanProperty.Create("north");
+
+    public static readonly BooleanProperty EAST = BooleanProperty.Create("east");
+
+    public static readonly BooleanProperty SOUTH = BooleanProperty.Create("south");
+
+    public static readonly BooleanProperty WEST = BooleanProperty.Create("west");
+
     public static readonly EnumProperty<WallSide> EAST_WALL =
         EnumProperty<WallSide>.Create("east");
 
