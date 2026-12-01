@@ -111,6 +111,14 @@ internal static class FenceGateBlockChecks
         Require(
             rotated.GetValue(FenceGateBlock.FACING) == Direction.EAST,
             "Fence-gate facing must rotate with the block.");
+
+        var rotatedBounds = gate.GetShape(rotated, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds();
+        Require(
+            NearlyEqual(rotatedBounds.MinX, 0.375) &&
+            NearlyEqual(rotatedBounds.MaxX, 0.625) &&
+            NearlyEqual(rotatedBounds.MinZ, 0.0) &&
+            NearlyEqual(rotatedBounds.MaxZ, 1.0),
+            "Fence-gate geometry must rotate its thin plane with the facing axis.");
     }
 
     private static bool NearlyEqual(double actual, double expected) =>
