@@ -89,9 +89,8 @@ public sealed class IronBarsBlock : CrossCollisionBlock
             : state;
 
     public bool AttachesTo(BlockState state, bool faceSolid) =>
-        (!state.Is(BlockTags.Leaves) && faceSolid) ||
+        (!Block.IsExceptionForConnection(state) && faceSolid) ||
         state.Block is IronBarsBlock ||
-        state.Is(BlockTags.Bars) ||
         state.Is(BlockTags.Walls);
 
     public override VoxelShape GetVisualShape(BlockState state, BlockGetter level, BlockPos position) =>

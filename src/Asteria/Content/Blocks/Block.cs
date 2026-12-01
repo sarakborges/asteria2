@@ -201,6 +201,12 @@ public class Block
     public virtual int GetLightDampening(BlockState state) =>
         state.IsSolidRender ? 15 : state.PropagatesSkylightDown ? 0 : 1;
 
+    public static bool IsExceptionForConnection(BlockState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        return state.Block is LeavesBlock;
+    }
+
     public static bool IsFaceFull(VoxelShape shape, Direction direction)
     {
         ArgumentNullException.ThrowIfNull(shape);

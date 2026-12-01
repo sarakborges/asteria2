@@ -86,7 +86,7 @@ public sealed class FenceBlock : CrossCollisionBlock
         bool gate = neighbourState.Block is FenceGateBlock &&
                     FenceGateBlock.ConnectsToDirection(neighbourState, faceTowardFence);
 
-        return (!IsExceptionForConnection(neighbourState) && faceSolid) ||
+        return (!Block.IsExceptionForConnection(neighbourState) && faceSolid) ||
                sameFence ||
                gate;
     }
@@ -108,9 +108,6 @@ public sealed class FenceBlock : CrossCollisionBlock
 
     public override VoxelShape GetVisualShape(BlockState state, BlockGetter level, BlockPos position) =>
         GetShape(state, level, position);
-
-    private static bool IsExceptionForConnection(BlockState state) =>
-        state.Block is LeavesBlock;
 
     private IReadOnlyDictionary<BlockState, VoxelShape> CreateOcclusionShapes()
     {
