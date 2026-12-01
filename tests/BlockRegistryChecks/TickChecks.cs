@@ -133,6 +133,16 @@ internal static class TickChecks
             loaded.ScheduledTicks().Count == 2 &&
             loaded.HasScheduledTick(new BlockPos(-2, 5, 7), Blocks.STONE),
             "ProtoChunkTicks.load must rebuild the uniqueness index from saved ticks.");
+
+        IReadOnlyList<SavedTick<Block>> drained = loaded.Drain(
+            tick => ReferenceEquals(tick.Type, Blocks.STONE));
+        Require(
+            drained.Count == 1 &&
+            ReferenceEquals(drained[0].Type, Blocks.STONE) &&
+            loaded.Count() == 1 &&
+            !loaded.HasScheduledTick(new BlockPos(-2, 5, 7), Blocks.STONE) &&
+            loaded.HasScheduledTick(new BlockPos(-2, 5, 7), Blocks.DIRT),
+            "ProtoChunkTicks.Drain must remove only matching ticks and preserve the remaining uniqueness index.");
     }
 
     private static void CheckLevelChunkTicks()

@@ -32,6 +32,26 @@ public sealed class ProtoChunkTicks<T> : TickContainerAccess<T>, SerializableTic
     public IReadOnlyList<SavedTick<T>> ScheduledTicks() =>
         Array.AsReadOnly(_ticks.ToArray());
 
+    public IReadOnlyList<SavedTick<T>> Drain(Predicate<SavedTick<T>> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        var drained = new List<SavedTick<T>>();
+        for (int index = _ticks.Count - 1; index >= 0; index--)
+        {
+            SavedTick<T> tick = _ticks[index];
+            if (!predicate(tick))
+                continue;
+
+            drained.Add(tick);
+            _ticksPerPosition.Remove(tick);
+            _ticks.RemoveAt(index);
+        }
+
+        drained.Reverse();
+        return drained.AsReadOnly();
+    }
+
     public static ProtoChunkTicks<T> Load(IEnumerable<SavedTick<T>> ticks)
     {
         ArgumentNullException.ThrowIfNull(ticks);
