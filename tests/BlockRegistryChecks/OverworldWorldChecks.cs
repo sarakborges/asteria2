@@ -155,6 +155,11 @@ internal static class OverworldWorldChecks
             remainingTicks.Count() == 1 &&
             remainingTicks.HasScheduledTick(nonFallingPosition, Blocks.STONE),
             "The falling-block dispatcher must leave unrelated block ticks queued for their own handlers.");
+
+        Require(
+            world.ProcessScheduledBlockTicks() == 0 &&
+            remainingTicks.Count() == 1,
+            "Processed falling-block ticks must not execute or enqueue a second time.");
     }
 
     private static void Require(bool condition, string message)

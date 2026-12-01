@@ -6,7 +6,7 @@ namespace Asteria.Content.Blocks;
 
 /// <summary>
 /// Shared gravity-block classification and settlement behavior. SimpleBlockFeature persists
-/// a scheduled tick for unsupported states; the server tick dispatcher must invoke TryFall.
+/// a scheduled tick for unsupported states; OverworldWorld dispatches those ticks to TryFall.
 /// </summary>
 public abstract class FallingBlock : Block
 {
