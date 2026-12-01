@@ -137,6 +137,18 @@ public static class Blocks
     public static Block MOSSY_COBBLESTONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
+    public static Block STONE_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block CRACKED_STONE_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block CHISELED_STONE_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
+    public static Block MOSSY_STONE_BRICKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
+
     public static Block CLAY { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
 
@@ -189,6 +201,10 @@ public static class Blocks
         Register("mycelium", MYCELIUM);
         Register("podzol", PODZOL);
         Register("calcite", CALCITE);
+        Register("stone_bricks", STONE_BRICKS);
+        Register("stone_bricks_cracked", CRACKED_STONE_BRICKS);
+        Register("stone_bricks_chiseled", CHISELED_STONE_BRICKS);
+        Register("stone_bricks_mossy", MOSSY_STONE_BRICKS);
         Register("cobblestone", COBBLESTONE);
         Register("cobblestone_mossy", MOSSY_COBBLESTONE);
         Register("blackstone", BLACKSTONE);

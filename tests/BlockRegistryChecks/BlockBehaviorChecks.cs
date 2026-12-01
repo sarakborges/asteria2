@@ -50,6 +50,7 @@ internal static class BlockBehaviorChecks
         CheckBasaltBlocks();
         CheckBlackstoneBlocks();
         CheckCobblestoneBlocks();
+        CheckStoneBrickBlocks();
         CheckFaceSupportSemantics();
         CheckCollisionShapeMetadata();
         CheckComparableEnumProperties();
@@ -547,6 +548,28 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops &&
                 block.ExplosionResistance == 6.0f,
                 "Cobblestone variants must retain their stone map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+        }
+    }
+
+    private static void CheckStoneBrickBlocks()
+    {
+        Block[] blocks =
+        [
+            Blocks.STONE_BRICKS,
+            Blocks.CRACKED_STONE_BRICKS,
+            Blocks.CHISELED_STONE_BRICKS,
+            Blocks.MOSSY_STONE_BRICKS
+        ];
+
+        foreach (Block block in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(state.MapColor, MapColor.STONE) &&
+                state.DestroySpeed == 1.5f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                "Stone-brick variants must retain their stone map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
     }
 
