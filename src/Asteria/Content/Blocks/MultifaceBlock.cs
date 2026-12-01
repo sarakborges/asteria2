@@ -141,6 +141,20 @@ public class MultifaceBlock : Block
         return hasFace;
     }
 
+    public bool HasAnyVacantFace(BlockState state)
+    {
+        if (!state.Is(this))
+            return false;
+
+        foreach (Direction direction in DIRECTIONS)
+        {
+            if (IsFaceSupported(direction) && !HasFace(state, direction))
+                return true;
+        }
+
+        return false;
+    }
+
     public static bool CanAttachTo(BlockGetter level, BlockPos position, Direction directionTowardsNeighbour)
     {
         BlockPos neighbourPosition = position.Relative(directionTowardsNeighbour);

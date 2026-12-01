@@ -45,6 +45,7 @@ internal static class MultifaceBlockChecks
         Require(
             multiface.StateDefinition.PossibleStates.Count == 128 &&
             !MultifaceBlock.HasAnyFace(multiface.DefaultState) &&
+            multiface.HasAnyVacantFace(multiface.DefaultState) &&
             !multiface.DefaultState.GetValue(MultifaceBlock.WATERLOGGED),
             "A generic multiface block must expose six face flags and waterlogging with empty defaults.");
 
@@ -154,6 +155,11 @@ internal static class MultifaceBlockChecks
             BlockPos.Zero,
             Direction.UP) ??
             throw new InvalidOperationException("A supported vertical face must accept placement.");
+
+        BlockState verticalFull = verticalPlacement.SetValue(BlockStateProperties.DOWN, true);
+        Require(
+            !vertical.HasAnyVacantFace(verticalFull),
+            "A restricted multiface block has no vacant face once every supported direction is attached.");
 
         Require(
             vertical.StateDefinition.PossibleStates.Count == 8 &&
