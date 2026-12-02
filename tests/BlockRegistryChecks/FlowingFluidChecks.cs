@@ -15,6 +15,7 @@ internal static class FlowingFluidChecks
         CheckFullBlocksStopFluidSpread();
         CheckLavaUsesItsOwnDropOff();
         CheckWaterSourceRegeneration();
+        CheckSourceRegenerationDuringHorizontalSpread();
         CheckLavaDoesNotRegenerateSourcesByDefault();
         CheckLavaReactsWithWaterBelow();
         CheckFluidSpecificReplacementRules();
@@ -177,6 +178,29 @@ internal static class FlowingFluidChecks
             ProcessFluidTicks(world) == 1 &&
             world.GetFluidState(position).IsSourceOfType(Fluids.WATER),
             "Supported flowing water adjacent to two source blocks must regenerate into a source.");
+    }
+
+    private static void CheckSourceRegenerationDuringHorizontalSpread()
+    {
+        var world = CreateWorld(0x5741544552535052L);
+        BlockPos sourcePosition = new(4, 20, 4);
+        BlockPos targetPosition = sourcePosition.East();
+
+        Require(
+            world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(targetPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(targetPosition.North(), Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The horizontal regeneration fixture must have two neighbouring sources and solid support below the target.");
+
+        world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 1);
+        Require(
+            ProcessFluidTicks(world) == 1 &&
+            world.GetFluidState(targetPosition).IsSourceOfType(Fluids.WATER),
+            "Horizontal spreading must preserve a regenerated source even though its amount exceeds the normal falling-off level.");
     }
 
     private static void CheckLavaDoesNotRegenerateSourcesByDefault()
