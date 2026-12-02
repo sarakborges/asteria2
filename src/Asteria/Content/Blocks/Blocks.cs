@@ -168,6 +168,10 @@ public static class Blocks
     public static Block TUFF_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block TUFF_BRICK_STAIRS { get; } = new StairBlock(
+        TUFF_BRICKS.DefaultState,
+        BlockProperties.OfFullCopy(TUFF_BRICKS));
+
     public static Block TUFF_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -798,6 +802,7 @@ public static class Blocks
         Register("tuff_polished", POLISHED_TUFF);
         Register("tuff_polished_stairs", POLISHED_TUFF_STAIRS);
         Register("tuff_bricks", TUFF_BRICKS);
+        Register("tuff_brick_stairs", TUFF_BRICK_STAIRS);
         Register("tuff_slab", TUFF_SLAB);
         Register("tuff_brick_slab", TUFF_BRICK_SLAB);
         Register("tuff_polished_slab", POLISHED_TUFF_SLAB);

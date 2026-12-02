@@ -117,6 +117,7 @@ internal static class BlockTagChecks
             Blocks.POLISHED_TUFF,
             Blocks.POLISHED_TUFF_STAIRS,
             Blocks.TUFF_BRICKS,
+            Blocks.TUFF_BRICK_STAIRS,
             Blocks.TUFF_SLAB,
             Blocks.TUFF_BRICK_SLAB,
             Blocks.POLISHED_TUFF_SLAB,

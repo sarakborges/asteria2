@@ -20,6 +20,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.POLISHED_TUFF),
             GetHolder(BuiltInBlocks.POLISHED_TUFF_STAIRS),
             GetHolder(BuiltInBlocks.TUFF_BRICKS),
+            GetHolder(BuiltInBlocks.TUFF_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.TUFF_SLAB),
             GetHolder(BuiltInBlocks.TUFF_BRICK_SLAB),
             GetHolder(BuiltInBlocks.POLISHED_TUFF_SLAB),
