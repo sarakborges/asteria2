@@ -211,7 +211,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 11707 &&
+            Block.BlockStateRegistry.Count == 12507 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -575,7 +575,7 @@ internal static class Program
             }),
             "The fluid-state ID map must contain every possible state of all five registered fluid types.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 11707, "Expected 11707 block states after nine additional 80-state stair blocks and one six-state granite slab, with the three excluded blocks removed.");
+        Require(Block.BlockStateRegistry.Count == 12507, "Expected 12507 block states after nineteen additional 80-state stair blocks and one six-state granite slab, with the three excluded blocks removed.");
         FluidChecks.Run();
         FlowingFluidChecks.Run();
         BlockTagChecks.Run();
