@@ -128,6 +128,10 @@ public class Block
         Direction direction,
         BlockState neighbourState)
     {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(direction);
         ArgumentNullException.ThrowIfNull(neighbourState);
         return UpdateShape(state, level, position, direction);
     }
