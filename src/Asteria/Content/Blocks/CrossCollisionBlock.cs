@@ -59,11 +59,6 @@ public abstract class CrossCollisionBlock : Block
     public override VoxelShape GetCollisionShape(BlockState state, BlockGetter level, BlockPos position) =>
         _collisionShapes[state];
 
-    public override FluidState GetFluidState(BlockState state) =>
-        state.GetValue(WATERLOGGED)
-            ? Fluids.WATER.DefaultFluidState
-            : base.GetFluidState(state);
-
     public override bool PropagatesSkylightDown(BlockState state) =>
         !state.GetValue(WATERLOGGED);
 
