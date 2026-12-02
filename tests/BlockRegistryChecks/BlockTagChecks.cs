@@ -182,6 +182,7 @@ internal static class BlockTagChecks
             Blocks.CHISELED_QUARTZ_BLOCK,
             Blocks.QUARTZ_BRICKS,
             Blocks.SMOOTH_QUARTZ,
+            Blocks.SMOOTH_QUARTZ_STAIRS,
             Blocks.QUARTZ_PILLAR,
             Blocks.PURPUR_BLOCK,
             Blocks.PURPUR_STAIRS,
