@@ -53,9 +53,13 @@ internal static class SnowLayerBlockChecks
             BlockState state = snow.CreatePlacementState(layers);
             double expectedOutline = layers * 2.0 / 16.0;
             double expectedCollision = (layers - 1) * 2.0 / 16.0;
+            VoxelShape collision = snow.GetCollisionShape(state, EmptyBlockGetter.Instance, BlockPos.Zero);
+            bool collisionMatches = layers == 1
+                ? collision.IsEmpty()
+                : NearlyEqual(collision.Bounds().MaxY, expectedCollision);
             Require(
                 NearlyEqual(snow.GetShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline) &&
-                NearlyEqual(snow.GetCollisionShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedCollision) &&
+                collisionMatches &&
                 NearlyEqual(snow.GetBlockSupportShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline) &&
                 NearlyEqual(snow.GetVisualShape(state, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, expectedOutline),
                 $"Snow layer {layers} must use the correct outline, collision and support heights.");
