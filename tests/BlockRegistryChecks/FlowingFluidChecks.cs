@@ -9,6 +9,7 @@ internal static class FlowingFluidChecks
     public static void Run()
     {
         CheckWaterFallsVertically();
+        CheckFluidTickWaitsForDelay();
         CheckWaterSpreadsHorizontally();
         CheckFullBlocksStopFluidSpread();
         CheckLavaUsesItsOwnDropOff();
@@ -50,6 +51,33 @@ internal static class FlowingFluidChecks
         Require(
             ReferenceEquals(world.GetFluidState(sourcePosition).Fluid, Fluids.WATER),
             "The source water block must remain a source after flowing downward.");
+    }
+
+    private static void CheckFluidTickWaitsForDelay()
+    {
+        var world = CreateWorld(0x5449434B44454C41L);
+        BlockPos sourcePosition = new(4, 20, 4);
+        Require(
+            world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The supported source-water fixture must exist before scheduling its delayed tick.");
+
+        world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 5);
+        var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
+
+        world.SetGameTime(4L);
+        Require(
+            world.ProcessScheduledFluidTicks() == 0 &&
+            fluidTicks.HasScheduledTick(sourcePosition, Fluids.WATER) &&
+            world.GetFluidState(sourcePosition.East()).IsEmpty(),
+            "Water must not spread before its five-tick delay expires.");
+
+        world.SetGameTime(5L);
+        Require(
+            world.ProcessScheduledFluidTicks() == 1 &&
+            !fluidTicks.HasScheduledTick(sourcePosition, Fluids.WATER) &&
+            ReferenceEquals(world.GetFluidState(sourcePosition.East()).Fluid, Fluids.FLOWING_WATER),
+            "Water must spread when its five-tick scheduled delay becomes due.");
     }
 
     private static void CheckWaterSpreadsHorizontally()
