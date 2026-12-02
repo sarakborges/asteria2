@@ -404,6 +404,9 @@ public static class Blocks
     public static Block SULFUR_BRICK_WALL { get; } = new WallBlock(BlockProperties.OfFullCopy(SULFUR));
 
     public static Block POLISHED_CINNABAR { get; } = new(BlockProperties.OfFullCopy(CINNABAR));
+    public static Block POLISHED_CINNABAR_STAIRS { get; } = new StairBlock(
+        POLISHED_CINNABAR.DefaultState,
+        BlockProperties.OfFullCopy(POLISHED_CINNABAR));
     public static Block CINNABAR_BRICKS { get; } = new(BlockProperties.OfFullCopy(CINNABAR));
 
     public static Block POLISHED_CINNABAR_WALL { get; } = new WallBlock(BlockProperties.OfFullCopy(CINNABAR));
@@ -851,6 +854,7 @@ public static class Blocks
         Register("sulfur_polished_wall", POLISHED_SULFUR_WALL);
         Register("sulfur_brick_wall", SULFUR_BRICK_WALL);
         Register("cinnabar_polished", POLISHED_CINNABAR);
+        Register("cinnabar_polished_stairs", POLISHED_CINNABAR_STAIRS);
         Register("cinnabar_bricks", CINNABAR_BRICKS);
         Register("cinnabar_polished_wall", POLISHED_CINNABAR_WALL);
         Register("cinnabar_brick_wall", CINNABAR_BRICK_WALL);
