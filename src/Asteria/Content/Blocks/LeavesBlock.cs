@@ -58,11 +58,6 @@ public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHand
 
     public override int GetLightDampening(BlockState state) => 1;
 
-    public override FluidState GetFluidState(BlockState state) =>
-        state.GetValue(WATERLOGGED)
-            ? Fluids.WATER.DefaultFluidState
-            : base.GetFluidState(state);
-
     public BlockState CreatePlacementState(bool persistent, bool waterlogged) =>
         DefaultState
             .SetValue(DISTANCE, 7)
