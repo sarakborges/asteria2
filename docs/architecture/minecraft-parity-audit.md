@@ -1851,3 +1851,11 @@ A separação segue o princípio de manter fixtures de teste fora do catálogo d
 - As verificações de `ValueInput` cobrem frações positivas e negativas entre -1 e 1 (ambas devem resultar em `false`) e um valor fracionário cuja conversão para byte permanece diferente de zero.
 - Referência: Minecraft Java 26.3, `TagValueInput.getBooleanOr` (fonte decompilada, linhas 143–145); a conversão segue `NumericTag.byteValue()`.
 - Validação de execução: pendente nesta sessão; o ambiente local não dispõe do .NET SDK. O harness permanece `dotnet run --project tests/BlockRegistryChecks/BlockRegistryChecks.csproj`.
+
+## Incremento — cobertura de cópia completa de propriedades de bloco (02/12/2026)
+
+- `BlockBehaviorChecks.CheckPropertiesFullCopy` cobre `BlockProperties.OfFullCopy` para todos os campos atualmente modelados: valores escalares, flags (incluindo as duas flags legadas), delegates, função de offset e reação a pistões.
+- O harness verifica também que a cópia cria um builder independente, que mutações posteriores não atravessam entre origem e cópia e que `NoOcclusion` é preservado separadamente de `NoCollision`.
+- Commit: `717860eaeb3c23487331885c75f01b911d4887a9` (`test: cover full block properties copy`).
+- Validação: diff revisado. O harness não foi executado nesta sessão porque o ambiente não contém o .NET SDK. A verificação do CI permanece deliberadamente adiada até completar 20 commits novos nesta sequência.
+- Limite: este incremento fecha a cobertura automatizada do contrato já implementado; não altera o comportamento de produção nem declara paridade integral do sistema de blocos.
