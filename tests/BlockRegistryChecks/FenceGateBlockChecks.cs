@@ -95,7 +95,8 @@ internal static class FenceGateBlockChecks
             contextPlacement.GetValue(FenceGateBlock.IN_WALL),
             "A north/south gate must detect walls on its east/west sides during placement.");
 
-        BlockState wallUpdated = gate.UpdateShape(
+        Block gateBlock = gate;
+        BlockState wallUpdated = gateBlock.UpdateShape(
             state,
             level,
             position,
@@ -106,7 +107,7 @@ internal static class FenceGateBlockChecks
             "Neighbour updates across the gate's width must recalculate its in-wall state.");
 
         level.SetBlockState(position.East(), Blocks.AIR.DefaultState);
-        BlockState wallRemoved = gate.UpdateShape(
+        BlockState wallRemoved = gateBlock.UpdateShape(
             contextPlacement,
             level,
             position,
@@ -116,7 +117,7 @@ internal static class FenceGateBlockChecks
             !wallRemoved.GetValue(FenceGateBlock.IN_WALL),
             "A gate must leave its in-wall state when both side neighbours stop being walls.");
 
-        BlockState unchangedAlongGate = gate.UpdateShape(
+        BlockState unchangedAlongGate = gateBlock.UpdateShape(
             state,
             level,
             position,
