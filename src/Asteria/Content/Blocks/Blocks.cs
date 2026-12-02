@@ -285,6 +285,10 @@ public static class Blocks
     public static Block POLISHED_BLACKSTONE_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block POLISHED_BLACKSTONE_BRICK_STAIRS { get; } = new StairBlock(
+        POLISHED_BLACKSTONE_BRICKS.DefaultState,
+        BlockProperties.OfFullCopy(POLISHED_BLACKSTONE_BRICKS));
+
     public static Block CRACKED_POLISHED_BLACKSTONE_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -700,6 +704,7 @@ public static class Blocks
         Register("blackstone_polished_stairs", POLISHED_BLACKSTONE_STAIRS);
         Register("blackstone_polished_chiseled", CHISELED_POLISHED_BLACKSTONE);
         Register("blackstone_polished_bricks", POLISHED_BLACKSTONE_BRICKS);
+        Register("blackstone_polished_brick_stairs", POLISHED_BLACKSTONE_BRICK_STAIRS);
         Register("blackstone_polished_bricks_cracked", CRACKED_POLISHED_BLACKSTONE_BRICKS);
         Register("basalt", BASALT);
         Register("basalt_polished", POLISHED_BASALT);

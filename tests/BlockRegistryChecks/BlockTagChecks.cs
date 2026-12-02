@@ -156,6 +156,7 @@ internal static class BlockTagChecks
             Blocks.POLISHED_BLACKSTONE_STAIRS,
             Blocks.CHISELED_POLISHED_BLACKSTONE,
             Blocks.POLISHED_BLACKSTONE_BRICKS,
+            Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
             Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS,
             Blocks.COBBLESTONE,
             Blocks.COBBLESTONE_STAIRS,
