@@ -11,6 +11,7 @@ internal static class FlowingFluidChecks
         CheckWaterFallsVertically();
         CheckWaterSpreadsHorizontally();
         CheckLavaUsesItsOwnDropOff();
+        CheckWaterSourceRegeneration();
         CheckStaleFluidTicksAreIgnored();
     }
 
@@ -90,6 +91,27 @@ internal static class FlowingFluidChecks
                 !neighbour.GetValue(FlowingFluid.FALLING),
                 $"Lava must spread horizontally as level six toward {direction}.");
         }
+    }
+
+    private static void CheckWaterSourceRegeneration()
+    {
+        var world = CreateWorld(0x5741544552535247L);
+        BlockPos position = new(4, 20, 4);
+        BlockPos west = position.West();
+        BlockPos east = position.East();
+
+        Require(
+            world.SetBlock(position.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(west, Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(east, Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position, Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 1), updateFlags: 2),
+            "Two water sources and a supported flowing state must be placed before source regeneration.");
+
+        world.ScheduleFluidTick(position, Fluids.FLOWING_WATER, delay: 1);
+        Require(
+            world.ProcessScheduledFluidTicks() == 1 &&
+            world.GetFluidState(position).IsSourceOfType(Fluids.WATER),
+            "Supported flowing water adjacent to two source blocks must regenerate into a source.");
     }
 
     private static void CheckStaleFluidTicksAreIgnored()
