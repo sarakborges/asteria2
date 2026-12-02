@@ -63,7 +63,7 @@ internal static class FluidChecks
 
     public static void Run()
     {
-        Require(BuiltInRegistries.Fluid.Count == 5, "The built-in fluid registry must contain empty, water and lava.");
+        Require(BuiltInRegistries.Fluid.Count == 5, "The built-in fluid registry must contain empty, flowing water, water, flowing lava and lava.");
         Require(
             FluidTags.Water.Registry == BuiltInRegistries.Fluid.Key &&
             FluidTags.Water.Location == ResourceLocation.Parse("minecraft:water"),
@@ -192,6 +192,23 @@ internal static class FluidChecks
             fluid.IsSame(source) &&
             source.IsSame(fluid),
             $"The {name} and source fluid must share a fluid family.");
+
+        for (int amount = 1; amount <= FluidState.AmountFull; amount++)
+        {
+            foreach (bool fallingState in new[] { false, true })
+            {
+                if (amount == FluidState.AmountFull && !fallingState)
+                    continue;
+
+                FluidState sourceState = fluid.GetFlowing(amount, fallingState);
+                BlockState legacyState = fluid.CreateLegacyBlock(sourceState);
+                int expectedLegacyLevel = 8 - amount + (fallingState ? 8 : 0);
+                Require(
+                    legacyState.GetValue(LiquidBlock.LEVEL) == expectedLegacyLevel &&
+                    ReferenceEquals(legacyState.GetFluidState(), sourceState),
+                    $"The {name} fluid level {amount} (falling={fallingState}) must survive a legacy block-state round trip.");
+            }
+        }
 
         FluidState falling = fluid.GetFlowing(FluidState.AmountFull, falling: true);
         Require(
