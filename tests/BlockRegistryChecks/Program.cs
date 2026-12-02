@@ -532,6 +532,7 @@ internal static class Program
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
         Require(Block.BlockStateRegistry.Count == 11307, "Expected 175 built-in blocks, including 560 stair states, 10368 wall states, 32 iron-bar states, 32 liquid block states, eight snow-layer states, seven added base-material states, and six test blocks.");
         FluidChecks.Run();
+        FlowingFluidChecks.Run();
         BlockTagChecks.Run();
         BlockPositionTransformChecks.Run();
         BlockBehaviorChecks.Run();
