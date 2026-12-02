@@ -489,6 +489,9 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         if (!level.EnsureCanWrite(position))
             return false;
 
+        if (blockState.Block.HasFluidContainer(blockState))
+            return blockState.Block.CanPlaceLiquid(level, position, blockState, newFluid);
+
         if (!existingFluid.IsEmpty())
         {
             return existingFluid.Fluid.IsSame(this)
@@ -549,10 +552,21 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         if (!CanSpreadInto(level, position, blockState, existingFluid, newFluid.Fluid, direction))
             return false;
 
-        if (!level.SetBlock(position, CreateLegacyBlock(newFluid), updateFlags: 3))
+        BlockState placementState = blockState.Block.HasFluidContainer(blockState)
+            ? blockState.Block.PlaceLiquid(level, position, blockState, newFluid)
+            : CreateLegacyBlock(newFluid);
+        if (!level.SetBlock(position, placementState, updateFlags: 3))
             return false;
 
-        level.ScheduleFluidTick(position, newFluid.Fluid, newFluid.Fluid.GetTickDelay(level));
+        FluidState placedFluid = level.GetFluidState(position);
+        if (!placedFluid.IsEmpty())
+        {
+            level.ScheduleFluidTick(
+                position,
+                placedFluid.Fluid,
+                placedFluid.Fluid.GetTickDelay(level));
+        }
+
         return true;
     }
 
