@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 182, "Exactly 182 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 183, "Exactly 183 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -297,7 +297,7 @@ internal static class Program
             ("bricks", Blocks.BRICKS), ("brick_stairs", Blocks.BRICK_STAIRS), ("brick_wall", Blocks.BRICK_WALL), ("stone_smooth", Blocks.SMOOTH_STONE),
             ("deepslate_cobbled", Blocks.COBBLED_DEEPSLATE), ("deepslate_cobbled_wall", Blocks.COBBLED_DEEPSLATE_WALL), ("deepslate_chiseled", Blocks.CHISELED_DEEPSLATE),
             ("deepslate_bricks", Blocks.DEEPSLATE_BRICKS), ("deepslate_brick_stairs", Blocks.DEEPSLATE_BRICK_STAIRS), ("deepslate_brick_wall", Blocks.DEEPSLATE_BRICK_WALL), ("deepslate_bricks_cracked", Blocks.CRACKED_DEEPSLATE_BRICKS),
-            ("deepslate_tiles", Blocks.DEEPSLATE_TILES), ("deepslate_tile_wall", Blocks.DEEPSLATE_TILE_WALL), ("deepslate_tiles_cracked", Blocks.CRACKED_DEEPSLATE_TILES),
+            ("deepslate_tiles", Blocks.DEEPSLATE_TILES), ("deepslate_tile_stairs", Blocks.DEEPSLATE_TILE_STAIRS), ("deepslate_tile_wall", Blocks.DEEPSLATE_TILE_WALL), ("deepslate_tiles_cracked", Blocks.CRACKED_DEEPSLATE_TILES),
             ("deepslate_polished", Blocks.POLISHED_DEEPSLATE), ("deepslate_polished_wall", Blocks.POLISHED_DEEPSLATE_WALL),
             ("dripstone_block", Blocks.DRIPSTONE_BLOCK), ("obsidian", Blocks.OBSIDIAN),
             ("end_stone", Blocks.END_STONE), ("end_stone_bricks", Blocks.END_STONE_BRICKS), ("end_stone_brick_wall", Blocks.END_STONE_BRICK_WALL),
@@ -376,6 +376,7 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate_brick_stairs")), Blocks.DEEPSLATE_BRICK_STAIRS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate_bricks_cracked")), Blocks.CRACKED_DEEPSLATE_BRICKS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate_tiles")), Blocks.DEEPSLATE_TILES) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate_tile_stairs")), Blocks.DEEPSLATE_TILE_STAIRS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate_tiles_cracked")), Blocks.CRACKED_DEEPSLATE_TILES) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate_polished")), Blocks.POLISHED_DEEPSLATE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:dripstone_block")), Blocks.DRIPSTONE_BLOCK) &&
@@ -916,10 +917,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 182 &&
+            BuiltInRegistries.Block.Count == 183 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 182 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 183 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(

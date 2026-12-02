@@ -115,6 +115,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.DEEPSLATE_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.CRACKED_DEEPSLATE_BRICKS),
             GetHolder(BuiltInBlocks.DEEPSLATE_TILES),
+            GetHolder(BuiltInBlocks.DEEPSLATE_TILE_STAIRS),
             GetHolder(BuiltInBlocks.CRACKED_DEEPSLATE_TILES),
             GetHolder(BuiltInBlocks.POLISHED_DEEPSLATE),
             GetHolder(BuiltInBlocks.BEDROCK),

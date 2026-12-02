@@ -525,6 +525,10 @@ public static class Blocks
     public static Block DEEPSLATE_TILES { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
 
+    public static Block DEEPSLATE_TILE_STAIRS { get; } = new StairBlock(
+        DEEPSLATE_TILES.DefaultState,
+        BlockProperties.OfFullCopy(DEEPSLATE_TILES));
+
     public static Block CRACKED_DEEPSLATE_TILES { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
 
@@ -630,6 +634,7 @@ public static class Blocks
         Register("deepslate_brick_stairs", DEEPSLATE_BRICK_STAIRS);
         Register("deepslate_bricks_cracked", CRACKED_DEEPSLATE_BRICKS);
         Register("deepslate_tiles", DEEPSLATE_TILES);
+        Register("deepslate_tile_stairs", DEEPSLATE_TILE_STAIRS);
         Register("deepslate_tiles_cracked", CRACKED_DEEPSLATE_TILES);
         Register("deepslate_polished", POLISHED_DEEPSLATE);
         Register("dripstone_block", DRIPSTONE_BLOCK);
