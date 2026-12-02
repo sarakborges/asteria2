@@ -45,6 +45,7 @@ internal static class BlockBehaviorChecks
         CheckDefaultViewBlockingTracksSuffocationProperty();
         CheckRedstoneConductorPredicate();
         CheckDefaultDestroyTime();
+        CheckPropertiesFullCopy();
         CheckSelectedBaseTerrainBlocks();
         CheckTuffVariants();
         CheckMetalStorageBlocks();
@@ -896,6 +897,108 @@ internal static class BlockBehaviorChecks
                 block.ExplosionResistance == 6.0f,
                 "Tuff masonry blocks must retain their tuff map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
+    }
+
+    private static void CheckPropertiesFullCopy()
+    {
+        Func<BlockState, int> lightEmission = static _ => 13;
+        Func<BlockState, bool> emissiveRendering = static _ => true;
+        Func<BlockState, MapColor> mapColor = static _ => MapColor.NONE;
+        Func<BlockState, BlockGetter, BlockPos, bool> redstoneConductor =
+            static (_, _, _) => true;
+        Func<BlockState, BlockGetter, BlockPos, bool> suffocating =
+            static (_, _, _) => true;
+        Func<BlockState, BlockGetter, BlockPos, AABB, bool> viewBlocking =
+            static (_, _, _, _) => true;
+        Func<BlockState, BlockGetter, BlockPos, BlockPos?> postProcess =
+            static (_, _, _) => BlockPos.Zero;
+
+#pragma warning disable CS0618
+        var source = BlockProperties.Of()
+            .Strength(2.5f, 6.75f)
+            .Friction(0.37f)
+            .SpeedFactor(0.8f)
+            .JumpFactor(0.9f)
+            .BounceRestitution(0.25f)
+            .FallDistanceReduction(0.4f)
+            .NoCollision()
+            .RandomTicks()
+            .DynamicShape()
+            .ForceSolidOn()
+            .ForceSolidOff()
+            .IgnitedByLava()
+            .Liquid()
+            .Replaceable()
+            .NoTerrainParticles()
+            .Air()
+            .RequiresCorrectToolForDrops()
+            .OffsetType(OffsetType.XYZ)
+            .LightLevel(lightEmission)
+            .EmissiveRendering(emissiveRendering)
+            .MapColor(mapColor)
+            .IsRedstoneConductor(redstoneConductor)
+            .IsSuffocating(suffocating)
+            .IsViewBlocking(viewBlocking)
+            .PostProcess(postProcess)
+            .PushReaction(Asteria.Content.Materials.PushReaction.IGNORE_ENTITY);
+#pragma warning restore CS0618
+
+        var sourceBlock = new DefaultDestroyTimeBlock(source);
+        BlockProperties copy = BlockProperties.OfFullCopy(sourceBlock);
+
+        Require(
+            !ReferenceEquals(copy, source) &&
+            copy.DestroyTimeValue == 2.5f &&
+            copy.ExplosionResistanceValue == 6.75f &&
+            copy.RequiresCorrectToolForDropsValue &&
+            copy.FrictionValue == 0.37f &&
+            copy.SpeedFactorValue == 0.8f &&
+            copy.JumpFactorValue == 0.9f &&
+            copy.BounceRestitutionValue == 0.25f &&
+            copy.FallDistanceReductionValue == 0.4f,
+            "OfFullCopy must copy every modeled scalar property into an independent builder.");
+
+        Require(
+            !copy.HasCollisionValue &&
+            !copy.CanOccludeValue &&
+            copy.IsRandomlyTickingValue &&
+            copy.DynamicShapeValue &&
+            copy.ForceSolidOnValue &&
+            copy.ForceSolidOffValue &&
+            copy.IgnitedByLavaValue &&
+            copy.IsLiquidValue &&
+            copy.ReplaceableValue &&
+            !copy.SpawnTerrainParticlesValue &&
+            copy.IsAir,
+            "OfFullCopy must preserve every modeled block behavior flag, including legacy compatibility flags.");
+
+        Require(
+            ReferenceEquals(copy.LightEmissionValue, lightEmission) &&
+            ReferenceEquals(copy.EmissiveRenderingValue, emissiveRendering) &&
+            ReferenceEquals(copy.MapColorValue, mapColor) &&
+            ReferenceEquals(copy.OffsetFunctionValue, source.OffsetFunctionValue) &&
+            ReferenceEquals(copy.IsRedstoneConductorValue, redstoneConductor) &&
+            ReferenceEquals(copy.IsSuffocatingValue, suffocating) &&
+            ReferenceEquals(copy.IsViewBlockingValue, viewBlocking) &&
+            ReferenceEquals(copy.PostProcessValue, postProcess) &&
+            copy.PushReactionValue == Asteria.Content.Materials.PushReaction.IGNORE_ENTITY,
+            "OfFullCopy must retain the configured callbacks, offset function and push reaction without wrapping them.");
+
+        source.DestroyTime(4.0f);
+        copy.Friction(0.6f);
+        Require(
+            source.DestroyTimeValue == 4.0f &&
+            copy.DestroyTimeValue == 2.5f &&
+            source.FrictionValue == 0.37f &&
+            copy.FrictionValue == 0.6f,
+            "Mutating either builder after OfFullCopy must not mutate the other builder's scalar properties.");
+
+        BlockProperties noOcclusionSource = BlockProperties.Of().NoOcclusion();
+        var noOcclusionBlock = new DefaultDestroyTimeBlock(noOcclusionSource);
+        BlockProperties noOcclusionCopy = BlockProperties.OfFullCopy(noOcclusionBlock);
+        Require(
+            noOcclusionCopy.HasCollisionValue && !noOcclusionCopy.CanOccludeValue,
+            "OfFullCopy must preserve noOcclusion independently from the collision flag.");
     }
 
     private static void CheckDefaultDestroyTime()
