@@ -1,4 +1,4 @@
-using Asteria.Content.Fluids;
+using BuiltInFluids = Asteria.Content.Fluids.Fluids;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Core;
 using Asteria.World.LevelGen;
@@ -22,7 +22,7 @@ public static class BlockFluidTicks
         if (state.Definition.Properties.Contains(BlockStateProperties.WATERLOGGED) &&
             state.GetValue(BlockStateProperties.WATERLOGGED))
         {
-            level.ScheduleFluidTick(position, Fluids.WATER, delay: Fluids.WATER.GetTickDelay(level));
+            level.ScheduleFluidTick(position, BuiltInFluids.WATER, delay: BuiltInFluids.WATER.GetTickDelay(level));
         }
     }
 }
