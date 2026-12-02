@@ -119,6 +119,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.DEEPSLATE_TILE_STAIRS),
             GetHolder(BuiltInBlocks.CRACKED_DEEPSLATE_TILES),
             GetHolder(BuiltInBlocks.POLISHED_DEEPSLATE),
+            GetHolder(BuiltInBlocks.POLISHED_DEEPSLATE_STAIRS),
             GetHolder(BuiltInBlocks.BEDROCK),
             GetHolder(BuiltInBlocks.CALCITE),
             GetHolder(BuiltInBlocks.CINNABAR),

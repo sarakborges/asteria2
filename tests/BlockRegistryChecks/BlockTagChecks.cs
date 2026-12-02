@@ -216,6 +216,7 @@ internal static class BlockTagChecks
             Blocks.DEEPSLATE_TILE_STAIRS,
             Blocks.CRACKED_DEEPSLATE_TILES,
             Blocks.POLISHED_DEEPSLATE,
+            Blocks.POLISHED_DEEPSLATE_STAIRS,
             Blocks.BEDROCK,
             Blocks.CALCITE,
             Blocks.CINNABAR,
