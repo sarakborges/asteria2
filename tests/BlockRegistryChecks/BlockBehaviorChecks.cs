@@ -565,7 +565,8 @@ internal static class BlockBehaviorChecks
             (Blocks.SMOOTH_SANDSTONE_STAIRS, Blocks.SMOOTH_SANDSTONE, MapColor.SAND, 2.0f, 6.0f, "Smooth sandstone"),
             (Blocks.NETHER_BRICK_STAIRS, Blocks.NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, "Nether brick"),
             (Blocks.RED_NETHER_BRICK_STAIRS, Blocks.RED_NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, "Red nether brick"),
-            (Blocks.TUFF_STAIRS, Blocks.TUFF, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, "Tuff")
+            (Blocks.TUFF_STAIRS, Blocks.TUFF, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, "Tuff"),
+            (Blocks.POLISHED_TUFF_STAIRS, Blocks.POLISHED_TUFF, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, "Polished tuff")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
@@ -948,6 +949,7 @@ internal static class BlockBehaviorChecks
             Blocks.CHISELED_TUFF,
             Blocks.CHISELED_TUFF_BRICKS,
             Blocks.POLISHED_TUFF,
+            Blocks.POLISHED_TUFF_STAIRS,
             Blocks.TUFF_BRICKS,
             Blocks.TUFF_STAIRS
         ];
