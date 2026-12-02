@@ -15,6 +15,7 @@ internal static class FlowingFluidChecks
         CheckChangedFlowingStateReschedulesItself();
         CheckSameFluidBelowSuppressesLateralSpread();
         CheckWaterSpreadsHorizontally();
+        CheckWaterFlowsIntoWaterloggableBlocks();
         CheckSlopeSearchPrefersTheNearestHole();
         CheckFluidFlowDirectionVectors();
         CheckBlocksFluidFlowTagSuppressesLowerNeighbourGradient();
@@ -174,6 +175,31 @@ internal static class FlowingFluidChecks
                 !neighbour.GetValue(FlowingFluid.FALLING),
                 $"Water must spread horizontally as level seven toward {direction}.");
         }
+    }
+
+    private static void CheckWaterFlowsIntoWaterloggableBlocks()
+    {
+        var world = CreateWorld(0x57415445524C4F47L);
+        BlockPos sourcePosition = new(4, 20, 4);
+        BlockPos barsPosition = sourcePosition.East();
+        Require(
+            world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(barsPosition, Blocks.IRON_BARS.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The waterloggable block fixture must contain a source and unwaterlogged iron bars.");
+
+        world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 1);
+        Require(
+            ProcessFluidTicks(world) == 1 &&
+            ReferenceEquals(world.GetBlockState(barsPosition).Block, Blocks.IRON_BARS) &&
+            world.GetBlockState(barsPosition).GetValue(CrossCollisionBlock.WATERLOGGED) &&
+            world.GetFluidState(barsPosition).IsSourceOfType(Fluids.WATER),
+            "Flowing water must waterlog a compatible block instead of replacing its block state.");
+
+        var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
+        Require(
+            fluidTicks.HasScheduledTick(barsPosition, Fluids.WATER),
+            "A newly waterlogged block must schedule the contained source-water fluid tick.");
     }
 
     private static void CheckSlopeSearchPrefersTheNearestHole()
