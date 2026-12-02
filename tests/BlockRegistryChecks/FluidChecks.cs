@@ -266,11 +266,12 @@ internal static class FluidChecks
 
         FluidState state = fluid.DefaultFluidState;
         Require(
+            !state.GetValue(FlowingFluid.FALLING) &&
             state.IsSource() &&
             state.IsSourceOfType(fluid) &&
             state.GetAmount() == FluidState.AmountFull &&
             state.IsFull(),
-            $"The built-in {name} fluid must expose a full source state.");
+            $"The built-in {name} fluid must expose a non-falling full source state.");
 
         Require(
             Math.Abs(state.GetOwnHeight() - (8.0f / 9.0f)) < 1.0E-6f &&
