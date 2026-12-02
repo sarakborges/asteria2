@@ -28,7 +28,7 @@ This is not yet full Minecraft 26.3 fluid parity. The current subsystem still ne
 - Further parity/performance work for the fluid spread implementation, including vanilla spread-context caches and exact edge-case validation against the 26.3 source.
 - Client-side fluid rendering and surface-face visibility integration. The model currently exposes fluid shapes and flow vectors, not a completed fluid renderer.
 
-The local tests cover registry/state IDs, legacy-level round trips, water and lava spreading, timing, source regeneration, slope selection, flow vectors, replacement rules, waterlogging, lava-water contact and stale tick rejection. The repository currently has no configured GitHub Actions workflow, so these tests have not been confirmed by CI.
+The local tests cover registry/state IDs, legacy-level round trips, water and lava spreading, timing, source regeneration, slope selection, flow vectors, replacement rules, waterlogging, lava-water contact and stale tick rejection. The GitHub Actions workflow in `.github/workflows/block-registry.yml` runs this harness and builds `Asteria2.csproj` on pushes to `feature/**` branches and on pull requests targeting `main` or `foundation`. The workflow status must be checked separately for the relevant commit.
 
 ## Reference source
 
