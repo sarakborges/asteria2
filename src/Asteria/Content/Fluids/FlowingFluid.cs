@@ -143,7 +143,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
     }
 
     private bool CanSpreadInto(
-        BlockGetter level,
+        WorldGenLevel level,
         BlockPos position,
         BlockState blockState,
         FluidState fluidState)
