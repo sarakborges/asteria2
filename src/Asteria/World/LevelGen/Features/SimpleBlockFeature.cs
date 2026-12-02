@@ -76,6 +76,13 @@ public sealed record SimpleBlockFeature(
 
         _ = level.SetBlock(origin, stateToPlace, updateFlags: 2);
         Block placedBlock = level.GetBlockState(origin).Block;
+        if (placedBlock is LiquidBlock)
+        {
+            FluidState placedFluid = level.GetFluidState(origin);
+            if (!placedFluid.IsEmpty())
+                level.ScheduleFluidTick(origin, placedFluid.Fluid, placedFluid.Fluid.GetTickDelay(level));
+        }
+
         int? scheduledDelay = ScheduleTick ? 1 : null;
         if (placedBlock is FallingBlock fallingBlock &&
             fallingBlock.ShouldFall(level, origin))

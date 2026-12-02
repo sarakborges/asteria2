@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Asteria.Content.Blocks;
+using Asteria.Content.Fluids;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Chunks;
 using Asteria.Content.Chunks.Status;
@@ -56,6 +57,7 @@ internal static class SimpleBlockFeatureChecks
         CheckFallingBlocksFallToSupport();
         CheckDoublePlantPlacement();
         CheckLeavesPlacementDistance();
+        CheckLiquidFeatureSchedulesFluidTicks();
     }
 
     private static void CheckFeatureTypeRegistrationAndCodec()
@@ -297,6 +299,30 @@ internal static class SimpleBlockFeatureChecks
         {
             BuiltInBlockTags.BindSupportedValues();
         }
+    }
+
+    private static void CheckLiquidFeatureSchedulesFluidTicks()
+    {
+        const long seed = 0x4C49515549444654L;
+        LevelHeightAccessor heightAccessor = LevelHeightAccessor.Create(-64, 128);
+        var world = new OverworldWorld(seed, heightAccessor);
+        NoiseBasedChunkGenerator generator = NoiseBasedChunkGenerator.CreateOverworld(seed);
+        (WorldGenRegion region, ProtoChunk center) = CreateRegion(world, generator, heightAccessor);
+
+        BlockPos waterPosition = new(5, 40, 5);
+        BlockPos lavaPosition = new(6, 40, 5);
+        Require(
+            new SimpleBlockFeature(BlockStateProvider.Of(Blocks.WATER.DefaultState))
+                .Place(region, generator, new LegacyRandomSource(123L), waterPosition) &&
+            new SimpleBlockFeature(BlockStateProvider.Of(Blocks.LAVA.DefaultState))
+                .Place(region, generator, new LegacyRandomSource(123L), lavaPosition),
+            "SimpleBlockFeature must place source water and lava.");
+
+        var fluidTicks = (ProtoChunkTicks<Fluid>)center.GetFluidTicks();
+        Require(
+            fluidTicks.HasScheduledTick(waterPosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(lavaPosition, Fluids.LAVA),
+            "Generated source liquids must schedule their initial fluid ticks.");
     }
 
     private static void CheckScheduledTickUsesWorldTimeAndRegionOrder()
