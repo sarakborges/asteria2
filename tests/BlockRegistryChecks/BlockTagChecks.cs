@@ -145,6 +145,7 @@ internal static class BlockTagChecks
             Blocks.DIORITE_STAIRS,
             Blocks.POLISHED_ANDESITE,
             Blocks.POLISHED_DIORITE,
+            Blocks.POLISHED_DIORITE_STAIRS,
             Blocks.BASALT,
             Blocks.POLISHED_BASALT,
             Blocks.SMOOTH_BASALT,
