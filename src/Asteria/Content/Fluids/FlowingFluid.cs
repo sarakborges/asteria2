@@ -270,7 +270,6 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
 
             FluidState newFluid = GetNewLiquid(level, neighbourPosition, neighbourState);
             if (newFluid.IsEmpty() ||
-                newFluid.GetAmount() > horizontalAmount ||
                 !CanSpreadInto(level, neighbourPosition, neighbourState, neighbourFluid, newFluid, direction))
             {
                 continue;
