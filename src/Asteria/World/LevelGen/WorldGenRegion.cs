@@ -26,7 +26,6 @@ public sealed class WorldGenRegion : WorldGenLevel
     private readonly Dictionary<ChunkPos, ChunkAccess> _chunks;
     private readonly BiomeManager _biomeManager;
     private string? _currentlyGenerating;
-    private long _nextSubTickOrder;
 
     public WorldGenRegion(
         OverworldWorld level,
@@ -85,24 +84,20 @@ public sealed class WorldGenRegion : WorldGenLevel
     {
         ArgumentNullException.ThrowIfNull(position);
         ArgumentNullException.ThrowIfNull(block);
-        GetChunk(position).GetBlockTicks().Schedule(new ScheduledTick<Block>(
-            block,
-            position,
-            unchecked(GetGameTime() + delay),
-            TickPriority.NORMAL,
-            Interlocked.Increment(ref _nextSubTickOrder) - 1));
+        if (GetChunk(position) is not ProtoChunk chunk)
+            throw new InvalidOperationException("World-generation tick targets must be proto chunks.");
+
+        _level.ScheduleBlockTick(chunk, position, block, delay);
     }
 
     public void ScheduleFluidTick(BlockPos position, Fluid fluid, int delay)
     {
         ArgumentNullException.ThrowIfNull(position);
         ArgumentNullException.ThrowIfNull(fluid);
-        GetChunk(position).GetFluidTicks().Schedule(new ScheduledTick<Fluid>(
-            fluid,
-            position,
-            unchecked(GetGameTime() + delay),
-            TickPriority.NORMAL,
-            Interlocked.Increment(ref _nextSubTickOrder) - 1));
+        if (GetChunk(position) is not ProtoChunk chunk)
+            throw new InvalidOperationException("World-generation tick targets must be proto chunks.");
+
+        _level.ScheduleFluidTick(chunk, position, fluid, delay);
     }
 
     public ChunkStep GeneratingStep => _generatingStep;
