@@ -53,6 +53,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.POLISHED_BASALT),
             GetHolder(BuiltInBlocks.SMOOTH_BASALT),
             GetHolder(BuiltInBlocks.BLACKSTONE),
+            GetHolder(BuiltInBlocks.BLACKSTONE_STAIRS),
             GetHolder(BuiltInBlocks.GILDED_BLACKSTONE),
             GetHolder(BuiltInBlocks.POLISHED_BLACKSTONE),
             GetHolder(BuiltInBlocks.CHISELED_POLISHED_BLACKSTONE),
