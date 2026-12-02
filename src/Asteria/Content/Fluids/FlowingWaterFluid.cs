@@ -1,3 +1,5 @@
+using Asteria.Content.Blocks;
+
 namespace Asteria.Content.Fluids;
 
 /// <summary>Non-source water states with levels from one through eight.</summary>
