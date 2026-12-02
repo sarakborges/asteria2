@@ -438,15 +438,26 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         BlockPos belowPosition,
         BlockState belowState)
     {
+        if (!CanPassThroughWall(
+                level,
+                position,
+                blockState,
+                Direction.DOWN,
+                belowPosition,
+                belowState))
+        {
+            return false;
+        }
+
         FluidState belowFluid = belowState.GetFluidState();
-        return CanMaybePassThrough(
-            level,
-            position,
-            blockState,
-            Direction.DOWN,
-            belowPosition,
-            belowState,
-            belowFluid);
+        return belowFluid.Fluid.IsSame(this) ||
+               CanSpreadInto(
+                   level,
+                   belowPosition,
+                   belowState,
+                   belowFluid,
+                   this,
+                   Direction.DOWN);
     }
 
     private bool CanMaybePassThrough(
