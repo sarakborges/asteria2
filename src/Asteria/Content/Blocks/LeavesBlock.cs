@@ -83,9 +83,28 @@ public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHand
         BlockPos position,
         BlockState neighbourState)
     {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(neighbourState);
         BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
         ScheduleDistanceUpdate(level, position, state, neighbourState);
         return state;
+    }
+
+    public override BlockState UpdateShape(
+        BlockState state,
+        WorldGenLevel level,
+        BlockPos position,
+        Direction directionToNeighbour,
+        BlockState neighbourState)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(directionToNeighbour);
+        ArgumentNullException.ThrowIfNull(neighbourState);
+        return UpdateShape(state, level, position, neighbourState);
     }
 
     public void ScheduleDistanceUpdate(
