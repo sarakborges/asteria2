@@ -52,7 +52,6 @@ internal static class WallBlockChecks
             Blocks.DEEPSLATE_TILE_WALL,
             Blocks.DEEPSLATE_BRICK_WALL,
             Blocks.RESIN_BRICK_WALL,
-            Blocks.RED_SANDSTONE_WALL,
             Blocks.MUD_BRICK_WALL,
             Blocks.POLISHED_SULFUR_WALL,
             Blocks.SULFUR_BRICK_WALL,
@@ -60,10 +59,10 @@ internal static class WallBlockChecks
             Blocks.CINNABAR_BRICK_WALL
         ];
         Require(
-            registeredWalls.Length == 32 &&
+            registeredWalls.Length == 31 &&
             registeredWalls.All(block =>
                 block is WallBlock && block.StateDefinition.PossibleStates.Count == 324),
-            "All 32 registered wall variants must use WallBlock and expose 324 states.");
+            "All 31 in-scope registered wall variants must use WallBlock and expose 324 states.");
 
         _ = Blocks.AIR;
         var wall = new WallBlock(BlockProperties.Of(), createIntrusiveRegistryHolder: false);

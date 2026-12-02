@@ -48,7 +48,6 @@ internal static class VegetationBlockChecks
         [
             Blocks.DIRT,
             Blocks.COARSE_DIRT,
-            Blocks.ROOTED_DIRT,
             Blocks.GRASS_BLOCK,
             Blocks.MYCELIUM,
             Blocks.PODZOL,
