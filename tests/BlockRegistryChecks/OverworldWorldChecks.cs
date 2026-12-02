@@ -145,6 +145,13 @@ internal static class OverworldWorldChecks
             world.SetBlock(replacedFallingPosition, Blocks.SAND.DefaultState, updateFlags: 2),
             "The world must contain the falling block, partial support and an unrelated block before tick dispatch.");
 
+        for (int y = supportPosition.GetY() + 1; y < fallingPosition.GetY(); y++)
+        {
+            Require(
+                world.SetBlock(new BlockPos(fallingPosition.GetX(), y, fallingPosition.GetZ()), Blocks.AIR.DefaultState, updateFlags: 2),
+                "The falling sand column above partial support must be clear before scheduled settlement.");
+        }
+
         world.ScheduleBlockTick(fallingPosition, Blocks.SAND, delay: 2);
         world.ScheduleFluidTick(fallingPosition, Fluids.WATER, delay: 3);
         world.ScheduleFluidTick(nonFallingPosition, Fluids.EMPTY, delay: 2);
@@ -214,6 +221,13 @@ internal static class OverworldWorldChecks
             world.SetBlock(waterPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(waterPosition, Blocks.WATER.DefaultState, updateFlags: 2),
             "The tick integration fixtures must be placed before scheduling their updates.");
+
+        for (int y = 6; y < sandPosition.GetY(); y++)
+        {
+            Require(
+                world.SetBlock(new BlockPos(sandPosition.GetX(), y, sandPosition.GetZ()), Blocks.AIR.DefaultState, updateFlags: 2),
+                "The falling sand column above partial support must be clear before the integrated world tick.");
+        }
 
         world.ScheduleBlockTick(sandPosition, Blocks.SAND, delay: 1);
         world.ScheduleFluidTick(waterPosition, Fluids.WATER, delay: 2);
