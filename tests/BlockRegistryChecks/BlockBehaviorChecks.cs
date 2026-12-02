@@ -551,7 +551,8 @@ internal static class BlockBehaviorChecks
             (Blocks.POLISHED_BLACKSTONE_STAIRS, Blocks.POLISHED_BLACKSTONE, MapColor.COLOR_BLACK, 2.0f, 6.0f, "Polished blackstone"),
             (Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICKS, MapColor.COLOR_BLACK, 1.5f, 6.0f, "Polished blackstone brick"),
             (Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICKS, MapColor.DEEPSLATE, 3.5f, 6.0f, "Deepslate brick"),
-            (Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILES, MapColor.DEEPSLATE, 3.5f, 6.0f, "Deepslate tile")
+            (Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILES, MapColor.DEEPSLATE, 3.5f, 6.0f, "Deepslate tile"),
+            (Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, "Cobbled deepslate")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
@@ -892,6 +893,7 @@ internal static class BlockBehaviorChecks
         Block[] blocks =
         [
             Blocks.COBBLED_DEEPSLATE,
+            Blocks.COBBLED_DEEPSLATE_STAIRS,
             Blocks.CHISELED_DEEPSLATE,
             Blocks.DEEPSLATE_BRICKS,
             Blocks.CRACKED_DEEPSLATE_BRICKS,

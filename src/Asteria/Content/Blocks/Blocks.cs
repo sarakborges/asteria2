@@ -509,6 +509,10 @@ public static class Blocks
     public static Block COBBLED_DEEPSLATE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
 
+    public static Block COBBLED_DEEPSLATE_STAIRS { get; } = new StairBlock(
+        COBBLED_DEEPSLATE.DefaultState,
+        BlockProperties.OfFullCopy(COBBLED_DEEPSLATE));
+
     public static Block CHISELED_DEEPSLATE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DEEPSLATE).RequiresCorrectToolForDrops().Strength(3.5f, 6.0f));
 
@@ -629,6 +633,7 @@ public static class Blocks
         Register("podzol", PODZOL);
         Register("calcite", CALCITE);
         Register("deepslate_cobbled", COBBLED_DEEPSLATE);
+        Register("deepslate_cobbled_stairs", COBBLED_DEEPSLATE_STAIRS);
         Register("deepslate_chiseled", CHISELED_DEEPSLATE);
         Register("deepslate_bricks", DEEPSLATE_BRICKS);
         Register("deepslate_brick_stairs", DEEPSLATE_BRICK_STAIRS);

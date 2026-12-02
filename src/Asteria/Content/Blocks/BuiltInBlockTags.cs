@@ -110,6 +110,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.CUT_SANDSTONE),
             GetHolder(BuiltInBlocks.SMOOTH_SANDSTONE),
             GetHolder(BuiltInBlocks.COBBLED_DEEPSLATE),
+            GetHolder(BuiltInBlocks.COBBLED_DEEPSLATE_STAIRS),
             GetHolder(BuiltInBlocks.CHISELED_DEEPSLATE),
             GetHolder(BuiltInBlocks.DEEPSLATE_BRICKS),
             GetHolder(BuiltInBlocks.DEEPSLATE_BRICK_STAIRS),
