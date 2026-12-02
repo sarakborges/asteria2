@@ -31,6 +31,14 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
     private readonly LevelLightEngine _lightEngine;
     private long _gameTime;
     private long _nextSubTickOrder;
+    private readonly PriorityQueue<ScheduledTick<Block>, ScheduledTick<Block>> _scheduledBlockTicks =
+        new(ScheduledTick<Block>.DRAIN_ORDER);
+    private readonly HashSet<ScheduledTick<Block>> _scheduledBlockTickSet =
+        new(ScheduledTick<Block>.UNIQUE_TICK_HASH);
+    private readonly PriorityQueue<ScheduledTick<Fluid>, ScheduledTick<Fluid>> _scheduledFluidTicks =
+        new(ScheduledTick<Fluid>.DRAIN_ORDER);
+    private readonly HashSet<ScheduledTick<Fluid>> _scheduledFluidTickSet =
+        new(ScheduledTick<Fluid>.UNIQUE_TICK_HASH);
 
     public long Seed => _generator.Seed;
 
@@ -48,28 +56,60 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
     public void ScheduleBlockTick(BlockPos position, Block block, int delay)
     {
         ArgumentNullException.ThrowIfNull(position);
+        ScheduleBlockTick(GetChunk(ChunkPos.Containing(position)), position, block, delay);
+    }
+
+    internal void ScheduleBlockTick(ProtoChunk chunk, BlockPos position, Block block, int delay)
+    {
+        ArgumentNullException.ThrowIfNull(chunk);
+        ArgumentNullException.ThrowIfNull(position);
         ArgumentNullException.ThrowIfNull(block);
-        ProtoChunk chunk = GetChunk(ChunkPos.Containing(position));
-        chunk.GetBlockTicks().Schedule(new ScheduledTick<Block>(
+        if (delay < 0)
+            throw new ArgumentOutOfRangeException(nameof(delay));
+
+        var ticks = (ProtoChunkTicks<Block>)chunk.GetBlockTicks();
+        if (ticks.HasScheduledTick(position, block))
+            return;
+
+        var tick = new ScheduledTick<Block>(
             block,
             position,
             unchecked(GetGameTime() + delay),
             TickPriority.NORMAL,
-            Interlocked.Increment(ref _nextSubTickOrder) - 1));
+            Interlocked.Increment(ref _nextSubTickOrder) - 1);
+        ticks.Schedule(tick);
+        _scheduledBlockTickSet.Add(tick);
+        _scheduledBlockTicks.Enqueue(tick, tick);
     }
 
     /// <summary>Schedules a fluid update in the containing proto chunk.</summary>
     public void ScheduleFluidTick(BlockPos position, Fluid fluid, int delay)
     {
         ArgumentNullException.ThrowIfNull(position);
+        ScheduleFluidTick(GetChunk(ChunkPos.Containing(position)), position, fluid, delay);
+    }
+
+    internal void ScheduleFluidTick(ProtoChunk chunk, BlockPos position, Fluid fluid, int delay)
+    {
+        ArgumentNullException.ThrowIfNull(chunk);
+        ArgumentNullException.ThrowIfNull(position);
         ArgumentNullException.ThrowIfNull(fluid);
-        ProtoChunk chunk = GetChunk(ChunkPos.Containing(position));
-        chunk.GetFluidTicks().Schedule(new ScheduledTick<Fluid>(
+        if (delay < 0)
+            throw new ArgumentOutOfRangeException(nameof(delay));
+
+        var ticks = (ProtoChunkTicks<Fluid>)chunk.GetFluidTicks();
+        if (ticks.HasScheduledTick(position, fluid))
+            return;
+
+        var tick = new ScheduledTick<Fluid>(
             fluid,
             position,
             unchecked(GetGameTime() + delay),
             TickPriority.NORMAL,
-            Interlocked.Increment(ref _nextSubTickOrder) - 1));
+            Interlocked.Increment(ref _nextSubTickOrder) - 1);
+        ticks.Schedule(tick);
+        _scheduledFluidTickSet.Add(tick);
+        _scheduledFluidTicks.Enqueue(tick, tick);
     }
 
     /// <summary>
@@ -95,50 +135,54 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
         return processed;
     }
 
-    /// <summary>Executes scheduled block handlers in loaded proto chunks.</summary>
+    /// <summary>Executes due scheduled block handlers in deterministic tick order.</summary>
     public int ProcessScheduledBlockTicks()
     {
         int processed = 0;
-        foreach (ProtoChunk chunk in GetLoadedChunks())
+        long currentTime = GetGameTime();
+        while (_scheduledBlockTicks.TryPeek(out ScheduledTick<Block>? tick, out _) &&
+               tick.TriggerTick <= currentTime)
         {
-            if (chunk.GetBlockTicks() is not ProtoChunkTicks<Block> ticks)
-                continue;
+            _ = _scheduledBlockTicks.Dequeue();
+            _scheduledBlockTickSet.Remove(tick);
 
-            IReadOnlyList<SavedTick<Block>> blockTicks =
-                ticks.Drain(static tick => tick.Type is IBlockTickHandler);
+            ProtoChunk chunk = GetChunk(ChunkPos.Containing(tick.Pos));
+            var storedTicks = (ProtoChunkTicks<Block>)chunk.GetBlockTicks();
+            storedTicks.Drain(saved =>
+                ReferenceEquals(saved.Type, tick.Type) &&
+                saved.Pos.Equals(tick.Pos));
 
-            foreach (SavedTick<Block> tick in blockTicks)
+            if (tick.Type is IBlockTickHandler handler &&
+                handler.ExecuteScheduledTick(this, tick.Pos))
             {
-                if (tick.Type is IBlockTickHandler handler &&
-                    handler.ExecuteScheduledTick(this, tick.Pos))
-                {
-                    processed++;
-                }
+                processed++;
             }
         }
 
         return processed;
     }
 
-    /// <summary>Executes scheduled fluid handlers in loaded proto chunks.</summary>
+    /// <summary>Executes due scheduled fluid handlers in deterministic tick order.</summary>
     public int ProcessScheduledFluidTicks()
     {
         int processed = 0;
-        foreach (ProtoChunk chunk in GetLoadedChunks())
+        long currentTime = GetGameTime();
+        while (_scheduledFluidTicks.TryPeek(out ScheduledTick<Fluid>? tick, out _) &&
+               tick.TriggerTick <= currentTime)
         {
-            if (chunk.GetFluidTicks() is not ProtoChunkTicks<Fluid> ticks)
-                continue;
+            _ = _scheduledFluidTicks.Dequeue();
+            _scheduledFluidTickSet.Remove(tick);
 
-            IReadOnlyList<SavedTick<Fluid>> fluidTicks =
-                ticks.Drain(static tick => tick.Type is IFluidTickHandler);
+            ProtoChunk chunk = GetChunk(ChunkPos.Containing(tick.Pos));
+            var storedTicks = (ProtoChunkTicks<Fluid>)chunk.GetFluidTicks();
+            storedTicks.Drain(saved =>
+                ReferenceEquals(saved.Type, tick.Type) &&
+                saved.Pos.Equals(tick.Pos));
 
-            foreach (SavedTick<Fluid> tick in fluidTicks)
+            if (tick.Type is IFluidTickHandler handler &&
+                handler.ExecuteScheduledTick(this, tick.Pos))
             {
-                if (tick.Type is IFluidTickHandler handler &&
-                    handler.ExecuteScheduledTick(this, tick.Pos))
-                {
-                    processed++;
-                }
+                processed++;
             }
         }
 
