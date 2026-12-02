@@ -123,7 +123,7 @@ public sealed class FenceGateBlock : Block
         return CreatePlacementState(facing, inWall);
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         BlockGetter level,
         BlockPos position,
