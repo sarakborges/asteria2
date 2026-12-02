@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 175, "The 175 selected built-in blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 172, "Exactly 172 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -291,9 +291,9 @@ internal static class Program
             ("andesite_slab", Blocks.ANDESITE_SLAB),
             ("andesite", Blocks.ANDESITE), ("andesite_wall", Blocks.ANDESITE_WALL), ("diorite", Blocks.DIORITE), ("diorite_wall", Blocks.DIORITE_WALL),
             ("andesite_polished", Blocks.POLISHED_ANDESITE), ("andesite_polished_stairs", Blocks.POLISHED_ANDESITE_STAIRS), ("diorite_polished", Blocks.POLISHED_DIORITE),
-            ("sandstone_wall", Blocks.SANDSTONE_WALL), ("red_sandstone", Blocks.RED_SANDSTONE), ("red_sandstone_wall", Blocks.RED_SANDSTONE_WALL), ("sandstone_chiseled", Blocks.CHISELED_SANDSTONE), ("sandstone_cut", Blocks.CUT_SANDSTONE),
+            ("sandstone_wall", Blocks.SANDSTONE_WALL), ("sandstone_chiseled", Blocks.CHISELED_SANDSTONE), ("sandstone_cut", Blocks.CUT_SANDSTONE),
             ("sandstone_smooth", Blocks.SMOOTH_SANDSTONE),
-            ("moss_block", Blocks.MOSS_BLOCK), ("rooted_dirt", Blocks.ROOTED_DIRT),
+            ("moss_block", Blocks.MOSS_BLOCK), 
             ("bricks", Blocks.BRICKS), ("brick_wall", Blocks.BRICK_WALL), ("stone_smooth", Blocks.SMOOTH_STONE),
             ("deepslate_cobbled", Blocks.COBBLED_DEEPSLATE), ("deepslate_cobbled_wall", Blocks.COBBLED_DEEPSLATE_WALL), ("deepslate_chiseled", Blocks.CHISELED_DEEPSLATE),
             ("deepslate_bricks", Blocks.DEEPSLATE_BRICKS), ("deepslate_brick_wall", Blocks.DEEPSLATE_BRICK_WALL), ("deepslate_bricks_cracked", Blocks.CRACKED_DEEPSLATE_BRICKS),
@@ -367,7 +367,6 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_cut")), Blocks.CUT_SANDSTONE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_smooth")), Blocks.SMOOTH_SANDSTONE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:moss_block")), Blocks.MOSS_BLOCK) &&
-            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:rooted_dirt")), Blocks.ROOTED_DIRT) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:bricks")), Blocks.BRICKS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:stone_smooth")), Blocks.SMOOTH_STONE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:deepslate_cobbled")), Blocks.COBBLED_DEEPSLATE) &&

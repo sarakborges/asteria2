@@ -99,7 +99,6 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.BRICKS),
             GetHolder(BuiltInBlocks.SMOOTH_STONE),
             GetHolder(BuiltInBlocks.MOSS_BLOCK),
-            GetHolder(BuiltInBlocks.ROOTED_DIRT),
             GetHolder(BuiltInBlocks.CHISELED_SANDSTONE),
             GetHolder(BuiltInBlocks.CUT_SANDSTONE),
             GetHolder(BuiltInBlocks.SMOOTH_SANDSTONE),
@@ -175,7 +174,6 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.DEEPSLATE_TILE_WALL),
             GetHolder(BuiltInBlocks.DEEPSLATE_BRICK_WALL),
             GetHolder(BuiltInBlocks.RESIN_BRICK_WALL),
-            GetHolder(BuiltInBlocks.RED_SANDSTONE_WALL),
             GetHolder(BuiltInBlocks.MUD_BRICK_WALL),
             GetHolder(BuiltInBlocks.POLISHED_SULFUR_WALL),
             GetHolder(BuiltInBlocks.SULFUR_BRICK_WALL),
@@ -192,7 +190,6 @@ public static class BuiltInBlockTags
         [
             GetHolder(BuiltInBlocks.DIRT),
             GetHolder(BuiltInBlocks.COARSE_DIRT),
-            GetHolder(BuiltInBlocks.ROOTED_DIRT)
         ];
 
         Holder<Block>[] grassBlocks =

@@ -340,12 +340,6 @@ public static class Blocks
     public static Block RESIN_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
-    public static Block RED_SANDSTONE { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(0.8f));
-
-    public static Block RED_SANDSTONE_WALL { get; } = new WallBlock(
-        BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(0.8f));
-
     public static Block MUD_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_LIGHT_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 3.0f));
 
@@ -517,9 +511,6 @@ public static class Blocks
     public static Block MOSS_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_GREEN).Strength(0.1f, 0.1f));
 
-    public static Block ROOTED_DIRT { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.DIRT).Strength(0.5f, 0.5f));
-
     public static Block CHISELED_SANDSTONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
 
@@ -631,7 +622,6 @@ public static class Blocks
         Register("sandstone_cut", CUT_SANDSTONE);
         Register("sandstone_smooth", SMOOTH_SANDSTONE);
         Register("moss_block", MOSS_BLOCK);
-        Register("rooted_dirt", ROOTED_DIRT);
         Register("bricks", BRICKS);
         Register("stone_smooth", SMOOTH_STONE);
         Register("stone_bricks", STONE_BRICKS);
@@ -715,8 +705,6 @@ public static class Blocks
         Register("soul_soil", SOUL_SOIL);
         Register("resin_bricks", RESIN_BRICKS);
         Register("resin_brick_wall", RESIN_BRICK_WALL);
-        Register("red_sandstone", RED_SANDSTONE);
-        Register("red_sandstone_wall", RED_SANDSTONE_WALL);
         Register("mud_bricks", MUD_BRICKS);
         Register("mud_brick_wall", MUD_BRICK_WALL);
         Register("sulfur_polished", POLISHED_SULFUR);

@@ -93,7 +93,6 @@ internal static class BlockTagChecks
             Blocks.DEEPSLATE_TILE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.DEEPSLATE_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.RESIN_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
-            Blocks.RED_SANDSTONE_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.MUD_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.POLISHED_SULFUR_WALL.DefaultState.Is(BlockTags.Walls) &&
             Blocks.SULFUR_BRICK_WALL.DefaultState.Is(BlockTags.Walls) &&
@@ -197,7 +196,6 @@ internal static class BlockTagChecks
             Blocks.BRICKS,
             Blocks.SMOOTH_STONE,
             Blocks.MOSS_BLOCK,
-            Blocks.ROOTED_DIRT,
             Blocks.CHISELED_SANDSTONE,
             Blocks.CUT_SANDSTONE,
             Blocks.SMOOTH_SANDSTONE,

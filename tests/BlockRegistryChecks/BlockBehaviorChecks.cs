@@ -65,7 +65,7 @@ internal static class BlockBehaviorChecks
         CheckRedNetherBrickBlock();
         CheckDripstoneAndObsidianBlocks();
         CheckBrickAndSmoothStoneBlocks();
-        CheckMossAndRootedDirtBlocks();
+        CheckMossBlock();
         CheckSandstoneVariants();
         CheckDeepslateVariants();
         CheckFaceSupportSemantics();
@@ -811,24 +811,15 @@ internal static class BlockBehaviorChecks
             "Smooth stone must retain its stone map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
     }
 
-    private static void CheckMossAndRootedDirtBlocks()
+    private static void CheckMossBlock()
     {
         BlockState moss = Blocks.MOSS_BLOCK.DefaultState;
-        BlockState rootedDirt = Blocks.ROOTED_DIRT.DefaultState;
-
         Require(
             ReferenceEquals(Blocks.MOSS_BLOCK.GetDefaultMapColor(), MapColor.COLOR_GREEN) &&
             moss.DestroySpeed == 0.1f &&
             !moss.RequiresCorrectToolForDrops &&
             Blocks.MOSS_BLOCK.ExplosionResistance == 0.1f,
             "Moss block must retain its green map color, 0.1 hardness/resistance and no correct-tool drop requirement.");
-
-        Require(
-            ReferenceEquals(Blocks.ROOTED_DIRT.GetDefaultMapColor(), MapColor.DIRT) &&
-            rootedDirt.DestroySpeed == 0.5f &&
-            !rootedDirt.RequiresCorrectToolForDrops &&
-            Blocks.ROOTED_DIRT.ExplosionResistance == 0.5f,
-            "Rooted dirt must retain its dirt map color, 0.5 hardness/resistance and no correct-tool drop requirement.");
     }
 
     private static void CheckSandstoneVariants()
