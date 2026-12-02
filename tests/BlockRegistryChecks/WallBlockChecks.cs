@@ -75,8 +75,8 @@ internal static class WallBlockChecks
 
         Require(
             wall.StateDefinition.Properties.Select(property => property.Name).SequenceEqual(
-                new[] { "up", "north", "east", "west", "south", "waterlogged" }),
-            "Wall state properties must preserve the Minecraft 26.3 declaration order.");
+                new[] { "east", "north", "south", "up", "waterlogged", "west" }),
+            "Wall state properties must preserve the Minecraft 26.3 sorted-name order.");
 
         foreach (BlockState possibleState in wall.StateDefinition.PossibleStates)
         {
