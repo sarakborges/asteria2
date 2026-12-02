@@ -558,7 +558,8 @@ internal static class BlockBehaviorChecks
             (Blocks.DARK_PRISMARINE_STAIRS, Blocks.DARK_PRISMARINE, MapColor.DIAMOND, 1.5f, 6.0f, "Dark prismarine"),
             (Blocks.PRISMARINE_BRICK_STAIRS, Blocks.PRISMARINE_BRICKS, MapColor.DIAMOND, 1.5f, 6.0f, "Prismarine brick"),
             (Blocks.PRISMARINE_STAIRS, Blocks.PRISMARINE, MapColor.COLOR_CYAN, 1.5f, 6.0f, "Prismarine"),
-            (Blocks.PURPUR_STAIRS, Blocks.PURPUR_BLOCK, MapColor.COLOR_MAGENTA, 1.5f, 6.0f, "Purpur")
+            (Blocks.PURPUR_STAIRS, Blocks.PURPUR_BLOCK, MapColor.COLOR_MAGENTA, 1.5f, 6.0f, "Purpur"),
+            (Blocks.QUARTZ_STAIRS, Blocks.QUARTZ_BLOCK, MapColor.QUARTZ, 0.8f, 0.8f, "Quartz")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
@@ -732,6 +733,7 @@ internal static class BlockBehaviorChecks
         (Block Block, float Hardness, float Resistance, string Name)[] variants =
         [
             (Blocks.QUARTZ_BLOCK, 0.8f, 0.8f, "quartz block"),
+            (Blocks.QUARTZ_STAIRS, 0.8f, 0.8f, "quartz stairs"),
             (Blocks.CHISELED_QUARTZ_BLOCK, 0.8f, 0.8f, "chiseled quartz"),
             (Blocks.QUARTZ_BRICKS, 0.8f, 0.8f, "quartz bricks"),
             (Blocks.SMOOTH_QUARTZ, 2.0f, 6.0f, "smooth quartz")

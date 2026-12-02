@@ -178,6 +178,7 @@ internal static class BlockTagChecks
             Blocks.END_STONE_BRICK_STAIRS,
             Blocks.END_STONE_BRICK_SLAB,
             Blocks.QUARTZ_BLOCK,
+            Blocks.QUARTZ_STAIRS,
             Blocks.CHISELED_QUARTZ_BLOCK,
             Blocks.QUARTZ_BRICKS,
             Blocks.SMOOTH_QUARTZ,

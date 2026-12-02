@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 190, "Exactly 190 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 191, "Exactly 191 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -302,7 +302,7 @@ internal static class Program
             ("dripstone_block", Blocks.DRIPSTONE_BLOCK), ("obsidian", Blocks.OBSIDIAN),
             ("end_stone", Blocks.END_STONE), ("end_stone_bricks", Blocks.END_STONE_BRICKS), ("end_stone_brick_stairs", Blocks.END_STONE_BRICK_STAIRS), ("end_stone_brick_wall", Blocks.END_STONE_BRICK_WALL),
             ("end_stone_brick_slab", Blocks.END_STONE_BRICK_SLAB),
-            ("quartz_block", Blocks.QUARTZ_BLOCK),
+            ("quartz_block", Blocks.QUARTZ_BLOCK), ("quartz_stairs", Blocks.QUARTZ_STAIRS),
             ("quartz_block_chiseled", Blocks.CHISELED_QUARTZ_BLOCK),
             ("quartz_bricks", Blocks.QUARTZ_BRICKS),
             ("quartz_smooth", Blocks.SMOOTH_QUARTZ),
@@ -388,6 +388,7 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:end_stone_brick_stairs")), Blocks.END_STONE_BRICK_STAIRS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:end_stone_brick_slab")), Blocks.END_STONE_BRICK_SLAB) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:quartz_block")), Blocks.QUARTZ_BLOCK) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:quartz_stairs")), Blocks.QUARTZ_STAIRS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:quartz_block_chiseled")), Blocks.CHISELED_QUARTZ_BLOCK) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:quartz_bricks")), Blocks.QUARTZ_BRICKS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:quartz_smooth")), Blocks.SMOOTH_QUARTZ) &&
@@ -924,10 +925,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 190 &&
+            BuiltInRegistries.Block.Count == 191 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 190 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 191 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(

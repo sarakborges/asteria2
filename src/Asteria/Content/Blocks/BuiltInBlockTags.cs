@@ -81,6 +81,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.END_STONE_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.END_STONE_BRICK_SLAB),
             GetHolder(BuiltInBlocks.QUARTZ_BLOCK),
+            GetHolder(BuiltInBlocks.QUARTZ_STAIRS),
             GetHolder(BuiltInBlocks.CHISELED_QUARTZ_BLOCK),
             GetHolder(BuiltInBlocks.QUARTZ_BRICKS),
             GetHolder(BuiltInBlocks.SMOOTH_QUARTZ),

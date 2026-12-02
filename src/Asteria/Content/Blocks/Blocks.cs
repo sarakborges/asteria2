@@ -444,6 +444,10 @@ public static class Blocks
     public static Block QUARTZ_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
 
+    public static Block QUARTZ_STAIRS { get; } = new StairBlock(
+        QUARTZ_BLOCK.DefaultState,
+        BlockProperties.OfFullCopy(QUARTZ_BLOCK));
+
     public static Block CHISELED_QUARTZ_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
 
@@ -674,6 +678,7 @@ public static class Blocks
         Register("end_stone_brick_stairs", END_STONE_BRICK_STAIRS);
         Register("end_stone_brick_slab", END_STONE_BRICK_SLAB);
         Register("quartz_block", QUARTZ_BLOCK);
+        Register("quartz_stairs", QUARTZ_STAIRS);
         Register("quartz_block_chiseled", CHISELED_QUARTZ_BLOCK);
         Register("quartz_bricks", QUARTZ_BRICKS);
         Register("quartz_smooth", SMOOTH_QUARTZ);
