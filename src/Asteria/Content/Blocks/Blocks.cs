@@ -22,6 +22,10 @@ public static class Blocks
     public static Block STONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block STONE_STAIRS { get; } = new StairBlock(
+        STONE.DefaultState,
+        BlockProperties.OfFullCopy(STONE));
+
     public static Block DIRT { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DIRT).Strength(0.5f));
 
@@ -561,6 +565,7 @@ public static class Blocks
         Register("air", AIR);
         Register("void_air", VOID_AIR);
         Register("stone", STONE);
+        Register("stone_stairs", STONE_STAIRS);
         Register("dirt", DIRT);
         Register("grass_block", GRASS_BLOCK);
         Register("water", WATER);

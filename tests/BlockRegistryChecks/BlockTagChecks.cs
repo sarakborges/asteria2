@@ -241,6 +241,7 @@ internal static class BlockTagChecks
             Blocks.SOUL_SOIL,
             Blocks.SNOW_BLOCK,
             Blocks.STONE,
+            Blocks.STONE_STAIRS,
             Blocks.SULFUR,
             Blocks.TERRACOTTA,
             Blocks.TUFF,

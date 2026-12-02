@@ -145,6 +145,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.SNOW_BLOCK),
             GetHolder(BuiltInBlocks.SNOW),
             GetHolder(BuiltInBlocks.STONE),
+            GetHolder(BuiltInBlocks.STONE_STAIRS),
             GetHolder(BuiltInBlocks.SULFUR),
             GetHolder(BuiltInBlocks.TERRACOTTA),
             GetHolder(BuiltInBlocks.TUFF),
