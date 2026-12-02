@@ -528,6 +528,10 @@ public static class Blocks
     public static Block BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
+    public static Block BRICK_STAIRS { get; } = new StairBlock(
+        BRICKS.DefaultState,
+        BlockProperties.OfFullCopy(BRICKS));
+
     public static Block SMOOTH_STONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.STONE).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
@@ -648,6 +652,7 @@ public static class Blocks
         Register("sandstone_smooth", SMOOTH_SANDSTONE);
         Register("moss_block", MOSS_BLOCK);
         Register("bricks", BRICKS);
+        Register("brick_stairs", BRICK_STAIRS);
         Register("stone_smooth", SMOOTH_STONE);
         Register("stone_bricks", STONE_BRICKS);
         Register("stone_brick_stairs", STONE_BRICK_STAIRS);

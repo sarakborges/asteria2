@@ -101,6 +101,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.RED_NETHER_BRICKS),
             GetHolder(BuiltInBlocks.RED_NETHER_BRICK_SLAB),
             GetHolder(BuiltInBlocks.BRICKS),
+            GetHolder(BuiltInBlocks.BRICK_STAIRS),
             GetHolder(BuiltInBlocks.SMOOTH_STONE),
             GetHolder(BuiltInBlocks.MOSS_BLOCK),
             GetHolder(BuiltInBlocks.CHISELED_SANDSTONE),

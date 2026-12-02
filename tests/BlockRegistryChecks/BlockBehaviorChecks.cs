@@ -540,6 +540,7 @@ internal static class BlockBehaviorChecks
         (Block Block, Block BaseBlock, MapColor MapColor, string Name)[] stairsBlocks =
         [
             (Blocks.STONE_STAIRS, Blocks.STONE, MapColor.STONE, "Stone"),
+            (Blocks.BRICK_STAIRS, Blocks.BRICKS, MapColor.COLOR_RED, "Brick"),
             (Blocks.BLACKSTONE_STAIRS, Blocks.BLACKSTONE, MapColor.COLOR_BLACK, "Blackstone"),
             (Blocks.ANDESITE_STAIRS, Blocks.ANDESITE, MapColor.STONE, "Andesite"),
             (Blocks.DIORITE_STAIRS, Blocks.DIORITE, MapColor.QUARTZ, "Diorite"),
