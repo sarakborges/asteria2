@@ -209,6 +209,7 @@ internal static class BlockTagChecks
             Blocks.COBBLED_DEEPSLATE,
             Blocks.CHISELED_DEEPSLATE,
             Blocks.DEEPSLATE_BRICKS,
+            Blocks.DEEPSLATE_BRICK_STAIRS,
             Blocks.CRACKED_DEEPSLATE_BRICKS,
             Blocks.DEEPSLATE_TILES,
             Blocks.CRACKED_DEEPSLATE_TILES,
