@@ -1,5 +1,6 @@
 using Asteria.Core;
 using Asteria.Content.Blocks;
+using BuiltInBlocks = Asteria.Content.Blocks.Blocks;
 using Asteria.World;
 
 namespace Asteria.Content.Fluids;
@@ -34,7 +35,7 @@ public class LavaFluid : SourceFluid
         targetBlock.Block is LiquidBlock &&
         !targetFluid.IsEmpty() &&
         targetFluid.Fluid.IsSame(Fluids.WATER)
-            ? Blocks.STONE.DefaultState
+            ? BuiltInBlocks.STONE.DefaultState
             : null;
 
     public override int GetDropOff(BlockGetter level) => 2;
@@ -42,7 +43,7 @@ public class LavaFluid : SourceFluid
     public override int GetSlopeFindDistance(BlockGetter level) => 2;
 
     public override BlockState CreateLegacyBlock(FluidState state) =>
-        Blocks.LAVA.DefaultState.SetValue(
+        BuiltInBlocks.LAVA.DefaultState.SetValue(
             LiquidBlock.LEVEL,
             FlowingFluid.GetLegacyLevel(state));
 
