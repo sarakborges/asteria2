@@ -2,36 +2,40 @@
 
 ## Minecraft 26.3 reference
 
-The current increment ports the first functional layer of the fluid subsystem:
+The current implementation covers the core local-world fluid lifecycle:
 
-- A generic `StateHolder<TOwner, TState>` and `StateDefinition<TOwner, TState>` are shared by block and fluid states. State values use the same identity-based property lookup and precomputed neighbor transitions.
-- `Fluid` owns its state definition, default state and built-in registry holder. The model exposes the source, amount, own-height, empty and random-tick contracts needed by `FluidState`.
-- `FluidState` delegates source checks, emptiness, random ticking, amount and own height to its owner. `IsSourceOfType` uses owner identity before checking source state; `IsFull` compares amount with 8.
-- `EmptyFluid` reports empty, non-source, amount zero and own height zero.
-- `FluidIds` contains the five reference identifiers. The runtime registry currently registers only `EMPTY`; water and lava types are not registered prematurely.
-- The built-in bootstrap registers each fluid and adds all of its possible states to the fluid-state ID map.
-- `Block.GetFluidState` defaults to the empty state; individual blocks can override it. `BlockState.GetFluidState` delegates to the block.
-- `ChunkSection` exposes fluid-state lookup and tracks total non-empty fluids and randomly-ticking fluids separately. Its aggregate random-ticking flag combines block and fluid counts.
+- \`Fluid\` owns a state definition, default state, registry holder, fluid-family identity, tick delay and directional replacement contract.
+- The built-in registry registers \`empty\`, \`flowing_water\`, \`water\`, \`flowing_lava\` and \`lava\`. All possible states are added to the fluid-state ID map.
+- \`FlowingFluid\` supplies the shared \`falling\` and \`level\` properties, source/flowing family identity, amount/height/shape calculation, legacy liquid-block conversion, flow vectors, source regeneration, slope search, vertical/horizontal spreading and scheduled-tick handling.
+- \`WaterFluid\` and \`LavaFluid\` define the Overworld delays and horizontal spread parameters. Water supports source regeneration; lava does not by default. Downward lava contact with a liquid water block converts the water position to stone.
+- \`LiquidBlock\` stores the vanilla legacy level range 0–15 and maps it to source or flowing fluid states. Lava blocks emit light level 15; water emits no block light.
+- Fluid replacement is directional and type-specific. Water can replace sufficiently tall lava while flowing downward; lava does not replace water.
+- \`Block\` provides generic waterloggable-container behavior based on the \`waterlogged\` state property. Compatible water flow preserves the target block, fills its container and schedules the contained water tick.
+- Cross-collision blocks, leaves, walls and multiface blocks use the same generic waterlogged-fluid lookup. Their block-specific shapes, light and support rules remain separate.
+- \`FluidState.GetFlow\` and \`FlowingFluid.GetFlow\` expose normalized flow vectors from neighbouring fluid heights, including the downward component for falling fluid near solid faces. The \`blocks_fluid_flow\` tag suppresses sampling fluid below an empty neighbouring cell.
+- \`OverworldWorld\` owns deterministic scheduled block/fluid queues. \`Tick()\` advances local game time and processes due updates. Fluid ticks created through \`WorldGenRegion\` enter the same world queues.
+- Fluid tick entries are stored with proto-chunk tick data. \`ChunkSection\` tracks non-empty fluids and randomly ticking fluids independently from block states.
 
-## Explicitly deferred
+## Remaining work
 
-This is not full fluid parity. The following reference behavior still requires dependency domains that are not yet present:
+This is not yet full Minecraft 26.3 fluid parity. The current subsystem still needs:
 
-- `FlowingFluid` update ordering, source conversion, neighbor inspection, slope-distance search, spread maps, scheduled updates and tick delays.
-- Water/lava source and flowing variants, their state definitions, block conversion and their environment-specific behavior.
-- World interfaces (`BlockGetter`, `LevelReader`, `Level`, server level) and scheduled tick containers.
-- Fluid flow algorithms still need world access, scheduled ticks and collision/renderer integration. `Vec3`, `AABB`, discrete occupancy, coordinate mergers and the core `VoxelShape`/`Shapes` Boolean geometry are now present.
-- `MOTION_BLOCKING` and `MOTION_BLOCKING_NO_LEAVES` heightmaps now consume the corresponding block tags plus non-empty fluid states, matching the 26.3 predicates.
-- Legacy-block conversion for all fluid types, buckets/items, particles, sounds, entities and block effects.
-- Fluid tags and serialization codecs.
+- Complete lava random-tick/fire behavior, as well as the fire block/tag entries required to support it. Audio, particles, entity effects and item/bucket interactions remain out of scope.
+- Game-rule and environment-attribute integration for source conversion and dimension-specific lava speed. The current implementation uses the Overworld defaults.
+- The full vanilla fluid-container contract for non-water fluids and blocks whose replacement behavior is driven by \`washed_away_by_fluids\`, rather than the current generic waterlogged-property support.
+- Full neighbour-update propagation when blocks or contained fluids change. Current waterlogged updates schedule ticks in their explicit \`UpdateShape\` paths; the local world setter does not yet dispatch the complete vanilla neighbour-update graph.
+- Persistence/reload wiring for the in-memory scheduled tick queues. Proto-chunk saved tick containers can pack fluid ticks, but restoring them into the active world scheduler is not yet integrated.
+- Further parity/performance work for the fluid spread implementation, including vanilla spread-context caches and exact edge-case validation against the 26.3 source.
+- Client-side fluid rendering and surface-face visibility integration. The model currently exposes fluid shapes and flow vectors, not a completed fluid renderer.
 
-The fluid test implementation is not registered in runtime content. It exists only to verify generic fluid-state generation and the section counter behavior. No water/lava placeholders or fake world APIs were introduced.
+The local tests cover registry/state IDs, legacy-level round trips, water and lava spreading, timing, source regeneration, slope selection, flow vectors, replacement rules, waterlogging, lava-water contact and stale tick rejection. The repository currently has no configured GitHub Actions workflow, so these tests have not been confirmed by CI.
 
 ## Reference source
 
+- [Fluid — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/Fluid/)
 - [FluidState — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/FluidState/)
 - [Fluids — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/Fluids/)
-- [FluidIds — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/FluidIds/)
-- [EmptyFluid — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/EmptyFluid/)
 - [FlowingFluid — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/FlowingFluid/)
-- [LevelChunkSection — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/chunk/LevelChunkSection/)
+- [WaterFluid — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/WaterFluid/)
+- [LavaFluid — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/material/LavaFluid/)
+- [LiquidBlock — Minecraft 26.3](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/level/block/LiquidBlock/)
