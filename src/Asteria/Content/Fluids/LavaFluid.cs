@@ -12,6 +12,19 @@ public class LavaFluid : SourceFluid
 
     public override int GetTickDelay(BlockGetter level) => 30;
 
+    protected override BlockState? GetReactionState(
+        BlockGetter level,
+        BlockPos targetPosition,
+        BlockState targetBlock,
+        FluidState targetFluid,
+        Direction direction) =>
+        ReferenceEquals(direction, Direction.DOWN) &&
+        targetBlock.Block is LiquidBlock &&
+        !targetFluid.IsEmpty() &&
+        targetFluid.Fluid.IsSame(Fluids.WATER)
+            ? Blocks.STONE.DefaultState
+            : null;
+
     public override int GetDropOff(BlockGetter level) => 2;
 
     public override int GetSlopeFindDistance(BlockGetter level) => 2;
