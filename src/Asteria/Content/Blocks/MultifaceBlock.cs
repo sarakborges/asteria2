@@ -41,7 +41,14 @@ public class MultifaceBlock : Block
     internal MultifaceBlock(BlockProperties properties, bool createIntrusiveRegistryHolder)
         : base(properties, createIntrusiveRegistryHolder)
     {
-        RegisterDefaultState(DefaultState.SetValue(WATERLOGGED, false));
+        BlockState defaultState = DefaultState.SetValue(WATERLOGGED, false);
+        foreach (Direction direction in DIRECTIONS)
+        {
+            if (IsFaceSupported(direction))
+                defaultState = defaultState.SetValue(GetFaceProperty(direction), false);
+        }
+
+        RegisterDefaultState(defaultState);
         _shapes = CreateShapes();
 
         Direction[] horizontal = Direction.Plane.HORIZONTAL.GetDirections();
