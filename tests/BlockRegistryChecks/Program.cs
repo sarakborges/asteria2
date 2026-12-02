@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 189, "Exactly 189 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 190, "Exactly 190 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -307,7 +307,7 @@ internal static class Program
             ("quartz_bricks", Blocks.QUARTZ_BRICKS),
             ("quartz_smooth", Blocks.SMOOTH_QUARTZ),
             ("quartz_pillar", Blocks.QUARTZ_PILLAR),
-            ("purpur_block", Blocks.PURPUR_BLOCK),
+            ("purpur_block", Blocks.PURPUR_BLOCK), ("purpur_stairs", Blocks.PURPUR_STAIRS),
             ("purpur_pillar", Blocks.PURPUR_PILLAR),
             ("purpur_slab", Blocks.PURPUR_SLAB),
             ("prismarine", Blocks.PRISMARINE), ("prismarine_stairs", Blocks.PRISMARINE_STAIRS), ("prismarine_wall", Blocks.PRISMARINE_WALL),
@@ -393,6 +393,7 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:quartz_smooth")), Blocks.SMOOTH_QUARTZ) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:quartz_pillar")), Blocks.QUARTZ_PILLAR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:purpur_block")), Blocks.PURPUR_BLOCK) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:purpur_stairs")), Blocks.PURPUR_STAIRS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:purpur_pillar")), Blocks.PURPUR_PILLAR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:purpur_slab")), Blocks.PURPUR_SLAB) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:prismarine")), Blocks.PRISMARINE) &&
@@ -923,10 +924,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 189 &&
+            BuiltInRegistries.Block.Count == 190 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 189 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 190 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(

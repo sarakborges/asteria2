@@ -557,7 +557,8 @@ internal static class BlockBehaviorChecks
             (Blocks.END_STONE_BRICK_STAIRS, Blocks.END_STONE_BRICKS, MapColor.SAND, 3.0f, 9.0f, "End stone brick"),
             (Blocks.DARK_PRISMARINE_STAIRS, Blocks.DARK_PRISMARINE, MapColor.DIAMOND, 1.5f, 6.0f, "Dark prismarine"),
             (Blocks.PRISMARINE_BRICK_STAIRS, Blocks.PRISMARINE_BRICKS, MapColor.DIAMOND, 1.5f, 6.0f, "Prismarine brick"),
-            (Blocks.PRISMARINE_STAIRS, Blocks.PRISMARINE, MapColor.COLOR_CYAN, 1.5f, 6.0f, "Prismarine")
+            (Blocks.PRISMARINE_STAIRS, Blocks.PRISMARINE, MapColor.COLOR_CYAN, 1.5f, 6.0f, "Prismarine"),
+            (Blocks.PURPUR_STAIRS, Blocks.PURPUR_BLOCK, MapColor.COLOR_MAGENTA, 1.5f, 6.0f, "Purpur")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
@@ -753,6 +754,7 @@ internal static class BlockBehaviorChecks
         (Block Block, string Name)[] blocks =
         [
             (Blocks.PURPUR_BLOCK, "purpur block"),
+            (Blocks.PURPUR_STAIRS, "purpur stairs"),
             (Blocks.PURPUR_PILLAR, "purpur pillar")
         ];
 
