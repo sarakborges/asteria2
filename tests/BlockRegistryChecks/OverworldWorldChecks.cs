@@ -147,13 +147,18 @@ internal static class OverworldWorldChecks
         world.ScheduleBlockTick(fallingPosition, Blocks.SAND, delay: 2);
         world.ScheduleFluidTick(fallingPosition, Fluids.WATER, delay: 3);
         world.ScheduleBlockTick(nonFallingPosition, Blocks.STONE, delay: 2);
-        world.SetGameTime(2L);
-
         world.ScheduleBlockTick(replacedFallingPosition, Blocks.SAND, delay: 2);
         Require(
             world.SetBlock(replacedFallingPosition, Blocks.STONE.DefaultState, updateFlags: 2),
             "The scheduled falling block must be replaceable before its stale tick is dispatched.");
 
+        world.SetGameTime(1L);
+        Require(
+            world.ProcessScheduledBlockTicks() == 0 &&
+            ReferenceEquals(world.GetBlockState(fallingPosition).Block, Blocks.SAND),
+            "A scheduled block tick must not execute before its trigger time.");
+
+        world.SetGameTime(2L);
         Require(
             world.ProcessScheduledBlockTicks() == 1 &&
             world.GetBlockState(fallingPosition).IsAir &&
@@ -167,6 +172,11 @@ internal static class OverworldWorldChecks
         Require(
             fluidTicks.HasScheduledTick(fallingPosition, Fluids.WATER),
             "Fluid ticks must be persisted independently from block ticks in proto chunks.");
+        Require(
+            world.ProcessScheduledFluidTicks() == 0 &&
+            fluidTicks.HasScheduledTick(fallingPosition, Fluids.WATER),
+            "A fluid tick with a later trigger time must remain queued.");
+
         Require(
             remainingTicks.Count() == 1 &&
             remainingTicks.HasScheduledTick(nonFallingPosition, Blocks.STONE),
