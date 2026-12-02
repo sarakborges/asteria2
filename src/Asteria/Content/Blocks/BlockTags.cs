@@ -27,6 +27,9 @@ public static class BlockTags
     public static TagKey<Block> Bars { get; } =
         Create("bars");
 
+    public static TagKey<Block> BlocksFluidFlow { get; } =
+        Create("blocks_fluid_flow");
+
     public static TagKey<Block> Fire { get; } =
         Create("fire");
 

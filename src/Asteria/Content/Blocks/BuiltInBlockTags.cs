@@ -295,6 +295,7 @@ public static class BuiltInBlockTags
             new(BlockTags.Leaves, Array.Empty<Holder<Block>>()),
             new(BlockTags.Walls, walls),
             new(BlockTags.Bars, bars),
+            new(BlockTags.BlocksFluidFlow, Array.Empty<Holder<Block>>()),
             new(BlockTags.Fences, Array.Empty<Holder<Block>>()),
             new(BlockTags.WoodenFences, Array.Empty<Holder<Block>>()),
             new(BlockTags.WallPostOverride, Array.Empty<Holder<Block>>()),

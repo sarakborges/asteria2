@@ -19,6 +19,7 @@ internal static class BlockTagChecks
             BlockTags.Leaves.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Walls.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Bars.Registry == BuiltInRegistries.Block.Key &&
+            BlockTags.BlocksFluidFlow.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Fences.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.WoodenFences.Registry == BuiltInRegistries.Block.Key &&
             BlockTags.Fire.Registry == BuiltInRegistries.Block.Key &&
@@ -42,6 +43,7 @@ internal static class BlockTagChecks
             BlockTags.Leaves.Location == ResourceLocation.Parse("asteria:leaves") &&
             BlockTags.Walls.Location == ResourceLocation.Parse("asteria:walls") &&
             BlockTags.Bars.Location == ResourceLocation.Parse("asteria:bars") &&
+            BlockTags.BlocksFluidFlow.Location == ResourceLocation.Parse("asteria:blocks_fluid_flow") &&
             BlockTags.Fences.Location == ResourceLocation.Parse("asteria:fences") &&
             BlockTags.WoodenFences.Location == ResourceLocation.Parse("asteria:wooden_fences") &&
             BlockTags.Fire.Location == ResourceLocation.Parse("asteria:fire") &&
