@@ -165,9 +165,9 @@ internal static class WallBlockChecks
 
         BlockState postState = state;
         Require(
-            NearlyEqual(wall.GetShape(postState, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5) &&
-            NearlyEqual(wall.GetCollisionShape(postState, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.0),
-            "The wall post outline and collision shapes must retain their distinct heights.");
+            NearlyEqual(wall.GetShape(postState, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.0) &&
+            NearlyEqual(wall.GetCollisionShape(postState, EmptyBlockGetter.Instance, BlockPos.Zero).Bounds().MaxY, 1.5),
+            "The wall post outline must remain one block high while its collision shape extends to 1.5 blocks.");
 
         BlockState lowSide = state
             .SetValue(WallBlock.UP, false)
