@@ -50,10 +50,7 @@ internal static class BlockBehaviorChecks
         CheckTuffVariants();
         CheckMetalStorageBlocks();
         CheckIgneousRockBlocks();
-        CheckAndesiteStairs();
-        CheckDioriteStairs();
-        CheckPolishedDioriteStairs();
-        CheckStoneStairs();
+        CheckBuiltInStairs();
         CheckPolishedGranite();
         CheckBasaltBlocks();
         CheckBlackstoneBlocks();
@@ -538,96 +535,41 @@ internal static class BlockBehaviorChecks
         }
     }
 
-    private static void CheckAndesiteStairs()
+    private static void CheckBuiltInStairs()
     {
-        StairBlock stairs = Blocks.ANDESITE_STAIRS as StairBlock
-            ?? throw new InvalidOperationException("Andesite stairs must use StairBlock.");
+        (Block Block, Block BaseBlock, MapColor MapColor, string Name)[] stairsBlocks =
+        [
+            (Blocks.STONE_STAIRS, Blocks.STONE, MapColor.STONE, "Stone"),
+            (Blocks.ANDESITE_STAIRS, Blocks.ANDESITE, MapColor.STONE, "Andesite"),
+            (Blocks.DIORITE_STAIRS, Blocks.DIORITE, MapColor.QUARTZ, "Diorite"),
+            (Blocks.POLISHED_DIORITE_STAIRS, Blocks.POLISHED_DIORITE, MapColor.QUARTZ, "Polished diorite"),
+            (Blocks.GRANITE_STAIRS, Blocks.GRANITE, MapColor.DIRT, "Granite"),
+            (Blocks.POLISHED_GRANITE_STAIRS, Blocks.POLISHED_GRANITE, MapColor.DIRT, "Polished granite"),
+            (Blocks.POLISHED_ANDESITE_STAIRS, Blocks.POLISHED_ANDESITE, MapColor.STONE, "Polished andesite")
+        ];
 
-        BlockState state = stairs.DefaultState;
-        Require(
-            ReferenceEquals(stairs.BaseState, Blocks.ANDESITE.DefaultState) &&
-            ReferenceEquals(Blocks.ANDESITE_STAIRS.GetDefaultMapColor(), MapColor.STONE) &&
-            state.DestroySpeed == 1.5f &&
-            state.RequiresCorrectToolForDrops &&
-            Blocks.ANDESITE_STAIRS.ExplosionResistance == 6.0f,
-            "Andesite stairs must copy Andesite's stone map color, hardness, blast resistance and pickaxe requirement.");
+        foreach ((Block block, Block baseBlock, MapColor mapColor, string name) in stairsBlocks)
+        {
+            StairBlock stairs = block as StairBlock
+                ?? throw new InvalidOperationException($"{name} stairs must use StairBlock.");
 
-        Require(
-            stairs.StateDefinition.PossibleStates.Count == 80 &&
-            state.GetValue(StairBlock.FACING) == Direction.NORTH &&
-            state.GetValue(StairBlock.HALF) == StairHalf.BOTTOM &&
-            state.GetValue(StairBlock.SHAPE) == StairsShape.STRAIGHT &&
-            !state.GetValue(StairBlock.WATERLOGGED),
-            "Andesite stairs must expose the 80 vanilla states and the north-facing, bottom, straight, dry default.");
-    }
+            BlockState state = stairs.DefaultState;
+            Require(
+                ReferenceEquals(stairs.BaseState, baseBlock.DefaultState) &&
+                ReferenceEquals(block.GetDefaultMapColor(), mapColor) &&
+                state.DestroySpeed == 1.5f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                $"{name} stairs must preserve their base block, map color, hardness, blast resistance and pickaxe requirement.");
 
-    private static void CheckDioriteStairs()
-    {
-        StairBlock stairs = Blocks.DIORITE_STAIRS as StairBlock
-            ?? throw new InvalidOperationException("Diorite stairs must use StairBlock.");
-
-        BlockState state = stairs.DefaultState;
-        Require(
-            ReferenceEquals(stairs.BaseState, Blocks.DIORITE.DefaultState) &&
-            ReferenceEquals(Blocks.DIORITE_STAIRS.GetDefaultMapColor(), MapColor.QUARTZ) &&
-            state.DestroySpeed == 1.5f &&
-            state.RequiresCorrectToolForDrops &&
-            Blocks.DIORITE_STAIRS.ExplosionResistance == 6.0f,
-            "Diorite stairs must copy Diorite's quartz map color, hardness, blast resistance and pickaxe requirement.");
-
-        Require(
-            stairs.StateDefinition.PossibleStates.Count == 80 &&
-            state.GetValue(StairBlock.FACING) == Direction.NORTH &&
-            state.GetValue(StairBlock.HALF) == StairHalf.BOTTOM &&
-            state.GetValue(StairBlock.SHAPE) == StairsShape.STRAIGHT &&
-            !state.GetValue(StairBlock.WATERLOGGED),
-            "Diorite stairs must expose the 80 vanilla states and the north-facing, bottom, straight, dry default.");
-    }
-
-    private static void CheckPolishedDioriteStairs()
-    {
-        StairBlock stairs = Blocks.POLISHED_DIORITE_STAIRS as StairBlock
-            ?? throw new InvalidOperationException("Polished diorite stairs must use StairBlock.");
-
-        BlockState state = stairs.DefaultState;
-        Require(
-            ReferenceEquals(stairs.BaseState, Blocks.POLISHED_DIORITE.DefaultState) &&
-            ReferenceEquals(Blocks.POLISHED_DIORITE_STAIRS.GetDefaultMapColor(), MapColor.QUARTZ) &&
-            state.DestroySpeed == 1.5f &&
-            state.RequiresCorrectToolForDrops &&
-            Blocks.POLISHED_DIORITE_STAIRS.ExplosionResistance == 6.0f,
-            "Polished diorite stairs must copy polished diorite's quartz map color, hardness, blast resistance and pickaxe requirement.");
-
-        Require(
-            stairs.StateDefinition.PossibleStates.Count == 80 &&
-            state.GetValue(StairBlock.FACING) == Direction.NORTH &&
-            state.GetValue(StairBlock.HALF) == StairHalf.BOTTOM &&
-            state.GetValue(StairBlock.SHAPE) == StairsShape.STRAIGHT &&
-            !state.GetValue(StairBlock.WATERLOGGED),
-            "Polished diorite stairs must expose the 80 vanilla states and the north-facing, bottom, straight, dry default.");
-    }
-
-    private static void CheckStoneStairs()
-    {
-        StairBlock stairs = Blocks.STONE_STAIRS as StairBlock
-            ?? throw new InvalidOperationException("Stone stairs must use StairBlock.");
-
-        BlockState state = stairs.DefaultState;
-        Require(
-            ReferenceEquals(stairs.BaseState, Blocks.STONE.DefaultState) &&
-            ReferenceEquals(Blocks.STONE_STAIRS.GetDefaultMapColor(), MapColor.STONE) &&
-            state.DestroySpeed == 1.5f &&
-            state.RequiresCorrectToolForDrops &&
-            Blocks.STONE_STAIRS.ExplosionResistance == 6.0f,
-            "Stone stairs must copy Stone's stone map color, hardness, blast resistance and pickaxe requirement.");
-
-        Require(
-            stairs.StateDefinition.PossibleStates.Count == 80 &&
-            state.GetValue(StairBlock.FACING) == Direction.NORTH &&
-            state.GetValue(StairBlock.HALF) == StairHalf.BOTTOM &&
-            state.GetValue(StairBlock.SHAPE) == StairsShape.STRAIGHT &&
-            !state.GetValue(StairBlock.WATERLOGGED),
-            "Stone stairs must expose the 80 vanilla states and the north-facing, bottom, straight, dry default.");
+            Require(
+                stairs.StateDefinition.PossibleStates.Count == 80 &&
+                state.GetValue(StairBlock.FACING) == Direction.NORTH &&
+                state.GetValue(StairBlock.HALF) == StairHalf.BOTTOM &&
+                state.GetValue(StairBlock.SHAPE) == StairsShape.STRAIGHT &&
+                !state.GetValue(StairBlock.WATERLOGGED),
+                $"{name} stairs must expose the 80 vanilla states and the north-facing, bottom, straight, dry default.");
+        }
     }
 
     private static void CheckPolishedGranite()
