@@ -173,10 +173,12 @@ internal static class LeavesBlockChecks
             world.SetBlock(neighbourPosition, nearbyLeaf, updateFlags: 2),
             "Leaves must be placed before scheduling a distance update.");
 
-        leaves.UpdateShape(
+        Block leavesBlock = leaves;
+        leavesBlock.UpdateShape(
             world.GetBlockState(position),
             world,
             position,
+            Direction.NORTH,
             world.GetBlockState(neighbourPosition));
 
         world.SetGameTime(1L);
@@ -193,10 +195,11 @@ internal static class LeavesBlockChecks
                 updateFlags: 2),
             "A waterlogged leaf must be placed before testing fluid tick scheduling.");
 
-        leaves.UpdateShape(
+        leavesBlock.UpdateShape(
             world.GetBlockState(waterloggedPosition),
             world,
             waterloggedPosition,
+            Direction.NORTH,
             Blocks.STONE.DefaultState);
 
         var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
