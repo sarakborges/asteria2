@@ -478,6 +478,10 @@ public static class Blocks
     public static Block PRISMARINE_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.DIAMOND).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block PRISMARINE_BRICK_STAIRS { get; } = new StairBlock(
+        PRISMARINE_BRICKS.DefaultState,
+        BlockProperties.OfFullCopy(PRISMARINE_BRICKS));
+
     public static Block PRISMARINE_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.COLOR_CYAN).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -673,6 +677,7 @@ public static class Blocks
         Register("dark_prismarine", DARK_PRISMARINE);
         Register("dark_prismarine_stairs", DARK_PRISMARINE_STAIRS);
         Register("prismarine_bricks", PRISMARINE_BRICKS);
+        Register("prismarine_brick_stairs", PRISMARINE_BRICK_STAIRS);
         Register("prismarine_slab", PRISMARINE_SLAB);
         Register("dark_prismarine_slab", DARK_PRISMARINE_SLAB);
         Register("prismarine_brick_slab", PRISMARINE_BRICK_SLAB);
