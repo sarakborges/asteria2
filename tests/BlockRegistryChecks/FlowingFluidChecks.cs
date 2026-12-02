@@ -256,6 +256,7 @@ internal static class FlowingFluidChecks
             world.SetBlock(eastTarget.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(eastTarget.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(southTarget.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(southTarget.East(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(eastTarget.Relative(Direction.EAST).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(eastTarget.Relative(Direction.EAST, 2).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(eastTarget.Relative(Direction.EAST, 3).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
@@ -274,10 +275,13 @@ internal static class FlowingFluidChecks
         }
 
         BlockPos southBeyondSearch = southTarget.Offset(0, 0, 5);
+        BlockPos southHole = southTarget.Offset(0, 0, 6);
         Require(
             world.SetBlock(southBeyondSearch, Blocks.AIR.DefaultState, updateFlags: 2) &&
-            world.SetBlock(southBeyondSearch.Below(), Blocks.AIR.DefaultState, updateFlags: 2),
-            "The south route hole must remain beyond the configured slope-search distance.");
+            world.SetBlock(southBeyondSearch.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(southHole, Blocks.AIR.DefaultState, updateFlags: 2) &&
+            world.SetBlock(southHole.Below(), Blocks.AIR.DefaultState, updateFlags: 2),
+            "The south route must remain supported at the search boundary and only open beyond it.");
 
         for (int offset = 1; offset <= 4; offset++)
         {
