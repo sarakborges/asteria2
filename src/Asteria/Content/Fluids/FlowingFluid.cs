@@ -9,10 +9,12 @@ using Asteria.World.Ticks;
 namespace Asteria.Content.Fluids;
 
 /// <summary>
-/// Shared fluid-state model and legacy liquid-block conversion for source and flowing fluids.
+/// Shared fluid-state model, source regeneration and slope-aware spreading for liquid fluids.
 /// </summary>
 public abstract class FlowingFluid : Fluid, IFluidTickHandler
 {
+    private const int MAX_SLOPE_DISTANCE = 1000;
+
     public static readonly BooleanProperty FALLING = BlockStateProperties.FALLING;
     public static readonly IntegerProperty LEVEL = BlockStateProperties.LEVEL_FLOWING;
 
@@ -32,6 +34,8 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
     public abstract int GetSlopeFindDistance(BlockGetter level);
 
     public abstract BlockState CreateLegacyBlock(FluidState state);
+
+    protected virtual bool CanConvertToSource(BlockGetter level) => false;
 
     public FluidState GetFlowing(int amount, bool falling)
     {
@@ -79,91 +83,383 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         ArgumentNullException.ThrowIfNull(level);
         ArgumentNullException.ThrowIfNull(position);
 
-        BlockState currentBlock = level.GetBlockState(position);
-        FluidState currentFluid = currentBlock.GetFluidState();
-        if (currentFluid.IsEmpty() || !currentFluid.Fluid.IsSame(this))
+        BlockState blockState = level.GetBlockState(position);
+        FluidState fluidState = blockState.GetFluidState();
+        if (fluidState.IsEmpty() || !fluidState.Fluid.IsSame(this))
             return false;
 
-        BlockPos belowPosition = position.Below();
-        BlockState belowBlock = level.GetBlockState(belowPosition);
-        FluidState belowFluid = belowBlock.GetFluidState();
-
-        if (CanSpreadInto(level, belowPosition, belowBlock, belowFluid))
-            return PlaceFlowing(level, belowPosition, GetFlowing(FluidState.AmountFull, falling: true));
-
         bool changed = false;
-        if (!currentFluid.IsSource())
+        if (!fluidState.IsSource())
         {
-            int highestNeighbour = GetHighestNeighbourAmount(level, position);
-            int nextAmount = highestNeighbour - GetDropOff(level);
-            if (nextAmount <= 0)
+            FluidState updatedFluid = GetNewLiquid(level, position, blockState);
+            if (updatedFluid.IsEmpty())
                 return level.SetBlock(position, Blocks.AIR.DefaultState, updateFlags: 3);
 
-            if (nextAmount < currentFluid.GetAmount())
+            if (!ReferenceEquals(updatedFluid, fluidState))
             {
-                currentFluid = GetFlowing(nextAmount, falling: false);
-                if (!level.SetBlock(position, CreateLegacyBlock(currentFluid), updateFlags: 3))
+                if (!level.SetBlock(position, CreateLegacyBlock(updatedFluid), updateFlags: 3))
                     return false;
+
+                fluidState = updatedFluid;
                 changed = true;
             }
         }
 
-        int horizontalAmount = currentFluid.GetAmount() - GetDropOff(level);
-        if (horizontalAmount <= 0)
-            return changed;
-
-        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        BlockPos belowPosition = position.Below();
+        BlockState belowState = level.GetBlockState(belowPosition);
+        FluidState belowFluid = belowState.GetFluidState();
+        if (CanMaybePassThrough(
+                level,
+                position,
+                blockState,
+                Direction.DOWN,
+                belowPosition,
+                belowState,
+                belowFluid))
         {
-            BlockPos neighbourPosition = position.Relative(direction);
-            BlockState neighbourBlock = level.GetBlockState(neighbourPosition);
-            FluidState neighbourFluid = neighbourBlock.GetFluidState();
-            if (CanSpreadInto(level, neighbourPosition, neighbourBlock, neighbourFluid))
+            FluidState newBelowFluid = GetNewLiquid(level, belowPosition, belowState);
+            if (CanSpreadInto(level, belowPosition, belowState, belowFluid, newBelowFluid) &&
+                PlaceFlowing(level, belowPosition, newBelowFluid))
             {
-                changed |= PlaceFlowing(
-                    level,
-                    neighbourPosition,
-                    GetFlowing(horizontalAmount, falling: false));
+                if (SourceNeighbourCount(level, position, blockState) >= 3)
+                    changed |= SpreadToSides(level, position, blockState, fluidState);
+
+                return true;
             }
+        }
+
+        if (fluidState.IsSource() ||
+            !IsWaterHole(level, position, blockState, belowPosition, belowState))
+        {
+            changed |= SpreadToSides(level, position, blockState, fluidState);
         }
 
         return changed;
     }
 
-    private int GetHighestNeighbourAmount(BlockGetter level, BlockPos position)
+    private FluidState GetNewLiquid(WorldGenLevel level, BlockPos position, BlockState blockState)
     {
-        int highest = 0;
+        int highestAmount = 0;
+        int sourceNeighbours = 0;
         foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
         {
-            FluidState neighbour = level.GetFluidState(position.Relative(direction));
-            if (!neighbour.IsEmpty() && neighbour.Fluid.IsSame(this))
-                highest = Math.Max(highest, neighbour.GetAmount());
+            BlockPos neighbourPosition = position.Relative(direction);
+            BlockState neighbourBlock = level.GetBlockState(neighbourPosition);
+            FluidState neighbourFluid = neighbourBlock.GetFluidState();
+            if (!neighbourFluid.IsEmpty() &&
+                neighbourFluid.Fluid.IsSame(this) &&
+                CanPassThroughWall(
+                    level,
+                    position,
+                    blockState,
+                    direction,
+                    neighbourPosition,
+                    neighbourBlock))
+            {
+                if (neighbourFluid.IsSource())
+                    sourceNeighbours++;
+
+                highestAmount = Math.Max(highestAmount, neighbourFluid.GetAmount());
+            }
         }
 
-        return highest;
+        if (sourceNeighbours >= 2 && CanConvertToSource(level))
+        {
+            BlockPos belowPosition = position.Below();
+            BlockState belowState = level.GetBlockState(belowPosition);
+            FluidState belowFluid = belowState.GetFluidState();
+            bool sturdyBelow = Block.IsFaceFull(
+                belowState.GetCollisionShape(level, belowPosition),
+                Direction.UP);
+            if (sturdyBelow || IsSourceBlockOfThisType(belowFluid))
+                return GetSource();
+        }
+
+        BlockPos abovePosition = position.Above();
+        BlockState aboveBlock = level.GetBlockState(abovePosition);
+        FluidState aboveFluid = aboveBlock.GetFluidState();
+        if (!aboveFluid.IsEmpty() &&
+            aboveFluid.Fluid.IsSame(this) &&
+            CanPassThroughWall(
+                level,
+                position,
+                blockState,
+                Direction.UP,
+                abovePosition,
+                aboveBlock))
+        {
+            return GetFlowing(FluidState.AmountFull, falling: true);
+        }
+
+        int amount = highestAmount - GetDropOff(level);
+        return amount <= 0
+            ? Fluids.EMPTY.DefaultFluidState
+            : GetFlowing(amount, falling: false);
     }
 
-    private bool CanSpreadInto(
+    private bool SpreadToSides(
         WorldGenLevel level,
         BlockPos position,
         BlockState blockState,
         FluidState fluidState)
     {
-        if (!level.EnsureCanWrite(position) ||
-            !fluidState.IsEmpty() ||
-            !blockState.IsAir && !blockState.CanBeReplaced())
+        int horizontalAmount = fluidState.GetValue(FALLING)
+            ? 7
+            : fluidState.GetAmount() - GetDropOff(level);
+        if (horizontalAmount <= 0)
+            return false;
+
+        IReadOnlyDictionary<Direction, FluidState> spread = GetSpread(
+            level,
+            position,
+            blockState,
+            horizontalAmount);
+        bool changed = false;
+        foreach ((Direction direction, FluidState newFluid) in spread)
+        {
+            BlockPos neighbourPosition = position.Relative(direction);
+            BlockState neighbourState = level.GetBlockState(neighbourPosition);
+            FluidState neighbourFluid = neighbourState.GetFluidState();
+            changed |= PlaceFlowing(level, neighbourPosition, neighbourState, neighbourFluid, newFluid);
+        }
+
+        return changed;
+    }
+
+    private IReadOnlyDictionary<Direction, FluidState> GetSpread(
+        WorldGenLevel level,
+        BlockPos position,
+        BlockState blockState,
+        int horizontalAmount)
+    {
+        int lowestDistance = MAX_SLOPE_DISTANCE;
+        var spread = new Dictionary<Direction, FluidState>();
+
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            BlockPos neighbourPosition = position.Relative(direction);
+            BlockState neighbourState = level.GetBlockState(neighbourPosition);
+            FluidState neighbourFluid = neighbourState.GetFluidState();
+            if (!CanMaybePassThrough(
+                    level,
+                    position,
+                    blockState,
+                    direction,
+                    neighbourPosition,
+                    neighbourState,
+                    neighbourFluid))
+            {
+                continue;
+            }
+
+            FluidState newFluid = GetNewLiquid(level, neighbourPosition, neighbourState);
+            if (newFluid.IsEmpty() ||
+                newFluid.GetAmount() > horizontalAmount ||
+                !CanSpreadInto(level, neighbourPosition, neighbourState, neighbourFluid, newFluid))
+            {
+                continue;
+            }
+
+            if (neighbourFluid.Fluid.IsSame(this) &&
+                !neighbourFluid.IsSource() &&
+                newFluid.GetAmount() <= neighbourFluid.GetAmount())
+            {
+                continue;
+            }
+
+            int distance = IsWaterHole(
+                level,
+                neighbourPosition,
+                neighbourState,
+                neighbourPosition.Below(),
+                level.GetBlockState(neighbourPosition.Below()))
+                ? 0
+                : GetSlopeDistance(level, neighbourPosition, 1, direction.GetOpposite());
+
+            if (distance < lowestDistance)
+                spread.Clear();
+
+            if (distance <= lowestDistance)
+            {
+                spread[direction] = newFluid;
+                lowestDistance = distance;
+            }
+        }
+
+        return spread;
+    }
+
+    private int GetSlopeDistance(
+        WorldGenLevel level,
+        BlockPos position,
+        int pass,
+        Direction from)
+    {
+        if (pass >= GetSlopeFindDistance(level))
+            return MAX_SLOPE_DISTANCE;
+
+        int lowest = MAX_SLOPE_DISTANCE;
+        BlockState blockState = level.GetBlockState(position);
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            if (ReferenceEquals(direction, from))
+                continue;
+
+            BlockPos neighbourPosition = position.Relative(direction);
+            BlockState neighbourState = level.GetBlockState(neighbourPosition);
+            FluidState neighbourFluid = neighbourState.GetFluidState();
+            if (!CanMaybePassThrough(
+                    level,
+                    position,
+                    blockState,
+                    direction,
+                    neighbourPosition,
+                    neighbourState,
+                    neighbourFluid))
+            {
+                continue;
+            }
+
+            BlockPos belowPosition = neighbourPosition.Below();
+            BlockState belowState = level.GetBlockState(belowPosition);
+            if (IsWaterHole(level, neighbourPosition, neighbourState, belowPosition, belowState))
+                return pass;
+
+            int distance = GetSlopeDistance(
+                level,
+                neighbourPosition,
+                pass + 1,
+                direction.GetOpposite());
+            lowest = Math.Min(lowest, distance);
+        }
+
+        return lowest;
+    }
+
+    private bool IsWaterHole(
+        WorldGenLevel level,
+        BlockPos position,
+        BlockState blockState,
+        BlockPos belowPosition,
+        BlockState belowState)
+    {
+        FluidState belowFluid = belowState.GetFluidState();
+        return CanMaybePassThrough(
+            level,
+            position,
+            blockState,
+            Direction.DOWN,
+            belowPosition,
+            belowState,
+            belowFluid);
+    }
+
+    private bool CanMaybePassThrough(
+        WorldGenLevel level,
+        BlockPos sourcePosition,
+        BlockState sourceState,
+        Direction direction,
+        BlockPos targetPosition,
+        BlockState targetState,
+        FluidState targetFluid) =>
+        !IsSourceBlockOfThisType(targetFluid) &&
+        CanSpreadInto(level, targetPosition, targetState, targetFluid, this) &&
+        CanPassThroughWall(
+            level,
+            sourcePosition,
+            sourceState,
+            direction,
+            targetPosition,
+            targetState);
+
+    private bool CanSpreadInto(
+        WorldGenLevel level,
+        BlockPos position,
+        BlockState blockState,
+        FluidState existingFluid,
+        Fluid newFluid)
+    {
+        if (!level.EnsureCanWrite(position))
+            return false;
+
+        if (!existingFluid.IsEmpty())
+        {
+            return existingFluid.Fluid.IsSame(this) &&
+                   !existingFluid.IsSource();
+        }
+
+        return blockState.IsAir || blockState.CanBeReplaced();
+    }
+
+    private static bool CanPassThroughWall(
+        BlockGetter level,
+        BlockPos sourcePosition,
+        BlockState sourceState,
+        Direction direction,
+        BlockPos targetPosition,
+        BlockState targetState)
+    {
+        VoxelShape sourceShape = sourceState.GetCollisionShape(level, sourcePosition);
+        VoxelShape targetShape = targetState.GetCollisionShape(level, targetPosition);
+        if (ReferenceEquals(sourceShape, Shapes.Block()) ||
+            ReferenceEquals(targetShape, Shapes.Block()))
         {
             return false;
         }
 
-        return true;
+        if (sourceShape.IsEmpty() && targetShape.IsEmpty())
+            return true;
+
+        return !Shapes.MergedFaceOccludes(sourceShape, targetShape, direction);
     }
 
-    private bool PlaceFlowing(WorldGenLevel level, BlockPos position, FluidState fluidState)
+    private bool PlaceFlowing(
+        WorldGenLevel level,
+        BlockPos position,
+        FluidState fluidState) =>
+        PlaceFlowing(level, position, level.GetBlockState(position), level.GetFluidState(position), fluidState);
+
+    private bool PlaceFlowing(
+        WorldGenLevel level,
+        BlockPos position,
+        BlockState blockState,
+        FluidState existingFluid,
+        FluidState newFluid)
     {
-        if (!level.SetBlock(position, CreateLegacyBlock(fluidState), updateFlags: 3))
+        if (!CanSpreadInto(level, position, blockState, existingFluid, newFluid.Fluid))
             return false;
 
-        level.ScheduleFluidTick(position, fluidState.Fluid, fluidState.Fluid.GetTickDelay(level));
+        if (!level.SetBlock(position, CreateLegacyBlock(newFluid), updateFlags: 3))
+            return false;
+
+        level.ScheduleFluidTick(position, newFluid.Fluid, newFluid.Fluid.GetTickDelay(level));
         return true;
     }
+
+    private int SourceNeighbourCount(WorldGenLevel level, BlockPos position, BlockState blockState)
+    {
+        int count = 0;
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            BlockPos neighbourPosition = position.Relative(direction);
+            BlockState neighbourState = level.GetBlockState(neighbourPosition);
+            FluidState neighbourFluid = neighbourState.GetFluidState();
+            if (IsSourceBlockOfThisType(neighbourFluid) &&
+                CanPassThroughWall(
+                    level,
+                    position,
+                    blockState,
+                    direction,
+                    neighbourPosition,
+                    neighbourState))
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private bool IsSourceBlockOfThisType(FluidState state) =>
+        !state.IsEmpty() && state.Fluid.IsSame(this) && state.IsSource();
 }
