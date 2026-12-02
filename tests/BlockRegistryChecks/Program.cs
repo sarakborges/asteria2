@@ -12,6 +12,7 @@ using Asteria.Content.Chunks;
 using Asteria.Content.Chunks.Status;
 using Asteria.Content.Identifiers;
 using Asteria.Content.Fluids;
+using BuiltInFluids = Asteria.Content.Fluids.Fluids;
 using Asteria.Content.Registries;
 using Asteria.Content.Storage;
 using Asteria.World.Clocks;
@@ -466,7 +467,14 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:lava")), Blocks.LAVA),
             "Stone, dirt, grass block, water and lava must be present in the production block registry.");
         Require(BuiltInRegistries.Item.Count == 1, "The built-in item registry must contain only the air sentinel.");
-        Require(BuiltInRegistries.Fluid.Count == 3, "The empty, water and lava fluid types should be registered.");
+        Require(
+            BuiltInRegistries.Fluid.Count == 5 &&
+            ReferenceEquals(BuiltInRegistries.Fluid.GetValue(FluidIds.EMPTY), BuiltInFluids.EMPTY) &&
+            ReferenceEquals(BuiltInRegistries.Fluid.GetValue(FluidIds.FLOWING_WATER), BuiltInFluids.FLOWING_WATER) &&
+            ReferenceEquals(BuiltInRegistries.Fluid.GetValue(FluidIds.WATER), BuiltInFluids.WATER) &&
+            ReferenceEquals(BuiltInRegistries.Fluid.GetValue(FluidIds.FLOWING_LAVA), BuiltInFluids.FLOWING_LAVA) &&
+            ReferenceEquals(BuiltInRegistries.Fluid.GetValue(FluidIds.LAVA), BuiltInFluids.LAVA),
+            "Empty, flowing and source water and lava fluid types must all be registered.");
         Require(BuiltInRegistries.Biome.Count == 56, "The built-in biome registry must contain all 56 vanilla Overworld biomes.");
         Require(BuiltInRegistries.PositionSourceType.Count == 1, "The local position-source registry must contain only the block variant.");
         Require(BuiltInRegistries.Timeline.Count == 0, "No built-in timelines should be registered until their complete attribute content is in scope.");
