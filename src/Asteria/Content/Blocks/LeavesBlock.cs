@@ -54,7 +54,7 @@ public sealed class LeavesBlock : Block, IBlockTickHandler, IRandomBlockTickHand
         BlockState state,
         BlockGetter level,
         BlockPos position) =>
-        Shapes.Empty;
+        Shapes.Empty();
 
     public override int GetLightDampening(BlockState state) => 1;
 
