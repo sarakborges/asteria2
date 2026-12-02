@@ -10,6 +10,7 @@ internal static class FlowingFluidChecks
     {
         CheckWaterFallsVertically();
         CheckWaterSpreadsHorizontally();
+        CheckFullBlocksStopFluidSpread();
         CheckLavaUsesItsOwnDropOff();
         CheckWaterSourceRegeneration();
         CheckLavaDoesNotRegenerateSourcesByDefault();
@@ -66,6 +67,32 @@ internal static class FlowingFluidChecks
                 neighbour.GetAmount() == 7 &&
                 !neighbour.GetValue(FlowingFluid.FALLING),
                 $"Water must spread horizontally as level seven toward {direction}.");
+        }
+    }
+
+    private static void CheckFullBlocksStopFluidSpread()
+    {
+        var world = CreateWorld(0x424C4F434B464C55L);
+        BlockPos position = new(4, 20, 4);
+        Require(
+            world.SetBlock(position.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.East(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The blocked fluid fixture must be surrounded by full stone blocks.");
+
+        world.ScheduleFluidTick(position, Fluids.WATER, delay: 1);
+        Require(
+            world.ProcessScheduledFluidTicks() == 0 &&
+            world.GetFluidState(position).IsSourceOfType(Fluids.WATER),
+            "Fluid must not cross full collision faces and must remain at its source.");
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            Require(
+                world.GetFluidState(position.Relative(direction)).IsEmpty(),
+                $"Fluid must not spread through the full block toward {direction}.");
         }
     }
 
