@@ -190,13 +190,14 @@ internal static class MultifaceBlockChecks
             world.SetBlock(position, state, updateFlags: 2),
             "The waterlogged multiface must be placed before neighbour updates.");
 
-        BlockState oneFaceRemaining = multiface.UpdateShape(
+        Block multifaceBlock = multiface;
+        BlockState oneFaceRemaining = multifaceBlock.UpdateShape(
             state,
             world,
             position,
             Direction.NORTH,
             Blocks.AIR.DefaultState);
-        BlockState noFacesRemaining = multiface.UpdateShape(
+        BlockState noFacesRemaining = multifaceBlock.UpdateShape(
             oneFaceRemaining,
             world,
             position,
