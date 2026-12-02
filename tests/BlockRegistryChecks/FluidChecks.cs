@@ -87,11 +87,11 @@ internal static class FluidChecks
             "Fluid state registration must include empty, source and flowing water/lava states.");
         Require(
             Fluid.FluidStateRegistry.GetId(Fluids.EMPTY.DefaultFluidState) == 0 &&
-            Fluid.FluidStateRegistry.GetId(Fluids.FLOWING_WATER.DefaultFluidState) == 1 &&
-            Fluid.FluidStateRegistry.GetId(Fluids.WATER.DefaultFluidState) == 17 &&
-            Fluid.FluidStateRegistry.GetId(Fluids.FLOWING_LAVA.DefaultFluidState) == 19 &&
-            Fluid.FluidStateRegistry.GetId(Fluids.LAVA.DefaultFluidState) == 35,
-            "Fluid state IDs must follow empty, flowing water, water, flowing lava and lava registration order.");
+            Fluid.FluidStateRegistry.GetId(Fluids.FLOWING_WATER.DefaultFluidState) == 9 &&
+            Fluid.FluidStateRegistry.GetId(Fluids.WATER.DefaultFluidState) == 18 &&
+            Fluid.FluidStateRegistry.GetId(Fluids.FLOWING_LAVA.DefaultFluidState) == 27 &&
+            Fluid.FluidStateRegistry.GetId(Fluids.LAVA.DefaultFluidState) == 36,
+            "Fluid default-state IDs must reflect the false-first selection after the registered state combinations are mapped.");
 
         Require(
             Fluids.WATER.GetTickDelay(EmptyBlockGetter.Instance) == 5 &&
