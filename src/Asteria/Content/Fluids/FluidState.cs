@@ -51,6 +51,9 @@ public sealed class FluidState : StateHolder<Fluid, FluidState>
     public VoxelShape GetShape(BlockGetter level, BlockPos position) =>
         Fluid.GetShape(this, level, position);
 
+    public Vec3 GetFlow(BlockGetter level, BlockPos position) =>
+        Fluid.GetFlow(level, position, this);
+
     public AABB? GetAABB(BlockGetter level, BlockPos position) =>
         Fluid.GetAABB(this, level, position);
 

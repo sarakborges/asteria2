@@ -80,6 +80,86 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
             : Shapes.Box(0.0, 0.0, 0.0, 1.0, height, 1.0);
     }
 
+    public override Vec3 GetFlow(BlockGetter level, BlockPos position, FluidState fluidState)
+    {
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(fluidState);
+
+        double flowX = 0.0;
+        double flowZ = 0.0;
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            BlockPos neighbourPosition = position.Relative(direction);
+            FluidState neighbourFluid = level.GetFluidState(neighbourPosition);
+            if (!AffectsFlow(neighbourFluid))
+                continue;
+
+            float neighbourHeight = neighbourFluid.GetOwnHeight();
+            float distance = 0.0f;
+            if (neighbourHeight == 0.0f)
+            {
+                if (!level.GetBlockState(neighbourPosition).Is(BlockTags.BlocksFluidFlow))
+                {
+                    FluidState belowNeighbour = level.GetFluidState(neighbourPosition.Below());
+                    if (AffectsFlow(belowNeighbour))
+                    {
+                        neighbourHeight = belowNeighbour.GetOwnHeight();
+                        if (neighbourHeight > 0.0f)
+                        {
+                            distance = fluidState.GetOwnHeight() -
+                                (neighbourHeight - 0.8888889f);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                distance = fluidState.GetOwnHeight() - neighbourHeight;
+            }
+
+            if (distance != 0.0f)
+            {
+                flowX += direction.GetStepX() * distance;
+                flowZ += direction.GetStepZ() * distance;
+            }
+        }
+
+        Vec3 flow = new(flowX, 0.0, flowZ);
+        if (fluidState.GetValue(FALLING))
+        {
+            foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+            {
+                BlockPos neighbourPosition = position.Relative(direction);
+                if (IsSolidFace(level, neighbourPosition, direction) ||
+                    IsSolidFace(level, neighbourPosition.Above(), direction))
+                {
+                    flow = flow.Normalize().Add(0.0, -6.0, 0.0);
+                    break;
+                }
+            }
+        }
+
+        return flow.Normalize();
+    }
+
+    private bool AffectsFlow(FluidState fluidState) =>
+        fluidState.IsEmpty() || fluidState.Fluid.IsSame(this);
+
+    private bool IsSolidFace(BlockGetter level, BlockPos position, Direction direction)
+    {
+        BlockState state = level.GetBlockState(position);
+        FluidState fluidState = level.GetFluidState(position);
+        if (fluidState.Fluid.IsSame(this))
+            return false;
+        if (ReferenceEquals(direction, Direction.UP))
+            return true;
+        if (state.Block is IceBlock)
+            return false;
+
+        return state.IsFaceSturdy(level, position, direction);
+    }
+
     public static int GetLegacyLevel(FluidState state) =>
         state.IsSource()
             ? 0

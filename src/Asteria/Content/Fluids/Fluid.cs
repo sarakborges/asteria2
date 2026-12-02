@@ -63,6 +63,14 @@ public abstract class Fluid
 
     public abstract VoxelShape GetShape(FluidState state, BlockGetter level, BlockPos position);
 
+    public virtual Vec3 GetFlow(BlockGetter level, BlockPos position, FluidState state)
+    {
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(state);
+        return Vec3.ZERO;
+    }
+
     public bool Is(TagKey<Fluid> tag) =>
         BuiltInRegistryHolder?.Is(tag) ?? false;
 
