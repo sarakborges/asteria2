@@ -13,6 +13,7 @@ internal static class FlowingFluidChecks
         CheckFluidTickWaitsForDelay();
         CheckWaterSpreadsHorizontally();
         CheckSlopeSearchPrefersTheNearestHole();
+        CheckFluidFlowDirectionVectors();
         CheckFullBlocksStopFluidSpread();
         CheckLavaUsesItsOwnDropOff();
         CheckWaterSourceRegeneration();
@@ -171,6 +172,47 @@ internal static class FlowingFluidChecks
             ReferenceEquals(world.GetFluidState(eastTarget).Fluid, Fluids.FLOWING_WATER) &&
             world.GetFluidState(southTarget).IsEmpty(),
             "Water must prefer the east path whose hole is four steps away over the south path whose hole lies beyond the search distance.");
+    }
+
+    private static void CheckFluidFlowDirectionVectors()
+    {
+        var world = CreateWorld(0x464C4F5744495245L);
+        BlockPos sourcePosition = new(4, 20, 4);
+        Require(
+            world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(
+                sourcePosition.East(),
+                Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 4),
+                updateFlags: 2),
+            "The fluid flow-vector fixture must contain a source and a lower east-side fluid level.");
+
+        Vec3 horizontalFlow = world.GetFluidState(sourcePosition).GetFlow(world, sourcePosition);
+        Require(
+            horizontalFlow.X > 0.99 &&
+            Math.Abs(horizontalFlow.Y) < 1.0E-6 &&
+            Math.Abs(horizontalFlow.Z) < 1.0E-6,
+            "Fluid flow vectors must point toward neighbouring fluid with a lower surface.");
+
+        BlockPos fallingPosition = new(8, 20, 4);
+        Require(
+            world.SetBlock(
+                fallingPosition,
+                Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 8),
+                updateFlags: 2) &&
+            world.SetBlock(fallingPosition.East(), Blocks.STONE.DefaultState, updateFlags: 2),
+            "The falling fluid fixture must have a horizontal solid face.");
+
+        Vec3 fallingFlow = world.GetFluidState(fallingPosition).GetFlow(world, fallingPosition);
+        Require(
+            fallingFlow.Y < -0.99 &&
+            Math.Abs(fallingFlow.X) < 1.0E-6 &&
+            Math.Abs(fallingFlow.Z) < 1.0E-6,
+            "Falling fluid adjacent to a solid horizontal face must receive a downward flow component.");
+
+        Vec3 emptyFlow = Fluids.EMPTY.DefaultFluidState.GetFlow(world, sourcePosition);
+        Require(
+            emptyFlow.X == 0.0 && emptyFlow.Y == 0.0 && emptyFlow.Z == 0.0,
+            "Empty fluid states must expose a zero flow vector.");
     }
 
     private static void CheckFullBlocksStopFluidSpread()
