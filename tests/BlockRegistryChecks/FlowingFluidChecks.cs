@@ -610,15 +610,19 @@ internal static class FlowingFluidChecks
         BlockPos waterNeighbour = lavaPosition.East();
         Require(
             lateralWorld.SetBlock(lavaPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            lateralWorld.SetBlock(lavaPosition.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            lateralWorld.SetBlock(lavaPosition.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            lateralWorld.SetBlock(lavaPosition.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             lateralWorld.SetBlock(lavaPosition, Blocks.LAVA.DefaultState, updateFlags: 2) &&
             lateralWorld.SetBlock(waterNeighbour, Blocks.WATER.DefaultState, updateFlags: 2),
-            "The lateral lava-water fixture must be placed before checking directional replacement.");
+            "The lateral lava-water fixture must isolate water as the only horizontal outlet.");
 
         lateralWorld.ScheduleFluidTick(lavaPosition, Fluids.LAVA, delay: 1);
         Require(
-            ProcessFluidTicks(lateralWorld) == 1 &&
-            lateralWorld.GetFluidState(waterNeighbour).IsSourceOfType(Fluids.WATER),
-            "Lava must not replace water through a horizontal connection.");
+            ProcessFluidTicks(lateralWorld) == 0 &&
+            lateralWorld.GetFluidState(waterNeighbour).IsSourceOfType(Fluids.WATER) &&
+            lateralWorld.GetFluidState(lavaPosition).IsSourceOfType(Fluids.LAVA),
+            "Lava must not replace water through a horizontal connection or report a change when all other outlets are blocked.");
     }
 
     private static void CheckStaleFluidTicksAreIgnored()
