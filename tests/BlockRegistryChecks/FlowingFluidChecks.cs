@@ -12,6 +12,7 @@ internal static class FlowingFluidChecks
         CheckWaterFallsVertically();
         CheckFluidTickWaitsForDelay();
         CheckWaterSpreadsHorizontally();
+        CheckSlopeSearchPrefersTheNearestHole();
         CheckFullBlocksStopFluidSpread();
         CheckLavaUsesItsOwnDropOff();
         CheckWaterSourceRegeneration();
@@ -106,6 +107,70 @@ internal static class FlowingFluidChecks
                 !neighbour.GetValue(FlowingFluid.FALLING),
                 $"Water must spread horizontally as level seven toward {direction}.");
         }
+    }
+
+    private static void CheckSlopeSearchPrefersTheNearestHole()
+    {
+        var world = CreateWorld(0x534C4F5045534541L);
+        BlockPos source = new(4, 20, 4);
+        BlockPos eastTarget = source.East();
+        BlockPos southTarget = source.South();
+
+        Require(
+            world.SetBlock(source.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(southTarget.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(source.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(source.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(southTarget.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget.Relative(Direction.EAST).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget.Relative(Direction.EAST).Relative(Direction.EAST).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget.Relative(Direction.EAST).Relative(Direction.EAST).Relative(Direction.EAST).Below(), Blocks.STONE.DefaultState, updateFlags: 2),
+            "The slope-search fixture must have one supported route ending in a hole at the fourth step.");
+
+        for (int offset = 1; offset <= 4; offset++)
+        {
+            BlockPos southPath = southTarget.Offset(0, 0, offset);
+            if (offset <= 4)
+            {
+                Require(
+                    world.SetBlock(southPath.Below(), Blocks.STONE.DefaultState, updateFlags: 2),
+                    "The competing south route must remain supported through the fourth step.");
+            }
+        }
+
+        for (int offset = 1; offset <= 4; offset++)
+        {
+            BlockPos eastSideNorth = eastTarget.Offset(offset, 0, -1);
+            BlockPos eastSideSouth = eastTarget.Offset(offset, 0, 1);
+            Require(
+                world.SetBlock(eastSideNorth, Blocks.STONE.DefaultState, updateFlags: 2) &&
+                world.SetBlock(eastSideSouth, Blocks.STONE.DefaultState, updateFlags: 2),
+                "Side walls must keep the east slope path isolated.");
+        }
+
+        for (int offset = 1; offset <= 5; offset++)
+        {
+            BlockPos southSideWest = southTarget.Offset(-1, 0, offset);
+            BlockPos southSideEast = southTarget.Offset(1, 0, offset);
+            Require(
+                world.SetBlock(southSideWest, Blocks.STONE.DefaultState, updateFlags: 2) &&
+                world.SetBlock(southSideEast, Blocks.STONE.DefaultState, updateFlags: 2),
+                "Side walls must keep the longer south slope path isolated.");
+        }
+
+        Require(
+            world.SetBlock(source, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The water source must be placed before slope search.");
+        world.ScheduleFluidTick(source, Fluids.WATER, delay: 1);
+
+        Require(
+            ProcessFluidTicks(world) == 1 &&
+            ReferenceEquals(world.GetFluidState(eastTarget).Fluid, Fluids.FLOWING_WATER) &&
+            world.GetFluidState(southTarget).IsEmpty(),
+            "Water must prefer the east path whose hole is four steps away over the south path whose hole lies beyond the search distance.");
     }
 
     private static void CheckFullBlocksStopFluidSpread()
