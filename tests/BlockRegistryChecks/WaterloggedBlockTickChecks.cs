@@ -73,6 +73,10 @@ internal static class WaterloggedBlockTickChecks
             Direction.NORTH,
             Blocks.AIR.DefaultState);
 
+        Require(
+            world.GetFluidState(plantPosition).IsSourceOfType(Fluids.WATER),
+            "Blocks that expose the generic waterlogged property must receive the default source-water fluid state.");
+
         var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
         Require(
             fluidTicks.HasScheduledTick(fencePosition, Fluids.WATER) &&
