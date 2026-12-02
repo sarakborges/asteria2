@@ -93,6 +93,53 @@ internal static class WaterloggedBlockTickChecks
             ReferenceEquals(updatedPlant, Blocks.AIR.DefaultState),
             "Base-typed double-plant updates must remove a lower half without its upper partner.");
 
+        var gate = new FenceGateBlock(
+            BlockProperties.Of(),
+            createIntrusiveRegistryHolder: false);
+        gate.InitializeStateCaches();
+        BlockPos gatePosition = new(4, 20, 0);
+        Require(
+            world.SetBlock(gatePosition, gate.DefaultState, 2) &&
+            world.SetBlock(gatePosition.East(), Blocks.COBBLESTONE_WALL.DefaultState, 2),
+            "The fence-gate worldgen fixture must be placed before shape dispatch.");
+        Block gateBlock = gate;
+        Asteria.World.LevelGen.WorldGenLevel worldGenLevel = world;
+        BlockState updatedGate = gateBlock.UpdateShape(
+            gate.DefaultState,
+            worldGenLevel,
+            gatePosition,
+            Direction.EAST,
+            Blocks.COBBLESTONE_WALL.DefaultState);
+        Require(
+            updatedGate.GetValue(FenceGateBlock.IN_WALL),
+            "The base WorldGenLevel overload must forward neighbour state to a BlockGetter override.");
+
+        var stairs = new StairBlock(
+            Blocks.STONE.DefaultState,
+            BlockProperties.Of().NoOcclusion(),
+            createIntrusiveRegistryHolder: false);
+        stairs.InitializeStateCaches();
+        BlockPos stairPosition = new(6, 20, 0);
+        BlockState stairState = stairs.DefaultState
+            .SetValue(StairBlock.FACING, Direction.NORTH)
+            .SetValue(StairBlock.HALF, StairHalf.BOTTOM);
+        BlockState northStair = stairs.DefaultState
+            .SetValue(StairBlock.FACING, Direction.WEST)
+            .SetValue(StairBlock.HALF, StairHalf.BOTTOM);
+        Require(
+            world.SetBlock(stairPosition, stairState, 2) &&
+            world.SetBlock(stairPosition.North(), northStair, 2),
+            "The stair worldgen fixture must be placed before shape dispatch.");
+        Block stairBlock = stairs;
+        BlockState updatedStair = stairBlock.UpdateShape(
+            stairState,
+            worldGenLevel,
+            stairPosition,
+            Direction.NORTH);
+        Require(
+            updatedStair.GetValue(StairBlock.SHAPE) == StairsShape.OUTER_LEFT,
+            "The base WorldGenLevel overload must forward to a BlockGetter stair override.");
+
         Require(
             world.GetFluidState(plantPosition).IsSourceOfType(Fluids.WATER),
             "Blocks that expose the generic waterlogged property must receive the default source-water fluid state.");
