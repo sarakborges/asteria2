@@ -110,7 +110,47 @@ public class Block
     public virtual FluidState GetFluidState(BlockState state)
     {
         ArgumentNullException.ThrowIfNull(state);
-        return global::Asteria.Content.Fluids.Fluids.EMPTY.DefaultFluidState;
+        return HasFluidContainer(state) && state.GetValue(BlockStateProperties.WATERLOGGED)
+            ? Fluids.WATER.DefaultFluidState
+            : Fluids.EMPTY.DefaultFluidState;
+    }
+
+    public virtual bool HasFluidContainer(BlockState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        return state.Definition.Properties.Contains(BlockStateProperties.WATERLOGGED);
+    }
+
+    public virtual bool CanPlaceLiquid(
+        BlockGetter level,
+        BlockPos position,
+        BlockState state,
+        Fluid fluid)
+    {
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(fluid);
+
+        return HasFluidContainer(state) &&
+               !state.GetValue(BlockStateProperties.WATERLOGGED) &&
+               fluid.Is(FluidTags.Water);
+    }
+
+    public virtual BlockState PlaceLiquid(
+        BlockGetter level,
+        BlockPos position,
+        BlockState state,
+        FluidState fluidState)
+    {
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(fluidState);
+
+        return CanPlaceLiquid(level, position, state, fluidState.Fluid)
+            ? state.SetValue(BlockStateProperties.WATERLOGGED, true)
+            : state;
     }
 
     public virtual bool IsPathfindable(BlockState state, PathComputationType type) =>
