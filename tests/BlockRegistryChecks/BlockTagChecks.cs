@@ -206,6 +206,7 @@ internal static class BlockTagChecks
             Blocks.CRACKED_NETHER_BRICKS,
             Blocks.CHISELED_NETHER_BRICKS,
             Blocks.RED_NETHER_BRICKS,
+            Blocks.RED_NETHER_BRICK_STAIRS,
             Blocks.RED_NETHER_BRICK_SLAB,
             Blocks.BRICKS,
             Blocks.BRICK_STAIRS,

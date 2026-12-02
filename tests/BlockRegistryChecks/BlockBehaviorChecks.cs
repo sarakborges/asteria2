@@ -563,7 +563,8 @@ internal static class BlockBehaviorChecks
             (Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.SMOOTH_QUARTZ, MapColor.QUARTZ, 2.0f, 6.0f, "Smooth quartz"),
             (Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE, MapColor.SAND, 0.8f, 0.8f, "Sandstone"),
             (Blocks.SMOOTH_SANDSTONE_STAIRS, Blocks.SMOOTH_SANDSTONE, MapColor.SAND, 2.0f, 6.0f, "Smooth sandstone"),
-            (Blocks.NETHER_BRICK_STAIRS, Blocks.NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, "Nether brick")
+            (Blocks.NETHER_BRICK_STAIRS, Blocks.NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, "Nether brick"),
+            (Blocks.RED_NETHER_BRICK_STAIRS, Blocks.RED_NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, "Red nether brick")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
@@ -825,13 +826,17 @@ internal static class BlockBehaviorChecks
 
     private static void CheckRedNetherBrickBlock()
     {
-        BlockState state = Blocks.RED_NETHER_BRICKS.DefaultState;
-        Require(
-            ReferenceEquals(Blocks.RED_NETHER_BRICKS.GetDefaultMapColor(), MapColor.NETHER) &&
-            state.DestroySpeed == 2.0f &&
-            state.RequiresCorrectToolForDrops &&
-            Blocks.RED_NETHER_BRICKS.ExplosionResistance == 6.0f,
-            "Red Nether bricks must retain their Nether map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+        Block[] blocks = [Blocks.RED_NETHER_BRICKS, Blocks.RED_NETHER_BRICK_STAIRS];
+        foreach (Block block in blocks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.NETHER) &&
+                state.DestroySpeed == 2.0f &&
+                state.RequiresCorrectToolForDrops &&
+                block.ExplosionResistance == 6.0f,
+                "Red Nether brick variants must retain their Nether map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+        }
     }
 
     private static void CheckDripstoneAndObsidianBlocks()
