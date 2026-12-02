@@ -17,6 +17,7 @@ internal static class FlowingFluidChecks
         CheckWaterSourceRegeneration();
         CheckLavaDoesNotRegenerateSourcesByDefault();
         CheckLavaReactsWithWaterBelow();
+        CheckFluidSpecificReplacementRules();
         CheckStaleFluidTicksAreIgnored();
     }
 
@@ -214,6 +215,55 @@ internal static class FlowingFluidChecks
             ReferenceEquals(world.GetBlockState(waterPosition).Block, Blocks.STONE) &&
             world.GetFluidState(lavaPosition).IsSourceOfType(Fluids.LAVA),
             "Downward lava flow into a liquid water block must convert the water position to stone.");
+    }
+
+    private static void CheckFluidSpecificReplacementRules()
+    {
+        var waterWorld = CreateWorld(0x5741544552524550L);
+        BlockPos waterPosition = new(4, 21, 4);
+        BlockPos tallLavaPosition = waterPosition.Below();
+        Require(
+            waterWorld.SetBlock(tallLavaPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            waterWorld.SetBlock(tallLavaPosition, Blocks.LAVA.DefaultState.SetValue(LiquidBlock.LEVEL, 3), updateFlags: 2) &&
+            waterWorld.SetBlock(waterPosition, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The tall-lava replacement fixture must have support and a source of water above it.");
+
+        waterWorld.ScheduleFluidTick(waterPosition, Fluids.WATER, delay: 1);
+        Require(
+            ProcessFluidTicks(waterWorld) == 1 &&
+            ReferenceEquals(waterWorld.GetFluidState(tallLavaPosition).Fluid, Fluids.FLOWING_WATER) &&
+            waterWorld.GetFluidState(tallLavaPosition).GetValue(FlowingFluid.FALLING),
+            "Water must replace sufficiently tall lava when flowing downward.");
+
+        var shallowLavaWorld = CreateWorld(0x5348414C4C4F574CL);
+        BlockPos shallowWaterPosition = new(4, 21, 4);
+        BlockPos shallowLavaPosition = shallowWaterPosition.Below();
+        Require(
+            shallowLavaWorld.SetBlock(shallowLavaPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            shallowLavaWorld.SetBlock(shallowLavaPosition, Blocks.LAVA.DefaultState.SetValue(LiquidBlock.LEVEL, 5), updateFlags: 2) &&
+            shallowLavaWorld.SetBlock(shallowWaterPosition, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The shallow-lava replacement fixture must be placed before checking the height threshold.");
+
+        shallowLavaWorld.ScheduleFluidTick(shallowWaterPosition, Fluids.WATER, delay: 1);
+        Require(
+            ProcessFluidTicks(shallowLavaWorld) == 1 &&
+            ReferenceEquals(shallowLavaWorld.GetFluidState(shallowLavaPosition).Fluid, Fluids.FLOWING_LAVA),
+            "Water must not replace lava whose surface is below the replacement height threshold.");
+
+        var lateralWorld = CreateWorld(0x4C4156414C415445L);
+        BlockPos lavaPosition = new(4, 20, 4);
+        BlockPos waterNeighbour = lavaPosition.East();
+        Require(
+            lateralWorld.SetBlock(lavaPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            lateralWorld.SetBlock(lavaPosition, Blocks.LAVA.DefaultState, updateFlags: 2) &&
+            lateralWorld.SetBlock(waterNeighbour, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The lateral lava-water fixture must be placed before checking directional replacement.");
+
+        lateralWorld.ScheduleFluidTick(lavaPosition, Fluids.LAVA, delay: 1);
+        Require(
+            ProcessFluidTicks(lateralWorld) == 1 &&
+            lateralWorld.GetFluidState(waterNeighbour).IsSourceOfType(Fluids.WATER),
+            "Lava must not replace water through a horizontal connection.");
     }
 
     private static void CheckStaleFluidTicksAreIgnored()
