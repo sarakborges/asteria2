@@ -12,6 +12,8 @@ public class WaterFluid : SourceFluid
 
     public override int GetTickDelay(BlockGetter level) => 5;
 
+    protected override bool CanConvertToSource(BlockGetter level) => true;
+
     public override int GetDropOff(BlockGetter level) => 1;
 
     public override int GetSlopeFindDistance(BlockGetter level) => 4;
