@@ -38,7 +38,7 @@ internal static class LeavesBlockChecks
             "Leaves must expose 7 distance values, persistence and waterlogging with vanilla defaults.");
 
         Require(
-            leaves.GetBlockSupportShape(leaves.DefaultState, EmptyBlockGetter.Instance, BlockPos.Zero).IsEmpty &&
+            leaves.GetBlockSupportShape(leaves.DefaultState, EmptyBlockGetter.Instance, BlockPos.Zero).IsEmpty() &&
             leaves.GetLightDampening(leaves.DefaultState) == 1,
             "Leaves must provide no block-support face and dampen light by one.");
 
