@@ -90,6 +90,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.PURPUR_SLAB),
             GetHolder(BuiltInBlocks.PRISMARINE),
             GetHolder(BuiltInBlocks.DARK_PRISMARINE),
+            GetHolder(BuiltInBlocks.DARK_PRISMARINE_STAIRS),
             GetHolder(BuiltInBlocks.PRISMARINE_BRICKS),
             GetHolder(BuiltInBlocks.PRISMARINE_SLAB),
             GetHolder(BuiltInBlocks.DARK_PRISMARINE_SLAB),

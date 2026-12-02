@@ -554,7 +554,8 @@ internal static class BlockBehaviorChecks
             (Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILES, MapColor.DEEPSLATE, 3.5f, 6.0f, "Deepslate tile"),
             (Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, "Cobbled deepslate"),
             (Blocks.POLISHED_DEEPSLATE_STAIRS, Blocks.POLISHED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, "Polished deepslate"),
-            (Blocks.END_STONE_BRICK_STAIRS, Blocks.END_STONE_BRICKS, MapColor.SAND, 3.0f, 9.0f, "End stone brick")
+            (Blocks.END_STONE_BRICK_STAIRS, Blocks.END_STONE_BRICKS, MapColor.SAND, 3.0f, 9.0f, "End stone brick"),
+            (Blocks.DARK_PRISMARINE_STAIRS, Blocks.DARK_PRISMARINE, MapColor.DIAMOND, 1.5f, 6.0f, "Dark prismarine")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
@@ -771,6 +772,7 @@ internal static class BlockBehaviorChecks
         [
             (Blocks.PRISMARINE, MapColor.COLOR_CYAN, "prismarine"),
             (Blocks.DARK_PRISMARINE, MapColor.DIAMOND, "dark prismarine"),
+            (Blocks.DARK_PRISMARINE_STAIRS, MapColor.DIAMOND, "dark prismarine stairs"),
             (Blocks.PRISMARINE_BRICKS, MapColor.DIAMOND, "prismarine bricks")
         ];
 
