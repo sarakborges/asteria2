@@ -160,6 +160,15 @@ internal static class FlowingFluidChecks
     {
         var world = CreateWorld(0x5741544552534944L);
         BlockPos sourcePosition = new(4, 20, 4);
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            BlockPos neighbourPosition = sourcePosition.Relative(direction);
+            Require(
+                world.SetBlock(neighbourPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+                world.SetBlock(neighbourPosition, Blocks.AIR.DefaultState, updateFlags: 2),
+                $"The horizontal flow target toward {direction} must be empty and supported.");
+        }
+
         Require(
             world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2),
