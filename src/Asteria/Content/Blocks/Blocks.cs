@@ -88,6 +88,10 @@ public static class Blocks
     public static Block TUFF { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block TUFF_STAIRS { get; } = new StairBlock(
+        TUFF.DefaultState,
+        BlockProperties.OfFullCopy(TUFF));
+
     public static Block POWDER_SNOW { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SNOW).Strength(0.25f).DynamicShape().NoOcclusion()
             .IsRedstoneConductor(static (_, _, _) => false));
@@ -662,6 +666,7 @@ public static class Blocks
         Register("emerald_block", EMERALD_BLOCK);
         Register("raw_gold_block", RAW_GOLD_BLOCK);
         Register("tuff", TUFF);
+        Register("tuff_stairs", TUFF_STAIRS);
         Register("powder_snow", POWDER_SNOW);
         Register("sand", SAND);
         Register("sandstone", SANDSTONE);

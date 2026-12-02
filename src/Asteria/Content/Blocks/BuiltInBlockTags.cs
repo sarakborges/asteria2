@@ -168,6 +168,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.SULFUR),
             GetHolder(BuiltInBlocks.TERRACOTTA),
             GetHolder(BuiltInBlocks.TUFF),
+            GetHolder(BuiltInBlocks.TUFF_STAIRS),
         ];
 
         Holder<Block>[] walls =

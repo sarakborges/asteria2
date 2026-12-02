@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 196, "Exactly 196 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 197, "Exactly 197 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -333,7 +333,7 @@ internal static class Program
             ("raw_copper_block", Blocks.RAW_COPPER_BLOCK), ("gravel", Blocks.GRAVEL),
             ("raw_iron_block", Blocks.RAW_IRON_BLOCK), ("iron_block", Blocks.IRON_BLOCK), ("iron_bars", Blocks.IRON_BARS),
             ("gold_block", Blocks.GOLD_BLOCK), ("emerald_block", Blocks.EMERALD_BLOCK),
-            ("raw_gold_block", Blocks.RAW_GOLD_BLOCK), ("tuff", Blocks.TUFF), ("tuff_wall", Blocks.TUFF_WALL),
+            ("raw_gold_block", Blocks.RAW_GOLD_BLOCK), ("tuff", Blocks.TUFF), ("tuff_stairs", Blocks.TUFF_STAIRS), ("tuff_wall", Blocks.TUFF_WALL),
             ("powder_snow", Blocks.POWDER_SNOW), ("sand", Blocks.SAND),
             ("sandstone", Blocks.SANDSTONE), ("sandstone_stairs", Blocks.SANDSTONE_STAIRS), ("cinnabar", Blocks.CINNABAR), ("cinnabar_wall", Blocks.CINNABAR_WALL), ("cinnabar_polished", Blocks.POLISHED_CINNABAR), ("cinnabar_bricks", Blocks.CINNABAR_BRICKS), ("cinnabar_polished_wall", Blocks.POLISHED_CINNABAR_WALL), ("cinnabar_brick_wall", Blocks.CINNABAR_BRICK_WALL),
             ("cinnabar_chiseled", Blocks.CHISELED_CINNABAR),
@@ -446,6 +446,7 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:tuff_bricks_chiseled")), Blocks.CHISELED_TUFF_BRICKS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:tuff_polished")), Blocks.POLISHED_TUFF) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:tuff_bricks")), Blocks.TUFF_BRICKS) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:tuff_stairs")), Blocks.TUFF_STAIRS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:tuff_slab")), Blocks.TUFF_SLAB) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:tuff_brick_slab")), Blocks.TUFF_BRICK_SLAB) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:tuff_polished_slab")), Blocks.POLISHED_TUFF_SLAB) &&
@@ -930,10 +931,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 196 &&
+            BuiltInRegistries.Block.Count == 197 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 196 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 197 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(

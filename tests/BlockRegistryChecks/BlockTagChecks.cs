@@ -264,6 +264,7 @@ internal static class BlockTagChecks
             Blocks.SULFUR,
             Blocks.TERRACOTTA,
             Blocks.TUFF,
+            Blocks.TUFF_STAIRS,
         ];
         Require(
             expectedMotionBlocks.All(block =>
