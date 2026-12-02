@@ -21,6 +21,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
 
     protected FlowingFluid()
     {
+        RegisterDefaultState(DefaultFluidState.SetValue(FALLING, false));
     }
 
     protected override void CreateFluidStateDefinition(StateDefinitionBuilder<Fluid, FluidState> builder) =>
