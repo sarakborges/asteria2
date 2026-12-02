@@ -138,7 +138,7 @@ public sealed class WallBlock : Block
         return UpdateShapeFromConnections(state, level, abovePosition, aboveState, north, east, south, west);
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         WorldGenLevel level,
         BlockPos position,
@@ -148,7 +148,7 @@ public sealed class WallBlock : Block
         return UpdateShape(state, (BlockGetter)level, position, directionToNeighbour);
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         BlockGetter level,
         BlockPos position,
