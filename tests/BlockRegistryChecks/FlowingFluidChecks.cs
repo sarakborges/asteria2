@@ -248,6 +248,20 @@ internal static class FlowingFluidChecks
         Require(
             emptyFlow.X == 0.0 && emptyFlow.Y == 0.0 && emptyFlow.Z == 0.0,
             "Empty fluid states must expose a zero flow vector.");
+
+        BlockPos icePosition = new(12, 20, 4);
+        Require(
+            world.SetBlock(
+                icePosition,
+                Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 8),
+                updateFlags: 2) &&
+            world.SetBlock(icePosition.East(), Blocks.ICE.DefaultState, updateFlags: 2),
+            "The falling fluid ice fixture must be placed before checking solid-face exceptions.");
+
+        Vec3 iceFlow = world.GetFluidState(icePosition).GetFlow(world, icePosition);
+        Require(
+            iceFlow.X == 0.0 && iceFlow.Y == 0.0 && iceFlow.Z == 0.0,
+            "Ice must not be treated as a solid face that redirects falling fluid flow.");
     }
 
     private static void CheckBlocksFluidFlowTagSuppressesLowerNeighbourGradient()
