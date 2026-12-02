@@ -1,0 +1,119 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Fluids;
+using Asteria.Core;
+using Asteria.World;
+using Asteria.World.Level;
+
+internal static class FlowingFluidChecks
+{
+    public static void Run()
+    {
+        CheckWaterFallsVertically();
+        CheckWaterSpreadsHorizontally();
+        CheckLavaUsesItsOwnDropOff();
+        CheckStaleFluidTicksAreIgnored();
+    }
+
+    private static OverworldWorld CreateWorld(long seed) =>
+        new(seed, LevelHeightAccessor.Create(-16, 48));
+
+    private static void CheckWaterFallsVertically()
+    {
+        var world = CreateWorld(0x574154455246414CL);
+        BlockPos sourcePosition = new(4, 20, 4);
+
+        Require(
+            world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The source water block must be placed before its fluid tick.");
+
+        world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 1);
+        Require(
+            world.ProcessScheduledFluidTicks() == 1,
+            "A scheduled source-water tick must execute.");
+
+        FluidState below = world.GetFluidState(sourcePosition.Below());
+        Require(
+            ReferenceEquals(below.Fluid, Fluids.FLOWING_WATER) &&
+            below.GetAmount() == FluidState.AmountFull &&
+            below.GetValue(FlowingFluid.FALLING),
+            "Water must flow downward as a falling level-eight fluid.");
+        Require(
+            ReferenceEquals(world.GetFluidState(sourcePosition).Fluid, Fluids.WATER),
+            "The source water block must remain a source after flowing downward.");
+    }
+
+    private static void CheckWaterSpreadsHorizontally()
+    {
+        var world = CreateWorld(0x5741544552534944L);
+        BlockPos sourcePosition = new(4, 20, 4);
+        Require(
+            world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The supported source water fixture must be placed before its fluid tick.");
+
+        world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 1);
+        Require(
+            world.ProcessScheduledFluidTicks() == 1,
+            "A supported source-water tick must execute.");
+
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            FluidState neighbour = world.GetFluidState(sourcePosition.Relative(direction));
+            Require(
+                ReferenceEquals(neighbour.Fluid, Fluids.FLOWING_WATER) &&
+                neighbour.GetAmount() == 7 &&
+                !neighbour.GetValue(FlowingFluid.FALLING),
+                $"Water must spread horizontally as level seven toward {direction}.");
+        }
+    }
+
+    private static void CheckLavaUsesItsOwnDropOff()
+    {
+        var world = CreateWorld(0x4C41564153494445L);
+        BlockPos sourcePosition = new(4, 20, 4);
+        Require(
+            world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition, Blocks.LAVA.DefaultState, updateFlags: 2),
+            "The supported source lava fixture must be placed before its fluid tick.");
+
+        world.ScheduleFluidTick(sourcePosition, Fluids.LAVA, delay: 1);
+        Require(
+            world.ProcessScheduledFluidTicks() == 1,
+            "A supported source-lava tick must execute.");
+
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            FluidState neighbour = world.GetFluidState(sourcePosition.Relative(direction));
+            Require(
+                ReferenceEquals(neighbour.Fluid, Fluids.FLOWING_LAVA) &&
+                neighbour.GetAmount() == 6 &&
+                !neighbour.GetValue(FlowingFluid.FALLING),
+                $"Lava must spread horizontally as level six toward {direction}.");
+        }
+    }
+
+    private static void CheckStaleFluidTicksAreIgnored()
+    {
+        var world = CreateWorld(0x5354414C45464C55L);
+        BlockPos position = new(4, 20, 4);
+        Require(
+            world.SetBlock(position, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The stale fluid-tick fixture must be placed before scheduling.");
+
+        world.ScheduleFluidTick(position, Fluids.WATER, delay: 1);
+        Require(
+            world.SetBlock(position, Blocks.STONE.DefaultState, updateFlags: 2),
+            "The fluid source must be replaced before its scheduled tick executes.");
+
+        Require(
+            world.ProcessScheduledFluidTicks() == 0 &&
+            ReferenceEquals(world.GetBlockState(position).Block, Blocks.STONE),
+            "A stale fluid tick must not replace a block after its fluid state has changed.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}
