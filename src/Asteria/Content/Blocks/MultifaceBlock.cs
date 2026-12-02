@@ -113,11 +113,6 @@ public class MultifaceBlock : Block
         return directions;
     }
 
-    public override FluidState GetFluidState(BlockState state) =>
-        state.GetValue(WATERLOGGED)
-            ? Fluids.WATER.DefaultFluidState
-            : base.GetFluidState(state);
-
     public override VoxelShape GetShape(BlockState state, BlockGetter level, BlockPos position) =>
         _shapes[state];
 
