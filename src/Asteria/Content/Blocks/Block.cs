@@ -143,7 +143,7 @@ public class Block
         ArgumentNullException.ThrowIfNull(position);
         ArgumentNullException.ThrowIfNull(direction);
         BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
-        return state;
+        return UpdateShape(state, (BlockGetter)level, position, direction);
     }
 
     public virtual BlockState UpdateShape(
@@ -153,8 +153,13 @@ public class Block
         Direction direction,
         BlockState neighbourState)
     {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(direction);
         ArgumentNullException.ThrowIfNull(neighbourState);
-        return UpdateShape(state, level, position, direction);
+        BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
+        return UpdateShape(state, (BlockGetter)level, position, direction, neighbourState);
     }
 
     public virtual FluidState GetFluidState(BlockState state)
