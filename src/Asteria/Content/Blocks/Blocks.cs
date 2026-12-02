@@ -434,6 +434,10 @@ public static class Blocks
     public static Block END_STONE_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
 
+    public static Block END_STONE_BRICK_STAIRS { get; } = new StairBlock(
+        END_STONE_BRICKS.DefaultState,
+        BlockProperties.OfFullCopy(END_STONE_BRICKS));
+
     public static Block END_STONE_BRICK_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(3.0f, 9.0f));
 
@@ -651,6 +655,7 @@ public static class Blocks
         Register("obsidian", OBSIDIAN);
         Register("end_stone", END_STONE);
         Register("end_stone_bricks", END_STONE_BRICKS);
+        Register("end_stone_brick_stairs", END_STONE_BRICK_STAIRS);
         Register("end_stone_brick_slab", END_STONE_BRICK_SLAB);
         Register("quartz_block", QUARTZ_BLOCK);
         Register("quartz_block_chiseled", CHISELED_QUARTZ_BLOCK);

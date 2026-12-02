@@ -175,6 +175,7 @@ internal static class BlockTagChecks
             Blocks.OBSIDIAN,
             Blocks.END_STONE,
             Blocks.END_STONE_BRICKS,
+            Blocks.END_STONE_BRICK_STAIRS,
             Blocks.END_STONE_BRICK_SLAB,
             Blocks.QUARTZ_BLOCK,
             Blocks.CHISELED_QUARTZ_BLOCK,
