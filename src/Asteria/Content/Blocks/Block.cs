@@ -5,6 +5,7 @@ using Asteria.Content.Registries;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
+using Asteria.World.LevelGen;
 using Asteria.World.Pathfinding;
 
 namespace Asteria.Content.Blocks;
@@ -105,6 +106,55 @@ public class Block
         ArgumentNullException.ThrowIfNull(level);
         ArgumentNullException.ThrowIfNull(position);
         return true;
+    }
+
+    public virtual BlockState UpdateShape(
+        BlockState state,
+        BlockGetter level,
+        BlockPos position,
+        Direction direction)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(direction);
+        return state;
+    }
+
+    public virtual BlockState UpdateShape(
+        BlockState state,
+        BlockGetter level,
+        BlockPos position,
+        Direction direction,
+        BlockState neighbourState)
+    {
+        ArgumentNullException.ThrowIfNull(neighbourState);
+        return UpdateShape(state, level, position, direction);
+    }
+
+    public virtual BlockState UpdateShape(
+        BlockState state,
+        WorldGenLevel level,
+        BlockPos position,
+        Direction direction)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(level);
+        ArgumentNullException.ThrowIfNull(position);
+        ArgumentNullException.ThrowIfNull(direction);
+        BlockFluidTicks.ScheduleWaterTickIfNeeded(state, level, position);
+        return state;
+    }
+
+    public virtual BlockState UpdateShape(
+        BlockState state,
+        WorldGenLevel level,
+        BlockPos position,
+        Direction direction,
+        BlockState neighbourState)
+    {
+        ArgumentNullException.ThrowIfNull(neighbourState);
+        return UpdateShape(state, level, position, direction);
     }
 
     public virtual FluidState GetFluidState(BlockState state)
