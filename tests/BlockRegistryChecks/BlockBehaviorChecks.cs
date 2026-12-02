@@ -560,7 +560,8 @@ internal static class BlockBehaviorChecks
             (Blocks.PRISMARINE_STAIRS, Blocks.PRISMARINE, MapColor.COLOR_CYAN, 1.5f, 6.0f, "Prismarine"),
             (Blocks.PURPUR_STAIRS, Blocks.PURPUR_BLOCK, MapColor.COLOR_MAGENTA, 1.5f, 6.0f, "Purpur"),
             (Blocks.QUARTZ_STAIRS, Blocks.QUARTZ_BLOCK, MapColor.QUARTZ, 0.8f, 0.8f, "Quartz"),
-            (Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.SMOOTH_QUARTZ, MapColor.QUARTZ, 2.0f, 6.0f, "Smooth quartz")
+            (Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.SMOOTH_QUARTZ, MapColor.QUARTZ, 2.0f, 6.0f, "Smooth quartz"),
+            (Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE, MapColor.SAND, 0.8f, 0.8f, "Sandstone")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
@@ -887,7 +888,8 @@ internal static class BlockBehaviorChecks
         [
             (Blocks.CHISELED_SANDSTONE, 0.8f, 0.8f, "chiseled sandstone"),
             (Blocks.CUT_SANDSTONE, 0.8f, 0.8f, "cut sandstone"),
-            (Blocks.SMOOTH_SANDSTONE, 2.0f, 6.0f, "smooth sandstone")
+            (Blocks.SMOOTH_SANDSTONE, 2.0f, 6.0f, "smooth sandstone"),
+            (Blocks.SANDSTONE_STAIRS, 0.8f, 0.8f, "sandstone stairs")
         ];
 
         foreach ((Block block, float hardness, float resistance, string name) in blocks)

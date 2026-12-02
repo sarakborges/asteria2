@@ -99,6 +99,10 @@ public static class Blocks
     public static Block SANDSTONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(0.8f));
 
+    public static Block SANDSTONE_STAIRS { get; } = new StairBlock(
+        SANDSTONE.DefaultState,
+        BlockProperties.OfFullCopy(SANDSTONE));
+
     public static Block CINNABAR { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -649,6 +653,7 @@ public static class Blocks
         Register("powder_snow", POWDER_SNOW);
         Register("sand", SAND);
         Register("sandstone", SANDSTONE);
+        Register("sandstone_stairs", SANDSTONE_STAIRS);
         Register("cinnabar", CINNABAR);
         Register("cinnabar_chiseled", CHISELED_CINNABAR);
         Register("sulfur", SULFUR);

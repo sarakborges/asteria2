@@ -155,6 +155,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.RAW_GOLD_BLOCK),
             GetHolder(BuiltInBlocks.SAND),
             GetHolder(BuiltInBlocks.SANDSTONE),
+            GetHolder(BuiltInBlocks.SANDSTONE_STAIRS),
             GetHolder(BuiltInBlocks.SOUL_SAND),
             GetHolder(BuiltInBlocks.SOUL_SOIL),
             GetHolder(BuiltInBlocks.SNOW_BLOCK),

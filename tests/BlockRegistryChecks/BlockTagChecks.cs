@@ -252,6 +252,7 @@ internal static class BlockTagChecks
             Blocks.RAW_GOLD_BLOCK,
             Blocks.SAND,
             Blocks.SANDSTONE,
+            Blocks.SANDSTONE_STAIRS,
             Blocks.SOUL_SAND,
             Blocks.SOUL_SOIL,
             Blocks.SNOW_BLOCK,
