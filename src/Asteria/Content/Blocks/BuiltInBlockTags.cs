@@ -45,6 +45,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.ANDESITE),
             GetHolder(BuiltInBlocks.ANDESITE_STAIRS),
             GetHolder(BuiltInBlocks.DIORITE),
+            GetHolder(BuiltInBlocks.DIORITE_STAIRS),
             GetHolder(BuiltInBlocks.POLISHED_ANDESITE),
             GetHolder(BuiltInBlocks.POLISHED_DIORITE),
             GetHolder(BuiltInBlocks.BASALT),
