@@ -493,8 +493,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         {
             return existingFluid.Fluid.IsSame(this)
                 ? !existingFluid.IsSource()
-                : existingFluid.Fluid.CanBeReplacedWith(
-                    existingFluid,
+                : existingFluid.CanBeReplacedWith(
                     level,
                     position,
                     newFluid,

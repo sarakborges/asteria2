@@ -29,6 +29,13 @@ public sealed class FluidState : StateHolder<Fluid, FluidState>
 
     public bool IsRandomlyTicking() => Fluid.IsRandomlyTicking;
 
+    public bool CanBeReplacedWith(
+        BlockGetter level,
+        BlockPos position,
+        Fluid other,
+        Direction direction) =>
+        Fluid.CanBeReplacedWith(this, level, position, other, direction);
+
     public int GetAmount() => Fluid.GetAmount(this);
 
     public float GetHeight(BlockGetter level, BlockPos position) =>
