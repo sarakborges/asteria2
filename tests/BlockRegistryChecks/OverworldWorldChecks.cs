@@ -14,6 +14,7 @@ internal static class OverworldWorldChecks
         CheckGetChunkRunsTheGenerationPyramid();
         CheckGenerationCachePruning();
         CheckScheduledFallingBlockTicks();
+        CheckTickAdvancesWorldAndDispatchesDueUpdates();
     }
 
     private static void CheckGetChunkRunsTheGenerationPyramid()
@@ -197,6 +198,38 @@ internal static class OverworldWorldChecks
             world.ProcessScheduledBlockTicks() == 0 &&
             remainingTicks.Count() == 1,
             "Processed falling-block ticks must not execute or enqueue a second time.");
+    }
+
+    private static void CheckTickAdvancesWorldAndDispatchesDueUpdates()
+    {
+        var world = new OverworldWorld(
+            0x574F524C44544943L,
+            LevelHeightAccessor.Create(-16, 48));
+
+        BlockPos sandPosition = new(0, 10, 0);
+        BlockPos waterPosition = new(3, 10, 0);
+        Require(
+            world.SetBlock(new BlockPos(0, 5, 0), Blocks.COBBLESTONE_WALL.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sandPosition, Blocks.SAND.DefaultState, updateFlags: 2) &&
+            world.SetBlock(waterPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(waterPosition, Blocks.WATER.DefaultState, updateFlags: 2),
+            "The tick integration fixtures must be placed before scheduling their updates.");
+
+        world.ScheduleBlockTick(sandPosition, Blocks.SAND, delay: 1);
+        world.ScheduleFluidTick(waterPosition, Fluids.WATER, delay: 2);
+
+        Require(
+            world.Tick() == 1 &&
+            world.GetGameTime() == 1 &&
+            world.GetBlockState(new BlockPos(0, 6, 0)).Block is SandBlock &&
+            world.GetFluidState(waterPosition.East()).IsEmpty(),
+            "The first world tick must execute due gravity but leave later fluid updates pending.");
+
+        Require(
+            world.Tick() == 1 &&
+            world.GetGameTime() == 2 &&
+            ReferenceEquals(world.GetFluidState(waterPosition.East()).Fluid, Fluids.FLOWING_WATER),
+            "The second world tick must execute the fluid update when its trigger time arrives.");
     }
 
     private static void Require(bool condition, string message)
