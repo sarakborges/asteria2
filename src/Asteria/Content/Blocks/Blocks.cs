@@ -33,7 +33,7 @@ public static class Blocks
         BuiltInFluids.WATER);
 
     public static Block LAVA { get; } = new LiquidBlock(
-        CreateLiquidProperties(MapColor.FIRE).LightLevel(static _ => LavaFluid.LIGHT_EMISSION),
+        CreateLiquidProperties(MapColor.FIRE).LightLevel(static _ => Asteria.Content.Fluids.LavaFluid.LIGHT_EMISSION),
         BuiltInFluids.LAVA);
 
 
