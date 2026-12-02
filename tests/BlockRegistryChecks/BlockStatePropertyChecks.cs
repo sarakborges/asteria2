@@ -62,6 +62,15 @@ internal static class BlockStatePropertyChecks
             "Double-plant halves must use the vanilla enum property.");
 
         Require(
+            BlockStateProperties.FALLING.Name == "falling" &&
+            BlockStateProperties.FALLING.ValueCount == 2 &&
+            BlockStateProperties.LEVEL_FLOWING.Name == "level" &&
+            BlockStateProperties.LEVEL_FLOWING.ValueCount == 8 &&
+            BlockStateProperties.LIQUID_LEVEL.Name == "level" &&
+            BlockStateProperties.LIQUID_LEVEL.ValueCount == 16,
+            "Fluid state properties must expose falling, flow levels one through eight and liquid block levels zero through fifteen.");
+
+        Require(
             BlockStateProperties.LAYERS.Name == "layers" &&
             BlockStateProperties.LAYERS.ValueCount == 8,
             "Snow layers must use the vanilla integer property range 1 through 8.");
