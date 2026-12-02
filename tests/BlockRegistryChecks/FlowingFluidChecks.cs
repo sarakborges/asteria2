@@ -249,26 +249,35 @@ internal static class FlowingFluidChecks
             world.SetBlock(source.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(eastTarget.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(southTarget.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget, Blocks.AIR.DefaultState, updateFlags: 2) &&
+            world.SetBlock(southTarget, Blocks.AIR.DefaultState, updateFlags: 2) &&
             world.SetBlock(source.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(source.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(eastTarget.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(eastTarget.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(southTarget.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(eastTarget.Relative(Direction.EAST).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
-            world.SetBlock(eastTarget.Relative(Direction.EAST).Relative(Direction.EAST).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
-            world.SetBlock(eastTarget.Relative(Direction.EAST).Relative(Direction.EAST).Relative(Direction.EAST).Below(), Blocks.STONE.DefaultState, updateFlags: 2),
-            "The slope-search fixture must have one supported route ending in a hole at the fourth step.");
+            world.SetBlock(eastTarget.Relative(Direction.EAST, 2).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget.Relative(Direction.EAST, 3).Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(eastTarget.Relative(Direction.EAST, 4).Below(), Blocks.AIR.DefaultState, updateFlags: 2),
+            "The slope-search fixture must have an empty east route ending in a hole at the fourth step.");
 
         for (int offset = 1; offset <= 4; offset++)
         {
+            BlockPos eastPath = eastTarget.Offset(offset, 0, 0);
             BlockPos southPath = southTarget.Offset(0, 0, offset);
-            if (offset <= 4)
-            {
-                Require(
-                    world.SetBlock(southPath.Below(), Blocks.STONE.DefaultState, updateFlags: 2),
-                    "The competing south route must remain supported through the fourth step.");
-            }
+            Require(
+                world.SetBlock(eastPath, Blocks.AIR.DefaultState, updateFlags: 2) &&
+                world.SetBlock(southPath, Blocks.AIR.DefaultState, updateFlags: 2) &&
+                world.SetBlock(southPath.Below(), Blocks.STONE.DefaultState, updateFlags: 2),
+                "Both slope routes must be open; only the east route may reach a hole within the search distance.");
         }
+
+        BlockPos southBeyondSearch = southTarget.Offset(0, 0, 5);
+        Require(
+            world.SetBlock(southBeyondSearch, Blocks.AIR.DefaultState, updateFlags: 2) &&
+            world.SetBlock(southBeyondSearch.Below(), Blocks.AIR.DefaultState, updateFlags: 2),
+            "The south route hole must remain beyond the configured slope-search distance.");
 
         for (int offset = 1; offset <= 4; offset++)
         {
