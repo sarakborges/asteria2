@@ -14,6 +14,7 @@ internal static class FlowingFluidChecks
         CheckLavaUsesItsOwnDropOff();
         CheckWaterSourceRegeneration();
         CheckLavaDoesNotRegenerateSourcesByDefault();
+        CheckLavaReactsWithWaterBelow();
         CheckStaleFluidTicksAreIgnored();
     }
 
@@ -160,6 +161,24 @@ internal static class FlowingFluidChecks
             world.GetFluidState(position).GetAmount() == 6 &&
             !world.GetFluidState(position).IsSource(),
             "Lava must retain its flowing state and drop two levels when source conversion is disabled.");
+    }
+
+    private static void CheckLavaReactsWithWaterBelow()
+    {
+        var world = CreateWorld(0x4C41564157415452L);
+        BlockPos lavaPosition = new(4, 20, 4);
+        BlockPos waterPosition = lavaPosition.Below();
+        Require(
+            world.SetBlock(waterPosition, Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(lavaPosition, Blocks.LAVA.DefaultState, updateFlags: 2),
+            "The lava and water contact fixture must be placed before executing the lava tick.");
+
+        world.ScheduleFluidTick(lavaPosition, Fluids.LAVA, delay: 1);
+        Require(
+            world.ProcessScheduledFluidTicks() == 1 &&
+            ReferenceEquals(world.GetBlockState(waterPosition).Block, Blocks.STONE) &&
+            world.GetFluidState(lavaPosition).IsSourceOfType(Fluids.LAVA),
+            "Downward lava flow into a liquid water block must convert the water position to stone.");
     }
 
     private static void CheckStaleFluidTicksAreIgnored()
