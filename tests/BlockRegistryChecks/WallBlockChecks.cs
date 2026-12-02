@@ -268,7 +268,8 @@ internal static class WallBlockChecks
             parallelFenceGate.GetValue(WallBlock.NORTH_WALL) == WallSide.NONE,
             "Walls must not connect to fence gates whose facing axis is parallel to the connecting side.");
 
-        BlockState unchangedOnBottomUpdate = wall.UpdateShape(state, level, wallPosition, Direction.DOWN);
+        Block wallBlock = wall;
+        BlockState unchangedOnBottomUpdate = wallBlock.UpdateShape(state, level, wallPosition, Direction.DOWN);
         Require(
             ReferenceEquals(unchangedOnBottomUpdate, state),
             "A downward neighbour update must preserve the wall state.");
@@ -378,13 +379,13 @@ internal static class WallBlockChecks
             placedWall.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
             "Placement must preserve waterlogging and derive neighbour connections.");
 
-        BlockState updatedFromSide = wall.UpdateShape(state, level, wallPosition, Direction.NORTH);
+        BlockState updatedFromSide = wallBlock.UpdateShape(state, level, wallPosition, Direction.NORTH);
         Require(
             updatedFromSide.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
             "A horizontal neighbour update must recompute wall connections.");
 
         BlockState preservedEast = state.SetValue(WallBlock.EAST_WALL, WallSide.TALL);
-        BlockState updatedSingleSide = wall.UpdateShape(
+        BlockState updatedSingleSide = wallBlock.UpdateShape(
             preservedEast,
             level,
             wallPosition,
@@ -397,7 +398,7 @@ internal static class WallBlockChecks
         BlockState oppositeLowSides = state
             .SetValue(WallBlock.NORTH_WALL, WallSide.LOW)
             .SetValue(WallBlock.SOUTH_WALL, WallSide.LOW);
-        BlockState updatedTop = wall.UpdateShape(
+        BlockState updatedTop = wallBlock.UpdateShape(
             oppositeLowSides,
             level,
             wallPosition,
@@ -408,7 +409,7 @@ internal static class WallBlockChecks
             !updatedTop.GetValue(WallBlock.UP),
             "An upward update must recalculate side heights and suppress the post for opposite tall sides.");
 
-        BlockState updatedFromAbove = wall.UpdateShape(waterlogged, level, wallPosition, Direction.UP);
+        BlockState updatedFromAbove = wallBlock.UpdateShape(waterlogged, level, wallPosition, Direction.UP);
         Require(
             updatedFromAbove.GetValue(WallBlock.WATERLOGGED) &&
             updatedFromAbove.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
