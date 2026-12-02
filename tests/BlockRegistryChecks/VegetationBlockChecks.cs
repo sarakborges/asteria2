@@ -63,8 +63,11 @@ internal static class VegetationBlockChecks
             vegetation.StateDefinition.PossibleStates.Count == 1 &&
             vegetation.PropagatesSkylightDown(vegetation.DefaultState) &&
             vegetation.DefaultState.IsPathfindable(PathComputationType.AIR) &&
-            !vegetation.DefaultState.IsPathfindable(PathComputationType.LAND),
-            "Vegetation blocks must propagate empty-fluid skylight and permit air pathfinding only when collisionless.");
+            vegetation.DefaultState.IsPathfindable(PathComputationType.LAND),
+            "Collisionless vegetation must propagate empty-fluid skylight and use the base non-full-shape LAND pathfinding rule while permitting AIR pathfinding.");
+        Require(
+            !vegetation.IsPathfindable(vegetation.DefaultState, PathComputationType.WATER),
+            "Dry vegetation must not become water-pathfindable through the AIR-specific override.");
 
         var collisionVegetation = new CollisionVegetationBlock();
         collisionVegetation.InitializeStateCaches();
