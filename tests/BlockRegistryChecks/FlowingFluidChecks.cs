@@ -13,6 +13,7 @@ internal static class FlowingFluidChecks
         CheckWaterFallsVertically();
         CheckFluidTickWaitsForDelay();
         CheckChangedFlowingStateReschedulesItself();
+        CheckSameFluidBelowSuppressesLateralSpread();
         CheckWaterSpreadsHorizontally();
         CheckSlopeSearchPrefersTheNearestHole();
         CheckFluidFlowDirectionVectors();
@@ -118,6 +119,28 @@ internal static class FlowingFluidChecks
         Require(
             ticks.HasScheduledTick(position, Fluids.FLOWING_WATER),
             "A flowing fluid whose own state changes must schedule another tick at the same position.");
+    }
+
+    private static void CheckSameFluidBelowSuppressesLateralSpread()
+    {
+        var world = CreateWorld(0x53414D45464C5549L);
+        BlockPos position = new(4, 20, 4);
+        Require(
+            world.SetBlock(position.Below(), Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.West(), Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(
+                position,
+                Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 1),
+                updateFlags: 2),
+            "The same-fluid column fixture must have source water below and beside a flowing water state.");
+
+        world.ScheduleFluidTick(position, Fluids.FLOWING_WATER, delay: 1);
+        Require(
+            ProcessFluidTicks(world) == 0 &&
+            world.GetFluidState(position.East()).IsEmpty() &&
+            world.GetFluidState(position.North()).IsEmpty() &&
+            world.GetFluidState(position.South()).IsEmpty(),
+            "Flowing water above an existing source-water column must not spread sideways into empty neighbours.");
     }
 
     private static void CheckWaterSpreadsHorizontally()
