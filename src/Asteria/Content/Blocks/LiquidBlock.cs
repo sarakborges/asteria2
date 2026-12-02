@@ -29,7 +29,7 @@ public sealed class LiquidBlock : Block
     {
         int level = state.GetValue(LEVEL);
         return level == 0
-            ? _fluid.GetSource()
+            ? _fluid.GetSource().DefaultFluidState
             : _fluid.GetFlowing(8 - (level & 7), level >= 8);
     }
 
