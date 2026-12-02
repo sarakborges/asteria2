@@ -134,8 +134,8 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
                 belowFluid))
         {
             FluidState newBelowFluid = GetNewLiquid(level, belowPosition, belowState);
-            if (CanSpreadInto(level, belowPosition, belowState, belowFluid) &&
-                PlaceFlowing(level, belowPosition, newBelowFluid))
+            if (CanSpreadInto(level, belowPosition, belowState, belowFluid, newBelowFluid, Direction.DOWN) &&
+                PlaceFlowing(level, belowPosition, newBelowFluid, Direction.DOWN))
             {
                 if (SourceNeighbourCount(level, position, blockState) >= 3)
                     changed |= SpreadToSides(level, position, blockState, fluidState);
@@ -236,7 +236,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
             BlockPos neighbourPosition = position.Relative(direction);
             BlockState neighbourState = level.GetBlockState(neighbourPosition);
             FluidState neighbourFluid = neighbourState.GetFluidState();
-            changed |= PlaceFlowing(level, neighbourPosition, neighbourState, neighbourFluid, newFluid);
+            changed |= PlaceFlowing(level, neighbourPosition, neighbourState, neighbourFluid, newFluid, direction);
         }
 
         return changed;
@@ -271,7 +271,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
             FluidState newFluid = GetNewLiquid(level, neighbourPosition, neighbourState);
             if (newFluid.IsEmpty() ||
                 newFluid.GetAmount() > horizontalAmount ||
-                !CanSpreadInto(level, neighbourPosition, neighbourState, neighbourFluid))
+                !CanSpreadInto(level, neighbourPosition, neighbourState, neighbourFluid, newFluid, direction))
             {
                 continue;
             }
@@ -379,7 +379,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         BlockState targetState,
         FluidState targetFluid) =>
         !IsSourceBlockOfThisType(targetFluid) &&
-        CanSpreadInto(level, targetPosition, targetState, targetFluid) &&
+        CanSpreadInto(level, targetPosition, targetState, targetFluid, this, direction) &&
         CanPassThroughWall(
             level,
             sourcePosition,
@@ -392,18 +392,26 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         WorldGenLevel level,
         BlockPos position,
         BlockState blockState,
-        FluidState existingFluid)
+        FluidState existingFluid,
+        Fluid newFluid,
+        Direction direction)
     {
         if (!level.EnsureCanWrite(position))
             return false;
 
         if (!existingFluid.IsEmpty())
         {
-            return existingFluid.Fluid.IsSame(this) &&
-                   !existingFluid.IsSource();
+            return existingFluid.Fluid.IsSame(this)
+                ? !existingFluid.IsSource()
+                : existingFluid.Fluid.CanBeReplacedWith(
+                    existingFluid,
+                    level,
+                    position,
+                    newFluid,
+                    direction);
         }
 
-        return blockState.IsAir || blockState.CanBeReplaced();
+        return blockState.IsAir || blockState.CanBeReplaced(newFluid);
     }
 
     private static bool CanPassThroughWall(
@@ -431,17 +439,25 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
     private bool PlaceFlowing(
         WorldGenLevel level,
         BlockPos position,
-        FluidState fluidState) =>
-        PlaceFlowing(level, position, level.GetBlockState(position), level.GetFluidState(position), fluidState);
+        FluidState fluidState,
+        Direction direction) =>
+        PlaceFlowing(
+            level,
+            position,
+            level.GetBlockState(position),
+            level.GetFluidState(position),
+            fluidState,
+            direction);
 
     private bool PlaceFlowing(
         WorldGenLevel level,
         BlockPos position,
         BlockState blockState,
         FluidState existingFluid,
-        FluidState newFluid)
+        FluidState newFluid,
+        Direction direction)
     {
-        if (!CanSpreadInto(level, position, blockState, existingFluid))
+        if (!CanSpreadInto(level, position, blockState, existingFluid, newFluid.Fluid, direction))
             return false;
 
         if (!level.SetBlock(position, CreateLegacyBlock(newFluid), updateFlags: 3))
