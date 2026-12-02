@@ -7,6 +7,8 @@ namespace Asteria.Content.Fluids;
 /// <summary>The source lava fluid and shared behavior for flowing lava.</summary>
 public class LavaFluid : SourceFluid
 {
+    public const int LIGHT_EMISSION = 15;
+
     public override Fluid GetFlowing() => Fluids.FLOWING_LAVA;
 
     public override Fluid GetSource() => Fluids.LAVA;
