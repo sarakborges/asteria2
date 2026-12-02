@@ -1,8 +1,7 @@
 using Asteria.Content.Blocks.StateProperties;
-using Asteria.Content.Fluids;
+using BuiltInFluids = Asteria.Content.Fluids.Fluids;
 using Asteria.Core;
 using Asteria.World;
-using Asteria.World.LevelGen;
 using Asteria.World.LevelGen;
 
 namespace Asteria.Content.Blocks;
@@ -145,6 +144,6 @@ public class DoublePlantBlock : VegetationBlock
 
         return state.SetValue(
             BlockStateProperties.WATERLOGGED,
-            level.GetFluidState(position).Fluid.IsSame(Fluids.WATER));
+            level.GetFluidState(position).Fluid.IsSame(BuiltInFluids.WATER));
     }
 }
