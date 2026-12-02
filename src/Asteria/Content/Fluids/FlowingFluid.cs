@@ -310,9 +310,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         int pass,
         Direction from)
     {
-        if (pass >= GetSlopeFindDistance(level))
-            return MAX_SLOPE_DISTANCE;
-
+        int maxDistance = GetSlopeFindDistance(level);
         int lowest = MAX_SLOPE_DISTANCE;
         BlockState blockState = level.GetBlockState(position);
         foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
@@ -340,12 +338,15 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
             if (IsWaterHole(level, neighbourPosition, neighbourState, belowPosition, belowState))
                 return pass;
 
-            int distance = GetSlopeDistance(
-                level,
-                neighbourPosition,
-                pass + 1,
-                direction.GetOpposite());
-            lowest = Math.Min(lowest, distance);
+            if (pass < maxDistance)
+            {
+                int distance = GetSlopeDistance(
+                    level,
+                    neighbourPosition,
+                    pass + 1,
+                    direction.GetOpposite());
+                lowest = Math.Min(lowest, distance);
+            }
         }
 
         return lowest;
