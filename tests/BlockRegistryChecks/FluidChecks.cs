@@ -192,12 +192,20 @@ internal static class FluidChecks
             $"The built-in {name} fluid must be registered with its intrusive holder.");
 
         Require(
-            fluid.StateDefinition.PossibleStates.Count == 16 &&
-            fluid.DefaultFluidState.GetValue(FlowingFluid.LEVEL) == 1 &&
-            !fluid.DefaultFluidState.GetValue(FlowingFluid.FALLING) &&
-            !fluid.DefaultFluidState.IsSource() &&
+            fluid.StateDefinition.PossibleStates.Count == 16,
+            $"The {name} fluid must materialize eight levels and two falling states; found {fluid.StateDefinition.PossibleStates.Count} states.");
+        Require(
+            fluid.DefaultFluidState.GetValue(FlowingFluid.LEVEL) == 1,
+            $"The {name} fluid default level must be one; found {fluid.DefaultFluidState.GetValue(FlowingFluid.LEVEL)}.");
+        Require(
+            !fluid.DefaultFluidState.GetValue(FlowingFluid.FALLING),
+            $"The {name} fluid default state must not be falling.");
+        Require(
+            !fluid.DefaultFluidState.IsSource(),
+            $"The {name} flowing fluid must not identify its default state as a source.");
+        Require(
             fluid.DefaultFluidState.GetAmount() == 1,
-            $"The {name} fluid must expose eight levels and two falling states.");
+            $"The {name} fluid default amount must be one; found {fluid.DefaultFluidState.GetAmount()}.");
 
         Require(
             ReferenceEquals(fluid.GetSource(), source) &&
