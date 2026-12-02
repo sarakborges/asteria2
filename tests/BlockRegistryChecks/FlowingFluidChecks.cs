@@ -1,5 +1,6 @@
 using Asteria.Content.Blocks;
 using Asteria.Content.Fluids;
+using Asteria.Content.Registries;
 using Asteria.Core;
 using Asteria.World;
 using Asteria.World.Level;
@@ -15,6 +16,7 @@ internal static class FlowingFluidChecks
         CheckWaterSpreadsHorizontally();
         CheckSlopeSearchPrefersTheNearestHole();
         CheckFluidFlowDirectionVectors();
+        CheckBlocksFluidFlowTagSuppressesLowerNeighbourGradient();
         CheckFullBlocksStopFluidSpread();
         CheckLavaUsesItsOwnDropOff();
         CheckWaterSourceRegeneration();
@@ -246,6 +248,46 @@ internal static class FlowingFluidChecks
         Require(
             emptyFlow.X == 0.0 && emptyFlow.Y == 0.0 && emptyFlow.Z == 0.0,
             "Empty fluid states must expose a zero flow vector.");
+    }
+
+    private static void CheckBlocksFluidFlowTagSuppressesLowerNeighbourGradient()
+    {
+        var world = CreateWorld(0x464C4F5754414753L);
+        BlockPos position = new(4, 20, 4);
+        BlockPos lowerNeighbour = position.East().Below();
+        Require(
+            world.SetBlock(position, Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(
+                lowerNeighbour,
+                Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 4),
+                updateFlags: 2),
+            "The flow-tag fixture must contain lower water beneath an empty east neighbour.");
+
+        Vec3 untaggedFlow = world.GetFluidState(position).GetFlow(world, position);
+        Require(
+            untaggedFlow.X > 0.99,
+            "Water flow must account for lower neighbouring fluid beneath an empty horizontal cell.");
+
+        Holder<Block>.Reference airHolder = Blocks.AIR.BuiltInRegistryHolder ??
+            throw new InvalidOperationException("Air must have a registry holder for fluid-flow tag tests.");
+        var fluidFlowTag = new[]
+        {
+            new KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>(
+                BlockTags.BlocksFluidFlow,
+                new Holder<Block>[] { airHolder })
+        };
+        BuiltInRegistries.Block.PrepareTagReload(fluidFlowTag).Apply();
+        try
+        {
+            Vec3 taggedFlow = world.GetFluidState(position).GetFlow(world, position);
+            Require(
+                taggedFlow.X == 0.0 && taggedFlow.Y == 0.0 && taggedFlow.Z == 0.0,
+                "Blocks in the blocks_fluid_flow tag must prevent flow vectors from sampling lower neighbouring fluid.");
+        }
+        finally
+        {
+            BuiltInBlockTags.BindSupportedValues();
+        }
     }
 
     private static void CheckFullBlocksStopFluidSpread()
