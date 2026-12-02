@@ -184,10 +184,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
             BlockPos belowPosition = position.Below();
             BlockState belowState = level.GetBlockState(belowPosition);
             FluidState belowFluid = belowState.GetFluidState();
-            bool sturdyBelow = Block.IsFaceFull(
-                belowState.GetCollisionShape(level, belowPosition),
-                Direction.UP);
-            if (sturdyBelow || IsSourceBlockOfThisType(belowFluid))
+            if (belowState.IsSolid || IsSourceBlockOfThisType(belowFluid))
                 return GetSource();
         }
 
