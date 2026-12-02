@@ -1,4 +1,5 @@
 using Asteria.Content.Blocks;
+using BuiltInBlocks = Asteria.Content.Blocks.Blocks;
 using Asteria.Core;
 using Asteria.World;
 
@@ -29,7 +30,7 @@ public class WaterFluid : SourceFluid
     public override int GetSlopeFindDistance(BlockGetter level) => 4;
 
     public override BlockState CreateLegacyBlock(FluidState state) =>
-        Blocks.WATER.DefaultState.SetValue(
+        BuiltInBlocks.WATER.DefaultState.SetValue(
             LiquidBlock.LEVEL,
             FlowingFluid.GetLegacyLevel(state));
 
