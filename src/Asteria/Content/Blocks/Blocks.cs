@@ -656,13 +656,13 @@ public static class Blocks
         Register("sandstone_wall", SANDSTONE_WALL);
         Register("tuff_wall", TUFF_WALL);
         Register("tuff_polished_wall", POLISHED_TUFF_WALL);
-        Register("tuff_bricks_wall", TUFF_BRICK_WALL);
+        Register("tuff_brick_wall", TUFF_BRICK_WALL);
         Register("sulfur_wall", SULFUR_WALL);
         Register("cinnabar_wall", CINNABAR_WALL);
         Register("deepslate_cobbled_wall", COBBLED_DEEPSLATE_WALL);
         Register("deepslate_polished_wall", POLISHED_DEEPSLATE_WALL);
-        Register("deepslate_tiles_wall", DEEPSLATE_TILE_WALL);
-        Register("deepslate_bricks_wall", DEEPSLATE_BRICK_WALL);
+        Register("deepslate_tile_wall", DEEPSLATE_TILE_WALL);
+        Register("deepslate_brick_wall", DEEPSLATE_BRICK_WALL);
         Register("end_stone_brick_wall", END_STONE_BRICK_WALL);
         Register("diorite_wall", DIORITE_WALL);
         Register("blackstone_wall", BLACKSTONE_WALL);
@@ -719,13 +719,13 @@ public static class Blocks
         Register("red_sandstone_wall", RED_SANDSTONE_WALL);
         Register("mud_bricks", MUD_BRICKS);
         Register("mud_brick_wall", MUD_BRICK_WALL);
-        Register("polished_sulfur", POLISHED_SULFUR);
+        Register("sulfur_polished", POLISHED_SULFUR);
         Register("sulfur_bricks", SULFUR_BRICKS);
-        Register("polished_sulfur_wall", POLISHED_SULFUR_WALL);
+        Register("sulfur_polished_wall", POLISHED_SULFUR_WALL);
         Register("sulfur_brick_wall", SULFUR_BRICK_WALL);
-        Register("polished_cinnabar", POLISHED_CINNABAR);
+        Register("cinnabar_polished", POLISHED_CINNABAR);
         Register("cinnabar_bricks", CINNABAR_BRICKS);
-        Register("polished_cinnabar_wall", POLISHED_CINNABAR_WALL);
+        Register("cinnabar_polished_wall", POLISHED_CINNABAR_WALL);
         Register("cinnabar_brick_wall", CINNABAR_BRICK_WALL);
         Register("iron_bars", IRON_BARS);
     }
