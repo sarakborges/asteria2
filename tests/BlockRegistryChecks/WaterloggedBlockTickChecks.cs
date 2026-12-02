@@ -161,6 +161,16 @@ internal static class WaterloggedBlockTickChecks
             world.SetBlock(genericPosition, genericState, 2) &&
             world.SetBlock(genericNeighbourPosition, genericState, 2),
             "Generic waterlogged block fixtures must be placed before base shape updates.");
+        RequireArgumentNull(
+            () => genericBlock.UpdateShape(
+                null!,
+                EmptyBlockGetter.Instance,
+                genericPosition,
+                Direction.NORTH,
+                null!),
+            "state",
+            "The base BlockGetter overload must validate arguments in signature order.");
+
         BlockState genericUpdate = genericBlock.UpdateShape(
             genericState,
             worldGenLevel,
@@ -190,6 +200,24 @@ internal static class WaterloggedBlockTickChecks
             fluidTicks.HasScheduledTick(genericPosition, Fluids.WATER) &&
             fluidTicks.HasScheduledTick(genericNeighbourPosition, Fluids.WATER),
             "Waterlogged base and specialized block shape updates must schedule water ticks.");
+    }
+
+    private static void RequireArgumentNull(
+        Action action,
+        string expectedParameterName,
+        string message)
+    {
+        try
+        {
+            action();
+        }
+        catch (ArgumentNullException exception)
+        {
+            Require(exception.ParamName == expectedParameterName, message);
+            return;
+        }
+
+        throw new InvalidOperationException(message);
     }
 
     private static void Require(bool condition, string message)
