@@ -8,6 +8,18 @@ using Asteria.World.Ticks;
 
 internal static class WaterloggedBlockTickChecks
 {
+    private sealed class GenericWaterloggedBlock : Block
+    {
+        public GenericWaterloggedBlock()
+            : base(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false)
+        {
+            InitializeStateCaches();
+        }
+
+        protected override void CreateBlockStateDefinition(StateDefinitionBuilder builder) =>
+            builder.Add(BlockStateProperties.WATERLOGGED);
+    }
+
     private sealed class WaterloggedDoublePlantBlock : DoublePlantBlock
     {
         public WaterloggedDoublePlantBlock()
@@ -140,6 +152,31 @@ internal static class WaterloggedBlockTickChecks
             updatedStair.GetValue(StairBlock.SHAPE) == StairsShape.OUTER_LEFT,
             "The base WorldGenLevel overload must forward to a BlockGetter stair override.");
 
+        var genericWaterlogged = new GenericWaterloggedBlock();
+        Block genericBlock = genericWaterlogged;
+        BlockPos genericPosition = new(8, 20, 0);
+        BlockPos genericNeighbourPosition = new(9, 20, 0);
+        BlockState genericState = genericBlock.DefaultState.SetValue(BlockStateProperties.WATERLOGGED, true);
+        Require(
+            world.SetBlock(genericPosition, genericState, 2) &&
+            world.SetBlock(genericNeighbourPosition, genericState, 2),
+            "Generic waterlogged block fixtures must be placed before base shape updates.");
+        BlockState genericUpdate = genericBlock.UpdateShape(
+            genericState,
+            worldGenLevel,
+            genericPosition,
+            Direction.NORTH);
+        BlockState genericNeighbourUpdate = genericBlock.UpdateShape(
+            genericState,
+            worldGenLevel,
+            genericNeighbourPosition,
+            Direction.NORTH,
+            Blocks.AIR.DefaultState);
+        Require(
+            ReferenceEquals(genericUpdate, genericState) &&
+            ReferenceEquals(genericNeighbourUpdate, genericState),
+            "The base WorldGenLevel shape-update overloads must preserve an unchanged generic block state.");
+
         Require(
             world.GetFluidState(plantPosition).IsSourceOfType(Fluids.WATER),
             "Blocks that expose the generic waterlogged property must receive the default source-water fluid state.");
@@ -149,8 +186,10 @@ internal static class WaterloggedBlockTickChecks
             fluidTicks.HasScheduledTick(fencePosition, Fluids.WATER) &&
             fluidTicks.HasScheduledTick(barsPosition, Fluids.WATER) &&
             fluidTicks.HasScheduledTick(wallPosition, Fluids.WATER) &&
-            fluidTicks.HasScheduledTick(plantPosition, Fluids.WATER),
-            "Waterlogged fences, bars, walls and double plants must schedule water ticks after neighbour updates.");
+            fluidTicks.HasScheduledTick(plantPosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(genericPosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(genericNeighbourPosition, Fluids.WATER),
+            "Waterlogged base and specialized block shape updates must schedule water ticks.");
     }
 
     private static void Require(bool condition, string message)
