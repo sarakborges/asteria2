@@ -1,5 +1,6 @@
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
+using BuiltInFluids = Asteria.Content.Fluids.Fluids;
 using Asteria.Content.Materials;
 using Asteria.Content.Registries;
 using Asteria.Core;
@@ -170,8 +171,8 @@ public class Block
     {
         ArgumentNullException.ThrowIfNull(state);
         return HasFluidContainer(state) && state.GetValue(BlockStateProperties.WATERLOGGED)
-            ? Fluids.WATER.DefaultFluidState
-            : Fluids.EMPTY.DefaultFluidState;
+            ? BuiltInFluids.WATER.DefaultFluidState
+            : BuiltInFluids.EMPTY.DefaultFluidState;
     }
 
     public virtual bool HasFluidContainer(BlockState state)
