@@ -39,7 +39,7 @@ public class DoublePlantBlock : VegetationBlock
                belowState.GetValue(HALF) == DoubleBlockHalf.LOWER;
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         WorldGenLevel level,
         BlockPos position,
@@ -55,7 +55,7 @@ public class DoublePlantBlock : VegetationBlock
             neighbourState);
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         BlockGetter level,
         BlockPos position,
