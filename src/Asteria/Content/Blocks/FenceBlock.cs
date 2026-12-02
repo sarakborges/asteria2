@@ -93,7 +93,7 @@ public sealed class FenceBlock : CrossCollisionBlock
                gate;
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         WorldGenLevel level,
         BlockPos position,
@@ -103,7 +103,7 @@ public sealed class FenceBlock : CrossCollisionBlock
         return UpdateShape(state, (BlockGetter)level, position, directionToNeighbour);
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         BlockGetter level,
         BlockPos position,
