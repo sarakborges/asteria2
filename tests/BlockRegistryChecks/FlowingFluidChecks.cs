@@ -45,8 +45,9 @@ internal static class FlowingFluidChecks
         BlockPos sourcePosition = new(4, 20, 4);
 
         Require(
+            world.SetBlock(sourcePosition.Below(), Blocks.AIR.DefaultState, updateFlags: 2) &&
             world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2),
-            "The source water block must be placed before its fluid tick.");
+            "The source water block and the empty cell below it must be placed before its fluid tick.");
 
         world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 1);
         Require(
