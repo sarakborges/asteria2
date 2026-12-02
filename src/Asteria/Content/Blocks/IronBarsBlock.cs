@@ -80,7 +80,7 @@ public sealed class IronBarsBlock : CrossCollisionBlock
             AttachesTo(neighbour, faceSolid));
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         WorldGenLevel level,
         BlockPos position,
@@ -90,7 +90,7 @@ public sealed class IronBarsBlock : CrossCollisionBlock
         return UpdateShape(state, (BlockGetter)level, position, directionToNeighbour);
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         BlockGetter level,
         BlockPos position,
