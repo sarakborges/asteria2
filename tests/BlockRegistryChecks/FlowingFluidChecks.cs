@@ -16,6 +16,7 @@ internal static class FlowingFluidChecks
         CheckSameFluidBelowSuppressesLateralSpread();
         CheckWaterSpreadsHorizontally();
         CheckWaterFlowsIntoWaterloggableBlocks();
+        CheckLavaCannotReplaceWaterloggedBlocks();
         CheckSlopeSearchPrefersTheNearestHole();
         CheckFluidFlowDirectionVectors();
         CheckBlocksFluidFlowTagSuppressesLowerNeighbourGradient();
@@ -200,6 +201,29 @@ internal static class FlowingFluidChecks
         Require(
             fluidTicks.HasScheduledTick(barsPosition, Fluids.WATER),
             "A newly waterlogged block must schedule the contained source-water fluid tick.");
+    }
+
+    private static void CheckLavaCannotReplaceWaterloggedBlocks()
+    {
+        var world = CreateWorld(0x4C415641574C4F47L);
+        BlockPos lavaPosition = new(4, 20, 4);
+        BlockPos barsPosition = lavaPosition.East();
+        BlockState waterloggedBars = Blocks.IRON_BARS.DefaultState
+            .SetValue(CrossCollisionBlock.WATERLOGGED, true);
+
+        Require(
+            world.SetBlock(lavaPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(barsPosition, waterloggedBars, updateFlags: 2) &&
+            world.SetBlock(lavaPosition, Blocks.LAVA.DefaultState, updateFlags: 2),
+            "The lava and waterlogged container fixture must be placed before spreading.");
+
+        world.ScheduleFluidTick(lavaPosition, Fluids.LAVA, delay: 1);
+        Require(
+            ProcessFluidTicks(world) == 1 &&
+            ReferenceEquals(world.GetBlockState(barsPosition).Block, Blocks.IRON_BARS) &&
+            world.GetBlockState(barsPosition).GetValue(CrossCollisionBlock.WATERLOGGED) &&
+            world.GetFluidState(barsPosition).IsSourceOfType(Fluids.WATER),
+            "Lava must not replace a block that already contains water.");
     }
 
     private static void CheckSlopeSearchPrefersTheNearestHole()
