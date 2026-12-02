@@ -140,24 +140,31 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
     {
         int processed = 0;
         long currentTime = GetGameTime();
+        var deferred = new List<ScheduledTick<Block>>();
+
         while (_scheduledBlockTicks.TryPeek(out ScheduledTick<Block>? tick, out _) &&
                tick.TriggerTick <= currentTime)
         {
             _ = _scheduledBlockTicks.Dequeue();
-            _scheduledBlockTickSet.Remove(tick);
+            if (tick.Type is not IBlockTickHandler handler)
+            {
+                deferred.Add(tick);
+                continue;
+            }
 
+            _scheduledBlockTickSet.Remove(tick);
             ProtoChunk chunk = GetChunk(ChunkPos.Containing(tick.Pos));
             var storedTicks = (ProtoChunkTicks<Block>)chunk.GetBlockTicks();
             storedTicks.Drain(saved =>
                 ReferenceEquals(saved.Type, tick.Type) &&
                 saved.Pos.Equals(tick.Pos));
 
-            if (tick.Type is IBlockTickHandler handler &&
-                handler.ExecuteScheduledTick(this, tick.Pos))
-            {
+            if (handler.ExecuteScheduledTick(this, tick.Pos))
                 processed++;
-            }
         }
+
+        foreach (ScheduledTick<Block> tick in deferred)
+            _scheduledBlockTicks.Enqueue(tick, tick);
 
         return processed;
     }
@@ -167,24 +174,31 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
     {
         int processed = 0;
         long currentTime = GetGameTime();
+        var deferred = new List<ScheduledTick<Fluid>>();
+
         while (_scheduledFluidTicks.TryPeek(out ScheduledTick<Fluid>? tick, out _) &&
                tick.TriggerTick <= currentTime)
         {
             _ = _scheduledFluidTicks.Dequeue();
-            _scheduledFluidTickSet.Remove(tick);
+            if (tick.Type is not IFluidTickHandler handler)
+            {
+                deferred.Add(tick);
+                continue;
+            }
 
+            _scheduledFluidTickSet.Remove(tick);
             ProtoChunk chunk = GetChunk(ChunkPos.Containing(tick.Pos));
             var storedTicks = (ProtoChunkTicks<Fluid>)chunk.GetFluidTicks();
             storedTicks.Drain(saved =>
                 ReferenceEquals(saved.Type, tick.Type) &&
                 saved.Pos.Equals(tick.Pos));
 
-            if (tick.Type is IFluidTickHandler handler &&
-                handler.ExecuteScheduledTick(this, tick.Pos))
-            {
+            if (handler.ExecuteScheduledTick(this, tick.Pos))
                 processed++;
-            }
         }
+
+        foreach (ScheduledTick<Fluid> tick in deferred)
+            _scheduledFluidTicks.Enqueue(tick, tick);
 
         return processed;
     }
