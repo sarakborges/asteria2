@@ -3,6 +3,7 @@ using Asteria.Content.Fluids;
 using Asteria.Core;
 using Asteria.World;
 using Asteria.World.Level;
+using Asteria.World.Ticks;
 
 internal static class FlowingFluidChecks
 {
