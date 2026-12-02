@@ -13,6 +13,15 @@ public class LavaFluid : SourceFluid
 
     public override int GetTickDelay(BlockGetter level) => 30;
 
+    public override bool CanBeReplacedWith(
+        FluidState state,
+        BlockGetter level,
+        BlockPos position,
+        Fluid other,
+        Direction direction) =>
+        state.GetHeight(level, position) >= 0.44444445f &&
+        other is WaterFluid;
+
     protected override BlockState? GetReactionState(
         BlockGetter level,
         BlockPos targetPosition,

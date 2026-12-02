@@ -46,6 +46,13 @@ public abstract class Fluid
 
     public virtual int GetTickDelay(BlockGetter level) => 1;
 
+    public virtual bool CanBeReplacedWith(
+        FluidState state,
+        BlockGetter level,
+        BlockPos position,
+        Fluid other,
+        Direction direction) => false;
+
     public abstract bool IsSource(FluidState state);
 
     public abstract int GetAmount(FluidState state);

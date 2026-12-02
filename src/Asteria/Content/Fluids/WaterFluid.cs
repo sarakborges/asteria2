@@ -1,4 +1,5 @@
 using Asteria.Content.Blocks;
+using Asteria.Core;
 using Asteria.World;
 
 namespace Asteria.Content.Fluids;
@@ -11,6 +12,15 @@ public class WaterFluid : SourceFluid
     public override Fluid GetSource() => Fluids.WATER;
 
     public override int GetTickDelay(BlockGetter level) => 5;
+
+    public override bool CanBeReplacedWith(
+        FluidState state,
+        BlockGetter level,
+        BlockPos position,
+        Fluid other,
+        Direction direction) =>
+        ReferenceEquals(direction, Direction.DOWN) &&
+        other is not WaterFluid;
 
     protected override bool CanConvertToSource(BlockGetter level) => true;
 
