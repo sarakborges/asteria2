@@ -181,6 +181,13 @@ internal static class OverworldWorldChecks
             fluidTicks.HasScheduledTick(nonFallingPosition, Fluids.EMPTY),
             "Future fluid ticks and due ticks without handlers must remain queued.");
 
+        world.SetGameTime(3L);
+        Require(
+            world.ProcessScheduledFluidTicks() == 0 &&
+            !fluidTicks.HasScheduledTick(fallingPosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(nonFallingPosition, Fluids.EMPTY),
+            "A due fluid tick must be removed after execution while unsupported fluid handlers remain queued.");
+
         Require(
             remainingTicks.Count() == 1 &&
             remainingTicks.HasScheduledTick(nonFallingPosition, Blocks.STONE),
