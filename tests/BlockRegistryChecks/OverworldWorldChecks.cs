@@ -219,6 +219,11 @@ internal static class OverworldWorldChecks
             world.SetBlock(new BlockPos(0, 5, 0), Blocks.COBBLESTONE_WALL.DefaultState, updateFlags: 2) &&
             world.SetBlock(sandPosition, Blocks.SAND.DefaultState, updateFlags: 2) &&
             world.SetBlock(waterPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(waterPosition.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(waterPosition.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(waterPosition.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(waterPosition.East().Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(waterPosition.East(), Blocks.AIR.DefaultState, updateFlags: 2) &&
             world.SetBlock(waterPosition, Blocks.WATER.DefaultState, updateFlags: 2),
             "The tick integration fixtures must be placed before scheduling their updates.");
 
