@@ -49,6 +49,12 @@ public static class BlockStateProperties
 
     public static readonly IntegerProperty LAYERS = IntegerProperty.Create("layers", 1, 8);
 
+    public static readonly BooleanProperty FALLING = BooleanProperty.Create("falling");
+
+    public static readonly IntegerProperty LEVEL_FLOWING = IntegerProperty.Create("level", 1, 8);
+
+    public static readonly IntegerProperty LIQUID_LEVEL = IntegerProperty.Create("level", 0, 15);
+
     public static readonly EnumProperty<DoubleBlockHalf> DOUBLE_BLOCK_HALF =
         EnumProperty<DoubleBlockHalf>.Create("half");
 
