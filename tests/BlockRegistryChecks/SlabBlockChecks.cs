@@ -21,6 +21,7 @@ internal static class SlabBlockChecks
             (Blocks.SMOOTH_QUARTZ_SLAB, MapColor.QUARTZ, 2.0f, 6.0f),
             (Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, MapColor.COLOR_BLACK, 2.0f, 6.0f),
             (Blocks.POLISHED_GRANITE_SLAB, MapColor.DIRT, 1.5f, 6.0f),
+            (Blocks.GRANITE_SLAB, MapColor.DIRT, 1.5f, 6.0f),
             (Blocks.PURPUR_SLAB, MapColor.COLOR_MAGENTA, 2.0f, 6.0f),
             (Blocks.TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
             (Blocks.RED_NETHER_BRICK_SLAB, MapColor.NETHER, 2.0f, 6.0f),

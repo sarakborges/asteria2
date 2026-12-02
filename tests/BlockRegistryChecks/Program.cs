@@ -256,14 +256,14 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 173, "Exactly 173 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 174, "Exactly 174 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
             ("air", Blocks.AIR), ("void_air", Blocks.VOID_AIR), ("stone", Blocks.STONE),
             ("dirt", Blocks.DIRT), ("grass_block", Blocks.GRASS_BLOCK),
             ("water", Blocks.WATER), ("lava", Blocks.LAVA),
-            ("bedrock", Blocks.BEDROCK), ("granite", Blocks.GRANITE), ("granite_stairs", Blocks.GRANITE_STAIRS), ("granite_wall", Blocks.GRANITE_WALL), ("granite_polished_stairs", Blocks.POLISHED_GRANITE_STAIRS),
+            ("bedrock", Blocks.BEDROCK), ("granite", Blocks.GRANITE), ("granite_slab", Blocks.GRANITE_SLAB), ("granite_stairs", Blocks.GRANITE_STAIRS), ("granite_wall", Blocks.GRANITE_WALL), ("granite_polished_stairs", Blocks.POLISHED_GRANITE_STAIRS),
             ("blackstone", Blocks.BLACKSTONE), ("blackstone_wall", Blocks.BLACKSTONE_WALL), ("blackstone_polished_wall", Blocks.POLISHED_BLACKSTONE_WALL), ("blackstone_polished_brick_wall", Blocks.POLISHED_BLACKSTONE_BRICK_WALL), ("blackstone_gilded", Blocks.GILDED_BLACKSTONE),
             ("blackstone_polished", Blocks.POLISHED_BLACKSTONE),
             ("blackstone_polished_chiseled", Blocks.CHISELED_POLISHED_BLACKSTONE),
@@ -908,10 +908,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 173 &&
+            BuiltInRegistries.Block.Count == 174 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 173 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 174 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(
