@@ -1,5 +1,5 @@
 using Asteria.Content.Blocks.StateProperties;
-using Asteria.Content.Fluids;
+using BuiltInFluids = Asteria.Content.Fluids.Fluids;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
@@ -194,7 +194,7 @@ public class MultifaceBlock : Block
         {
             newState = oldState;
         }
-        else if (oldState.GetFluidState().IsSourceOfType(Fluids.WATER))
+        else if (oldState.GetFluidState().IsSourceOfType(BuiltInFluids.WATER))
         {
             newState = DefaultState.SetValue(WATERLOGGED, true);
         }
