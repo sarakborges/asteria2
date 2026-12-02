@@ -68,6 +68,14 @@ internal static class FluidChecks
             FluidTags.Water.Registry == BuiltInRegistries.Fluid.Key &&
             FluidTags.Water.Location == ResourceLocation.Parse("minecraft:water"),
             "The water tag must target the built-in fluid registry using its canonical namespace and path.");
+
+        Require(
+            Fluids.WATER.Is(FluidTags.Water) &&
+            Fluids.FLOWING_WATER.Is(FluidTags.Water) &&
+            !Fluids.LAVA.Is(FluidTags.Water) &&
+            !Fluids.FLOWING_LAVA.Is(FluidTags.Water) &&
+            !Fluids.EMPTY.Is(FluidTags.Water),
+            "The built-in water tag must contain both water variants and exclude lava and empty fluid.");
         Require(
             ReferenceEquals(BuiltInRegistries.Fluid.GetValue(FluidIds.EMPTY), Fluids.EMPTY),
             "The fluid registry must resolve the empty fluid by its built-in identifier.");
