@@ -165,7 +165,8 @@ internal static class StairBlockChecks
             rotated.GetValue(StairBlock.FACING) == Direction.EAST,
             "Clockwise rotation must rotate stair facing without changing the other state properties.");
 
-        BlockState updated = stairs.UpdateShape(
+        Block stairBlock = stairs;
+        BlockState updated = stairBlock.UpdateShape(
             shapedState,
             EmptyBlockGetter.Instance,
             BlockPos.Zero,
@@ -174,7 +175,7 @@ internal static class StairBlockChecks
             updated.GetValue(StairBlock.SHAPE) == StairsShape.STRAIGHT,
             "A horizontal neighbour update must recalculate the corner shape.");
         Require(
-            stairs.UpdateShape(shapedState, EmptyBlockGetter.Instance, BlockPos.Zero, Direction.UP)
+            stairBlock.UpdateShape(shapedState, EmptyBlockGetter.Instance, BlockPos.Zero, Direction.UP)
                 .GetValue(StairBlock.SHAPE) == StairsShape.OUTER_LEFT,
             "A vertical neighbour update must not recalculate the stair corner shape.");
     }
