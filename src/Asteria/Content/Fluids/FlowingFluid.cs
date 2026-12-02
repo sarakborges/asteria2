@@ -134,7 +134,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
                 belowFluid))
         {
             FluidState newBelowFluid = GetNewLiquid(level, belowPosition, belowState);
-            if (CanSpreadInto(level, belowPosition, belowState, belowFluid, newBelowFluid) &&
+            if (CanSpreadInto(level, belowPosition, belowState, belowFluid) &&
                 PlaceFlowing(level, belowPosition, newBelowFluid))
             {
                 if (SourceNeighbourCount(level, position, blockState) >= 3)
@@ -271,7 +271,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
             FluidState newFluid = GetNewLiquid(level, neighbourPosition, neighbourState);
             if (newFluid.IsEmpty() ||
                 newFluid.GetAmount() > horizontalAmount ||
-                !CanSpreadInto(level, neighbourPosition, neighbourState, neighbourFluid, newFluid))
+                !CanSpreadInto(level, neighbourPosition, neighbourState, neighbourFluid))
             {
                 continue;
             }
@@ -379,7 +379,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         BlockState targetState,
         FluidState targetFluid) =>
         !IsSourceBlockOfThisType(targetFluid) &&
-        CanSpreadInto(level, targetPosition, targetState, targetFluid, this) &&
+        CanSpreadInto(level, targetPosition, targetState, targetFluid) &&
         CanPassThroughWall(
             level,
             sourcePosition,
@@ -392,8 +392,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         WorldGenLevel level,
         BlockPos position,
         BlockState blockState,
-        FluidState existingFluid,
-        Fluid newFluid)
+        FluidState existingFluid)
     {
         if (!level.EnsureCanWrite(position))
             return false;
@@ -442,7 +441,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         FluidState existingFluid,
         FluidState newFluid)
     {
-        if (!CanSpreadInto(level, position, blockState, existingFluid, newFluid.Fluid))
+        if (!CanSpreadInto(level, position, blockState, existingFluid))
             return false;
 
         if (!level.SetBlock(position, CreateLegacyBlock(newFluid), updateFlags: 3))
