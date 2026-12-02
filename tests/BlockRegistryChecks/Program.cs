@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 193, "Exactly 193 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 194, "Exactly 194 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -292,7 +292,7 @@ internal static class Program
             ("andesite", Blocks.ANDESITE), ("andesite_stairs", Blocks.ANDESITE_STAIRS), ("andesite_wall", Blocks.ANDESITE_WALL), ("diorite", Blocks.DIORITE), ("diorite_stairs", Blocks.DIORITE_STAIRS), ("diorite_wall", Blocks.DIORITE_WALL),
             ("andesite_polished", Blocks.POLISHED_ANDESITE), ("andesite_polished_stairs", Blocks.POLISHED_ANDESITE_STAIRS), ("diorite_polished", Blocks.POLISHED_DIORITE), ("diorite_polished_stairs", Blocks.POLISHED_DIORITE_STAIRS),
             ("sandstone_wall", Blocks.SANDSTONE_WALL), ("sandstone_chiseled", Blocks.CHISELED_SANDSTONE), ("sandstone_cut", Blocks.CUT_SANDSTONE),
-            ("sandstone_smooth", Blocks.SMOOTH_SANDSTONE),
+            ("sandstone_smooth", Blocks.SMOOTH_SANDSTONE), ("sandstone_smooth_stairs", Blocks.SMOOTH_SANDSTONE_STAIRS),
             ("moss_block", Blocks.MOSS_BLOCK), 
             ("bricks", Blocks.BRICKS), ("brick_stairs", Blocks.BRICK_STAIRS), ("brick_wall", Blocks.BRICK_WALL), ("stone_smooth", Blocks.SMOOTH_STONE),
             ("deepslate_cobbled", Blocks.COBBLED_DEEPSLATE), ("deepslate_cobbled_stairs", Blocks.COBBLED_DEEPSLATE_STAIRS), ("deepslate_cobbled_wall", Blocks.COBBLED_DEEPSLATE_WALL), ("deepslate_chiseled", Blocks.CHISELED_DEEPSLATE),
@@ -367,6 +367,7 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_chiseled")), Blocks.CHISELED_SANDSTONE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_cut")), Blocks.CUT_SANDSTONE) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_smooth")), Blocks.SMOOTH_SANDSTONE) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:sandstone_smooth_stairs")), Blocks.SMOOTH_SANDSTONE_STAIRS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:moss_block")), Blocks.MOSS_BLOCK) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:bricks")), Blocks.BRICKS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:brick_stairs")), Blocks.BRICK_STAIRS) &&
@@ -927,10 +928,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 193 &&
+            BuiltInRegistries.Block.Count == 194 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 193 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 194 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(

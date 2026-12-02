@@ -603,6 +603,10 @@ public static class Blocks
     public static Block SMOOTH_SANDSTONE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
+    public static Block SMOOTH_SANDSTONE_STAIRS { get; } = new StairBlock(
+        SMOOTH_SANDSTONE.DefaultState,
+        BlockProperties.OfFullCopy(SMOOTH_SANDSTONE));
+
     public static Block CLAY { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CLAY).Strength(0.6f));
 
@@ -718,6 +722,7 @@ public static class Blocks
         Register("sandstone_chiseled", CHISELED_SANDSTONE);
         Register("sandstone_cut", CUT_SANDSTONE);
         Register("sandstone_smooth", SMOOTH_SANDSTONE);
+        Register("sandstone_smooth_stairs", SMOOTH_SANDSTONE_STAIRS);
         Register("moss_block", MOSS_BLOCK);
         Register("bricks", BRICKS);
         Register("brick_stairs", BRICK_STAIRS);
