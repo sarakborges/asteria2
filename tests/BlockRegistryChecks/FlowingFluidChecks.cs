@@ -225,9 +225,11 @@ internal static class FlowingFluidChecks
 
         Require(
             world.SetBlock(lavaPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(lavaPosition.West().Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(lavaPosition.West(), Blocks.AIR.DefaultState, updateFlags: 2) &&
             world.SetBlock(barsPosition, waterloggedBars, updateFlags: 2) &&
             world.SetBlock(lavaPosition, Blocks.LAVA.DefaultState, updateFlags: 2),
-            "The lava and waterlogged container fixture must be placed before spreading.");
+            "The lava fixture must have a supported open outlet beside the waterlogged container.");
 
         world.ScheduleFluidTick(lavaPosition, Fluids.LAVA, delay: 1);
         Require(
@@ -377,11 +379,12 @@ internal static class FlowingFluidChecks
         BlockPos lowerNeighbour = position.East().Below();
         Require(
             world.SetBlock(position, Blocks.WATER.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.East(), Blocks.AIR.DefaultState, updateFlags: 2) &&
             world.SetBlock(
                 lowerNeighbour,
                 Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 4),
                 updateFlags: 2),
-            "The flow-tag fixture must contain lower water beneath an empty east neighbour.");
+            "The flow-tag fixture must contain lower water beneath an explicitly empty east neighbour.");
 
         Vec3 untaggedFlow = world.GetFluidState(position).GetFlow(world, position);
         Require(
@@ -440,6 +443,15 @@ internal static class FlowingFluidChecks
     {
         var world = CreateWorld(0x4C41564153494445L);
         BlockPos sourcePosition = new(4, 20, 4);
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            BlockPos neighbourPosition = sourcePosition.Relative(direction);
+            Require(
+                world.SetBlock(neighbourPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+                world.SetBlock(neighbourPosition, Blocks.AIR.DefaultState, updateFlags: 2),
+                $"The horizontal lava target toward {direction} must be empty and supported.");
+        }
+
         Require(
             world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(sourcePosition, Blocks.LAVA.DefaultState, updateFlags: 2),
@@ -491,6 +503,7 @@ internal static class FlowingFluidChecks
         Require(
             world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(targetPosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(targetPosition, Blocks.AIR.DefaultState, updateFlags: 2) &&
             world.SetBlock(sourcePosition.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(sourcePosition.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
             world.SetBlock(sourcePosition.West(), Blocks.STONE.DefaultState, updateFlags: 2) &&
