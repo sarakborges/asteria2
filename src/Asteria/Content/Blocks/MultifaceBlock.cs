@@ -206,7 +206,7 @@ public class MultifaceBlock : Block
         return newState.SetValue(GetFaceProperty(placementDirection), true);
     }
 
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         WorldGenLevel level,
         BlockPos position,
