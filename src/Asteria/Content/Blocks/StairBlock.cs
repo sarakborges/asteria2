@@ -143,7 +143,7 @@ public class StairBlock : Block
     /// Recomputes the corner state after a horizontal neighbour changes.
     /// Water tick scheduling belongs to the level tick system, not this block-state calculation.
     /// </summary>
-    public BlockState UpdateShape(
+    public override BlockState UpdateShape(
         BlockState state,
         BlockGetter level,
         BlockPos position,
