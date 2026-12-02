@@ -50,6 +50,7 @@ internal static class BlockBehaviorChecks
         CheckTuffVariants();
         CheckMetalStorageBlocks();
         CheckIgneousRockBlocks();
+        CheckAndesiteStairs();
         CheckPolishedGranite();
         CheckBasaltBlocks();
         CheckBlackstoneBlocks();
@@ -532,6 +533,29 @@ internal static class BlockBehaviorChecks
                 state.Block.ExplosionResistance == 6.0f,
                 $"{name} must retain its 26.3 map color, 1.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
+    }
+
+    private static void CheckAndesiteStairs()
+    {
+        StairBlock stairs = Blocks.ANDESITE_STAIRS as StairBlock
+            ?? throw new InvalidOperationException("Andesite stairs must use StairBlock.");
+
+        BlockState state = stairs.DefaultState;
+        Require(
+            ReferenceEquals(stairs.BaseState, Blocks.ANDESITE.DefaultState) &&
+            ReferenceEquals(Blocks.ANDESITE_STAIRS.GetDefaultMapColor(), MapColor.STONE) &&
+            state.DestroySpeed == 1.5f &&
+            state.RequiresCorrectToolForDrops &&
+            Blocks.ANDESITE_STAIRS.ExplosionResistance == 6.0f,
+            "Andesite stairs must copy Andesite's stone map color, hardness, blast resistance and pickaxe requirement.");
+
+        Require(
+            stairs.StateDefinition.PossibleStates.Count == 80 &&
+            state.GetValue(StairBlock.FACING) == Direction.NORTH &&
+            state.GetValue(StairBlock.HALF) == StairHalf.BOTTOM &&
+            state.GetValue(StairBlock.SHAPE) == StairsShape.STRAIGHT &&
+            !state.GetValue(StairBlock.WATERLOGGED),
+            "Andesite stairs must expose the 80 vanilla states and the north-facing, bottom, straight, dry default.");
     }
 
     private static void CheckPolishedGranite()

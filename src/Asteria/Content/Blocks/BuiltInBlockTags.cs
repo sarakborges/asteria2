@@ -43,6 +43,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.MOSSY_STONE_BRICK_SLAB),
             GetHolder(BuiltInBlocks.ANDESITE_SLAB),
             GetHolder(BuiltInBlocks.ANDESITE),
+            GetHolder(BuiltInBlocks.ANDESITE_STAIRS),
             GetHolder(BuiltInBlocks.DIORITE),
             GetHolder(BuiltInBlocks.POLISHED_ANDESITE),
             GetHolder(BuiltInBlocks.POLISHED_DIORITE),

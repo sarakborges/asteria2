@@ -140,6 +140,7 @@ internal static class BlockTagChecks
             Blocks.MOSSY_STONE_BRICK_SLAB,
             Blocks.ANDESITE_SLAB,
             Blocks.ANDESITE,
+            Blocks.ANDESITE_STAIRS,
             Blocks.DIORITE,
             Blocks.POLISHED_ANDESITE,
             Blocks.POLISHED_DIORITE,
