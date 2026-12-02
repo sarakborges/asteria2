@@ -186,6 +186,7 @@ internal static class BlockTagChecks
             Blocks.PURPUR_PILLAR,
             Blocks.PURPUR_SLAB,
             Blocks.PRISMARINE,
+            Blocks.PRISMARINE_STAIRS,
             Blocks.DARK_PRISMARINE,
             Blocks.DARK_PRISMARINE_STAIRS,
             Blocks.PRISMARINE_BRICKS,
