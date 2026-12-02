@@ -12,6 +12,7 @@ internal static class FlowingFluidChecks
         CheckWaterSpreadsHorizontally();
         CheckLavaUsesItsOwnDropOff();
         CheckWaterSourceRegeneration();
+        CheckLavaDoesNotRegenerateSourcesByDefault();
         CheckStaleFluidTicksAreIgnored();
     }
 
@@ -112,6 +113,26 @@ internal static class FlowingFluidChecks
             world.ProcessScheduledFluidTicks() == 1 &&
             world.GetFluidState(position).IsSourceOfType(Fluids.WATER),
             "Supported flowing water adjacent to two source blocks must regenerate into a source.");
+    }
+
+    private static void CheckLavaDoesNotRegenerateSourcesByDefault()
+    {
+        var world = CreateWorld(0x4C4156414E4F5247L);
+        BlockPos position = new(4, 20, 4);
+        Require(
+            world.SetBlock(position.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.West(), Blocks.LAVA.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.East(), Blocks.LAVA.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position, Blocks.LAVA.DefaultState.SetValue(LiquidBlock.LEVEL, 1), updateFlags: 2),
+            "Two lava sources and a supported flowing state must be placed before default source-conversion checks.");
+
+        world.ScheduleFluidTick(position, Fluids.FLOWING_LAVA, delay: 1);
+        Require(
+            world.ProcessScheduledFluidTicks() == 1 &&
+            ReferenceEquals(world.GetFluidState(position).Fluid, Fluids.FLOWING_LAVA) &&
+            world.GetFluidState(position).GetAmount() == 6 &&
+            !world.GetFluidState(position).IsSource(),
+            "Lava must retain its flowing state and drop two levels when source conversion is disabled.");
     }
 
     private static void CheckStaleFluidTicksAreIgnored()
