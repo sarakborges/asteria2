@@ -71,8 +71,10 @@ internal static class FlowingFluidChecks
         BlockPos sourcePosition = new(4, 20, 4);
         Require(
             world.SetBlock(sourcePosition.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition.East().Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(sourcePosition.East(), Blocks.AIR.DefaultState, updateFlags: 2) &&
             world.SetBlock(sourcePosition, Blocks.WATER.DefaultState, updateFlags: 2),
-            "The supported source-water fixture must exist before scheduling its delayed tick.");
+            "The supported source-water fixture and its empty, supported east target must exist before scheduling its delayed tick.");
 
         world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 5);
         var fluidTicks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
