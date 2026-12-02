@@ -562,7 +562,8 @@ internal static class BlockBehaviorChecks
             (Blocks.QUARTZ_STAIRS, Blocks.QUARTZ_BLOCK, MapColor.QUARTZ, 0.8f, 0.8f, "Quartz"),
             (Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.SMOOTH_QUARTZ, MapColor.QUARTZ, 2.0f, 6.0f, "Smooth quartz"),
             (Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE, MapColor.SAND, 0.8f, 0.8f, "Sandstone"),
-            (Blocks.SMOOTH_SANDSTONE_STAIRS, Blocks.SMOOTH_SANDSTONE, MapColor.SAND, 2.0f, 6.0f, "Smooth sandstone")
+            (Blocks.SMOOTH_SANDSTONE_STAIRS, Blocks.SMOOTH_SANDSTONE, MapColor.SAND, 2.0f, 6.0f, "Smooth sandstone"),
+            (Blocks.NETHER_BRICK_STAIRS, Blocks.NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, "Nether brick")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
@@ -806,7 +807,8 @@ internal static class BlockBehaviorChecks
         [
             Blocks.NETHER_BRICKS,
             Blocks.CRACKED_NETHER_BRICKS,
-            Blocks.CHISELED_NETHER_BRICKS
+            Blocks.CHISELED_NETHER_BRICKS,
+            Blocks.NETHER_BRICK_STAIRS
         ];
 
         foreach (Block block in blocks)
