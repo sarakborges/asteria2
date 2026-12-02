@@ -58,14 +58,7 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
             Interlocked.Increment(ref _nextSubTickOrder) - 1));
     }
 
-    /// <summary>
-    /// Executes pending falling-block ticks in loaded proto chunks. Other block ticks
-    /// remain queued for their own simulation handlers.
-    /// </summary>
-    /// <summary>
-    /// Dispatches random ticks selected by the local-server tick scheduler.
-    /// Position selection and light sampling remain caller responsibilities.
-    /// </summary>
+    /// <summary>Schedules a fluid update in the containing proto chunk.</summary>
     public void ScheduleFluidTick(BlockPos position, Fluid fluid, int delay)
     {
         ArgumentNullException.ThrowIfNull(position);
@@ -79,6 +72,10 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
             Interlocked.Increment(ref _nextSubTickOrder) - 1));
     }
 
+    /// <summary>
+    /// Dispatches random ticks selected by the local world tick scheduler.
+    /// Position selection and light sampling remain caller responsibilities.
+    /// </summary>
     public int ProcessRandomBlockTicks(IEnumerable<RandomBlockTick> randomTicks)
     {
         ArgumentNullException.ThrowIfNull(randomTicks);
@@ -98,6 +95,7 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
         return processed;
     }
 
+    /// <summary>Executes scheduled block handlers in loaded proto chunks.</summary>
     public int ProcessScheduledBlockTicks()
     {
         int processed = 0;
@@ -106,12 +104,37 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
             if (chunk.GetBlockTicks() is not ProtoChunkTicks<Block> ticks)
                 continue;
 
-            IReadOnlyList<SavedTick<Block>> fallingTicks =
+            IReadOnlyList<SavedTick<Block>> blockTicks =
                 ticks.Drain(static tick => tick.Type is IBlockTickHandler);
 
-            foreach (SavedTick<Block> tick in fallingTicks)
+            foreach (SavedTick<Block> tick in blockTicks)
             {
                 if (tick.Type is IBlockTickHandler handler &&
+                    handler.ExecuteScheduledTick(this, tick.Pos))
+                {
+                    processed++;
+                }
+            }
+        }
+
+        return processed;
+    }
+
+    /// <summary>Executes scheduled fluid handlers in loaded proto chunks.</summary>
+    public int ProcessScheduledFluidTicks()
+    {
+        int processed = 0;
+        foreach (ProtoChunk chunk in GetLoadedChunks())
+        {
+            if (chunk.GetFluidTicks() is not ProtoChunkTicks<Fluid> ticks)
+                continue;
+
+            IReadOnlyList<SavedTick<Fluid>> fluidTicks =
+                ticks.Drain(static tick => tick.Type is IFluidTickHandler);
+
+            foreach (SavedTick<Fluid> tick in fluidTicks)
+            {
+                if (tick.Type is IFluidTickHandler handler &&
                     handler.ExecuteScheduledTick(this, tick.Pos))
                 {
                     processed++;
