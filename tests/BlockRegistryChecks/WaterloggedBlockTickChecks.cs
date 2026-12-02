@@ -51,27 +51,47 @@ internal static class WaterloggedBlockTickChecks
             world.SetBlock(plantPosition, plant.DefaultState.SetValue(BlockStateProperties.WATERLOGGED, true), 2),
             "Waterlogged block fixtures must be placed before testing neighbour updates.");
 
-        _ = fence.UpdateShape(
+        Require(
+            world.SetBlock(fencePosition.North(), Blocks.STONE.DefaultState, 2) &&
+            world.SetBlock(barsPosition.North(), Blocks.STONE.DefaultState, 2) &&
+            world.SetBlock(wallPosition.North(), Blocks.STONE.DefaultState, 2),
+            "Neighbour blocks must be present before testing virtual shape dispatch.");
+
+        Block fenceBlock = fence;
+        Block barsBlock = bars;
+        Block wallBlock = wall;
+        Block plantBlock = plant;
+
+        BlockState updatedFence = fenceBlock.UpdateShape(
             world.GetBlockState(fencePosition),
             world,
             fencePosition,
             Direction.NORTH);
-        _ = bars.UpdateShape(
+        BlockState updatedBars = barsBlock.UpdateShape(
             world.GetBlockState(barsPosition),
             world,
             barsPosition,
             Direction.NORTH);
-        _ = wall.UpdateShape(
+        BlockState updatedWall = wallBlock.UpdateShape(
             world.GetBlockState(wallPosition),
             world,
             wallPosition,
             Direction.NORTH);
-        _ = plant.UpdateShape(
+        BlockState updatedPlant = plantBlock.UpdateShape(
             world.GetBlockState(plantPosition),
             world,
             plantPosition,
-            Direction.NORTH,
+            Direction.UP,
             Blocks.AIR.DefaultState);
+
+        Require(
+            updatedFence.GetValue(CrossCollisionBlock.NORTH) &&
+            updatedBars.GetValue(CrossCollisionBlock.NORTH) &&
+            updatedWall.GetValue(WallBlock.NORTH_WALL) != WallSide.NONE,
+            "Base-typed neighbour updates must dispatch to fence, iron-bar and wall connection logic.");
+        Require(
+            ReferenceEquals(updatedPlant, Blocks.AIR.DefaultState),
+            "Base-typed double-plant updates must remove a lower half without its upper partner.");
 
         Require(
             world.GetFluidState(plantPosition).IsSourceOfType(Fluids.WATER),
