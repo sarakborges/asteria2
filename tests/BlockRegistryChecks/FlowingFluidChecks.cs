@@ -362,9 +362,20 @@ internal static class FlowingFluidChecks
             world.SetBlock(
                 icePosition,
                 Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 8),
-                updateFlags: 2) &&
-            world.SetBlock(icePosition.East(), Blocks.ICE.DefaultState, updateFlags: 2),
+                updateFlags: 2),
             "The falling fluid ice fixture must be placed before checking solid-face exceptions.");
+        foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
+        {
+            BlockPos neighbourPosition = icePosition.Relative(direction);
+            BlockState neighbourState = ReferenceEquals(direction, Direction.EAST)
+                ? Blocks.ICE.DefaultState
+                : Blocks.AIR.DefaultState;
+            Require(
+                world.SetBlock(neighbourPosition, neighbourState, updateFlags: 2) &&
+                world.SetBlock(neighbourPosition.Above(), Blocks.AIR.DefaultState, updateFlags: 2) &&
+                world.SetBlock(neighbourPosition.Below(), Blocks.AIR.DefaultState, updateFlags: 2),
+                $"The ice flow-vector fixture must isolate its {direction} face from generated terrain.");
+        }
 
         Vec3 iceFlow = world.GetFluidState(icePosition).GetFlow(world, icePosition);
         Require(
