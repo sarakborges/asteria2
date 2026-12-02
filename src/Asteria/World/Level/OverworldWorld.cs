@@ -53,6 +53,16 @@ public sealed class OverworldWorld : BlockGetter, LightChunkGetter, WorldGenLeve
     public void SetGameTime(long gameTime) =>
         Interlocked.Exchange(ref _gameTime, gameTime);
 
+    /// <summary>
+    /// Advances one local-server game tick and dispatches due block and fluid updates.
+    /// Random-tick positions are selected separately by the world simulation.
+    /// </summary>
+    public int Tick()
+    {
+        _ = Interlocked.Increment(ref _gameTime);
+        return ProcessScheduledBlockTicks() + ProcessScheduledFluidTicks();
+    }
+
     public void ScheduleBlockTick(BlockPos position, Block block, int delay)
     {
         ArgumentNullException.ThrowIfNull(position);
