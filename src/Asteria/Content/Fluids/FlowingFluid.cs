@@ -1,4 +1,5 @@
 using Asteria.Content.Blocks;
+using BuiltInBlocks = Asteria.Content.Blocks.Blocks;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Core;
 using Asteria.Core.Shapes;
@@ -180,7 +181,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         {
             FluidState updatedFluid = GetNewLiquid(level, position, blockState);
             if (updatedFluid.IsEmpty())
-                return level.SetBlock(position, Blocks.AIR.DefaultState, updateFlags: 3);
+                return level.SetBlock(position, BuiltInBlocks.AIR.DefaultState, updateFlags: 3);
 
             if (!ReferenceEquals(updatedFluid, fluidState))
             {
@@ -218,7 +219,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
                 belowFluid))
         {
             FluidState newBelowFluid = GetNewLiquid(level, belowPosition, belowState);
-            if (CanSpreadInto(level, belowPosition, belowState, belowFluid, newBelowFluid, Direction.DOWN) &&
+            if (CanSpreadInto(level, belowPosition, belowState, belowFluid, newBelowFluid.Fluid, Direction.DOWN) &&
                 PlaceFlowing(level, belowPosition, newBelowFluid, Direction.DOWN))
             {
                 if (SourceNeighbourCount(level, position, blockState) >= 3)
@@ -269,7 +270,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
             BlockState belowState = level.GetBlockState(belowPosition);
             FluidState belowFluid = belowState.GetFluidState();
             if (belowState.IsSolid || IsSourceBlockOfThisType(belowFluid))
-                return GetSource();
+                return GetSource().DefaultFluidState;
         }
 
         BlockPos abovePosition = position.Above();
@@ -349,7 +350,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
 
             FluidState newFluid = GetNewLiquid(level, neighbourPosition, neighbourState);
             if (newFluid.IsEmpty() ||
-                !CanSpreadInto(level, neighbourPosition, neighbourState, neighbourFluid, newFluid, direction))
+                !CanSpreadInto(level, neighbourPosition, neighbourState, neighbourFluid, newFluid.Fluid, direction))
             {
                 continue;
             }
