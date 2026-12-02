@@ -225,8 +225,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         IReadOnlyDictionary<Direction, FluidState> spread = GetSpread(
             level,
             position,
-            blockState,
-            horizontalAmount);
+            blockState);
         bool changed = false;
         foreach ((Direction direction, FluidState newFluid) in spread)
         {
@@ -242,8 +241,7 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
     private IReadOnlyDictionary<Direction, FluidState> GetSpread(
         WorldGenLevel level,
         BlockPos position,
-        BlockState blockState,
-        int horizontalAmount)
+        BlockState blockState)
     {
         int lowestDistance = MAX_SLOPE_DISTANCE;
         var spread = new Dictionary<Direction, FluidState>();
