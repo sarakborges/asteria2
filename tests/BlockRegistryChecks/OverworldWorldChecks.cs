@@ -146,6 +146,7 @@ internal static class OverworldWorldChecks
 
         world.ScheduleBlockTick(fallingPosition, Blocks.SAND, delay: 2);
         world.ScheduleFluidTick(fallingPosition, Fluids.WATER, delay: 3);
+        world.ScheduleFluidTick(nonFallingPosition, Fluids.EMPTY, delay: 2);
         world.ScheduleBlockTick(nonFallingPosition, Blocks.STONE, delay: 2);
         world.ScheduleBlockTick(replacedFallingPosition, Blocks.SAND, delay: 2);
         Require(
@@ -170,12 +171,15 @@ internal static class OverworldWorldChecks
         var remainingTicks = (ProtoChunkTicks<Block>)chunk.GetBlockTicks();
         var fluidTicks = (ProtoChunkTicks<Fluid>)chunk.GetFluidTicks();
         Require(
-            fluidTicks.HasScheduledTick(fallingPosition, Fluids.WATER),
+            fluidTicks.HasScheduledTick(fallingPosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(nonFallingPosition, Fluids.EMPTY),
             "Fluid ticks must be persisted independently from block ticks in proto chunks.");
+
         Require(
             world.ProcessScheduledFluidTicks() == 0 &&
-            fluidTicks.HasScheduledTick(fallingPosition, Fluids.WATER),
-            "A fluid tick with a later trigger time must remain queued.");
+            fluidTicks.HasScheduledTick(fallingPosition, Fluids.WATER) &&
+            fluidTicks.HasScheduledTick(nonFallingPosition, Fluids.EMPTY),
+            "Future fluid ticks and due ticks without handlers must remain queued.");
 
         Require(
             remainingTicks.Count() == 1 &&
