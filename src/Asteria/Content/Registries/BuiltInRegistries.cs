@@ -270,6 +270,7 @@ public static class BuiltInRegistries
         SolidDebugger.RunAndDump(InitializeBlockStateCaches);
         Freeze();
         BuiltInBlockTags.BindSupportedValues();
+        BuiltInFluidTags.BindSupportedValues();
     }
 
     private static void InitializeBlockStateCaches()
