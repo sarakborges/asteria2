@@ -537,20 +537,21 @@ internal static class BlockBehaviorChecks
 
     private static void CheckBuiltInStairs()
     {
-        (Block Block, Block BaseBlock, MapColor MapColor, string Name)[] stairsBlocks =
+        (Block Block, Block BaseBlock, MapColor MapColor, float Hardness, float Resistance, string Name)[] stairsBlocks =
         [
-            (Blocks.STONE_STAIRS, Blocks.STONE, MapColor.STONE, "Stone"),
-            (Blocks.BRICK_STAIRS, Blocks.BRICKS, MapColor.COLOR_RED, "Brick"),
-            (Blocks.BLACKSTONE_STAIRS, Blocks.BLACKSTONE, MapColor.COLOR_BLACK, "Blackstone"),
-            (Blocks.ANDESITE_STAIRS, Blocks.ANDESITE, MapColor.STONE, "Andesite"),
-            (Blocks.DIORITE_STAIRS, Blocks.DIORITE, MapColor.QUARTZ, "Diorite"),
-            (Blocks.POLISHED_DIORITE_STAIRS, Blocks.POLISHED_DIORITE, MapColor.QUARTZ, "Polished diorite"),
-            (Blocks.GRANITE_STAIRS, Blocks.GRANITE, MapColor.DIRT, "Granite"),
-            (Blocks.POLISHED_GRANITE_STAIRS, Blocks.POLISHED_GRANITE, MapColor.DIRT, "Polished granite"),
-            (Blocks.POLISHED_ANDESITE_STAIRS, Blocks.POLISHED_ANDESITE, MapColor.STONE, "Polished andesite")
+            (Blocks.STONE_STAIRS, Blocks.STONE, MapColor.STONE, 1.5f, 6.0f, "Stone"),
+            (Blocks.BRICK_STAIRS, Blocks.BRICKS, MapColor.COLOR_RED, 2.0f, 6.0f, "Brick"),
+            (Blocks.BLACKSTONE_STAIRS, Blocks.BLACKSTONE, MapColor.COLOR_BLACK, 1.5f, 6.0f, "Blackstone"),
+            (Blocks.ANDESITE_STAIRS, Blocks.ANDESITE, MapColor.STONE, 1.5f, 6.0f, "Andesite"),
+            (Blocks.DIORITE_STAIRS, Blocks.DIORITE, MapColor.QUARTZ, 1.5f, 6.0f, "Diorite"),
+            (Blocks.POLISHED_DIORITE_STAIRS, Blocks.POLISHED_DIORITE, MapColor.QUARTZ, 1.5f, 6.0f, "Polished diorite"),
+            (Blocks.GRANITE_STAIRS, Blocks.GRANITE, MapColor.DIRT, 1.5f, 6.0f, "Granite"),
+            (Blocks.POLISHED_GRANITE_STAIRS, Blocks.POLISHED_GRANITE, MapColor.DIRT, 1.5f, 6.0f, "Polished granite"),
+            (Blocks.POLISHED_ANDESITE_STAIRS, Blocks.POLISHED_ANDESITE, MapColor.STONE, 1.5f, 6.0f, "Polished andesite"),
+            (Blocks.POLISHED_BLACKSTONE_STAIRS, Blocks.POLISHED_BLACKSTONE, MapColor.COLOR_BLACK, 2.0f, 6.0f, "Polished blackstone")
         ];
 
-        foreach ((Block block, Block baseBlock, MapColor mapColor, string name) in stairsBlocks)
+        foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
         {
             StairBlock stairs = block as StairBlock
                 ?? throw new InvalidOperationException($"{name} stairs must use StairBlock.");
@@ -559,9 +560,9 @@ internal static class BlockBehaviorChecks
             Require(
                 ReferenceEquals(stairs.BaseState, baseBlock.DefaultState) &&
                 ReferenceEquals(block.GetDefaultMapColor(), mapColor) &&
-                state.DestroySpeed == 1.5f &&
+                state.DestroySpeed == hardness &&
                 state.RequiresCorrectToolForDrops &&
-                block.ExplosionResistance == 6.0f,
+                block.ExplosionResistance == resistance,
                 $"{name} stairs must preserve their base block, map color, hardness, blast resistance and pickaxe requirement.");
 
             Require(
