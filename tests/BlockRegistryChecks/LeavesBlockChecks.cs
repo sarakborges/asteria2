@@ -179,6 +179,7 @@ internal static class LeavesBlockChecks
             position,
             world.GetBlockState(neighbourPosition));
 
+        world.SetGameTime(1L);
         Require(
             world.ProcessScheduledBlockTicks() == 1 &&
             world.GetBlockState(position).GetValue(LeavesBlock.DISTANCE) == 2,

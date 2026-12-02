@@ -147,6 +147,7 @@ internal static class OverworldWorldChecks
         world.ScheduleBlockTick(fallingPosition, Blocks.SAND, delay: 2);
         world.ScheduleFluidTick(fallingPosition, Fluids.WATER, delay: 3);
         world.ScheduleBlockTick(nonFallingPosition, Blocks.STONE, delay: 2);
+        world.SetGameTime(2L);
 
         world.ScheduleBlockTick(replacedFallingPosition, Blocks.SAND, delay: 2);
         Require(
