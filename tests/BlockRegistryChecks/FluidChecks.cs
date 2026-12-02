@@ -128,6 +128,11 @@ internal static class FluidChecks
             Blocks.LAVA,
             "lava");
 
+        Require(
+            Blocks.WATER.DefaultState.GetLightEmission() == 0 &&
+            Blocks.LAVA.DefaultState.GetLightEmission() == 15,
+            "Water must emit no block light and lava must emit the vanilla level of fifteen.");
+
         CheckFlowingFluid(Fluids.FLOWING_WATER, FluidIds.FLOWING_WATER, Fluids.WATER, "flowing water");
         CheckFlowingFluid(Fluids.FLOWING_LAVA, FluidIds.FLOWING_LAVA, Fluids.LAVA, "flowing lava");
 
