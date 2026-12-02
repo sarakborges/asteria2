@@ -134,6 +134,14 @@ internal static class FlowingFluidChecks
                 updateFlags: 2),
             "The same-fluid column fixture must have source water below and beside a flowing water state.");
 
+        Require(
+            world.GetFluidState(position).CanBeReplacedWith(
+                world,
+                position,
+                Fluids.LAVA,
+                Direction.EAST) == false,
+            "Water fluid states must reject replacement from lava through horizontal flow.");
+
         world.ScheduleFluidTick(position, Fluids.FLOWING_WATER, delay: 1);
         Require(
             ProcessFluidTicks(world) == 0 &&
