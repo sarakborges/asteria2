@@ -11,6 +11,7 @@ internal static class FlowingFluidChecks
     {
         CheckWaterFallsVertically();
         CheckFluidTickWaitsForDelay();
+        CheckChangedFlowingStateReschedulesItself();
         CheckWaterSpreadsHorizontally();
         CheckSlopeSearchPrefersTheNearestHole();
         CheckFluidFlowDirectionVectors();
@@ -83,6 +84,38 @@ internal static class FlowingFluidChecks
             !fluidTicks.HasScheduledTick(sourcePosition, Fluids.WATER) &&
             ReferenceEquals(world.GetFluidState(sourcePosition.East()).Fluid, Fluids.FLOWING_WATER),
             "Water must spread when its five-tick scheduled delay becomes due.");
+    }
+
+    private static void CheckChangedFlowingStateReschedulesItself()
+    {
+        var world = CreateWorld(0x464C4F5752455449L);
+        BlockPos position = new(4, 20, 4);
+        Require(
+            world.SetBlock(position.Below(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.North(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.East(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(position.South(), Blocks.STONE.DefaultState, updateFlags: 2) &&
+            world.SetBlock(
+                position.West(),
+                Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 3),
+                updateFlags: 2) &&
+            world.SetBlock(
+                position,
+                Blocks.WATER.DefaultState.SetValue(LiquidBlock.LEVEL, 1),
+                updateFlags: 2),
+            "The flowing-state fixture must have a lower west-side neighbour and solid support around its current position.");
+
+        world.ScheduleFluidTick(position, Fluids.FLOWING_WATER, delay: 1);
+        Require(
+            ProcessFluidTicks(world) == 1 &&
+            ReferenceEquals(world.GetFluidState(position).Fluid, Fluids.FLOWING_WATER) &&
+            world.GetFluidState(position).GetAmount() == 4,
+            "A flowing water tick must recalculate its own level from neighbouring fluid.");
+
+        var ticks = (ProtoChunkTicks<Fluid>)world.GetChunk(ChunkPos.Zero).GetFluidTicks();
+        Require(
+            ticks.HasScheduledTick(position, Fluids.FLOWING_WATER),
+            "A flowing fluid whose own state changes must schedule another tick at the same position.");
     }
 
     private static void CheckWaterSpreadsHorizontally()
