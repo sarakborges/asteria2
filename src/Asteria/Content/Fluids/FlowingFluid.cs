@@ -188,6 +188,10 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
                     return false;
 
                 fluidState = updatedFluid;
+                level.ScheduleFluidTick(
+                    position,
+                    fluidState.Fluid,
+                    fluidState.Fluid.GetTickDelay(level));
                 changed = true;
             }
         }
