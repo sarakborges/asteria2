@@ -18,6 +18,12 @@ internal static class FlowingFluidChecks
         CheckStaleFluidTicksAreIgnored();
     }
 
+    private static int ProcessFluidTicks(OverworldWorld world)
+    {
+        world.SetGameTime(world.GetGameTime() + 1);
+        return world.ProcessScheduledFluidTicks();
+    }
+
     private static OverworldWorld CreateWorld(long seed) =>
         new(seed, LevelHeightAccessor.Create(-16, 48));
 
@@ -32,7 +38,7 @@ internal static class FlowingFluidChecks
 
         world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 1);
         Require(
-            world.ProcessScheduledFluidTicks() == 1,
+            ProcessFluidTicks(world) == 1,
             "A scheduled source-water tick must execute.");
 
         FluidState below = world.GetFluidState(sourcePosition.Below());
@@ -57,7 +63,7 @@ internal static class FlowingFluidChecks
 
         world.ScheduleFluidTick(sourcePosition, Fluids.WATER, delay: 1);
         Require(
-            world.ProcessScheduledFluidTicks() == 1,
+            ProcessFluidTicks(world) == 1,
             "A supported source-water tick must execute.");
 
         foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
@@ -86,7 +92,7 @@ internal static class FlowingFluidChecks
 
         world.ScheduleFluidTick(position, Fluids.WATER, delay: 1);
         Require(
-            world.ProcessScheduledFluidTicks() == 0 &&
+            ProcessFluidTicks(world) == 0 &&
             world.GetFluidState(position).IsSourceOfType(Fluids.WATER),
             "Fluid must not cross full collision faces and must remain at its source.");
         foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
@@ -108,7 +114,7 @@ internal static class FlowingFluidChecks
 
         world.ScheduleFluidTick(sourcePosition, Fluids.LAVA, delay: 1);
         Require(
-            world.ProcessScheduledFluidTicks() == 1,
+            ProcessFluidTicks(world) == 1,
             "A supported source-lava tick must execute.");
 
         foreach (Direction direction in Direction.Plane.HORIZONTAL.GetDirections())
@@ -138,7 +144,7 @@ internal static class FlowingFluidChecks
 
         world.ScheduleFluidTick(position, Fluids.FLOWING_WATER, delay: 1);
         Require(
-            world.ProcessScheduledFluidTicks() == 1 &&
+            ProcessFluidTicks(world) == 1 &&
             world.GetFluidState(position).IsSourceOfType(Fluids.WATER),
             "Supported flowing water adjacent to two source blocks must regenerate into a source.");
     }
@@ -156,7 +162,7 @@ internal static class FlowingFluidChecks
 
         world.ScheduleFluidTick(position, Fluids.FLOWING_LAVA, delay: 1);
         Require(
-            world.ProcessScheduledFluidTicks() == 1 &&
+            ProcessFluidTicks(world) == 1 &&
             ReferenceEquals(world.GetFluidState(position).Fluid, Fluids.FLOWING_LAVA) &&
             world.GetFluidState(position).GetAmount() == 6 &&
             !world.GetFluidState(position).IsSource(),
@@ -175,7 +181,7 @@ internal static class FlowingFluidChecks
 
         world.ScheduleFluidTick(lavaPosition, Fluids.LAVA, delay: 1);
         Require(
-            world.ProcessScheduledFluidTicks() == 1 &&
+            ProcessFluidTicks(world) == 1 &&
             ReferenceEquals(world.GetBlockState(waterPosition).Block, Blocks.STONE) &&
             world.GetFluidState(lavaPosition).IsSourceOfType(Fluids.LAVA),
             "Downward lava flow into a liquid water block must convert the water position to stone.");
@@ -195,7 +201,7 @@ internal static class FlowingFluidChecks
             "The fluid source must be replaced before its scheduled tick executes.");
 
         Require(
-            world.ProcessScheduledFluidTicks() == 0 &&
+            ProcessFluidTicks(world) == 0 &&
             ReferenceEquals(world.GetBlockState(position).Block, Blocks.STONE),
             "A stale fluid tick must not replace a block after its fluid state has changed.");
     }
