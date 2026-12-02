@@ -63,7 +63,7 @@ internal static class FluidChecks
 
     public static void Run()
     {
-        Require(BuiltInRegistries.Fluid.Count == 3, "The built-in fluid registry must contain empty, water and lava.");
+        Require(BuiltInRegistries.Fluid.Count == 5, "The built-in fluid registry must contain empty, water and lava.");
         Require(
             FluidTags.Water.Registry == BuiltInRegistries.Fluid.Key &&
             FluidTags.Water.Location == ResourceLocation.Parse("minecraft:water"),
@@ -75,11 +75,15 @@ internal static class FluidChecks
             ReferenceEquals(Fluids.EMPTY.BuiltInRegistryHolder?.Value, Fluids.EMPTY),
             "The empty fluid must retain its intrusive registry holder.");
         Require(
-            Fluid.FluidStateRegistry.Count == 3,
-            "The empty, water and lava source fluids contribute one singleton state each.");
+            Fluid.FluidStateRegistry.Count == 37,
+            "Fluid state registration must include empty, source and flowing water/lava states.");
         Require(
-            Fluid.FluidStateRegistry.GetId(Fluids.EMPTY.DefaultFluidState) == 0,
-            "The empty fluid state must receive the first fluid-state ID.");
+            Fluid.FluidStateRegistry.GetId(Fluids.EMPTY.DefaultFluidState) == 0 &&
+            Fluid.FluidStateRegistry.GetId(Fluids.FLOWING_WATER.DefaultFluidState) == 1 &&
+            Fluid.FluidStateRegistry.GetId(Fluids.WATER.DefaultFluidState) == 17 &&
+            Fluid.FluidStateRegistry.GetId(Fluids.FLOWING_LAVA.DefaultFluidState) == 19 &&
+            Fluid.FluidStateRegistry.GetId(Fluids.LAVA.DefaultFluidState) == 35,
+            "Fluid state IDs must follow empty, flowing water, water, flowing lava and lava registration order.");
 
         Require(
             Fluids.WATER.GetTickDelay(EmptyBlockGetter.Instance) == 5 &&
@@ -116,10 +120,8 @@ internal static class FluidChecks
             Blocks.LAVA,
             "lava");
 
-        Require(
-            Fluid.FluidStateRegistry.GetId(Fluids.WATER.DefaultFluidState) == 1 &&
-            Fluid.FluidStateRegistry.GetId(Fluids.LAVA.DefaultFluidState) == 2,
-            "Built-in fluid states must preserve the registered EMPTY/WATER/LAVA ID order.");
+        CheckFlowingFluid(Fluids.FLOWING_WATER, FluidIds.FLOWING_WATER, Fluids.WATER, "flowing water");
+        CheckFlowingFluid(Fluids.FLOWING_LAVA, FluidIds.FLOWING_LAVA, Fluids.LAVA, "flowing lava");
 
         var fluid = new TestFluid();
         _tickFluid = fluid;
@@ -165,6 +167,54 @@ internal static class FluidChecks
         WaterloggedBlockState = new FluidBlock(defaultState).DefaultState;
     }
 
+    private static void CheckFlowingFluid(
+        FlowingFluid fluid,
+        ResourceLocation fluidId,
+        SourceFluid source,
+        string name)
+    {
+        Require(
+            ReferenceEquals(BuiltInRegistries.Fluid.GetValue(fluidId), fluid) &&
+            ReferenceEquals(fluid.BuiltInRegistryHolder?.Value, fluid),
+            $"The built-in {name} fluid must be registered with its intrusive holder.");
+
+        Require(
+            fluid.StateDefinition.PossibleStates.Count == 16 &&
+            fluid.DefaultFluidState.GetValue(FlowingFluid.LEVEL) == 1 &&
+            !fluid.DefaultFluidState.GetValue(FlowingFluid.FALLING) &&
+            !fluid.DefaultFluidState.IsSource() &&
+            fluid.DefaultFluidState.GetAmount() == 1,
+            $"The {name} fluid must expose eight levels and two falling states.");
+
+        Require(
+            ReferenceEquals(fluid.GetSource(), source) &&
+            ReferenceEquals(source.GetFlowing(), fluid) &&
+            fluid.IsSame(source) &&
+            source.IsSame(fluid),
+            $"The {name} and source fluid must share a fluid family.");
+
+        FluidState falling = fluid.GetFlowing(FluidState.AmountFull, falling: true);
+        Require(
+            falling.GetValue(FlowingFluid.FALLING) &&
+            falling.GetValue(FlowingFluid.LEVEL) == FluidState.AmountFull &&
+            !falling.IsSource(),
+            $"The {name} fluid must expose a falling full-level state.");
+
+        Require(
+            fluid.GetDropOff(EmptyBlockGetter.Instance) > 0 &&
+            fluid.GetSlopeFindDistance(EmptyBlockGetter.Instance) > 0,
+            $"The {name} fluid must define horizontal drop-off and slope-search values.");
+
+        BlockState legacy = fluid.CreateLegacyBlock(falling);
+        Require(
+            legacy.GetValue(LiquidBlock.LEVEL) == 8 + 8 - FluidState.AmountFull,
+            $"The {name} fluid must encode falling level amounts into the legacy liquid block state.");
+
+        Require(
+            ReferenceEquals(legacy.GetFluidState(), falling),
+            $"The {name} legacy block state must decode back to the same flowing fluid state.");
+    }
+
     private static void CheckBuiltInSourceFluid(
         SourceFluid fluid,
         ResourceLocation fluidId,
@@ -192,6 +242,10 @@ internal static class FluidChecks
         Require(
             Math.Abs(state.GetShape(EmptyBlockGetter.Instance, BlockPos.Zero).Max(Direction.Axis.Y) - (8.0 / 9.0)) < 1.0E-6,
             $"The built-in {name} source-fluid shape must use its vanilla height.");
+
+        Require(
+            block.StateDefinition.PossibleStates.Count == 16,
+            $"The built-in {name} liquid block must expose all sixteen legacy level states.");
 
         BlockState blockState = block.DefaultState;
         Require(
