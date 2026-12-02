@@ -44,7 +44,7 @@ internal static class MultifaceBlockChecks
 
         Require(
             multiface.StateDefinition.PossibleStates.Count == 128 &&
-            !MultifaceBlock.HasAnyFace(multiface.DefaultState) &&
+            MultifaceBlock.AvailableFaces(multiface.DefaultState).Count == 0 &&
             multiface.HasAnyVacantFace(multiface.DefaultState) &&
             !multiface.DefaultState.GetValue(MultifaceBlock.WATERLOGGED),
             "A generic multiface block must expose six face flags and waterlogging with empty defaults.");
