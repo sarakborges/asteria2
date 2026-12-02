@@ -37,6 +37,13 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
 
     protected virtual bool CanConvertToSource(BlockGetter level) => false;
 
+    protected virtual BlockState? GetReactionState(
+        BlockGetter level,
+        BlockPos targetPosition,
+        BlockState targetBlock,
+        FluidState targetFluid,
+        Direction direction) => null;
+
     public FluidState GetFlowing(int amount, bool falling)
     {
         if (amount is < 1 or > FluidState.AmountFull)
@@ -108,6 +115,15 @@ public abstract class FlowingFluid : Fluid, IFluidTickHandler
         BlockPos belowPosition = position.Below();
         BlockState belowState = level.GetBlockState(belowPosition);
         FluidState belowFluid = belowState.GetFluidState();
+        BlockState? reactionState = GetReactionState(
+            level,
+            belowPosition,
+            belowState,
+            belowFluid,
+            Direction.DOWN);
+        if (reactionState is not null)
+            return level.SetBlock(belowPosition, reactionState, updateFlags: 3);
+
         if (CanMaybePassThrough(
                 level,
                 position,
