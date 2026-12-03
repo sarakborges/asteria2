@@ -163,6 +163,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.JUNGLE_PLANKS),
             GetHolder(BuiltInBlocks.SPRUCE_PLANKS),
             GetHolder(BuiltInBlocks.MANGROVE_PLANKS),
+            GetHolder(BuiltInBlocks.BAMBOO_PLANKS),
             GetHolder(BuiltInBlocks.PACKED_ICE),
             GetHolder(BuiltInBlocks.PODZOL),
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
