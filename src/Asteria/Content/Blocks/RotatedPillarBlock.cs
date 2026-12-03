@@ -37,12 +37,13 @@ public class RotatedPillarBlock : Block
             return state;
         }
 
-        return state.GetValue(AXIS) switch
-        {
-            Direction.Axis.X => state.SetValue(AXIS, Direction.Axis.Z),
-            Direction.Axis.Z => state.SetValue(AXIS, Direction.Axis.X),
-            _ => state
-        };
+        Direction.Axis axis = state.GetValue(AXIS);
+        if (ReferenceEquals(axis, Direction.Axis.X))
+            return state.SetValue(AXIS, Direction.Axis.Z);
+        if (ReferenceEquals(axis, Direction.Axis.Z))
+            return state.SetValue(AXIS, Direction.Axis.X);
+
+        return state;
     }
 
     /// <summary>
