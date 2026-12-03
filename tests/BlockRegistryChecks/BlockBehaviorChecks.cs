@@ -569,6 +569,7 @@ internal static class BlockBehaviorChecks
             (Blocks.EXPOSED_CUT_COPPER_STAIRS, Blocks.EXPOSED_CUT_COPPER, MapColor.TERRACOTTA_LIGHT_GRAY, 3.0f, 6.0f, true, false, "Exposed cut copper"),
             (Blocks.WAXED_EXPOSED_CUT_COPPER_STAIRS, Blocks.WAXED_EXPOSED_CUT_COPPER, MapColor.TERRACOTTA_LIGHT_GRAY, 3.0f, 6.0f, true, false, "Waxed exposed cut copper"),
             (Blocks.WEATHERED_CUT_COPPER_STAIRS, Blocks.WEATHERED_CUT_COPPER, MapColor.WARPED_STEM, 3.0f, 6.0f, true, false, "Weathered cut copper"),
+            (Blocks.WAXED_WEATHERED_CUT_COPPER_STAIRS, Blocks.WAXED_WEATHERED_CUT_COPPER, MapColor.WARPED_STEM, 3.0f, 6.0f, true, false, "Waxed weathered cut copper"),
             (Blocks.OXIDIZED_CUT_COPPER_STAIRS, Blocks.OXIDIZED_CUT_COPPER, MapColor.WARPED_NYLIUM, 3.0f, 6.0f, true, false, "Oxidized cut copper"),
             (Blocks.END_STONE_BRICK_STAIRS, Blocks.END_STONE_BRICKS, MapColor.SAND, 3.0f, 9.0f, true, false, "End stone brick"),
             (Blocks.DARK_PRISMARINE_STAIRS, Blocks.DARK_PRISMARINE, MapColor.DIAMOND, 1.5f, 6.0f, true, false, "Dark prismarine"),
