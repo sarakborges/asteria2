@@ -90,7 +90,7 @@ internal static class RotatedWoodBlockChecks
             ReferenceEquals(pillar.Properties.MapColorValue(z), sideColor),
             $"{block} must use side map color on horizontal axes and end map color on the vertical axis.");
 
-        CheckWoodProperties(pillar, sideColor);
+        CheckWoodProperties(pillar, endColor);
     }
 
     private static void CheckWood(Block block, MapColor mapColor)
