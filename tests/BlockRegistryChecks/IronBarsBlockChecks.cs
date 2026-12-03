@@ -1,4 +1,5 @@
 using Asteria.Content.Blocks;
+using Asteria.Content.Materials;
 using Asteria.Content.Fluids;
 using Asteria.Content.Registries;
 using Asteria.Core;
@@ -43,7 +44,7 @@ internal static class IronBarsBlockChecks
             !glassPane.Properties.CanOccludeValue &&
             ReferenceEquals(waterloggedGlassPane.GetFluidState(), Fluids.WATER.DefaultFluidState) &&
             glassPane.AttachesTo(Blocks.IRON_BARS.DefaultState, faceSolid: false) &&
-            Blocks.IRON_BARS.AttachesTo(glassPaneState, faceSolid: false),
+            ((IronBarsBlock)Blocks.IRON_BARS).AttachesTo(glassPaneState, faceSolid: false),
             "Glass pane must retain its 32 directional/waterlogged states, NONE map color, 0.3 material strength, partial collision, and iron-bar connections.");
 
         var bars = new IronBarsBlock(
