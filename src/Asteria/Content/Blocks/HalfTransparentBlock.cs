@@ -5,8 +5,10 @@ namespace Asteria.Content.Blocks;
 /// </summary>
 public abstract class HalfTransparentBlock : Block
 {
-    protected HalfTransparentBlock(BlockProperties properties)
-        : base(properties)
+    protected HalfTransparentBlock(
+        BlockProperties properties,
+        bool createIntrusiveRegistryHolder = true)
+        : base(properties, createIntrusiveRegistryHolder)
     {
     }
 

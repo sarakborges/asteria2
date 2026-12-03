@@ -8,7 +8,7 @@ internal static class TransparentBlockChecks
     private sealed class ProbeTransparentBlock : TransparentBlock
     {
         public ProbeTransparentBlock()
-            : base(BlockProperties.Of().NoOcclusion())
+            : base(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false)
         {
         }
     }
