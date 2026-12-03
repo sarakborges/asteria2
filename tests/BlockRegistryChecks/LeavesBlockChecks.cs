@@ -25,6 +25,18 @@ internal static class LeavesBlockChecks
     public static void Run()
     {
         _ = Blocks.AIR;
+        LeavesBlock oakLeaves = Blocks.OAK_LEAVES as LeavesBlock ??
+            throw new InvalidOperationException("Oak leaves must use the shared LeavesBlock implementation.");
+        Require(
+            oakLeaves.StateDefinition.PossibleStates.Count == 28 &&
+            ReferenceEquals(oakLeaves.Properties.MapColorValue(oakLeaves.DefaultState), MapColor.PLANT) &&
+            oakLeaves.Properties.DestroyTimeValue == 0.2f &&
+            oakLeaves.Properties.IsRandomlyTickingValue &&
+            !oakLeaves.DefaultState.CanOcclude &&
+            oakLeaves.Properties.IgnitedByLavaValue &&
+            oakLeaves.Properties.PushReactionValue == PushReaction.DESTROY,
+            "Oak leaves must use the shared 28-state leaf behavior and vanilla plant, 0.2-strength, randomly ticking, non-occluding and destroy-push properties.");
+
         var leaves = new LeavesBlock(
             BlockProperties.Of().NoOcclusion().RandomTicks().Strength(0.2f),
             createIntrusiveRegistryHolder: false);

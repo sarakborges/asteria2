@@ -699,6 +699,8 @@ public static class Blocks
     public static Block CHERRY_WOOD { get; } = new RotatedPillarBlock(
         CreateWoodProperties(MapColor.TERRACOTTA_GRAY));
 
+    public static Block OAK_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
+
     public static Block OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.WOOD).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -1408,6 +1410,7 @@ public static class Blocks
         Register("mangrove_wood", MANGROVE_WOOD);
         Register("cherry_log", CHERRY_LOG);
         Register("cherry_wood", CHERRY_WOOD);
+        Register("oak_leaves", OAK_LEAVES);
         Register("oak_planks", OAK_PLANKS);
         Register("oak_slab", OAK_SLAB);
         Register("oak_stairs", OAK_STAIRS);
@@ -1540,6 +1543,18 @@ public static class Blocks
             .Strength(3.5f)
             .LightLevel(static _ => 15)
             .NoOcclusion()
+            .PushReaction(PushReaction.DESTROY);
+
+    private static BlockProperties CreateLeavesProperties() =>
+        BlockProperties.Of()
+            .MapColor(MapColor.PLANT)
+            .Strength(0.2f)
+            .RandomTicks()
+            .NoOcclusion()
+            .IsRedstoneConductor(static (_, _, _) => false)
+            .IsSuffocating(static (_, _, _) => false)
+            .IsViewBlocking(static (_, _, _, _) => false)
+            .IgnitedByLava()
             .PushReaction(PushReaction.DESTROY);
 
     private static BlockProperties CreateLogProperties(MapColor sideColor, MapColor endColor) =>
