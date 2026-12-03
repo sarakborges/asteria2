@@ -33,10 +33,12 @@ internal static class LeavesBlockChecks
             throw new InvalidOperationException("Birch leaves must use the shared LeavesBlock implementation.");
         LeavesBlock jungleLeaves = Blocks.JUNGLE_LEAVES as LeavesBlock ??
             throw new InvalidOperationException("Jungle leaves must use the shared LeavesBlock implementation.");
-        LeavesBlock[] registeredLeaves = [oakLeaves, spruceLeaves, birchLeaves, jungleLeaves];
+        LeavesBlock acaciaLeaves = Blocks.ACACIA_LEAVES as LeavesBlock ??
+            throw new InvalidOperationException("Acacia leaves must use the shared LeavesBlock implementation.");
+        LeavesBlock[] registeredLeaves = [oakLeaves, spruceLeaves, birchLeaves, jungleLeaves, acaciaLeaves];
         Require(
-            registeredLeaves.Length == 4 &&
-            registeredLeaves.Distinct().Count() == 4 &&
+            registeredLeaves.Length == 5 &&
+            registeredLeaves.Distinct().Count() == 5 &&
             registeredLeaves.All(static leaves =>
                 leaves.StateDefinition.PossibleStates.Count == 28 &&
                 ReferenceEquals(leaves.Properties.MapColorValue(leaves.DefaultState), MapColor.PLANT) &&
