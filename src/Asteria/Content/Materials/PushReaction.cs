@@ -8,6 +8,7 @@ public enum PushReaction
     PUSH_PULL,
     PUSH,
     POPPED,
+    DESTROY,
     IMMOVEABLE,
     IGNORE_ENTITY
 }

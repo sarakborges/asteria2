@@ -70,6 +70,8 @@ public static class BlockStateProperties
     public static readonly EnumProperty<StairsShape> STAIR_SHAPE =
         EnumProperty<StairsShape>.Create("shape");
 
+    public static readonly BooleanProperty HANGING = BooleanProperty.Create("hanging");
+
     public static readonly BooleanProperty WATERLOGGED =
         BooleanProperty.Create("waterlogged");
 }

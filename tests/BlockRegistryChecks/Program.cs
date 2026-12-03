@@ -595,6 +595,7 @@ internal static class Program
         PillarBlockChecks.Run();
         ChainBlockChecks.Run();
         IronChainBlockChecks.Run();
+        LanternBlockChecks.Run();
         SlabBlockChecks.Run();
         ChunkSectionFluidChecks.Run();
         ProtoChunkChecks.Run();
