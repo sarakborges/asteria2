@@ -594,7 +594,7 @@ internal static class BlockBehaviorChecks
                 state.RequiresCorrectToolForDrops == requiresCorrectToolForDrops &&
                 block.ExplosionResistance == resistance &&
                 block.Properties.IgnitedByLavaValue == ignitedByLava,
-                $"{name} stairs must preserve their base block, map color, hardness, blast resistance and pickaxe requirement.");
+                $"{name} stairs must preserve their base block, map color, hardness, blast resistance, tool-drop requirement and lava ignition.");
 
             Require(
                 stairs.StateDefinition.PossibleStates.Count == 80 &&
