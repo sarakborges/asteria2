@@ -1950,3 +1950,18 @@ A separação segue o princípio de manter fixtures de teste fora do catálogo d
 - O teste de registry tinha duas outras discrepâncias estáticas: uma segunda tupla `poplar_planks` e ausência de `granite_polished`/`granite_polished_slab`. Ambas foram corrigidas no mesmo commit.
 - Validação estática no HEAD `346fb7208b78ec4b6ad5f159c205d701ea090a07`: **382 definições**, **382 registros**, **382 tuplas esperadas**, sem duplicatas e sem IDs fora do inventário. O inventário selecionado tem 649 destinos; **267** ainda não estão registrados.
 - O CI #2503 é a última checagem manual. A próxima consulta será feita somente após **20 novos commits** a partir desta correção; o commit `346fb720` ainda precisa de confirmação por CI.
+
+## Auditoria incremental — sequência após CI #2503 (03/12/2026)
+
+- A comparação de histórico fecha **20 commits** desde o snapshot do CI #2503 (`1628952f12941e4b24bf2820cbc4895015ad6a6a`). A próxima ação de validação é consultar as execuções de CI desta branch.
+- Auditoria estática do inventário no HEAD anterior a este registro: **784 IDs de origem**, consolidados em **649 destinos únicos**; **398 definições**, **398 registros** e **398 tuplas de lookup**. Resultado: **0 IDs duplicados**, **0 registros fora do inventário** e **251 destinos selecionados ainda sem registro**.
+- O harness declara **398 blocos** e **16.593 estados**. O ambiente local desta sessão não possui o .NET SDK; portanto, os incrementos foram validados por inspeção estática das definições, registros, contagens, lookups, propriedades, tags e diffs, sem alegar execução local do harness.
+- Incrementos desta sequência:
+  - `08da9f1` — `coal_block`, com propriedades materiais e tags de movimento.
+  - `bca8d81` — `crimson_stem`; `391c9e2` — `stripped_crimson_stem`; `4576d95` — `warped_stem`; `8ea25e0` — `stripped_warped_stem`, todos com estados por eixo e sem inflamabilidade.
+  - `c659f0e` — inclusão de 41 blocos de madeira rotacionados no fechamento dos tags de movimento.
+  - `9014a2c` — `chiseled_resin_bricks`; `8c6261c` — `crying_obsidian`, incluindo emissão de luz 10 e requisito de ferramenta por tag.
+  - `bbe9aaf` — `nether_brick_fence`, com 32 estados, waterlogging e tag de cerca não-madeira.
+  - `06db28b` — `reinforced_deepslate`, com reação imovível a pistões e tag `uncarvable`.
+  - `c02b54d` — `packed_mud`; `a7c7d0b` — `blue_ice`, sem herdar o comportamento de derretimento de `IceBlock`.
+- O estágio de blocos permanece aberto: **251 destinos únicos** ainda precisam ser implementados ou reconciliados com as exclusões do escopo. Biomas não são a próxima etapa enquanto esse fechamento não for concluído.
