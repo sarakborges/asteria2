@@ -155,6 +155,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.MUD_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.RESIN_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.MYCELIUM),
+            GetHolder(BuiltInBlocks.OAK_PLANKS),
             GetHolder(BuiltInBlocks.PACKED_ICE),
             GetHolder(BuiltInBlocks.PODZOL),
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),

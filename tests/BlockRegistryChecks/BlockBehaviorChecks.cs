@@ -47,6 +47,7 @@ internal static class BlockBehaviorChecks
         CheckDefaultDestroyTime();
         CheckPropertiesFullCopy();
         CheckSelectedBaseTerrainBlocks();
+        CheckWoodBaseBlocks();
         CheckTuffVariants();
         CheckMetalStorageBlocks();
         CheckIgneousRockBlocks();
@@ -949,6 +950,19 @@ internal static class BlockBehaviorChecks
                 block.ExplosionResistance == 6.0f,
                 "Deepslate variants must retain their deepslate map color, 3.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
+    }
+
+    private static void CheckWoodBaseBlocks()
+    {
+        BlockState state = Blocks.OAK_PLANKS.DefaultState;
+        Require(
+            ReferenceEquals(Blocks.OAK_PLANKS.GetDefaultMapColor(), MapColor.WOOD) &&
+            state.DestroySpeed == 2.0f &&
+            Blocks.OAK_PLANKS.ExplosionResistance == 3.0f &&
+            !state.RequiresCorrectToolForDrops &&
+            Blocks.OAK_PLANKS.Properties.IgnitedByLavaValue &&
+            Blocks.OAK_PLANKS.StateDefinition.PossibleStates.Count == 1,
+            "Oak planks must preserve the wood map color, 2.0 hardness, 3.0 blast resistance, unrestricted drops, lava ignition and single default state.");
     }
 
     private static void CheckTuffVariants()

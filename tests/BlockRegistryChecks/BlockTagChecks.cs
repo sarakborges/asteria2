@@ -252,6 +252,7 @@ internal static class BlockTagChecks
             Blocks.MUD_BRICK_STAIRS,
             Blocks.RESIN_BRICK_STAIRS,
             Blocks.MYCELIUM,
+            Blocks.OAK_PLANKS,
             Blocks.PACKED_ICE,
             Blocks.PODZOL,
             Blocks.RAW_COPPER_BLOCK,
