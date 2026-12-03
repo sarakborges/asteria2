@@ -1,0 +1,65 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Materials;
+using Asteria.Core;
+
+internal static class RotatedWoodBlockChecks
+{
+    public static void Run()
+    {
+        CheckLog(Blocks.OAK_LOG, MapColor.WOOD, MapColor.PODZOL);
+        CheckWood(Blocks.OAK_WOOD, MapColor.WOOD);
+    }
+
+    private static void CheckLog(Block block, MapColor sideColor, MapColor endColor)
+    {
+        RotatedPillarBlock pillar = block as RotatedPillarBlock ??
+            throw new InvalidOperationException($"{block} must use RotatedPillarBlock.");
+
+        BlockState x = pillar.DefaultState.SetValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
+        BlockState y = pillar.DefaultState.SetValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        BlockState z = pillar.DefaultState.SetValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
+
+        Require(
+            pillar.StateDefinition.PossibleStates.Count == 3 &&
+            y.GetValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y &&
+            ReferenceEquals(pillar.Properties.MapColorValue(x), sideColor) &&
+            ReferenceEquals(pillar.Properties.MapColorValue(y), endColor) &&
+            ReferenceEquals(pillar.Properties.MapColorValue(z), sideColor),
+            $"{block} must use side map color on horizontal axes and end map color on the vertical axis.");
+
+        CheckWoodProperties(pillar, sideColor);
+    }
+
+    private static void CheckWood(Block block, MapColor mapColor)
+    {
+        RotatedPillarBlock pillar = block as RotatedPillarBlock ??
+            throw new InvalidOperationException($"{block} must use RotatedPillarBlock.");
+
+        Require(
+            pillar.StateDefinition.PossibleStates.Count == 3 &&
+            Enum.GetValues<Direction.Axis>().All(axis =>
+                ReferenceEquals(
+                    pillar.Properties.MapColorValue(
+                        pillar.DefaultState.SetValue(RotatedPillarBlock.AXIS, axis)),
+                    mapColor)),
+            $"{block} must preserve its uniform map color across all three axes.");
+
+        CheckWoodProperties(pillar, mapColor);
+    }
+
+    private static void CheckWoodProperties(RotatedPillarBlock pillar, MapColor expectedMapColor)
+    {
+        Require(
+            pillar.Properties.DestroyTimeValue == 2.0f &&
+            pillar.Properties.ExplosionResistanceValue == 2.0f &&
+            pillar.Properties.IgnitedByLavaValue &&
+            ReferenceEquals(pillar.Properties.MapColorValue(pillar.DefaultState), expectedMapColor),
+            $"{pillar} must preserve 2.0 strength, flammability and its default map color.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}

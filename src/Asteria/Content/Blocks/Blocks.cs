@@ -651,6 +651,12 @@ public static class Blocks
     public static Block MUD_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_LIGHT_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 3.0f));
 
+    public static Block OAK_LOG { get; } = new RotatedPillarBlock(
+        CreateLogProperties(MapColor.WOOD, MapColor.PODZOL));
+
+    public static Block OAK_WOOD { get; } = new RotatedPillarBlock(
+        CreateWoodProperties(MapColor.WOOD));
+
     public static Block OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.WOOD).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -1284,6 +1290,8 @@ public static class Blocks
         Register("mud_brick_slab", MUD_BRICK_SLAB);
         Register("mud_brick_stairs", MUD_BRICK_STAIRS);
         Register("mud_brick_wall", MUD_BRICK_WALL);
+        Register("oak_log", OAK_LOG);
+        Register("oak_wood", OAK_WOOD);
         Register("oak_planks", OAK_PLANKS);
         Register("oak_slab", OAK_SLAB);
         Register("oak_stairs", OAK_STAIRS);
@@ -1397,6 +1405,21 @@ public static class Blocks
             .LightLevel(static _ => 15)
             .NoOcclusion()
             .PushReaction(PushReaction.DESTROY);
+
+    private static BlockProperties CreateLogProperties(MapColor sideColor, MapColor endColor) =>
+        BlockProperties.Of()
+            .MapColor(state =>
+                ReferenceEquals(state.GetValue(RotatedPillarBlock.AXIS), Direction.Axis.Y)
+                    ? endColor
+                    : sideColor)
+            .Strength(2.0f)
+            .IgnitedByLava();
+
+    private static BlockProperties CreateWoodProperties(MapColor mapColor) =>
+        BlockProperties.Of()
+            .MapColor(mapColor)
+            .Strength(2.0f)
+            .IgnitedByLava();
 
     private static void Register(string path, Block block) =>
         Registry.Register(
