@@ -1522,7 +1522,6 @@ public static class Blocks
         Register("stripped_poplar_log", STRIPPED_POPLAR_LOG);
         Register("stripped_poplar_wood", STRIPPED_POPLAR_WOOD);
         Register("pale_oak_stairs", PALE_OAK_STAIRS);
-        Register("poplar_planks", POPLAR_PLANKS);
         Register("poplar_stairs", POPLAR_STAIRS);
         Register("crimson_planks", CRIMSON_PLANKS);
         Register("crimson_stairs", CRIMSON_STAIRS);
