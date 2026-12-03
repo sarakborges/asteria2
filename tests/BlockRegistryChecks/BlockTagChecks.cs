@@ -253,6 +253,7 @@ internal static class BlockTagChecks
             Blocks.CHISELED_SULFUR,
             Blocks.CLAY,
             Blocks.COAL_BLOCK,
+            Blocks.CRIMSON_STEM,
             Blocks.COARSE_DIRT,
             Blocks.DEEPSLATE,
             Blocks.DIRT,

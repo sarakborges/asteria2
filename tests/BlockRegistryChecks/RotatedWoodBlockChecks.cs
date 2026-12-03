@@ -22,6 +22,7 @@ internal static class RotatedWoodBlockChecks
         CheckWood(Blocks.MANGROVE_WOOD, MapColor.COLOR_RED);
         CheckLog(Blocks.CHERRY_LOG, MapColor.TERRACOTTA_WHITE, MapColor.TERRACOTTA_GRAY);
         CheckWood(Blocks.CHERRY_WOOD, MapColor.TERRACOTTA_GRAY);
+        CheckNetherStem(Blocks.CRIMSON_STEM, MapColor.CRIMSON_STEM);
         CheckLog(Blocks.PALE_OAK_LOG, Blocks.PALE_OAK_PLANKS.GetDefaultMapColor(), MapColor.STONE);
         CheckWood(Blocks.PALE_OAK_WOOD, MapColor.STONE);
         CheckLog(Blocks.POPLAR_LOG, MapColor.COLOR_BROWN, MapColor.COLOR_BROWN);
@@ -47,6 +48,25 @@ internal static class RotatedWoodBlockChecks
         CheckWood(Blocks.STRIPPED_CHERRY_WOOD, MapColor.TERRACOTTA_PINK);
         CheckLog(Blocks.STRIPPED_PALE_OAK_LOG, Blocks.PALE_OAK_PLANKS.GetDefaultMapColor(), Blocks.PALE_OAK_PLANKS.GetDefaultMapColor());
         CheckWood(Blocks.STRIPPED_PALE_OAK_WOOD, Blocks.PALE_OAK_PLANKS.GetDefaultMapColor());
+    }
+
+    private static void CheckNetherStem(Block block, MapColor mapColor)
+    {
+        RotatedPillarBlock pillar = block as RotatedPillarBlock ??
+            throw new InvalidOperationException($"{block} must use RotatedPillarBlock.");
+
+        Direction.Axis[] axes = [Direction.Axis.X, Direction.Axis.Y, Direction.Axis.Z];
+        Require(
+            pillar.StateDefinition.PossibleStates.Count == 3 &&
+            axes.All(axis =>
+                ReferenceEquals(
+                    pillar.Properties.MapColorValue(
+                        pillar.DefaultState.SetValue(RotatedPillarBlock.AXIS, axis)),
+                    mapColor)) &&
+            pillar.Properties.DestroyTimeValue == 2.0f &&
+            pillar.Properties.ExplosionResistanceValue == 2.0f &&
+            !pillar.Properties.IgnitedByLavaValue,
+            $"{block} must preserve its uniform nether map color, 2.0 hardness/resistance, and fire resistance.");
     }
 
     private static void CheckLog(Block block, MapColor sideColor, MapColor endColor)
