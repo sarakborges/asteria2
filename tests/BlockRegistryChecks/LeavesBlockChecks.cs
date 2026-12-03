@@ -41,6 +41,12 @@ internal static class LeavesBlockChecks
             throw new InvalidOperationException("Cherry leaves must use the shared LeavesBlock implementation.");
         LeavesBlock paleOakLeaves = Blocks.PALE_OAK_LEAVES as LeavesBlock ??
             throw new InvalidOperationException("Pale oak leaves must use the shared LeavesBlock implementation.");
+        LeavesBlock redPoplarLeaves = Blocks.RED_POPLAR_LEAVES as LeavesBlock ??
+            throw new InvalidOperationException("Red poplar leaves must use the shared LeavesBlock implementation.");
+        LeavesBlock orangePoplarLeaves = Blocks.ORANGE_POPLAR_LEAVES as LeavesBlock ??
+            throw new InvalidOperationException("Orange poplar leaves must use the shared LeavesBlock implementation.");
+        LeavesBlock yellowPoplarLeaves = Blocks.YELLOW_POPLAR_LEAVES as LeavesBlock ??
+            throw new InvalidOperationException("Yellow poplar leaves must use the shared LeavesBlock implementation.");
         LeavesBlock mangroveLeaves = Blocks.MANGROVE_LEAVES as LeavesBlock ??
             throw new InvalidOperationException("Mangrove leaves must use the shared LeavesBlock implementation.");
         LeavesBlock azaleaLeaves = Blocks.AZALEA_LEAVES as LeavesBlock ??
@@ -80,6 +86,21 @@ internal static class LeavesBlockChecks
             paleOakLeaves.Properties.IgnitedByLavaValue &&
             paleOakLeaves.Properties.PushReactionValue == PushReaction.DESTROY,
             "Pale oak leaves must preserve the 28-state LeavesBlock behavior with the metal map color and vanilla 0.2-strength leaf properties.");
+
+        Require(
+            redPoplarLeaves.StateDefinition.PossibleStates.Count == 28 &&
+            orangePoplarLeaves.StateDefinition.PossibleStates.Count == 28 &&
+            yellowPoplarLeaves.StateDefinition.PossibleStates.Count == 28 &&
+            ReferenceEquals(redPoplarLeaves.Properties.MapColorValue(redPoplarLeaves.DefaultState), MapColor.COLOR_RED) &&
+            ReferenceEquals(orangePoplarLeaves.Properties.MapColorValue(orangePoplarLeaves.DefaultState), MapColor.COLOR_ORANGE) &&
+            ReferenceEquals(yellowPoplarLeaves.Properties.MapColorValue(yellowPoplarLeaves.DefaultState), MapColor.COLOR_YELLOW) &&
+            new[] { redPoplarLeaves, orangePoplarLeaves, yellowPoplarLeaves }.All(static leaves =>
+                leaves.Properties.DestroyTimeValue == 0.2f &&
+                leaves.Properties.IsRandomlyTickingValue &&
+                !leaves.DefaultState.CanOcclude &&
+                leaves.Properties.IgnitedByLavaValue &&
+                leaves.Properties.PushReactionValue == PushReaction.DESTROY),
+            "Poplar leaves must be three distinct color-fixed leaf variants with the shared 28-state decay behavior and vanilla leaf properties.");
 
         var leaves = new LeavesBlock(
             BlockProperties.Of().NoOcclusion().RandomTicks().Strength(0.2f),

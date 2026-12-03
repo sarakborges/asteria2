@@ -721,6 +721,12 @@ public static class Blocks
 
     public static Block FLOWERING_AZALEA_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
 
+    public static Block RED_POPLAR_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties(MapColor.COLOR_RED));
+
+    public static Block ORANGE_POPLAR_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties(MapColor.COLOR_ORANGE));
+
+    public static Block YELLOW_POPLAR_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties(MapColor.COLOR_YELLOW));
+
     public static Block OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.WOOD).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -1441,6 +1447,9 @@ public static class Blocks
         Register("mangrove_leaves", MANGROVE_LEAVES);
         Register("azalea_leaves", AZALEA_LEAVES);
         Register("flowering_azalea_leaves", FLOWERING_AZALEA_LEAVES);
+        Register("red_poplar_leaves", RED_POPLAR_LEAVES);
+        Register("orange_poplar_leaves", ORANGE_POPLAR_LEAVES);
+        Register("yellow_poplar_leaves", YELLOW_POPLAR_LEAVES);
         Register("oak_planks", OAK_PLANKS);
         Register("oak_slab", OAK_SLAB);
         Register("oak_stairs", OAK_STAIRS);
@@ -1576,8 +1585,11 @@ public static class Blocks
             .PushReaction(PushReaction.DESTROY);
 
     private static BlockProperties CreateLeavesProperties() =>
+        CreateLeavesProperties(MapColor.PLANT);
+
+    private static BlockProperties CreateLeavesProperties(MapColor mapColor) =>
         BlockProperties.Of()
-            .MapColor(MapColor.PLANT)
+            .MapColor(mapColor)
             .Strength(0.2f)
             .RandomTicks()
             .NoOcclusion()
@@ -1588,28 +1600,10 @@ public static class Blocks
             .PushReaction(PushReaction.DESTROY);
 
     private static BlockProperties CreateCherryLeavesProperties() =>
-        BlockProperties.Of()
-            .MapColor(MapColor.COLOR_PINK)
-            .Strength(0.2f)
-            .RandomTicks()
-            .NoOcclusion()
-            .IsRedstoneConductor(static (_, _, _) => false)
-            .IsSuffocating(static (_, _, _) => false)
-            .IsViewBlocking(static (_, _, _, _) => false)
-            .IgnitedByLava()
-            .PushReaction(PushReaction.DESTROY);
+        CreateLeavesProperties(MapColor.COLOR_PINK);
 
     private static BlockProperties CreatePaleOakLeavesProperties() =>
-        BlockProperties.Of()
-            .MapColor(MapColor.METAL)
-            .Strength(0.2f)
-            .RandomTicks()
-            .NoOcclusion()
-            .IsRedstoneConductor(static (_, _, _) => false)
-            .IsSuffocating(static (_, _, _) => false)
-            .IsViewBlocking(static (_, _, _, _) => false)
-            .IgnitedByLava()
-            .PushReaction(PushReaction.DESTROY);
+        CreateLeavesProperties(MapColor.METAL);
 
     private static BlockProperties CreateLogProperties(MapColor sideColor, MapColor endColor) =>
         BlockProperties.Of()
