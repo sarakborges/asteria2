@@ -925,6 +925,9 @@ public static class Blocks
     public static Block CRIMSON_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.CRIMSON_STEM).Strength(2.0f, 3.0f));
 
+    public static Block CRIMSON_SLAB { get; } = new SlabBlock(
+        BlockProperties.OfFullCopy(CRIMSON_PLANKS));
+
     public static Block CRIMSON_STAIRS { get; } = new StairBlock(
         CRIMSON_PLANKS.DefaultState,
         BlockProperties.OfFullCopy(CRIMSON_PLANKS));
@@ -1533,6 +1536,7 @@ public static class Blocks
         Register("pale_oak_stairs", PALE_OAK_STAIRS);
         Register("poplar_stairs", POPLAR_STAIRS);
         Register("crimson_planks", CRIMSON_PLANKS);
+        Register("crimson_slab", CRIMSON_SLAB);
         Register("crimson_stairs", CRIMSON_STAIRS);
         Register("warped_planks", WARPED_PLANKS);
         Register("warped_stairs", WARPED_STAIRS);
