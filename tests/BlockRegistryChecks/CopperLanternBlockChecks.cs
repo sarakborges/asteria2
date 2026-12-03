@@ -9,6 +9,11 @@ internal static class CopperLanternBlockChecks
         Block[] registeredLanterns = [Blocks.COPPER_LANTERN, Blocks.EXPOSED_COPPER_LANTERN, Blocks.WEATHERED_COPPER_LANTERN, Blocks.OXIDIZED_COPPER_LANTERN, Blocks.WAXED_COPPER_LANTERN, Blocks.WAXED_EXPOSED_COPPER_LANTERN, Blocks.WAXED_WEATHERED_COPPER_LANTERN, Blocks.WAXED_OXIDIZED_COPPER_LANTERN];
 
         Require(
+            registeredLanterns.Length == 8 &&
+            registeredLanterns.Distinct().Count() == 8,
+            "All eight copper lantern variants must register as distinct block instances.");
+
+        Require(
             registeredLanterns.All(static block =>
                 block is LanternBlock &&
                 block.StateDefinition.PossibleStates.Count == 4 &&
