@@ -211,7 +211,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 16558 &&
+            Block.BlockStateRegistry.Count == 16590 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 394, "Exactly 394 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 395, "Exactly 395 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -320,7 +320,7 @@ internal static class Program
             ("quartz_smooth_slab", Blocks.SMOOTH_QUARTZ_SLAB),
             ("blackstone_polished_brick_slab", Blocks.POLISHED_BLACKSTONE_BRICK_SLAB),
             ("netherrack", Blocks.NETHERRACK),
-            ("nether_bricks", Blocks.NETHER_BRICKS), ("nether_brick_stairs", Blocks.NETHER_BRICK_STAIRS), ("nether_brick_slab", Blocks.NETHER_BRICK_SLAB), ("nether_brick_wall", Blocks.NETHER_BRICK_WALL),
+            ("nether_bricks", Blocks.NETHER_BRICKS), ("nether_brick_fence", Blocks.NETHER_BRICK_FENCE), ("nether_brick_stairs", Blocks.NETHER_BRICK_STAIRS), ("nether_brick_slab", Blocks.NETHER_BRICK_SLAB), ("nether_brick_wall", Blocks.NETHER_BRICK_WALL),
             ("nether_bricks_cracked", Blocks.CRACKED_NETHER_BRICKS),
             ("nether_bricks_chiseled", Blocks.CHISELED_NETHER_BRICKS),
             ("red_nether_bricks", Blocks.RED_NETHER_BRICKS), ("red_nether_brick_stairs", Blocks.RED_NETHER_BRICK_STAIRS), ("red_nether_brick_wall", Blocks.RED_NETHER_BRICK_WALL),

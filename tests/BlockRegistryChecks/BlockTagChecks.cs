@@ -118,6 +118,11 @@ internal static class BlockTagChecks
             Blocks.WAXED_OXIDIZED_COPPER_BARS.DefaultState.Is(BlockTags.Bars),
             "Iron and copper bars must bind to the bars connection tag.");
 
+        Require(
+            Blocks.NETHER_BRICK_FENCE.DefaultState.Is(BlockTags.Fences) &&
+            !Blocks.NETHER_BRICK_FENCE.DefaultState.Is(BlockTags.WoodenFences),
+            "Nether brick fence must be classified as a non-wooden fence.");
+
         Block[] expectedMotionBlocks =
         [
             Blocks.CHISELED_TUFF,

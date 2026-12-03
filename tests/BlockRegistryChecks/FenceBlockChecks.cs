@@ -23,6 +23,20 @@ internal static class FenceBlockChecks
     public static void Run()
     {
         _ = Blocks.AIR;
+
+        FenceBlock registeredFence = Blocks.NETHER_BRICK_FENCE as FenceBlock ??
+            throw new InvalidOperationException("Nether brick fence must use FenceBlock.");
+        Require(
+            registeredFence.StateDefinition.PossibleStates.Count == 32 &&
+            ReferenceEquals(registeredFence.GetDefaultMapColor(), MapColor.NETHER) &&
+            registeredFence.DefaultState.DestroySpeed == 2.0f &&
+            registeredFence.DefaultState.RequiresCorrectToolForDrops &&
+            registeredFence.ExplosionResistance == 6.0f &&
+            !registeredFence.Properties.IgnitedByLavaValue &&
+            registeredFence.Properties.HasCollisionValue &&
+            !registeredFence.Properties.CanOccludeValue,
+            "Nether brick fence must preserve its 32 connection/waterlogging states, Nether map color, pickaxe drops, 2.0/6.0 strength, fire resistance and non-occluding collision.");
+
         var fence = new FenceBlock(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false);
         fence.InitializeStateCaches();
         var gate = new FenceGateBlock(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false);

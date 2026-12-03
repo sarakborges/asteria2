@@ -307,6 +307,11 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.TUFF_STAIRS),
         ];
 
+        Holder<Block>[] fences =
+        [
+            GetHolder(BuiltInBlocks.NETHER_BRICK_FENCE)
+        ];
+
         Holder<Block>[] walls =
         [
             GetHolder(BuiltInBlocks.COBBLESTONE_WALL),
@@ -488,7 +493,7 @@ public static class BuiltInBlockTags
             new(BlockTags.Walls, walls),
             new(BlockTags.Bars, bars),
             new(BlockTags.BlocksFluidFlow, Array.Empty<Holder<Block>>()),
-            new(BlockTags.Fences, Array.Empty<Holder<Block>>()),
+            new(BlockTags.Fences, fences),
             new(BlockTags.WoodenFences, Array.Empty<Holder<Block>>()),
             new(BlockTags.WallPostOverride, Array.Empty<Holder<Block>>()),
             new(BlockTags.Fire, Array.Empty<Holder<Block>>()),
