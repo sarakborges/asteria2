@@ -195,6 +195,8 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.SULFUR),
             GetHolder(BuiltInBlocks.SULFUR_SLAB),
             GetHolder(BuiltInBlocks.SULFUR_STAIRS),
+            GetHolder(BuiltInBlocks.SULFUR_BRICKS),
+            GetHolder(BuiltInBlocks.SULFUR_BRICK_SLAB),
             GetHolder(BuiltInBlocks.SULFUR_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.POLISHED_SULFUR_STAIRS),
             GetHolder(BuiltInBlocks.TERRACOTTA),

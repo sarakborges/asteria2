@@ -462,6 +462,8 @@ public static class Blocks
         POLISHED_SULFUR.DefaultState,
         BlockProperties.OfFullCopy(POLISHED_SULFUR));
     public static Block SULFUR_BRICKS { get; } = new(BlockProperties.OfFullCopy(SULFUR));
+    public static Block SULFUR_BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.OfFullCopy(SULFUR_BRICKS));
     public static Block SULFUR_BRICK_STAIRS { get; } = new StairBlock(
         SULFUR_BRICKS.DefaultState,
         BlockProperties.OfFullCopy(SULFUR_BRICKS));
@@ -948,6 +950,7 @@ public static class Blocks
         Register("sulfur_polished", POLISHED_SULFUR);
         Register("sulfur_polished_stairs", POLISHED_SULFUR_STAIRS);
         Register("sulfur_bricks", SULFUR_BRICKS);
+        Register("sulfur_brick_slab", SULFUR_BRICK_SLAB);
         Register("sulfur_brick_stairs", SULFUR_BRICK_STAIRS);
         Register("sulfur_polished_wall", POLISHED_SULFUR_WALL);
         Register("sulfur_brick_wall", SULFUR_BRICK_WALL);
