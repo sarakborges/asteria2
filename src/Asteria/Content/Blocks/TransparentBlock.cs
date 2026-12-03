@@ -1,5 +1,6 @@
 using Asteria.Core;
 using Asteria.Core.Shapes;
+using Asteria.World;
 
 namespace Asteria.Content.Blocks;
 
