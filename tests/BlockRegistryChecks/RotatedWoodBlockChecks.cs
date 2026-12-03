@@ -35,9 +35,10 @@ internal static class RotatedWoodBlockChecks
         RotatedPillarBlock pillar = block as RotatedPillarBlock ??
             throw new InvalidOperationException($"{block} must use RotatedPillarBlock.");
 
+        Direction.Axis[] axes = [Direction.Axis.X, Direction.Axis.Y, Direction.Axis.Z];
         Require(
             pillar.StateDefinition.PossibleStates.Count == 3 &&
-            Enum.GetValues<Direction.Axis>().All(axis =>
+            axes.All(axis =>
                 ReferenceEquals(
                     pillar.Properties.MapColorValue(
                         pillar.DefaultState.SetValue(RotatedPillarBlock.AXIS, axis)),
