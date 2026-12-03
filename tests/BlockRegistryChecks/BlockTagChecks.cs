@@ -256,6 +256,7 @@ internal static class BlockTagChecks
             Blocks.ACACIA_PLANKS,
             Blocks.BIRCH_PLANKS,
             Blocks.CHERRY_PLANKS,
+            Blocks.DARK_OAK_PLANKS,
             Blocks.PACKED_ICE,
             Blocks.PODZOL,
             Blocks.RAW_COPPER_BLOCK,

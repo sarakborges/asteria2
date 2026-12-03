@@ -421,6 +421,9 @@ public static class Blocks
     public static Block CHERRY_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).Strength(2.0f, 3.0f).IgnitedByLava());
 
+    public static Block DARK_OAK_PLANKS { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BROWN).Strength(2.0f, 3.0f).IgnitedByLava());
+
     public static Block POLISHED_SULFUR { get; } = new(BlockProperties.OfFullCopy(SULFUR));
     public static Block POLISHED_SULFUR_STAIRS { get; } = new StairBlock(
         POLISHED_SULFUR.DefaultState,
@@ -889,6 +892,7 @@ public static class Blocks
         Register("acacia_planks", ACACIA_PLANKS);
         Register("birch_planks", BIRCH_PLANKS);
         Register("cherry_planks", CHERRY_PLANKS);
+        Register("dark_oak_planks", DARK_OAK_PLANKS);
         Register("sulfur_polished", POLISHED_SULFUR);
         Register("sulfur_polished_stairs", POLISHED_SULFUR_STAIRS);
         Register("sulfur_bricks", SULFUR_BRICKS);
