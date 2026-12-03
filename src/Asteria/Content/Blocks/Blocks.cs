@@ -248,6 +248,8 @@ public static class Blocks
 
     public static Block LANTERN { get; } = new LanternBlock(CreateCopperLanternProperties());
 
+    public static Block SOUL_LANTERN { get; } = new LanternBlock(CreateSoulLanternProperties());
+
     public static Block GLASS { get; } = new GlassBlock(
         BlockProperties.Of().MapColor(MapColor.NONE).Strength(0.3f).NoOcclusion());
 
@@ -1370,6 +1372,7 @@ public static class Blocks
         Register("shroomlight", SHROOMLIGHT);
         Register("sea_lantern", SEA_LANTERN);
         Register("lantern", LANTERN);
+        Register("soul_lantern", SOUL_LANTERN);
         Register("glass", GLASS);
         Register("glass_pane", GLASS_PANE);
         Register("glow_lichen", GLOW_LICHEN);
@@ -1717,6 +1720,9 @@ public static class Blocks
             .LightLevel(static _ => 15)
             .NoOcclusion()
             .PushReaction(PushReaction.DESTROY);
+
+    private static BlockProperties CreateSoulLanternProperties() =>
+        CreateCopperLanternProperties().LightLevel(static _ => 10);
 
     private static BlockProperties CreateLeavesProperties() =>
         CreateLeavesProperties(MapColor.PLANT);

@@ -37,6 +37,19 @@ internal static class LanternBlockChecks
 
     public static void Run()
     {
+        LanternBlock soulLantern = Blocks.SOUL_LANTERN as LanternBlock ??
+            throw new InvalidOperationException("Soul lantern must use the shared LanternBlock implementation.");
+        Require(
+            soulLantern.StateDefinition.PossibleStates.Count == 4 &&
+            ReferenceEquals(soulLantern.GetDefaultMapColor(), MapColor.METAL) &&
+            soulLantern.Properties.ForceSolidOnValue &&
+            soulLantern.Properties.DestroyTimeValue == 3.5f &&
+            soulLantern.Properties.ExplosionResistanceValue == 3.5f &&
+            soulLantern.Properties.LightEmissionValue(soulLantern.DefaultState) == 10 &&
+            soulLantern.Properties.PushReactionValue == PushReaction.DESTROY &&
+            !soulLantern.DefaultState.CanOcclude,
+            "Soul lantern must preserve four hanging/waterlogged states, metal map color, 3.5 strength, level-10 light and destroy push reaction.");
+
         LanternBlock vanillaLantern = Blocks.LANTERN as LanternBlock ??
             throw new InvalidOperationException("Lantern must use the shared LanternBlock implementation.");
         Require(

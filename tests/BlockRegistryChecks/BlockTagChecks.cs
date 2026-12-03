@@ -277,6 +277,7 @@ internal static class BlockTagChecks
             Blocks.SHROOMLIGHT,
             Blocks.SEA_LANTERN,
             Blocks.LANTERN,
+            Blocks.SOUL_LANTERN,
             Blocks.COPPER_LANTERN,
             Blocks.EXPOSED_COPPER_LANTERN,
             Blocks.WEATHERED_COPPER_LANTERN,
