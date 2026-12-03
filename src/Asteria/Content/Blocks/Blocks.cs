@@ -838,6 +838,12 @@ public static class Blocks
     public static Block STRIPPED_ACACIA_WOOD { get; } = new RotatedPillarBlock(
         CreateWoodProperties(MapColor.COLOR_ORANGE));
 
+    public static Block STRIPPED_DARK_OAK_LOG { get; } = new RotatedPillarBlock(
+        CreateLogProperties(MapColor.COLOR_BROWN, MapColor.COLOR_BROWN));
+
+    public static Block STRIPPED_DARK_OAK_WOOD { get; } = new RotatedPillarBlock(
+        CreateWoodProperties(MapColor.COLOR_BROWN));
+
     public static Block PALE_OAK_STAIRS { get; } = new StairBlock(
         PALE_OAK_PLANKS.DefaultState,
         BlockProperties.OfFullCopy(PALE_OAK_PLANKS));
@@ -1427,6 +1433,8 @@ public static class Blocks
         Register("stripped_jungle_wood", STRIPPED_JUNGLE_WOOD);
         Register("stripped_acacia_log", STRIPPED_ACACIA_LOG);
         Register("stripped_acacia_wood", STRIPPED_ACACIA_WOOD);
+        Register("stripped_dark_oak_log", STRIPPED_DARK_OAK_LOG);
+        Register("stripped_dark_oak_wood", STRIPPED_DARK_OAK_WOOD);
         Register("pale_oak_stairs", PALE_OAK_STAIRS);
         Register("poplar_planks", POPLAR_PLANKS);
         Register("poplar_stairs", POPLAR_STAIRS);
