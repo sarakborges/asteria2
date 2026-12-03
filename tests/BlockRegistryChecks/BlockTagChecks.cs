@@ -235,6 +235,8 @@ internal static class BlockTagChecks
             Blocks.CINNABAR,
             Blocks.CINNABAR_SLAB,
             Blocks.CINNABAR_BRICK_STAIRS,
+            Blocks.CINNABAR_BRICKS,
+            Blocks.CINNABAR_BRICK_SLAB,
             Blocks.POLISHED_CINNABAR_STAIRS,
             Blocks.CINNABAR_STAIRS,
             Blocks.CHISELED_CINNABAR,
