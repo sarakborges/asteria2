@@ -70,6 +70,7 @@ internal static class BlockBehaviorChecks
         CheckBrickAndSmoothStoneBlocks();
         CheckMossBlock();
         CheckPackedMud();
+        CheckBlueIce();
         CheckChiseledResinBricks();
         CheckSandstoneVariants();
         CheckDeepslateVariants();
@@ -943,6 +944,20 @@ internal static class BlockBehaviorChecks
             smoothStone.RequiresCorrectToolForDrops &&
             Blocks.SMOOTH_STONE.ExplosionResistance == 6.0f,
             "Smooth stone must retain its stone map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckBlueIce()
+    {
+        Block blueIce = Blocks.BLUE_ICE;
+        Require(
+            blueIce is not IceBlock &&
+            ReferenceEquals(blueIce.GetDefaultMapColor(), MapColor.ICE) &&
+            blueIce.DefaultState.DestroySpeed == 2.8f &&
+            blueIce.ExplosionResistance == 2.8f &&
+            blueIce.Properties.FrictionValue == 0.989f &&
+            !blueIce.DefaultState.RequiresCorrectToolForDrops &&
+            !blueIce.Properties.IsRandomlyTickingValue,
+            "Blue ice must remain a solid non-melting ice block with 2.8 hardness/resistance and 0.989 friction.");
     }
 
     private static void CheckPackedMud()
