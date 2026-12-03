@@ -15,6 +15,11 @@ internal static class IceBlockChecks
             "Ice must use its actual shape for light occlusion.");
 
         Require(
+            ice.SkipRendering(ice.DefaultState, ice.DefaultState, Direction.UP) &&
+            !ice.SkipRendering(ice.DefaultState, Blocks.STONE.DefaultState, Direction.UP),
+            "Half-transparent blocks must hide shared faces against the same block only.");
+
+        Require(
             !ice.ShouldMelt(blockLight: 11, lightDampening: 0) &&
             ice.ShouldMelt(blockLight: 12, lightDampening: 0) &&
             !ice.ShouldMelt(blockLight: 10, lightDampening: 1) &&

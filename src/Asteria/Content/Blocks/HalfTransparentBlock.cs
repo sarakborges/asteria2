@@ -11,4 +11,17 @@ public abstract class HalfTransparentBlock : Block
     }
 
     public override bool UseShapeForLightOcclusion(BlockState state) => true;
+
+    public override bool SkipRendering(
+        BlockState state,
+        BlockState neighborState,
+        Asteria.Core.Direction direction)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(neighborState);
+        ArgumentNullException.ThrowIfNull(direction);
+
+        return ReferenceEquals(neighborState.Block, this) ||
+               base.SkipRendering(state, neighborState, direction);
+    }
 }
