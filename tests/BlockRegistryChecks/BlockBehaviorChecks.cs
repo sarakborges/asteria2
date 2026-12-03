@@ -558,6 +558,7 @@ internal static class BlockBehaviorChecks
             (Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILES, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Deepslate tile"),
             (Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Cobbled deepslate"),
             (Blocks.POLISHED_DEEPSLATE_STAIRS, Blocks.POLISHED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Polished deepslate"),
+            (Blocks.CUT_COPPER_STAIRS, Blocks.CUT_COPPER, MapColor.COLOR_ORANGE, 3.0f, 6.0f, true, false, "Cut copper"),
             (Blocks.END_STONE_BRICK_STAIRS, Blocks.END_STONE_BRICKS, MapColor.SAND, 3.0f, 9.0f, true, false, "End stone brick"),
             (Blocks.DARK_PRISMARINE_STAIRS, Blocks.DARK_PRISMARINE, MapColor.DIAMOND, 1.5f, 6.0f, true, false, "Dark prismarine"),
             (Blocks.PRISMARINE_BRICK_STAIRS, Blocks.PRISMARINE_BRICKS, MapColor.DIAMOND, 1.5f, 6.0f, true, false, "Prismarine brick"),

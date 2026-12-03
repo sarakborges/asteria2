@@ -211,7 +211,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 14963 &&
+            Block.BlockStateRegistry.Count == 15043 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 257, "Exactly 257 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 258, "Exactly 258 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -330,7 +330,7 @@ internal static class Program
             ("stone_bricks_chiseled", Blocks.CHISELED_STONE_BRICKS), ("stone_bricks_mossy", Blocks.MOSSY_STONE_BRICKS), ("stone_bricks_mossy_stairs", Blocks.MOSSY_STONE_BRICK_STAIRS), ("stone_bricks_mossy_wall", Blocks.MOSSY_STONE_BRICK_WALL),
             ("cobblestone", Blocks.COBBLESTONE), ("cobblestone_wall", Blocks.COBBLESTONE_WALL), ("cobblestone_stairs", Blocks.COBBLESTONE_STAIRS),
             ("cobblestone_mossy", Blocks.MOSSY_COBBLESTONE), ("cobblestone_mossy_wall", Blocks.MOSSY_COBBLESTONE_WALL), ("cobblestone_mossy_stairs", Blocks.MOSSY_COBBLESTONE_STAIRS),
-            ("raw_copper_block", Blocks.RAW_COPPER_BLOCK), ("copper_block", Blocks.COPPER_BLOCK), ("copper_cut", Blocks.CUT_COPPER), ("copper_cut_slab", Blocks.CUT_COPPER_SLAB), ("gravel", Blocks.GRAVEL),
+            ("raw_copper_block", Blocks.RAW_COPPER_BLOCK), ("copper_block", Blocks.COPPER_BLOCK), ("copper_cut", Blocks.CUT_COPPER), ("copper_cut_stairs", Blocks.CUT_COPPER_STAIRS), ("copper_cut_slab", Blocks.CUT_COPPER_SLAB), ("gravel", Blocks.GRAVEL),
             ("raw_iron_block", Blocks.RAW_IRON_BLOCK), ("iron_block", Blocks.IRON_BLOCK), ("iron_bars", Blocks.IRON_BARS),
             ("gold_block", Blocks.GOLD_BLOCK), ("emerald_block", Blocks.EMERALD_BLOCK),
             ("raw_gold_block", Blocks.RAW_GOLD_BLOCK), ("tuff", Blocks.TUFF), ("tuff_stairs", Blocks.TUFF_STAIRS), ("tuff_wall", Blocks.TUFF_WALL),
@@ -586,7 +586,7 @@ internal static class Program
             }),
             "The fluid-state ID map must contain every possible state of all five registered fluid types.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 14963, "Expected 14963 block states after forty-eight additional 80-state stair blocks, twenty-one six-state slabs, thirteen single-state planks blocks, one single-state bamboo mosaic block and two single-state copper-family blocks, with the three excluded blocks removed.");
+        Require(Block.BlockStateRegistry.Count == 15043, "Expected 15043 block states after forty-nine additional 80-state stair blocks, twenty-one six-state slabs, thirteen single-state planks blocks, one single-state bamboo mosaic block and two single-state copper-family blocks, with the three excluded blocks removed.");
         FluidChecks.Run();
         FlowingFluidChecks.Run();
         BlockTagChecks.Run();
@@ -937,10 +937,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 257 &&
+            BuiltInRegistries.Block.Count == 258 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 257 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 258 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(
