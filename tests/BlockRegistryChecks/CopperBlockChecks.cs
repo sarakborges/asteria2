@@ -1,0 +1,31 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Materials;
+
+internal static class CopperBlockChecks
+{
+    public static void Run()
+    {
+        Block copperBlock = Blocks.COPPER_BLOCK;
+        Block exposedCopper = Blocks.EXPOSED_COPPER;
+        Block[] registeredCopperBlocks = [copperBlock, exposedCopper];
+
+        Require(
+            registeredCopperBlocks.All(static block =>
+                block.StateDefinition.PossibleStates.Count == 1 &&
+                block.GetDefaultDestroyTime() == 3.0f &&
+                block.DefaultState.RequiresCorrectToolForDrops &&
+                block.DefaultState.CanOcclude),
+            "Copper full blocks must preserve their single-state solid geometry and 3/6 tool-required mining properties.");
+
+        Require(
+            ReferenceEquals(copperBlock.GetDefaultMapColor(), MapColor.COLOR_ORANGE) &&
+            ReferenceEquals(exposedCopper.GetDefaultMapColor(), MapColor.TERRACOTTA_LIGHT_GRAY),
+            "The exposed copper full block must use the exposed-stage map color.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}
