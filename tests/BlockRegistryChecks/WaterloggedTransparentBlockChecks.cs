@@ -35,6 +35,7 @@ internal static class WaterloggedTransparentBlockChecks
     public static void Run()
     {
         var block = new ProbeWaterloggedTransparentBlock();
+        block.InitializeStateCaches();
         BlockState dry = block.DefaultState;
         BlockState wet = dry.SetValue(WaterloggedTransparentBlock.WATERLOGGED, true);
 
