@@ -669,6 +669,12 @@ public static class Blocks
     public static Block BIRCH_WOOD { get; } = new RotatedPillarBlock(
         CreateWoodProperties(MapColor.SAND));
 
+    public static Block JUNGLE_LOG { get; } = new RotatedPillarBlock(
+        CreateLogProperties(MapColor.DIRT, MapColor.PODZOL));
+
+    public static Block JUNGLE_WOOD { get; } = new RotatedPillarBlock(
+        CreateWoodProperties(MapColor.DIRT));
+
     public static Block OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.WOOD).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -1308,6 +1314,8 @@ public static class Blocks
         Register("spruce_wood", SPRUCE_WOOD);
         Register("birch_log", BIRCH_LOG);
         Register("birch_wood", BIRCH_WOOD);
+        Register("jungle_log", JUNGLE_LOG);
+        Register("jungle_wood", JUNGLE_WOOD);
         Register("oak_planks", OAK_PLANKS);
         Register("oak_slab", OAK_SLAB);
         Register("oak_stairs", OAK_STAIRS);
