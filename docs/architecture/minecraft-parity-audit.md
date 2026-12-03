@@ -1940,3 +1940,13 @@ A separação segue o princípio de manter fixtures de teste fora do catálogo d
 - Todos esses blocos reutilizam `RotatedPillarBlock`. `CreateLogProperties` aplica cores laterais e de extremidade por eixo; `CreateWoodProperties` mantém a cor uniforme. As verificações cobrem os três eixos, mapa, 2/2 de resistência e ignição por lava.
 - Estado após os vinte commits do ciclo: **359 blocos / 16.121 estados**, com a família base de madeira e sete pares stripped adicionais. A auditoria estática de inventário e contagens é refeita antes da próxima consulta manual ao CI.
 - O CI #2483 é a última consulta manual. A próxima checagem será feita somente após **20 commits adicionais** contados a partir desse run; o commit `2eb6b4ec` corrige a causa de runtime encontrada, mas ainda não tem confirmação por CI.
+
+
+## Correção após CI #2503 — reconciliação poplar/bamboo (03/12/2026)
+
+- O CI **#2503**, no HEAD `1628952f12941e4b24bf2820cbc4895015ad6a6a`, falhou na compilação do harness. Erro identificado: definição duplicada de `Blocks.POPLAR_PLANKS` (`CS0102`).
+- Corrigido no commit `346fb720`: a definição duplicada de `POPLAR_PLANKS` foi removida; a única definição remanescente continua atendendo `POPLAR_STAIRS`.
+- A reconciliação também removeu `stripped_bamboo_block`, que não está no inventário selecionado; manteve apenas `bamboo_block`. O assert de estado foi reduzido de 16.516 para **16.513** e o total de registry de 384 para **382**.
+- O teste de registry tinha duas outras discrepâncias estáticas: uma segunda tupla `poplar_planks` e ausência de `granite_polished`/`granite_polished_slab`. Ambas foram corrigidas no mesmo commit.
+- Validação estática no HEAD `346fb7208b78ec4b6ad5f159c205d701ea090a07`: **382 definições**, **382 registros**, **382 tuplas esperadas**, sem duplicatas e sem IDs fora do inventário. O inventário selecionado tem 649 destinos; **267** ainda não estão registrados.
+- O CI #2503 é a última checagem manual. A próxima consulta será feita somente após **20 novos commits** a partir desta correção; o commit `346fb720` ainda precisa de confirmação por CI.
