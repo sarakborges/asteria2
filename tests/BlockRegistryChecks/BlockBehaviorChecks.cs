@@ -954,15 +954,24 @@ internal static class BlockBehaviorChecks
 
     private static void CheckWoodBaseBlocks()
     {
-        BlockState state = Blocks.OAK_PLANKS.DefaultState;
-        Require(
-            ReferenceEquals(Blocks.OAK_PLANKS.GetDefaultMapColor(), MapColor.WOOD) &&
-            state.DestroySpeed == 2.0f &&
-            Blocks.OAK_PLANKS.ExplosionResistance == 3.0f &&
-            !state.RequiresCorrectToolForDrops &&
-            Blocks.OAK_PLANKS.Properties.IgnitedByLavaValue &&
-            Blocks.OAK_PLANKS.StateDefinition.PossibleStates.Count == 1,
-            "Oak planks must preserve the wood map color, 2.0 hardness, 3.0 blast resistance, unrestricted drops, lava ignition and single default state.");
+        (Block Block, MapColor MapColor, string Name)[] planks =
+        [
+            (Blocks.OAK_PLANKS, MapColor.WOOD, "Oak"),
+            (Blocks.ACACIA_PLANKS, MapColor.COLOR_ORANGE, "Acacia")
+        ];
+
+        foreach ((Block block, MapColor mapColor, string name) in planks)
+        {
+            BlockState state = block.DefaultState;
+            Require(
+                ReferenceEquals(block.GetDefaultMapColor(), mapColor) &&
+                state.DestroySpeed == 2.0f &&
+                block.ExplosionResistance == 3.0f &&
+                !state.RequiresCorrectToolForDrops &&
+                block.Properties.IgnitedByLavaValue &&
+                block.StateDefinition.PossibleStates.Count == 1,
+                $"{name} planks must preserve their map color, 2.0 hardness, 3.0 blast resistance, unrestricted drops, lava ignition and single default state.");
+        }
     }
 
     private static void CheckTuffVariants()
