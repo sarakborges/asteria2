@@ -10,7 +10,7 @@ internal static class WaterloggedTransparentBlockChecks
     private sealed class ProbeWaterloggedTransparentBlock : WaterloggedTransparentBlock
     {
         public ProbeWaterloggedTransparentBlock()
-            : base(BlockProperties.Of().NoOcclusion())
+            : base(BlockProperties.Of().NoOcclusion(), createIntrusiveRegistryHolder: false)
         {
         }
     }

@@ -12,8 +12,10 @@ public class WaterloggedTransparentBlock : TransparentBlock
 {
     public static readonly BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    public WaterloggedTransparentBlock(BlockProperties properties)
-        : base(properties)
+    public WaterloggedTransparentBlock(
+        BlockProperties properties,
+        bool createIntrusiveRegistryHolder = true)
+        : base(properties, createIntrusiveRegistryHolder)
     {
         RegisterDefaultState(DefaultState.SetValue(WATERLOGGED, false));
     }
