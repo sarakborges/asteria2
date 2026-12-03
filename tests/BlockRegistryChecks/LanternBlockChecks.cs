@@ -101,6 +101,23 @@ internal static class LanternBlockChecks
             placedStanding.GetValue(LanternBlock.WATERLOGGED),
             "Placement must select hanging/standing from the nearest vertical direction and preserve source water.");
 
+        BlockPos fallbackPosition = new(9, 24, 8);
+        level.SetBlockState(fallbackPosition.Below(), Blocks.STONE.DefaultState);
+        BlockState? fallbackPlacement = lantern.CreatePlacementState(
+            level,
+            fallbackPosition,
+            [Direction.NORTH, Direction.UP, Direction.DOWN]);
+        BlockState? unsupportedPlacement = lantern.CreatePlacementState(
+            level,
+            new BlockPos(17, 24, 8),
+            [Direction.NORTH, Direction.UP]);
+
+        Require(
+            fallbackPlacement is not null &&
+            !fallbackPlacement.GetValue(LanternBlock.HANGING) &&
+            unsupportedPlacement is null,
+            "Placement must skip horizontal directions, fall back from unsupported hanging to standing and reject positions without support.");
+
         Require(
             ReferenceEquals(waterlogged.GetFluidState().Fluid, Fluids.WATER) &&
             waterlogged.GetFluidState().IsSource &&
@@ -125,6 +142,11 @@ internal static class LanternBlockChecks
         Require(
             ReferenceEquals(lantern.UpdateShape(hanging, level, position, Direction.UP).Block, Blocks.AIR),
             "Hanging lanterns must break when the ceiling support is removed.");
+
+        level.SetBlockState(position.Below(), Blocks.AIR.DefaultState);
+        Require(
+            ReferenceEquals(lantern.UpdateShape(defaultState, level, position, Direction.DOWN).Block, Blocks.AIR),
+            "Standing lanterns must break when the floor support is removed.");
 
         var world = new OverworldWorld(
             0x4C414E5445524EL,
