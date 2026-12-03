@@ -69,6 +69,7 @@ internal static class BlockBehaviorChecks
         CheckDripstoneAndObsidianBlocks();
         CheckBrickAndSmoothStoneBlocks();
         CheckMossBlock();
+        CheckAmethystBlock();
         CheckPackedMud();
         CheckBlueIce();
         CheckGlowstone();
@@ -1014,6 +1015,21 @@ internal static class BlockBehaviorChecks
             Blocks.PACKED_MUD.ExplosionResistance == 3.0f &&
             !packedMud.RequiresCorrectToolForDrops,
             "Packed mud must retain its dirt map color, 1.0 hardness, 3.0 blast resistance and hand-mining drops.");
+    }
+
+    private static void CheckAmethystBlock()
+    {
+        Block amethyst = Blocks.AMETHYST_BLOCK;
+        Require(
+            amethyst.StateDefinition.PossibleStates.Count == 1 &&
+            ReferenceEquals(amethyst.GetDefaultMapColor(), MapColor.COLOR_PURPLE) &&
+            amethyst.DefaultState.DestroySpeed == 1.5f &&
+            amethyst.ExplosionResistance == 1.5f &&
+            amethyst.DefaultState.RequiresCorrectToolForDrops &&
+            !amethyst.Properties.IgnitedByLavaValue &&
+            amethyst.Properties.HasCollisionValue &&
+            amethyst.Properties.CanOccludeValue,
+            "Amethyst block must preserve its purple map color, 1.5 hardness/resistance, pickaxe drop requirement and opaque full-block collision.");
     }
 
     private static void CheckMossBlock()
