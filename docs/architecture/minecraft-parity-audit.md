@@ -1929,3 +1929,14 @@ A separação segue o princípio de manter fixtures de teste fora do catálogo d
 - Auditoria estática no HEAD `217c0e6ede218f9185491069941ba170f003f1b2`: **327 registros únicos**, **0 duplicados**, **0 registros fora do inventário**, **649 destinos selecionados** e **322 pendentes**. As oito lanternas de cobre estão presentes e o teste confirma oito instâncias distintas.
 - Nenhuma execução local do harness foi possível nesta sessão: o ambiente não disponibiliza o .NET SDK. Os dois commits corretivos ainda precisam de uma execução do CI para confirmar a compilação e o comportamento.
 - O CI #2463 é a última checagem manual; a próxima consulta será feita somente após **20 novos commits** contados a partir desse run.
+
+
+## Correção após CI #2483 — validação de lanternas e madeira rotacionada (03/12/2026)
+
+- O CI **#2483**, no HEAD `68902153b5c4664d69c3ae24c32de7d856c792d7`, compilou o projeto de testes sem erros de compilação, mas falhou durante a execução de `LanternBlockChecks`. A etapa `Build Godot project` foi pulada porque o harness encerrou com exceção.
+- A exceção foi `This registry can't create intrusive holders`: o teste instanciava um `ProbeLanternBlock` após o congelamento do registry de blocos. Corrigido em `2eb6b4ec`: `LanternBlockChecks` agora testa o bloco de produção `Blocks.COPPER_LANTERN`, sem registrar instâncias auxiliares depois do bootstrap.
+- O harness do snapshot anterior continha **359 registros**, **16.121 estados**, sem duplicatas ou IDs fora do inventário; a comparação estática apontava **290 destinos pendentes** de 649.
+- Foram adicionados `oak_log`, `oak_wood`, `spruce_log`, `spruce_wood`, `birch_log`, `birch_wood`, `jungle_log`, `jungle_wood`, `acacia_log`, `acacia_wood`, `dark_oak_log`, `dark_oak_wood`, `mangrove_log`, `mangrove_wood`, `cherry_log`, `cherry_wood`, `pale_oak_log` e `pale_oak_wood`; também foram adicionados os pares stripped de oak, spruce, birch, jungle, acacia, dark oak e mangrove.
+- Todos esses blocos reutilizam `RotatedPillarBlock`. `CreateLogProperties` aplica cores laterais e de extremidade por eixo; `CreateWoodProperties` mantém a cor uniforme. As verificações cobrem os três eixos, mapa, 2/2 de resistência e ignição por lava.
+- Estado após os vinte commits do ciclo: **359 blocos / 16.121 estados**, com a família base de madeira e sete pares stripped adicionais. A auditoria estática de inventário e contagens é refeita antes da próxima consulta manual ao CI.
+- O CI #2483 é a última consulta manual. A próxima checagem será feita somente após **20 commits adicionais** contados a partir desse run; o commit `2eb6b4ec` corrige a causa de runtime encontrada, mas ainda não tem confirmação por CI.
