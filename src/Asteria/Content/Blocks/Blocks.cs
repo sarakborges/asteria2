@@ -457,6 +457,10 @@ public static class Blocks
     public static Block CHERRY_SLAB { get; } = new SlabBlock(
         BlockProperties.OfFullCopy(CHERRY_PLANKS));
 
+    public static Block CHERRY_STAIRS { get; } = new StairBlock(
+        CHERRY_PLANKS.DefaultState,
+        BlockProperties.OfFullCopy(CHERRY_PLANKS));
+
     public static Block DARK_OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_BROWN).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -996,6 +1000,7 @@ public static class Blocks
         Register("birch_stairs", BIRCH_STAIRS);
         Register("cherry_planks", CHERRY_PLANKS);
         Register("cherry_slab", CHERRY_SLAB);
+        Register("cherry_stairs", CHERRY_STAIRS);
         Register("dark_oak_planks", DARK_OAK_PLANKS);
         Register("dark_oak_slab", DARK_OAK_SLAB);
         Register("jungle_planks", JUNGLE_PLANKS);
