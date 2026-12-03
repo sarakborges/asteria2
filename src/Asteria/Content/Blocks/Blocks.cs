@@ -508,6 +508,9 @@ public static class Blocks
     public static Block EXPOSED_COPPER_CHAIN { get; } = new ChainBlock(
         BlockProperties.OfFullCopy(COPPER_CHAIN).MapColor(MapColor.TERRACOTTA_LIGHT_GRAY));
 
+    public static Block WEATHERED_COPPER_CHAIN { get; } = new ChainBlock(
+        BlockProperties.OfFullCopy(COPPER_CHAIN).MapColor(MapColor.WARPED_STEM));
+
     public static Block RESIN_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -1232,6 +1235,7 @@ public static class Blocks
         Register("copper_oxidized_waxed_bars", WAXED_OXIDIZED_COPPER_BARS);
         Register("copper_chain", COPPER_CHAIN);
         Register("copper_exposed_chain", EXPOSED_COPPER_CHAIN);
+        Register("copper_weathered_chain", WEATHERED_COPPER_CHAIN);
     }
 
     private static void Register(string path, Block block) =>
