@@ -28,6 +28,7 @@ internal static class SlabBlockChecks
             (Blocks.NETHER_BRICK_SLAB, MapColor.NETHER, 2.0f, 6.0f),
             (Blocks.CINNABAR_SLAB, MapColor.COLOR_RED, 1.5f, 6.0f),
             (Blocks.CINNABAR_BRICK_SLAB, MapColor.COLOR_RED, 1.5f, 6.0f),
+            (Blocks.POLISHED_CINNABAR_SLAB, MapColor.COLOR_RED, 1.5f, 6.0f),
             (Blocks.TUFF_BRICK_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
             (Blocks.POLISHED_TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
             (Blocks.COBBLED_DEEPSLATE_SLAB, MapColor.DEEPSLATE, 3.5f, 6.0f),
