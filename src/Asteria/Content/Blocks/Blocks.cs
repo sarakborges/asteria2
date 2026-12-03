@@ -448,6 +448,9 @@ public static class Blocks
     public static Block BAMBOO_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_YELLOW).Strength(2.0f, 3.0f).IgnitedByLava());
 
+    public static Block BAMBOO_SLAB { get; } = new SlabBlock(
+        BlockProperties.OfFullCopy(BAMBOO_PLANKS));
+
     public static Block BAMBOO_MOSAIC { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_YELLOW).RequiresCorrectToolForDrops().Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -955,6 +958,7 @@ public static class Blocks
         Register("spruce_planks", SPRUCE_PLANKS);
         Register("mangrove_planks", MANGROVE_PLANKS);
         Register("bamboo_planks", BAMBOO_PLANKS);
+        Register("bamboo_slab", BAMBOO_SLAB);
         Register("bamboo_mosaic", BAMBOO_MOSAIC);
         Register("bamboo_mosaic_slab", BAMBOO_MOSAIC_SLAB);
         Register("pale_oak_planks", PALE_OAK_PLANKS);

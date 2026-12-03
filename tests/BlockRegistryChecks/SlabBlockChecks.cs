@@ -70,6 +70,18 @@ internal static class SlabBlockChecks
                 "Each slab variant must retain its material properties and six shared slab states.");
         }
 
+        Block bambooSlab = Blocks.BAMBOO_SLAB;
+        BlockState bambooSlabState = bambooSlab.DefaultState;
+        Require(
+            bambooSlab is SlabBlock &&
+            bambooSlab.StateDefinition.PossibleStates.Count == 6 &&
+            ReferenceEquals(bambooSlab.GetDefaultMapColor(), MapColor.COLOR_YELLOW) &&
+            bambooSlabState.DestroySpeed == 2.0f &&
+            !bambooSlabState.RequiresCorrectToolForDrops &&
+            bambooSlab.ExplosionResistance == 3.0f &&
+            bambooSlab.Properties.IgnitedByLavaValue,
+            "Bamboo slab must preserve its six states, yellow map color, 2.0 hardness, 3.0 blast resistance, unrestricted drops and lava ignition.");
+
         Block slab = Blocks.ANDESITE_SLAB;
         BlockState bottom = slab.DefaultState;
         BlockState top = bottom.SetValue(SlabBlock.TYPE, SlabType.TOP);
