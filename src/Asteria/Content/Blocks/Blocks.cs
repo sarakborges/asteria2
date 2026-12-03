@@ -705,6 +705,8 @@ public static class Blocks
 
     public static Block BIRCH_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
 
+    public static Block JUNGLE_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
+
     public static Block OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.WOOD).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -1417,6 +1419,7 @@ public static class Blocks
         Register("oak_leaves", OAK_LEAVES);
         Register("spruce_leaves", SPRUCE_LEAVES);
         Register("birch_leaves", BIRCH_LEAVES);
+        Register("jungle_leaves", JUNGLE_LEAVES);
         Register("oak_planks", OAK_PLANKS);
         Register("oak_slab", OAK_SLAB);
         Register("oak_stairs", OAK_STAIRS);
