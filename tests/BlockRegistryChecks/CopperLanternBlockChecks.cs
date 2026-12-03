@@ -6,7 +6,7 @@ internal static class CopperLanternBlockChecks
 {
     public static void Run()
     {
-        LanternBlock[] registeredLanterns = [Blocks.COPPER_LANTERN, Blocks.EXPOSED_COPPER_LANTERN];
+        LanternBlock[] registeredLanterns = [Blocks.COPPER_LANTERN, Blocks.EXPOSED_COPPER_LANTERN, Blocks.WEATHERED_COPPER_LANTERN];
 
         Require(
             registeredLanterns.All(static block =>
