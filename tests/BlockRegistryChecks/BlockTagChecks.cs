@@ -304,6 +304,7 @@ internal static class BlockTagChecks
             Blocks.PODZOL,
             Blocks.RAW_COPPER_BLOCK,
             Blocks.COPPER_BLOCK,
+            Blocks.CUT_COPPER,
             Blocks.RAW_IRON_BLOCK,
             Blocks.IRON_BLOCK,
             Blocks.GOLD_BLOCK,
@@ -352,6 +353,7 @@ internal static class BlockTagChecks
         [
             Blocks.RAW_COPPER_BLOCK,
             Blocks.COPPER_BLOCK,
+            Blocks.CUT_COPPER,
             Blocks.RAW_IRON_BLOCK,
             Blocks.IRON_BLOCK
         ];
