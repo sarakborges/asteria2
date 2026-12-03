@@ -587,6 +587,8 @@ public static class Blocks
 
     public static Block COPPER_LANTERN { get; } = new LanternBlock(CreateCopperLanternProperties());
 
+    public static Block EXPOSED_COPPER_LANTERN { get; } = new LanternBlock(CreateCopperLanternProperties());
+
     public static Block CHISELED_COPPER { get; } = new(
         BlockProperties.OfFullCopy(COPPER_BLOCK));
 
@@ -1358,6 +1360,7 @@ public static class Blocks
         Register("copper_weathered_waxed", WAXED_WEATHERED_COPPER);
         Register("copper_oxidized_waxed", WAXED_OXIDIZED_COPPER);
         Register("copper_lantern", COPPER_LANTERN);
+        Register("copper_exposed_lantern", EXPOSED_COPPER_LANTERN);
         Register("copper_chiseled", CHISELED_COPPER);
         Register("copper_chiseled_exposed", EXPOSED_CHISELED_COPPER);
         Register("copper_chiseled_weathered", WEATHERED_CHISELED_COPPER);
