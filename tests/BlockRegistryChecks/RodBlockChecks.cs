@@ -1,4 +1,6 @@
 using Asteria.Content.Blocks;
+using Asteria.World;
+using Asteria.Core.Shapes;
 using Asteria.Content.Materials;
 using Asteria.Core;
 using Asteria.World.Pathfinding;
