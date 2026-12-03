@@ -962,7 +962,8 @@ internal static class BlockBehaviorChecks
             (Blocks.CHERRY_PLANKS, MapColor.TERRACOTTA_WHITE, "Cherry"),
             (Blocks.DARK_OAK_PLANKS, MapColor.COLOR_BROWN, "Dark oak"),
             (Blocks.JUNGLE_PLANKS, MapColor.DIRT, "Jungle"),
-            (Blocks.SPRUCE_PLANKS, MapColor.PODZOL, "Spruce")
+            (Blocks.SPRUCE_PLANKS, MapColor.PODZOL, "Spruce"),
+            (Blocks.MANGROVE_PLANKS, MapColor.COLOR_RED, "Mangrove")
         ];
 
         foreach ((Block block, MapColor mapColor, string name) in planks)
