@@ -18,6 +18,8 @@ internal static class RotatedWoodBlockChecks
         CheckWood(Blocks.ACACIA_WOOD, MapColor.COLOR_GRAY);
         CheckLog(Blocks.DARK_OAK_LOG, MapColor.COLOR_BROWN, MapColor.COLOR_BROWN);
         CheckWood(Blocks.DARK_OAK_WOOD, MapColor.COLOR_BROWN);
+        CheckLog(Blocks.MANGROVE_LOG, MapColor.COLOR_RED, MapColor.PODZOL);
+        CheckWood(Blocks.MANGROVE_WOOD, MapColor.COLOR_RED);
     }
 
     private static void CheckLog(Block block, MapColor sideColor, MapColor endColor)
