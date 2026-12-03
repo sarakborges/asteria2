@@ -509,7 +509,8 @@ internal static class BlockBehaviorChecks
             (Blocks.IRON_BLOCK, MapColor.METAL, 5.0f, 6.0f, "iron block"),
             (Blocks.GOLD_BLOCK, MapColor.GOLD, 3.0f, 6.0f, "gold block"),
             (Blocks.EMERALD_BLOCK, MapColor.EMERALD, 5.0f, 6.0f, "emerald block"),
-            (Blocks.RAW_GOLD_BLOCK, MapColor.GOLD, 5.0f, 6.0f, "raw gold block")
+            (Blocks.RAW_GOLD_BLOCK, MapColor.GOLD, 5.0f, 6.0f, "raw gold block"),
+            (Blocks.COAL_BLOCK, MapColor.COLOR_BLACK, 5.0f, 6.0f, "coal block")
         ];
 
         foreach ((Block block, MapColor color, float hardness, float resistance, string name) in blocks)

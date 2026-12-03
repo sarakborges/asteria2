@@ -64,6 +64,9 @@ public static class Blocks
     public static Block POLISHED_GRANITE_SLAB { get; } = new SlabBlock(
         BlockProperties.Of().MapColor(MapColor.DIRT).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block COAL_BLOCK { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
+
     public static Block RAW_COPPER_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
 
@@ -1271,6 +1274,7 @@ public static class Blocks
         Register("copper_cut_stairs", CUT_COPPER_STAIRS);
         Register("copper_cut_slab", CUT_COPPER_SLAB);
         Register("gravel", GRAVEL);
+        Register("coal_block", COAL_BLOCK);
         Register("raw_iron_block", RAW_IRON_BLOCK);
         Register("iron_block", IRON_BLOCK);
         Register("gold_block", GOLD_BLOCK);

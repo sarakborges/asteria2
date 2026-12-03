@@ -147,6 +147,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.CHISELED_CINNABAR),
             GetHolder(BuiltInBlocks.CHISELED_SULFUR),
             GetHolder(BuiltInBlocks.CLAY),
+            GetHolder(BuiltInBlocks.COAL_BLOCK),
             GetHolder(BuiltInBlocks.COARSE_DIRT),
             GetHolder(BuiltInBlocks.DEEPSLATE),
             GetHolder(BuiltInBlocks.DIRT),

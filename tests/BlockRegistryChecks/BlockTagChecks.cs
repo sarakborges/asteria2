@@ -252,6 +252,7 @@ internal static class BlockTagChecks
             Blocks.CHISELED_CINNABAR,
             Blocks.CHISELED_SULFUR,
             Blocks.CLAY,
+            Blocks.COAL_BLOCK,
             Blocks.COARSE_DIRT,
             Blocks.DEEPSLATE,
             Blocks.DIRT,
