@@ -32,6 +32,7 @@ internal static class SlabBlockChecks
             (Blocks.SULFUR_SLAB, MapColor.COLOR_YELLOW, 1.5f, 6.0f),
             (Blocks.SULFUR_BRICK_SLAB, MapColor.COLOR_YELLOW, 1.5f, 6.0f),
             (Blocks.POLISHED_SULFUR_SLAB, MapColor.COLOR_YELLOW, 1.5f, 6.0f),
+            (Blocks.MUD_BRICK_SLAB, MapColor.TERRACOTTA_LIGHT_GRAY, 1.5f, 3.0f),
             (Blocks.TUFF_BRICK_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
             (Blocks.POLISHED_TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
             (Blocks.COBBLED_DEEPSLATE_SLAB, MapColor.DEEPSLATE, 3.5f, 6.0f),

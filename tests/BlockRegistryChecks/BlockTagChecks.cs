@@ -255,6 +255,8 @@ internal static class BlockTagChecks
             Blocks.GRAVEL,
             Blocks.ICE,
             Blocks.MUD,
+            Blocks.MUD_BRICKS,
+            Blocks.MUD_BRICK_SLAB,
             Blocks.MUD_BRICK_STAIRS,
             Blocks.RESIN_BRICK_STAIRS,
             Blocks.MYCELIUM,
