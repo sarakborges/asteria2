@@ -249,6 +249,9 @@ public static class Blocks
     public static Block GLASS { get; } = new GlassBlock(
         BlockProperties.Of().MapColor(MapColor.NONE).Strength(0.3f).NoOcclusion());
 
+    public static Block GLASS_PANE { get; } = new IronBarsBlock(
+        BlockProperties.Of().MapColor(MapColor.NONE).Strength(0.3f).NoOcclusion());
+
     public static Block SNOW_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SNOW).RequiresCorrectToolForDrops().Strength(0.2f));
 
@@ -1352,6 +1355,7 @@ public static class Blocks
         Register("shroomlight", SHROOMLIGHT);
         Register("sea_lantern", SEA_LANTERN);
         Register("glass", GLASS);
+        Register("glass_pane", GLASS_PANE);
         Register("snow_block", SNOW_BLOCK);
         Register("snow", SNOW);
         Register("mud", MUD);

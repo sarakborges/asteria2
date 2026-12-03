@@ -23,6 +23,29 @@ internal static class IronBarsBlockChecks
     public static void Run()
     {
         _ = Blocks.AIR;
+        IronBarsBlock glassPane = Blocks.GLASS_PANE as IronBarsBlock ??
+            throw new InvalidOperationException("Glass pane must reuse IronBarsBlock.");
+        BlockState glassPaneState = glassPane.DefaultState;
+        BlockState waterloggedGlassPane = glassPaneState.SetValue(CrossCollisionBlock.WATERLOGGED, true);
+        Require(
+            glassPane.StateDefinition.PossibleStates.Count == 32 &&
+            !glassPaneState.GetValue(CrossCollisionBlock.NORTH) &&
+            !glassPaneState.GetValue(CrossCollisionBlock.EAST) &&
+            !glassPaneState.GetValue(CrossCollisionBlock.SOUTH) &&
+            !glassPaneState.GetValue(CrossCollisionBlock.WEST) &&
+            !glassPaneState.GetValue(CrossCollisionBlock.WATERLOGGED) &&
+            ReferenceEquals(glassPane.GetDefaultMapColor(), MapColor.NONE) &&
+            glassPaneState.DestroySpeed == 0.3f &&
+            glassPane.ExplosionResistance == 0.3f &&
+            !glassPaneState.RequiresCorrectToolForDrops &&
+            !glassPane.Properties.IgnitedByLavaValue &&
+            glassPane.Properties.HasCollisionValue &&
+            !glassPane.Properties.CanOccludeValue &&
+            ReferenceEquals(waterloggedGlassPane.GetFluidState(), Fluids.WATER.DefaultFluidState) &&
+            glassPane.AttachesTo(Blocks.IRON_BARS.DefaultState, faceSolid: false) &&
+            Blocks.IRON_BARS.AttachesTo(glassPaneState, faceSolid: false),
+            "Glass pane must retain its 32 directional/waterlogged states, NONE map color, 0.3 material strength, partial collision, and iron-bar connections.");
+
         var bars = new IronBarsBlock(
             BlockProperties.Of().NoOcclusion(),
             createIntrusiveRegistryHolder: false);

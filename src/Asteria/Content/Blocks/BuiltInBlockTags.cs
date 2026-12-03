@@ -167,6 +167,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.SHROOMLIGHT),
             GetHolder(BuiltInBlocks.SEA_LANTERN),
             GetHolder(BuiltInBlocks.GLASS),
+            GetHolder(BuiltInBlocks.GLASS_PANE),
             GetHolder(BuiltInBlocks.ICE),
             GetHolder(BuiltInBlocks.BLUE_ICE),
             GetHolder(BuiltInBlocks.BONE_BLOCK),
