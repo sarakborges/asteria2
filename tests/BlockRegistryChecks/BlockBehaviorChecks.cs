@@ -539,48 +539,49 @@ internal static class BlockBehaviorChecks
 
     private static void CheckBuiltInStairs()
     {
-        (Block Block, Block BaseBlock, MapColor MapColor, float Hardness, float Resistance, string Name)[] stairsBlocks =
+        (Block Block, Block BaseBlock, MapColor MapColor, float Hardness, float Resistance, bool RequiresCorrectToolForDrops, bool IgnitedByLava, string Name)[] stairsBlocks =
         [
-            (Blocks.STONE_STAIRS, Blocks.STONE, MapColor.STONE, 1.5f, 6.0f, "Stone"),
-            (Blocks.BRICK_STAIRS, Blocks.BRICKS, MapColor.COLOR_RED, 2.0f, 6.0f, "Brick"),
-            (Blocks.BLACKSTONE_STAIRS, Blocks.BLACKSTONE, MapColor.COLOR_BLACK, 1.5f, 6.0f, "Blackstone"),
-            (Blocks.ANDESITE_STAIRS, Blocks.ANDESITE, MapColor.STONE, 1.5f, 6.0f, "Andesite"),
-            (Blocks.DIORITE_STAIRS, Blocks.DIORITE, MapColor.QUARTZ, 1.5f, 6.0f, "Diorite"),
-            (Blocks.POLISHED_DIORITE_STAIRS, Blocks.POLISHED_DIORITE, MapColor.QUARTZ, 1.5f, 6.0f, "Polished diorite"),
-            (Blocks.GRANITE_STAIRS, Blocks.GRANITE, MapColor.DIRT, 1.5f, 6.0f, "Granite"),
-            (Blocks.POLISHED_GRANITE_STAIRS, Blocks.POLISHED_GRANITE, MapColor.DIRT, 1.5f, 6.0f, "Polished granite"),
-            (Blocks.POLISHED_ANDESITE_STAIRS, Blocks.POLISHED_ANDESITE, MapColor.STONE, 1.5f, 6.0f, "Polished andesite"),
-            (Blocks.POLISHED_BLACKSTONE_STAIRS, Blocks.POLISHED_BLACKSTONE, MapColor.COLOR_BLACK, 2.0f, 6.0f, "Polished blackstone"),
-            (Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICKS, MapColor.COLOR_BLACK, 1.5f, 6.0f, "Polished blackstone brick"),
-            (Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICKS, MapColor.DEEPSLATE, 3.5f, 6.0f, "Deepslate brick"),
-            (Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILES, MapColor.DEEPSLATE, 3.5f, 6.0f, "Deepslate tile"),
-            (Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, "Cobbled deepslate"),
-            (Blocks.POLISHED_DEEPSLATE_STAIRS, Blocks.POLISHED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, "Polished deepslate"),
-            (Blocks.END_STONE_BRICK_STAIRS, Blocks.END_STONE_BRICKS, MapColor.SAND, 3.0f, 9.0f, "End stone brick"),
-            (Blocks.DARK_PRISMARINE_STAIRS, Blocks.DARK_PRISMARINE, MapColor.DIAMOND, 1.5f, 6.0f, "Dark prismarine"),
-            (Blocks.PRISMARINE_BRICK_STAIRS, Blocks.PRISMARINE_BRICKS, MapColor.DIAMOND, 1.5f, 6.0f, "Prismarine brick"),
-            (Blocks.PRISMARINE_STAIRS, Blocks.PRISMARINE, MapColor.COLOR_CYAN, 1.5f, 6.0f, "Prismarine"),
-            (Blocks.PURPUR_STAIRS, Blocks.PURPUR_BLOCK, MapColor.COLOR_MAGENTA, 1.5f, 6.0f, "Purpur"),
-            (Blocks.QUARTZ_STAIRS, Blocks.QUARTZ_BLOCK, MapColor.QUARTZ, 0.8f, 0.8f, "Quartz"),
-            (Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.SMOOTH_QUARTZ, MapColor.QUARTZ, 2.0f, 6.0f, "Smooth quartz"),
-            (Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE, MapColor.SAND, 0.8f, 0.8f, "Sandstone"),
-            (Blocks.SMOOTH_SANDSTONE_STAIRS, Blocks.SMOOTH_SANDSTONE, MapColor.SAND, 2.0f, 6.0f, "Smooth sandstone"),
-            (Blocks.NETHER_BRICK_STAIRS, Blocks.NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, "Nether brick"),
-            (Blocks.RED_NETHER_BRICK_STAIRS, Blocks.RED_NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, "Red nether brick"),
-            (Blocks.TUFF_STAIRS, Blocks.TUFF, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, "Tuff"),
-            (Blocks.POLISHED_TUFF_STAIRS, Blocks.POLISHED_TUFF, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, "Polished tuff"),
-            (Blocks.TUFF_BRICK_STAIRS, Blocks.TUFF_BRICKS, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, "Tuff brick"),
-            (Blocks.CINNABAR_STAIRS, Blocks.CINNABAR, MapColor.COLOR_RED, 1.5f, 6.0f, "Cinnabar"),
-            (Blocks.POLISHED_CINNABAR_STAIRS, Blocks.POLISHED_CINNABAR, MapColor.COLOR_RED, 1.5f, 6.0f, "Polished cinnabar"),
-            (Blocks.CINNABAR_BRICK_STAIRS, Blocks.CINNABAR_BRICKS, MapColor.COLOR_RED, 1.5f, 6.0f, "Cinnabar brick"),
-            (Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICKS, MapColor.TERRACOTTA_LIGHT_GRAY, 1.5f, 3.0f, "Mud brick"),
-            (Blocks.POLISHED_SULFUR_STAIRS, Blocks.POLISHED_SULFUR, MapColor.COLOR_YELLOW, 1.5f, 6.0f, "Polished sulfur"),
-            (Blocks.SULFUR_STAIRS, Blocks.SULFUR, MapColor.COLOR_YELLOW, 1.5f, 6.0f, "Sulfur"),
-            (Blocks.SULFUR_BRICK_STAIRS, Blocks.SULFUR_BRICKS, MapColor.COLOR_YELLOW, 1.5f, 6.0f, "Sulfur brick"),
-            (Blocks.RESIN_BRICK_STAIRS, Blocks.RESIN_BRICKS, MapColor.TERRACOTTA_ORANGE, 1.5f, 6.0f, "Resin brick")
+            (Blocks.STONE_STAIRS, Blocks.STONE, MapColor.STONE, 1.5f, 6.0f, true, false, "Stone"),
+            (Blocks.BRICK_STAIRS, Blocks.BRICKS, MapColor.COLOR_RED, 2.0f, 6.0f, true, false, "Brick"),
+            (Blocks.BLACKSTONE_STAIRS, Blocks.BLACKSTONE, MapColor.COLOR_BLACK, 1.5f, 6.0f, true, false, "Blackstone"),
+            (Blocks.ANDESITE_STAIRS, Blocks.ANDESITE, MapColor.STONE, 1.5f, 6.0f, true, false, "Andesite"),
+            (Blocks.DIORITE_STAIRS, Blocks.DIORITE, MapColor.QUARTZ, 1.5f, 6.0f, true, false, "Diorite"),
+            (Blocks.POLISHED_DIORITE_STAIRS, Blocks.POLISHED_DIORITE, MapColor.QUARTZ, 1.5f, 6.0f, true, false, "Polished diorite"),
+            (Blocks.GRANITE_STAIRS, Blocks.GRANITE, MapColor.DIRT, 1.5f, 6.0f, true, false, "Granite"),
+            (Blocks.POLISHED_GRANITE_STAIRS, Blocks.POLISHED_GRANITE, MapColor.DIRT, 1.5f, 6.0f, true, false, "Polished granite"),
+            (Blocks.POLISHED_ANDESITE_STAIRS, Blocks.POLISHED_ANDESITE, MapColor.STONE, 1.5f, 6.0f, true, false, "Polished andesite"),
+            (Blocks.POLISHED_BLACKSTONE_STAIRS, Blocks.POLISHED_BLACKSTONE, MapColor.COLOR_BLACK, 2.0f, 6.0f, true, false, "Polished blackstone"),
+            (Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICKS, MapColor.COLOR_BLACK, 1.5f, 6.0f, true, false, "Polished blackstone brick"),
+            (Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICKS, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Deepslate brick"),
+            (Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILES, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Deepslate tile"),
+            (Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Cobbled deepslate"),
+            (Blocks.POLISHED_DEEPSLATE_STAIRS, Blocks.POLISHED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Polished deepslate"),
+            (Blocks.END_STONE_BRICK_STAIRS, Blocks.END_STONE_BRICKS, MapColor.SAND, 3.0f, 9.0f, true, false, "End stone brick"),
+            (Blocks.DARK_PRISMARINE_STAIRS, Blocks.DARK_PRISMARINE, MapColor.DIAMOND, 1.5f, 6.0f, true, false, "Dark prismarine"),
+            (Blocks.PRISMARINE_BRICK_STAIRS, Blocks.PRISMARINE_BRICKS, MapColor.DIAMOND, 1.5f, 6.0f, true, false, "Prismarine brick"),
+            (Blocks.PRISMARINE_STAIRS, Blocks.PRISMARINE, MapColor.COLOR_CYAN, 1.5f, 6.0f, true, false, "Prismarine"),
+            (Blocks.PURPUR_STAIRS, Blocks.PURPUR_BLOCK, MapColor.COLOR_MAGENTA, 1.5f, 6.0f, true, false, "Purpur"),
+            (Blocks.QUARTZ_STAIRS, Blocks.QUARTZ_BLOCK, MapColor.QUARTZ, 0.8f, 0.8f, true, false, "Quartz"),
+            (Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.SMOOTH_QUARTZ, MapColor.QUARTZ, 2.0f, 6.0f, true, false, "Smooth quartz"),
+            (Blocks.SANDSTONE_STAIRS, Blocks.SANDSTONE, MapColor.SAND, 0.8f, 0.8f, true, false, "Sandstone"),
+            (Blocks.SMOOTH_SANDSTONE_STAIRS, Blocks.SMOOTH_SANDSTONE, MapColor.SAND, 2.0f, 6.0f, true, false, "Smooth sandstone"),
+            (Blocks.NETHER_BRICK_STAIRS, Blocks.NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, true, false, "Nether brick"),
+            (Blocks.RED_NETHER_BRICK_STAIRS, Blocks.RED_NETHER_BRICKS, MapColor.NETHER, 2.0f, 6.0f, true, false, "Red nether brick"),
+            (Blocks.TUFF_STAIRS, Blocks.TUFF, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, true, false, "Tuff"),
+            (Blocks.POLISHED_TUFF_STAIRS, Blocks.POLISHED_TUFF, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, true, false, "Polished tuff"),
+            (Blocks.TUFF_BRICK_STAIRS, Blocks.TUFF_BRICKS, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f, true, false, "Tuff brick"),
+            (Blocks.CINNABAR_STAIRS, Blocks.CINNABAR, MapColor.COLOR_RED, 1.5f, 6.0f, true, false, "Cinnabar"),
+            (Blocks.POLISHED_CINNABAR_STAIRS, Blocks.POLISHED_CINNABAR, MapColor.COLOR_RED, 1.5f, 6.0f, true, false, "Polished cinnabar"),
+            (Blocks.CINNABAR_BRICK_STAIRS, Blocks.CINNABAR_BRICKS, MapColor.COLOR_RED, 1.5f, 6.0f, true, false, "Cinnabar brick"),
+            (Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICKS, MapColor.TERRACOTTA_LIGHT_GRAY, 1.5f, 3.0f, true, false, "Mud brick"),
+            (Blocks.POLISHED_SULFUR_STAIRS, Blocks.POLISHED_SULFUR, MapColor.COLOR_YELLOW, 1.5f, 6.0f, true, false, "Polished sulfur"),
+            (Blocks.SULFUR_STAIRS, Blocks.SULFUR, MapColor.COLOR_YELLOW, 1.5f, 6.0f, true, false, "Sulfur"),
+            (Blocks.SULFUR_BRICK_STAIRS, Blocks.SULFUR_BRICKS, MapColor.COLOR_YELLOW, 1.5f, 6.0f, true, false, "Sulfur brick"),
+            (Blocks.RESIN_BRICK_STAIRS, Blocks.RESIN_BRICKS, MapColor.TERRACOTTA_ORANGE, 1.5f, 6.0f, true, false, "Resin brick"),
+            (Blocks.OAK_STAIRS, Blocks.OAK_PLANKS, MapColor.WOOD, 2.0f, 3.0f, false, true, "Oak")
         ];
 
-        foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
+        foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, bool requiresCorrectToolForDrops, bool ignitedByLava, string name) in stairsBlocks)
         {
             StairBlock stairs = block as StairBlock
                 ?? throw new InvalidOperationException($"{name} stairs must use StairBlock.");
@@ -590,8 +591,9 @@ internal static class BlockBehaviorChecks
                 ReferenceEquals(stairs.BaseState, baseBlock.DefaultState) &&
                 ReferenceEquals(block.GetDefaultMapColor(), mapColor) &&
                 state.DestroySpeed == hardness &&
-                state.RequiresCorrectToolForDrops &&
-                block.ExplosionResistance == resistance,
+                state.RequiresCorrectToolForDrops == requiresCorrectToolForDrops &&
+                block.ExplosionResistance == resistance &&
+                block.Properties.IgnitedByLavaValue == ignitedByLava,
                 $"{name} stairs must preserve their base block, map color, hardness, blast resistance and pickaxe requirement.");
 
             Require(
