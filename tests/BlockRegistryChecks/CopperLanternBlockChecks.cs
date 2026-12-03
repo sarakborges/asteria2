@@ -1,0 +1,31 @@
+using Asteria.Content.Blocks;
+using Asteria.Content.Materials;
+using Asteria.Core;
+
+internal static class CopperLanternBlockChecks
+{
+    public static void Run()
+    {
+        LanternBlock[] registeredLanterns = [Blocks.COPPER_LANTERN];
+
+        Require(
+            registeredLanterns.All(static block =>
+                block.StateDefinition.PossibleStates.Count == 4 &&
+                !block.DefaultState.GetValue(LanternBlock.HANGING) &&
+                !block.DefaultState.GetValue(LanternBlock.WATERLOGGED) &&
+                ReferenceEquals(block.GetDefaultMapColor(), MapColor.METAL) &&
+                block.Properties.ForceSolidOnValue &&
+                block.Properties.DestroyTimeValue == 3.5f &&
+                block.Properties.ExplosionResistanceValue == 3.5f &&
+                block.Properties.LightEmissionValue(block.DefaultState) == 15 &&
+                block.Properties.PushReactionValue == PushReaction.DESTROY &&
+                !block.DefaultState.CanOcclude),
+            "Copper lantern variants must keep the four vanilla states, metal map color, 3.5 strength, level-15 light and destroy push reaction.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}

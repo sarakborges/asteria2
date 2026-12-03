@@ -585,6 +585,8 @@ public static class Blocks
     public static Block WAXED_OXIDIZED_COPPER { get; } = new(
         BlockProperties.OfFullCopy(OXIDIZED_COPPER));
 
+    public static Block COPPER_LANTERN { get; } = new LanternBlock(CreateCopperLanternProperties());
+
     public static Block CHISELED_COPPER { get; } = new(
         BlockProperties.OfFullCopy(COPPER_BLOCK));
 
@@ -1355,6 +1357,7 @@ public static class Blocks
         Register("copper_exposed_waxed", WAXED_EXPOSED_COPPER);
         Register("copper_weathered_waxed", WAXED_WEATHERED_COPPER);
         Register("copper_oxidized_waxed", WAXED_OXIDIZED_COPPER);
+        Register("copper_lantern", COPPER_LANTERN);
         Register("copper_chiseled", CHISELED_COPPER);
         Register("copper_chiseled_exposed", EXPOSED_CHISELED_COPPER);
         Register("copper_chiseled_weathered", WEATHERED_CHISELED_COPPER);
@@ -1364,6 +1367,15 @@ public static class Blocks
         Register("copper_chiseled_weathered_waxed", WAXED_WEATHERED_CHISELED_COPPER);
         Register("copper_chiseled_oxidized_waxed", WAXED_OXIDIZED_CHISELED_COPPER);
     }
+
+    private static BlockProperties CreateCopperLanternProperties() =>
+        BlockProperties.Of()
+            .MapColor(MapColor.METAL)
+            .ForceSolidOn()
+            .Strength(3.5f)
+            .LightLevel(static _ => 15)
+            .NoOcclusion()
+            .PushReaction(PushReaction.DESTROY);
 
     private static void Register(string path, Block block) =>
         Registry.Register(
