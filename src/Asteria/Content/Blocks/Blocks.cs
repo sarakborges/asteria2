@@ -76,6 +76,10 @@ public static class Blocks
     public static Block WAXED_CUT_COPPER { get; } = new(
         BlockProperties.OfFullCopy(CUT_COPPER));
 
+    public static Block WAXED_CUT_COPPER_STAIRS { get; } = new StairBlock(
+        WAXED_CUT_COPPER.DefaultState,
+        BlockProperties.OfFullCopy(WAXED_CUT_COPPER));
+
     public static Block WAXED_CUT_COPPER_SLAB { get; } = new SlabBlock(
         BlockProperties.OfFullCopy(WAXED_CUT_COPPER));
 
@@ -899,6 +903,7 @@ public static class Blocks
         Register("copper_cut", CUT_COPPER);
         Register("copper_cut_waxed", WAXED_CUT_COPPER);
         Register("copper_cut_waxed_slab", WAXED_CUT_COPPER_SLAB);
+        Register("copper_cut_waxed_stairs", WAXED_CUT_COPPER_STAIRS);
         Register("copper_cut_exposed", EXPOSED_CUT_COPPER);
         Register("copper_cut_exposed_slab", EXPOSED_CUT_COPPER_SLAB);
         Register("copper_cut_weathered", WEATHERED_CUT_COPPER);

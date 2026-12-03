@@ -563,6 +563,7 @@ internal static class BlockBehaviorChecks
             (Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Cobbled deepslate"),
             (Blocks.POLISHED_DEEPSLATE_STAIRS, Blocks.POLISHED_DEEPSLATE, MapColor.DEEPSLATE, 3.5f, 6.0f, true, false, "Polished deepslate"),
             (Blocks.CUT_COPPER_STAIRS, Blocks.CUT_COPPER, MapColor.COLOR_ORANGE, 3.0f, 6.0f, true, false, "Cut copper"),
+            (Blocks.WAXED_CUT_COPPER_STAIRS, Blocks.WAXED_CUT_COPPER, MapColor.COLOR_ORANGE, 3.0f, 6.0f, true, false, "Waxed cut copper"),
             (Blocks.EXPOSED_CUT_COPPER_STAIRS, Blocks.EXPOSED_CUT_COPPER, MapColor.TERRACOTTA_LIGHT_GRAY, 3.0f, 6.0f, true, false, "Exposed cut copper"),
             (Blocks.WEATHERED_CUT_COPPER_STAIRS, Blocks.WEATHERED_CUT_COPPER, MapColor.WARPED_STEM, 3.0f, 6.0f, true, false, "Weathered cut copper"),
             (Blocks.OXIDIZED_CUT_COPPER_STAIRS, Blocks.OXIDIZED_CUT_COPPER, MapColor.WARPED_NYLIUM, 3.0f, 6.0f, true, false, "Oxidized cut copper"),
