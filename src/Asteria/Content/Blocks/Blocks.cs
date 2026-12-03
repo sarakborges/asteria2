@@ -252,6 +252,10 @@ public static class Blocks
     public static Block GLASS_PANE { get; } = new IronBarsBlock(
         BlockProperties.Of().MapColor(MapColor.NONE).Strength(0.3f).NoOcclusion());
 
+    public static Block GLOW_LICHEN { get; } = new GlowLichenBlock(
+        BlockProperties.Of().MapColor(MapColor.GLOW_LICHEN).Strength(0.2f).LightLevel(static _ => 7)
+            .NoCollision().IgnitedByLava());
+
     public static Block SNOW_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SNOW).RequiresCorrectToolForDrops().Strength(0.2f));
 
@@ -1359,6 +1363,7 @@ public static class Blocks
         Register("sea_lantern", SEA_LANTERN);
         Register("glass", GLASS);
         Register("glass_pane", GLASS_PANE);
+        Register("glow_lichen", GLOW_LICHEN);
         Register("snow_block", SNOW_BLOCK);
         Register("snow", SNOW);
         Register("mud", MUD);

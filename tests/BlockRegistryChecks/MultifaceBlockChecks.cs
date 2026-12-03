@@ -1,4 +1,5 @@
 using Asteria.Content.Blocks;
+using Asteria.Content.Materials;
 using Asteria.Content.Blocks.StateProperties;
 using Asteria.Content.Fluids;
 using Asteria.Core;
@@ -41,6 +42,23 @@ internal static class MultifaceBlockChecks
             BlockProperties.Of().NoOcclusion(),
             createIntrusiveRegistryHolder: false);
         multiface.InitializeStateCaches();
+
+        GlowLichenBlock glowLichen = Blocks.GLOW_LICHEN as GlowLichenBlock ??
+            throw new InvalidOperationException("Glow lichen must reuse the generic multiface block behavior.");
+        BlockState glowLichenState = glowLichen.DefaultState;
+        Require(
+            glowLichen.StateDefinition.PossibleStates.Count == 128 &&
+            MultifaceBlock.AvailableFaces(glowLichenState).Count == 0 &&
+            !glowLichenState.GetValue(MultifaceBlock.WATERLOGGED) &&
+            ReferenceEquals(glowLichen.GetDefaultMapColor(), MapColor.GLOW_LICHEN) &&
+            glowLichenState.DestroySpeed == 0.2f &&
+            glowLichen.ExplosionResistance == 0.2f &&
+            glowLichenState.GetLightEmission() == 7 &&
+            !glowLichenState.RequiresCorrectToolForDrops &&
+            !glowLichen.Properties.HasCollisionValue &&
+            !glowLichen.Properties.CanOccludeValue &&
+            glowLichen.Properties.IgnitedByLavaValue,
+            "Glow lichen must preserve six-face and waterlogging states, map color, 0.2 material strength, level-7 light, no collision and lava ignition.");
 
         Require(
             multiface.StateDefinition.PossibleStates.Count == 128 &&
