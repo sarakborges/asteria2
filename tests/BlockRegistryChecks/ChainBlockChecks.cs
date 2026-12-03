@@ -31,6 +31,15 @@ internal static class ChainBlockChecks
         ChainBlock chain = Blocks.COPPER_CHAIN as ChainBlock ??
             throw new InvalidOperationException("Copper chain must use the vanilla chain block implementation.");
 
+        Block[] registeredChains = [Blocks.COPPER_CHAIN, Blocks.EXPOSED_COPPER_CHAIN];
+        Require(
+            registeredChains.All(static block =>
+                block is ChainBlock chainBlock &&
+                chainBlock.StateDefinition.PossibleStates.Count == 6 &&
+                chainBlock.DefaultState.GetValue(ChainBlock.AXIS) == Direction.Axis.Y &&
+                !chainBlock.DefaultState.GetValue(ChainBlock.WATERLOGGED)),
+            "Every registered copper chain stage must use the six-state vertical, dry ChainBlock base.");
+
         Require(
             chain.StateDefinition.PossibleStates.Count == 6 &&
             chain.DefaultState.GetValue(ChainBlock.AXIS) == Direction.Axis.Y &&
