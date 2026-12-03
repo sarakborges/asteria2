@@ -708,6 +708,9 @@ public static class Blocks
     public static Block STRIPPED_CRIMSON_STEM { get; } = new RotatedPillarBlock(
         BlockProperties.Of().MapColor(MapColor.CRIMSON_HYPHAE).Strength(2.0f, 2.0f));
 
+    public static Block WARPED_STEM { get; } = new RotatedPillarBlock(
+        BlockProperties.Of().MapColor(MapColor.WARPED_STEM).Strength(2.0f, 2.0f));
+
     public static Block OAK_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
 
     public static Block SPRUCE_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
@@ -1481,6 +1484,7 @@ public static class Blocks
         Register("cherry_wood", CHERRY_WOOD);
         Register("crimson_stem", CRIMSON_STEM);
         Register("stripped_crimson_stem", STRIPPED_CRIMSON_STEM);
+        Register("warped_stem", WARPED_STEM);
         Register("oak_leaves", OAK_LEAVES);
         Register("spruce_leaves", SPRUCE_LEAVES);
         Register("birch_leaves", BIRCH_LEAVES);

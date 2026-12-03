@@ -24,6 +24,7 @@ internal static class RotatedWoodBlockChecks
         CheckWood(Blocks.CHERRY_WOOD, MapColor.TERRACOTTA_GRAY);
         CheckNetherStem(Blocks.CRIMSON_STEM, MapColor.CRIMSON_STEM);
         CheckNetherStem(Blocks.STRIPPED_CRIMSON_STEM, MapColor.CRIMSON_HYPHAE);
+        CheckNetherStem(Blocks.WARPED_STEM, MapColor.WARPED_STEM);
         CheckLog(Blocks.PALE_OAK_LOG, Blocks.PALE_OAK_PLANKS.GetDefaultMapColor(), MapColor.STONE);
         CheckWood(Blocks.PALE_OAK_WOOD, MapColor.STONE);
         CheckLog(Blocks.POPLAR_LOG, MapColor.COLOR_BROWN, MapColor.COLOR_BROWN);
@@ -66,6 +67,7 @@ internal static class RotatedWoodBlockChecks
                     mapColor)) &&
             pillar.Properties.DestroyTimeValue == 2.0f &&
             pillar.Properties.ExplosionResistanceValue == 2.0f &&
+            !pillar.DefaultState.RequiresCorrectToolForDrops &&
             !pillar.Properties.IgnitedByLavaValue,
             $"{block} must preserve its uniform nether map color, 2.0 hardness/resistance, and fire resistance.");
     }
