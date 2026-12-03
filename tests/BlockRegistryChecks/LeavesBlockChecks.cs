@@ -1,6 +1,6 @@
 using Asteria.Content.Blocks;
 using Asteria.Content.Fluids;
-using Asteria.Content.Fluids;
+using Asteria.Content.Materials;
 using Asteria.Content.Registries;
 using Asteria.Core;
 using Asteria.World;
@@ -27,15 +27,21 @@ internal static class LeavesBlockChecks
         _ = Blocks.AIR;
         LeavesBlock oakLeaves = Blocks.OAK_LEAVES as LeavesBlock ??
             throw new InvalidOperationException("Oak leaves must use the shared LeavesBlock implementation.");
+        LeavesBlock spruceLeaves = Blocks.SPRUCE_LEAVES as LeavesBlock ??
+            throw new InvalidOperationException("Spruce leaves must use the shared LeavesBlock implementation.");
+        LeavesBlock[] registeredLeaves = [oakLeaves, spruceLeaves];
         Require(
-            oakLeaves.StateDefinition.PossibleStates.Count == 28 &&
-            ReferenceEquals(oakLeaves.Properties.MapColorValue(oakLeaves.DefaultState), MapColor.PLANT) &&
-            oakLeaves.Properties.DestroyTimeValue == 0.2f &&
-            oakLeaves.Properties.IsRandomlyTickingValue &&
-            !oakLeaves.DefaultState.CanOcclude &&
-            oakLeaves.Properties.IgnitedByLavaValue &&
-            oakLeaves.Properties.PushReactionValue == PushReaction.DESTROY,
-            "Oak leaves must use the shared 28-state leaf behavior and vanilla plant, 0.2-strength, randomly ticking, non-occluding and destroy-push properties.");
+            registeredLeaves.Length == 2 &&
+            registeredLeaves.Distinct().Count() == 2 &&
+            registeredLeaves.All(static leaves =>
+                leaves.StateDefinition.PossibleStates.Count == 28 &&
+                ReferenceEquals(leaves.Properties.MapColorValue(leaves.DefaultState), MapColor.PLANT) &&
+                leaves.Properties.DestroyTimeValue == 0.2f &&
+                leaves.Properties.IsRandomlyTickingValue &&
+                !leaves.DefaultState.CanOcclude &&
+                leaves.Properties.IgnitedByLavaValue &&
+                leaves.Properties.PushReactionValue == PushReaction.DESTROY),
+            "Oak and spruce leaves must be distinct LeavesBlock instances with 28 states and vanilla leaf properties.");
 
         var leaves = new LeavesBlock(
             BlockProperties.Of().NoOcclusion().RandomTicks().Strength(0.2f),
