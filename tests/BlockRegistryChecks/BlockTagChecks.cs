@@ -295,6 +295,7 @@ internal static class BlockTagChecks
             Blocks.PALE_OAK_PLANKS,
             Blocks.PALE_OAK_STAIRS,
             Blocks.POPLAR_PLANKS,
+            Blocks.POPLAR_STAIRS,
             Blocks.CRIMSON_PLANKS,
             Blocks.WARPED_PLANKS,
             Blocks.PACKED_ICE,
