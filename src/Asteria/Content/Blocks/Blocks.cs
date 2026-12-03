@@ -526,6 +526,13 @@ public static class Blocks
     public static Block WAXED_OXIDIZED_COPPER_CHAIN { get; } = new ChainBlock(
         BlockProperties.OfFullCopy(OXIDIZED_COPPER_CHAIN));
 
+    public static Block IRON_CHAIN { get; } = new ChainBlock(
+        BlockProperties.Of()
+            .ForceSolidOn()
+            .RequiresCorrectToolForDrops()
+            .Strength(5.0f, 6.0f)
+            .NoOcclusion());
+
     public static Block COPPER_GRATE { get; } = new WaterloggedTransparentBlock(
         BlockProperties.Of()
             .MapColor(MapColor.COLOR_ORANGE)
@@ -1316,6 +1323,7 @@ public static class Blocks
         Register("cinnabar_polished_wall", POLISHED_CINNABAR_WALL);
         Register("cinnabar_brick_wall", CINNABAR_BRICK_WALL);
         Register("iron_bars", IRON_BARS);
+        Register("iron_chain", IRON_CHAIN);
         Register("copper_bars", COPPER_BARS);
         Register("copper_exposed_bars", EXPOSED_COPPER_BARS);
         Register("copper_weathered_bars", WEATHERED_COPPER_BARS);
