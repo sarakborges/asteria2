@@ -297,6 +297,7 @@ internal static class BlockTagChecks
             Blocks.POPLAR_PLANKS,
             Blocks.POPLAR_STAIRS,
             Blocks.CRIMSON_PLANKS,
+            Blocks.CRIMSON_STAIRS,
             Blocks.WARPED_PLANKS,
             Blocks.PACKED_ICE,
             Blocks.PODZOL,

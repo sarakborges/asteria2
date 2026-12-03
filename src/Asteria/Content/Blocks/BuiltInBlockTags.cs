@@ -200,6 +200,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.POPLAR_PLANKS),
             GetHolder(BuiltInBlocks.POPLAR_STAIRS),
             GetHolder(BuiltInBlocks.CRIMSON_PLANKS),
+            GetHolder(BuiltInBlocks.CRIMSON_STAIRS),
             GetHolder(BuiltInBlocks.WARPED_PLANKS),
             GetHolder(BuiltInBlocks.PACKED_ICE),
             GetHolder(BuiltInBlocks.PODZOL),
