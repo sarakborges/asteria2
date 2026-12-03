@@ -69,6 +69,7 @@ internal static class BlockBehaviorChecks
         CheckDripstoneAndObsidianBlocks();
         CheckBrickAndSmoothStoneBlocks();
         CheckMossBlock();
+        CheckPackedMud();
         CheckChiseledResinBricks();
         CheckSandstoneVariants();
         CheckDeepslateVariants();
@@ -942,6 +943,17 @@ internal static class BlockBehaviorChecks
             smoothStone.RequiresCorrectToolForDrops &&
             Blocks.SMOOTH_STONE.ExplosionResistance == 6.0f,
             "Smooth stone must retain its stone map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckPackedMud()
+    {
+        BlockState packedMud = Blocks.PACKED_MUD.DefaultState;
+        Require(
+            ReferenceEquals(Blocks.PACKED_MUD.GetDefaultMapColor(), MapColor.DIRT) &&
+            packedMud.DestroySpeed == 1.0f &&
+            Blocks.PACKED_MUD.ExplosionResistance == 3.0f &&
+            !packedMud.RequiresCorrectToolForDrops,
+            "Packed mud must retain its dirt map color, 1.0 hardness, 3.0 blast resistance and hand-mining drops.");
     }
 
     private static void CheckMossBlock()

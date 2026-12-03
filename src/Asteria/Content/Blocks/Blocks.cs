@@ -644,6 +644,9 @@ public static class Blocks
     public static Block RESIN_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block PACKED_MUD { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DIRT).Strength(1.0f, 3.0f));
+
     public static Block MUD_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_LIGHT_GRAY).RequiresCorrectToolForDrops().Strength(1.5f, 3.0f));
 
@@ -1484,6 +1487,7 @@ public static class Blocks
         Register("resin_brick_slab", RESIN_BRICK_SLAB);
         Register("resin_brick_stairs", RESIN_BRICK_STAIRS);
         Register("resin_brick_wall", RESIN_BRICK_WALL);
+        Register("packed_mud", PACKED_MUD);
         Register("mud_bricks", MUD_BRICKS);
         Register("mud_brick_slab", MUD_BRICK_SLAB);
         Register("mud_brick_stairs", MUD_BRICK_STAIRS);
