@@ -243,6 +243,9 @@ public static class Blocks
     public static Block SHROOMLIGHT { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_RED).Strength(1.0f, 1.0f).LightLevel(static _ => 15));
 
+    public static Block SEA_LANTERN { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.QUARTZ).Strength(0.3f).LightLevel(static _ => 15));
+
     public static Block SNOW_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SNOW).RequiresCorrectToolForDrops().Strength(0.2f));
 
@@ -1341,6 +1344,7 @@ public static class Blocks
         Register("blue_ice", BLUE_ICE);
         Register("glowstone", GLOWSTONE);
         Register("shroomlight", SHROOMLIGHT);
+        Register("sea_lantern", SEA_LANTERN);
         Register("snow_block", SNOW_BLOCK);
         Register("snow", SNOW);
         Register("mud", MUD);

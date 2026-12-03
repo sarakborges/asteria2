@@ -275,6 +275,7 @@ internal static class BlockTagChecks
             Blocks.GRAVEL,
             Blocks.GLOWSTONE,
             Blocks.SHROOMLIGHT,
+            Blocks.SEA_LANTERN,
             Blocks.ICE,
             Blocks.BLUE_ICE,
             Blocks.MUD,

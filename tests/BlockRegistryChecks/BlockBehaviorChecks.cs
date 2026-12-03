@@ -73,6 +73,7 @@ internal static class BlockBehaviorChecks
         CheckBlueIce();
         CheckGlowstone();
         CheckShroomlight();
+        CheckSeaLantern();
         CheckChiseledResinBricks();
         CheckSandstoneVariants();
         CheckDeepslateVariants();
@@ -946,6 +947,20 @@ internal static class BlockBehaviorChecks
             smoothStone.RequiresCorrectToolForDrops &&
             Blocks.SMOOTH_STONE.ExplosionResistance == 6.0f,
             "Smooth stone must retain its stone map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckSeaLantern()
+    {
+        Block seaLantern = Blocks.SEA_LANTERN;
+        Require(
+            seaLantern.StateDefinition.PossibleStates.Count == 1 &&
+            ReferenceEquals(seaLantern.GetDefaultMapColor(), MapColor.QUARTZ) &&
+            seaLantern.DefaultState.DestroySpeed == 0.3f &&
+            seaLantern.ExplosionResistance == 0.3f &&
+            seaLantern.DefaultState.GetLightEmission() == 15 &&
+            !seaLantern.DefaultState.RequiresCorrectToolForDrops &&
+            !seaLantern.Properties.IgnitedByLavaValue,
+            "Sea lantern must preserve its quartz map color, 0.3 hardness/resistance, level-15 light and non-flammable hand-mining behavior.");
     }
 
     private static void CheckShroomlight()
