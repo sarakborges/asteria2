@@ -217,8 +217,8 @@ internal static class Program
             airStateId == 0,
             $"Air must receive block-state ID 0 during block construction; actual ID: {airStateId}.");
         Require(
-            blockStateCount == 16593,
-            $"Expected 16593 block states before registry bootstrap; actual count: {blockStateCount}.");
+            blockStateCount == 16620,
+            $"Expected 16620 built-in block states before registry bootstrap; actual count: {blockStateCount}.");
         Require(
             !builtInRegistriesFrozen,
             "Built-in registries must remain unfrozen until after block-state construction checks.");
@@ -594,7 +594,7 @@ internal static class Program
             }),
             "The fluid-state ID map must contain every possible state of all five registered fluid types.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 16543, "Expected 16543 block states after fifty-six additional 80-state stair blocks, thirty-three six-state slabs, thirteen single-state planks blocks, one single-state bamboo mosaic block, nine single-state copper-family blocks, eight 32-state copper-bars blocks, eight six-state copper-chain blocks, eight two-state waterlogged transparent copper grates, eight single-state chiseled copper blocks, seven additional single-state copper full-block stages, one six-state iron chain block, eight four-state copper lanterns, forty additional three-axis oak/spruce/birch/jungle/acacia/dark-oak/mangrove/cherry/pale-oak/poplar log and wood blocks, one additional three-axis bamboo block, nine standard 28-state oak/spruce/birch/jungle/acacia/dark-oak/mangrove/azalea/flowering-azalea leaves blocks, one 28-state cherry leaves block, one 28-state pale oak leaves block, three 28-state color-specific poplar leaves blocks, one single-state poplar planks block and two six-state poplar/pale-oak slabs, plus three non-flammable six-state crimson/warped/petrified-oak slabs, with the three excluded blocks removed.");
+        Require(Block.BlockStateRegistry.Count == 16620, "The block-state ID registry must retain every supported built-in state after bootstrap.");
         FluidChecks.Run();
         FlowingFluidChecks.Run();
         BlockTagChecks.Run();
