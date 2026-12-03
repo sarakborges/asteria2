@@ -48,6 +48,7 @@ internal static class BlockBehaviorChecks
         CheckPropertiesFullCopy();
         CheckSelectedBaseTerrainBlocks();
         CheckWoodBaseBlocks();
+        CheckBambooMosaic();
         CheckTuffVariants();
         CheckMetalStorageBlocks();
         CheckIgneousRockBlocks();
@@ -950,6 +951,19 @@ internal static class BlockBehaviorChecks
                 block.ExplosionResistance == 6.0f,
                 "Deepslate variants must retain their deepslate map color, 3.5 hardness, 6.0 blast resistance and pickaxe drop requirement.");
         }
+    }
+
+    private static void CheckBambooMosaic()
+    {
+        BlockState state = Blocks.BAMBOO_MOSAIC.DefaultState;
+        Require(
+            ReferenceEquals(Blocks.BAMBOO_MOSAIC.GetDefaultMapColor(), MapColor.COLOR_YELLOW) &&
+            state.DestroySpeed == 2.0f &&
+            Blocks.BAMBOO_MOSAIC.ExplosionResistance == 3.0f &&
+            state.RequiresCorrectToolForDrops &&
+            Blocks.BAMBOO_MOSAIC.Properties.IgnitedByLavaValue &&
+            Blocks.BAMBOO_MOSAIC.StateDefinition.PossibleStates.Count == 1,
+            "Bamboo mosaic must preserve its yellow map color, 2.0 hardness, 3.0 blast resistance, axe drop requirement, lava ignition and single default state.");
     }
 
     private static void CheckWoodBaseBlocks()
