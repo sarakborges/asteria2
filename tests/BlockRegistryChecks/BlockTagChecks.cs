@@ -291,6 +291,7 @@ internal static class BlockTagChecks
             Blocks.ICE,
             Blocks.BLUE_ICE,
             Blocks.BONE_BLOCK,
+            Blocks.HAY_BLOCK,
             Blocks.AMETHYST_BLOCK,
             Blocks.END_ROD,
             Blocks.BOOKSHELF,

@@ -71,6 +71,7 @@ internal static class BlockBehaviorChecks
         CheckMossBlock();
         CheckAmethystBlock();
         CheckDriedKelpBlock();
+        CheckHayBlock();
         CheckBookshelf();
         CheckPackedMud();
         CheckBlueIce();
@@ -1032,6 +1033,28 @@ internal static class BlockBehaviorChecks
             bookshelf.Properties.HasCollisionValue &&
             bookshelf.Properties.CanOccludeValue,
             "Bookshelf must preserve its wood map color, 1.5 hardness/resistance, lava flammability and opaque full-block collision.");
+    }
+
+    private static void CheckHayBlock()
+    {
+        RotatedPillarBlock hay = Blocks.HAY_BLOCK as RotatedPillarBlock ??
+            throw new InvalidOperationException("Hay block must reuse RotatedPillarBlock.");
+        Direction.Axis[] axes = [Direction.Axis.X, Direction.Axis.Y, Direction.Axis.Z];
+
+        Require(
+            hay.StateDefinition.PossibleStates.Count == 3 &&
+            hay.DefaultState.GetValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y &&
+            axes.All(axis => ReferenceEquals(
+                hay.Properties.MapColorValue(
+                    hay.DefaultState.SetValue(RotatedPillarBlock.AXIS, axis)),
+                MapColor.COLOR_YELLOW)) &&
+            hay.DefaultState.DestroySpeed == 0.5f &&
+            hay.ExplosionResistance == 0.5f &&
+            !hay.DefaultState.RequiresCorrectToolForDrops &&
+            !hay.Properties.IgnitedByLavaValue &&
+            hay.Properties.HasCollisionValue &&
+            hay.Properties.CanOccludeValue,
+            "Hay block must preserve three axis states, yellow map color, 0.5 hardness/resistance and full opaque collision without a tool requirement.");
     }
 
     private static void CheckDriedKelpBlock()

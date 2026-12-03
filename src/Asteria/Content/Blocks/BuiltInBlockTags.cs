@@ -181,6 +181,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.ICE),
             GetHolder(BuiltInBlocks.BLUE_ICE),
             GetHolder(BuiltInBlocks.BONE_BLOCK),
+            GetHolder(BuiltInBlocks.HAY_BLOCK),
             GetHolder(BuiltInBlocks.AMETHYST_BLOCK),
             GetHolder(BuiltInBlocks.END_ROD),
             GetHolder(BuiltInBlocks.BOOKSHELF),

@@ -1108,6 +1108,9 @@ public static class Blocks
     public static Block BONE_BLOCK { get; } = new RotatedPillarBlock(
         BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(2.0f, 2.0f));
 
+    public static Block HAY_BLOCK { get; } = new RotatedPillarBlock(
+        BlockProperties.Of().MapColor(MapColor.COLOR_YELLOW).Strength(0.5f, 0.5f));
+
     public static Block AMETHYST_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_PURPLE).RequiresCorrectToolForDrops().Strength(1.5f, 1.5f));
 
@@ -1413,6 +1416,7 @@ public static class Blocks
         Register("quartz_smooth_stairs", SMOOTH_QUARTZ_STAIRS);
         Register("quartz_pillar", QUARTZ_PILLAR);
         Register("bone_block", BONE_BLOCK);
+        Register("hay_block", HAY_BLOCK);
         Register("amethyst_block", AMETHYST_BLOCK);
         Register("end_rod", END_ROD);
         Register("bookshelf", BOOKSHELF);
