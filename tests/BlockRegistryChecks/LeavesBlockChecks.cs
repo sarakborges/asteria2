@@ -39,6 +39,8 @@ internal static class LeavesBlockChecks
             throw new InvalidOperationException("Dark oak leaves must use the shared LeavesBlock implementation.");
         LeavesBlock cherryLeaves = Blocks.CHERRY_LEAVES as LeavesBlock ??
             throw new InvalidOperationException("Cherry leaves must use the shared LeavesBlock implementation.");
+        LeavesBlock paleOakLeaves = Blocks.PALE_OAK_LEAVES as LeavesBlock ??
+            throw new InvalidOperationException("Pale oak leaves must use the shared LeavesBlock implementation.");
         LeavesBlock[] registeredLeaves = [oakLeaves, spruceLeaves, birchLeaves, jungleLeaves, acaciaLeaves, darkOakLeaves];
         Require(
             registeredLeaves.Length == 6 &&
@@ -62,6 +64,16 @@ internal static class LeavesBlockChecks
             cherryLeaves.Properties.IgnitedByLavaValue &&
             cherryLeaves.Properties.PushReactionValue == PushReaction.DESTROY,
             "Cherry leaves must preserve the 28-state LeavesBlock behavior with the pink map color and vanilla 0.2-strength leaf properties.");
+
+        Require(
+            paleOakLeaves.StateDefinition.PossibleStates.Count == 28 &&
+            ReferenceEquals(paleOakLeaves.Properties.MapColorValue(paleOakLeaves.DefaultState), MapColor.METAL) &&
+            paleOakLeaves.Properties.DestroyTimeValue == 0.2f &&
+            paleOakLeaves.Properties.IsRandomlyTickingValue &&
+            !paleOakLeaves.DefaultState.CanOcclude &&
+            paleOakLeaves.Properties.IgnitedByLavaValue &&
+            paleOakLeaves.Properties.PushReactionValue == PushReaction.DESTROY,
+            "Pale oak leaves must preserve the 28-state LeavesBlock behavior with the metal map color and vanilla 0.2-strength leaf properties.");
 
         var leaves = new LeavesBlock(
             BlockProperties.Of().NoOcclusion().RandomTicks().Strength(0.2f),
