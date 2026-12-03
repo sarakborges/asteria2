@@ -291,6 +291,7 @@ internal static class BlockTagChecks
             Blocks.BAMBOO_STAIRS,
             Blocks.BAMBOO_MOSAIC,
             Blocks.BAMBOO_MOSAIC_SLAB,
+            Blocks.BAMBOO_MOSAIC_STAIRS,
             Blocks.PALE_OAK_PLANKS,
             Blocks.POPLAR_PLANKS,
             Blocks.CRIMSON_PLANKS,
