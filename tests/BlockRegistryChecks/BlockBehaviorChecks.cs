@@ -957,7 +957,8 @@ internal static class BlockBehaviorChecks
         (Block Block, MapColor MapColor, string Name)[] planks =
         [
             (Blocks.OAK_PLANKS, MapColor.WOOD, "Oak"),
-            (Blocks.ACACIA_PLANKS, MapColor.COLOR_ORANGE, "Acacia")
+            (Blocks.ACACIA_PLANKS, MapColor.COLOR_ORANGE, "Acacia"),
+            (Blocks.BIRCH_PLANKS, MapColor.SAND, "Birch")
         ];
 
         foreach ((Block block, MapColor mapColor, string name) in planks)
