@@ -208,6 +208,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
             GetHolder(BuiltInBlocks.COPPER_BLOCK),
             GetHolder(BuiltInBlocks.CUT_COPPER),
+            GetHolder(BuiltInBlocks.CUT_COPPER_SLAB),
             GetHolder(BuiltInBlocks.RAW_IRON_BLOCK),
             GetHolder(BuiltInBlocks.IRON_BLOCK),
             GetHolder(BuiltInBlocks.GOLD_BLOCK),
@@ -324,6 +325,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.RAW_COPPER_BLOCK),
             GetHolder(BuiltInBlocks.COPPER_BLOCK),
             GetHolder(BuiltInBlocks.CUT_COPPER),
+            GetHolder(BuiltInBlocks.CUT_COPPER_SLAB),
             GetHolder(BuiltInBlocks.RAW_IRON_BLOCK),
             GetHolder(BuiltInBlocks.IRON_BLOCK)
         ];

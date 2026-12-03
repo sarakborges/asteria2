@@ -73,6 +73,9 @@ public static class Blocks
     public static Block CUT_COPPER { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(3.0f, 6.0f));
 
+    public static Block CUT_COPPER_SLAB { get; } = new SlabBlock(
+        BlockProperties.OfFullCopy(CUT_COPPER));
+
     public static Block GRAVEL { get; } = new ColoredFallingBlock(-8356741,
         BlockProperties.Of().MapColor(MapColor.STONE).Strength(0.6f));
 
@@ -854,6 +857,7 @@ public static class Blocks
         Register("raw_copper_block", RAW_COPPER_BLOCK);
         Register("copper_block", COPPER_BLOCK);
         Register("copper_cut", CUT_COPPER);
+        Register("copper_cut_slab", CUT_COPPER_SLAB);
         Register("gravel", GRAVEL);
         Register("raw_iron_block", RAW_IRON_BLOCK);
         Register("iron_block", IRON_BLOCK);
