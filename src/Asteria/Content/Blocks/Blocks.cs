@@ -542,6 +542,9 @@ public static class Blocks
     public static Block WEATHERED_COPPER_GRATE { get; } = new WaterloggedTransparentBlock(
         BlockProperties.OfFullCopy(COPPER_GRATE).MapColor(MapColor.WARPED_STEM));
 
+    public static Block OXIDIZED_COPPER_GRATE { get; } = new WaterloggedTransparentBlock(
+        BlockProperties.OfFullCopy(COPPER_GRATE).MapColor(MapColor.WARPED_NYLIUM));
+
     public static Block RESIN_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -1275,6 +1278,7 @@ public static class Blocks
         Register("copper_grate", COPPER_GRATE);
         Register("copper_exposed_grate", EXPOSED_COPPER_GRATE);
         Register("copper_weathered_grate", WEATHERED_COPPER_GRATE);
+        Register("copper_oxidized_grate", OXIDIZED_COPPER_GRATE);
     }
 
     private static void Register(string path, Block block) =>
