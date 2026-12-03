@@ -1884,3 +1884,20 @@ A separação segue o princípio de manter fixtures de teste fora do catálogo d
 - Validação: comparação estática entre inventário e chamadas de registro, revisão dos asserts de contagem, inclusão nos tags e cobertura dos estados/conexões. O harness ainda não foi executado localmente; o ambiente não dispõe do .NET SDK.
 - Último CI consultado antes desta sequência: GitHub Actions **#2401**, sucesso no commit `3c466a0e27288380594ccc4d7f4774f2c200ec50`, incluindo `Run block registry checks` e `Build Godot project`. A verificação manual seguinte permanece programada para depois de 20 novos commits.
 - O envelhecimento automático, raspagem e enceramento continuam fora deste incremento; as variantes são mantidas como IDs distintos, conforme a etapa atual do inventário.
+
+
+## Auditoria incremental — famílias de barras e correntes de cobre (03/12/2026)
+
+- A lista aprovada permanece em **784 IDs de origem**, consolidados em **649 destinos únicos**.
+- Snapshot estático no HEAD anterior a esta atualização: **295 registros únicos**, **0 duplicados**, **0 registros fora do escopo** e **354 destinos selecionados ainda sem registro**.
+- A família copper bars está registrada em oito variantes, todas reutilizando `IronBarsBlock`, com 32 estados cada, conexões direcionais, waterlogging e associação ao tag `bars`.
+- A família copper chain está registrada em oito variantes (`copper_chain`, `copper_exposed_chain`, `copper_weathered_chain`, `copper_oxidized_chain`, `copper_waxed_chain`, `copper_exposed_waxed_chain`, `copper_weathered_waxed_chain` e `copper_oxidized_waxed_chain`). Todas reutilizam `ChainBlock` e mantêm seis estados (três eixos × waterlogged).
+- `RotatedPillarBlock` foi extraída como base compartilhada de `PillarBlock` e `ChainBlock`. A corrente usa a geometria 3/16 de largura por 16/16 no eixo selecionado, preserva água-fonte na colocação, agenda o tick de água pela implementação comum de `Block.UpdateShape` e não é caminhável por LAND, WATER ou AIR.
+- O runtime atual não contém `BlockPlaceContext`; `CreatePlacementState` recebe diretamente a face clicada e, no caso das correntes, o `BlockGetter` e a posição substituída. Essa adaptação preserva as decisões de eixo/fluido sem introduzir interação de jogador fora do escopo.
+- O total esperado de estados foi ajustado para **15.956**: 15.908 estados após as barras, mais 48 estados das oito correntes. O harness também teve a descrição do cálculo corrigida para oito variantes de corrente.
+- Commits da etapa após a auditoria de barras: `a6a1eab` (base `RotatedPillarBlock`), `551ddaa` (base `ChainBlock` e copper chain), `e0d8de7`, `60ec922`, `f98951e`, `d58e7a0`, `0f70102`, `d245bf0` e `5e4a282` (demais variantes).
+- Validação estática: 295 registros contra 649 destinos únicos, sem duplicatas nem registros fora do inventário; os oito destinos de corrente estão presentes e os testes verificam tipo/base, seis estados, orientação, limites geométricos, waterlogging, pathfinding e agendamento de tick.
+- O harness não foi executado localmente; o ambiente desta sessão não dispõe do .NET SDK. A verificação manual do CI foi intencionalmente adiada até completar 20 commits novos desde a consulta anterior.
+- Último CI consultado: GitHub Actions **#2401**, sucesso no commit `3c466a0e27288380594ccc4d7f4774f2c200ec50`, incluindo `Run block registry checks` e `Build Godot project`. Este commit fecha os 20 commits planejados; a próxima ação é inspecionar o CI do snapshot atualizado.
+- O envelhecimento automático, raspagem e enceramento seguem não implementados nesta etapa. As variantes são IDs distintos, não uma afirmação de paridade das mecânicas de oxidação.
+- O estágio de blocos continua aberto: **354 destinos** ainda precisam ser portados e validados antes de avançar para biomas.
