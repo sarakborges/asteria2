@@ -19,6 +19,7 @@ internal static class SlabBlockChecks
             (Blocks.EXPOSED_CUT_COPPER_SLAB, MapColor.TERRACOTTA_LIGHT_GRAY, 3.0f, 6.0f),
             (Blocks.WAXED_EXPOSED_CUT_COPPER_SLAB, MapColor.TERRACOTTA_LIGHT_GRAY, 3.0f, 6.0f),
             (Blocks.WEATHERED_CUT_COPPER_SLAB, MapColor.WARPED_STEM, 3.0f, 6.0f),
+            (Blocks.WAXED_WEATHERED_CUT_COPPER_SLAB, MapColor.WARPED_STEM, 3.0f, 6.0f),
             (Blocks.OXIDIZED_CUT_COPPER_SLAB, MapColor.WARPED_NYLIUM, 3.0f, 6.0f),
             (Blocks.PRISMARINE_SLAB, MapColor.COLOR_CYAN, 1.5f, 6.0f),
             (Blocks.DARK_PRISMARINE_SLAB, MapColor.DIAMOND, 1.5f, 6.0f),
