@@ -256,6 +256,7 @@ internal static class BlockTagChecks
             Blocks.CRIMSON_STEM,
             Blocks.STRIPPED_CRIMSON_STEM,
             Blocks.WARPED_STEM,
+            Blocks.STRIPPED_WARPED_STEM,
             Blocks.COARSE_DIRT,
             Blocks.DEEPSLATE,
             Blocks.DIRT,
