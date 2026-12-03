@@ -6,10 +6,11 @@ internal static class CopperLanternBlockChecks
 {
     public static void Run()
     {
-        LanternBlock[] registeredLanterns = [Blocks.COPPER_LANTERN, Blocks.EXPOSED_COPPER_LANTERN, Blocks.WEATHERED_COPPER_LANTERN, Blocks.OXIDIZED_COPPER_LANTERN, Blocks.WAXED_COPPER_LANTERN, Blocks.WAXED_EXPOSED_COPPER_LANTERN, Blocks.WAXED_WEATHERED_COPPER_LANTERN, Blocks.WAXED_OXIDIZED_COPPER_LANTERN];
+        Block[] registeredLanterns = [Blocks.COPPER_LANTERN, Blocks.EXPOSED_COPPER_LANTERN, Blocks.WEATHERED_COPPER_LANTERN, Blocks.OXIDIZED_COPPER_LANTERN, Blocks.WAXED_COPPER_LANTERN, Blocks.WAXED_EXPOSED_COPPER_LANTERN, Blocks.WAXED_WEATHERED_COPPER_LANTERN, Blocks.WAXED_OXIDIZED_COPPER_LANTERN];
 
         Require(
             registeredLanterns.All(static block =>
+                block is LanternBlock &&
                 block.StateDefinition.PossibleStates.Count == 4 &&
                 !block.DefaultState.GetValue(LanternBlock.HANGING) &&
                 !block.DefaultState.GetValue(LanternBlock.WATERLOGGED) &&
