@@ -75,7 +75,8 @@ internal static class SlabBlockChecks
             (Blocks.BAMBOO_SLAB, MapColor.COLOR_YELLOW, false, true, "Bamboo"),
             (Blocks.OAK_SLAB, MapColor.WOOD, false, true, "Oak"),
             (Blocks.ACACIA_SLAB, MapColor.COLOR_ORANGE, false, true, "Acacia"),
-            (Blocks.BIRCH_SLAB, MapColor.SAND, false, true, "Birch")
+            (Blocks.BIRCH_SLAB, MapColor.SAND, false, true, "Birch"),
+            (Blocks.CHERRY_SLAB, MapColor.TERRACOTTA_WHITE, false, true, "Cherry")
         ];
 
         foreach ((Block block, MapColor mapColor, bool requiresTool, bool ignitedByLava, string name) in woodenSlabs)
