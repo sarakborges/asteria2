@@ -283,6 +283,7 @@ internal static class BlockTagChecks
             Blocks.BONE_BLOCK,
             Blocks.AMETHYST_BLOCK,
             Blocks.END_ROD,
+            Blocks.BOOKSHELF,
             Blocks.MUD,
             Blocks.PACKED_MUD,
             Blocks.MUD_BRICKS,

@@ -70,6 +70,7 @@ internal static class BlockBehaviorChecks
         CheckBrickAndSmoothStoneBlocks();
         CheckMossBlock();
         CheckAmethystBlock();
+        CheckBookshelf();
         CheckPackedMud();
         CheckBlueIce();
         CheckGlowstone();
@@ -1015,6 +1016,21 @@ internal static class BlockBehaviorChecks
             Blocks.PACKED_MUD.ExplosionResistance == 3.0f &&
             !packedMud.RequiresCorrectToolForDrops,
             "Packed mud must retain its dirt map color, 1.0 hardness, 3.0 blast resistance and hand-mining drops.");
+    }
+
+    private static void CheckBookshelf()
+    {
+        Block bookshelf = Blocks.BOOKSHELF;
+        Require(
+            bookshelf.StateDefinition.PossibleStates.Count == 1 &&
+            ReferenceEquals(bookshelf.GetDefaultMapColor(), MapColor.WOOD) &&
+            bookshelf.DefaultState.DestroySpeed == 1.5f &&
+            bookshelf.ExplosionResistance == 1.5f &&
+            !bookshelf.DefaultState.RequiresCorrectToolForDrops &&
+            bookshelf.Properties.IgnitedByLavaValue &&
+            bookshelf.Properties.HasCollisionValue &&
+            bookshelf.Properties.CanOccludeValue,
+            "Bookshelf must preserve its wood map color, 1.5 hardness/resistance, lava flammability and opaque full-block collision.");
     }
 
     private static void CheckAmethystBlock()

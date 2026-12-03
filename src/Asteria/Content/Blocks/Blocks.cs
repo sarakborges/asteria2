@@ -1107,6 +1107,9 @@ public static class Blocks
     public static Block END_ROD { get; } = new EndRodBlock(
         BlockProperties.Of().MapColor(MapColor.NONE).Strength(0.0f, 0.0f).LightLevel(static _ => 14).NoOcclusion());
 
+    public static Block BOOKSHELF { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.WOOD).Strength(1.5f, 1.5f).IgnitedByLava());
+
     public static Block PURPUR_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_MAGENTA).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -1402,6 +1405,7 @@ public static class Blocks
         Register("bone_block", BONE_BLOCK);
         Register("amethyst_block", AMETHYST_BLOCK);
         Register("end_rod", END_ROD);
+        Register("bookshelf", BOOKSHELF);
         Register("purpur_block", PURPUR_BLOCK);
         Register("purpur_stairs", PURPUR_STAIRS);
         Register("purpur_pillar", PURPUR_PILLAR);
