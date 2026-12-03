@@ -1,4 +1,5 @@
 using Asteria.Content.Blocks.StateProperties;
+using Asteria.World;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World.Pathfinding;
