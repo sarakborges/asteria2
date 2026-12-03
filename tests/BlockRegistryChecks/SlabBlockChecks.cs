@@ -93,7 +93,8 @@ internal static class SlabBlockChecks
             (Blocks.MANGROVE_SLAB, MapColor.COLOR_RED, false, true, "Mangrove"),
             (Blocks.POPLAR_SLAB, MapColor.COLOR_LIGHT_GRAY, false, true, "Poplar"),
             (Blocks.PALE_OAK_SLAB, MapColor.QUARTZ, false, true, "Pale oak"),
-            (Blocks.CRIMSON_SLAB, MapColor.CRIMSON_STEM, false, false, "Crimson")
+            (Blocks.CRIMSON_SLAB, MapColor.CRIMSON_STEM, false, false, "Crimson"),
+            (Blocks.WARPED_SLAB, MapColor.WARPED_STEM, false, false, "Warped")
         ];
 
         foreach ((Block block, MapColor mapColor, bool requiresTool, bool ignitedByLava, string name) in woodenSlabs)
