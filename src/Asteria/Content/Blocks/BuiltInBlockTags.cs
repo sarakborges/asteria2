@@ -173,6 +173,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.ACACIA_STAIRS),
             GetHolder(BuiltInBlocks.BIRCH_PLANKS),
             GetHolder(BuiltInBlocks.BIRCH_SLAB),
+            GetHolder(BuiltInBlocks.BIRCH_STAIRS),
             GetHolder(BuiltInBlocks.CHERRY_PLANKS),
             GetHolder(BuiltInBlocks.CHERRY_SLAB),
             GetHolder(BuiltInBlocks.DARK_OAK_PLANKS),
