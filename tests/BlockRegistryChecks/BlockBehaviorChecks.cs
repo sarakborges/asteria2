@@ -891,6 +891,7 @@ internal static class BlockBehaviorChecks
         BlockState dripstone = Blocks.DRIPSTONE_BLOCK.DefaultState;
         BlockState obsidian = Blocks.OBSIDIAN.DefaultState;
         BlockState cryingObsidian = Blocks.CRYING_OBSIDIAN.DefaultState;
+        BlockState reinforcedDeepslate = Blocks.REINFORCED_DEEPSLATE.DefaultState;
 
         Require(
             ReferenceEquals(Blocks.DRIPSTONE_BLOCK.GetDefaultMapColor(), MapColor.TERRACOTTA_BROWN) &&
@@ -913,6 +914,14 @@ internal static class BlockBehaviorChecks
             Blocks.CRYING_OBSIDIAN.ExplosionResistance == 1200.0f &&
             cryingObsidian.GetLightEmission() == 10,
             "Crying obsidian must retain its purple map color, obsidian strength, diamond-tier drops and light level 10.");
+
+        Require(
+            ReferenceEquals(Blocks.REINFORCED_DEEPSLATE.GetDefaultMapColor(), MapColor.DEEPSLATE) &&
+            reinforcedDeepslate.DestroySpeed == 55.0f &&
+            Blocks.REINFORCED_DEEPSLATE.ExplosionResistance == 1200.0f &&
+            !reinforcedDeepslate.RequiresCorrectToolForDrops &&
+            Blocks.REINFORCED_DEEPSLATE.Properties.PushReactionValue == PushReaction.IMMOVEABLE,
+            "Reinforced deepslate must retain its deepslate map color, 55.0 hardness, 1200.0 blast resistance, no tool requirement and immovable piston reaction.");
     }
 
     private static void CheckBrickAndSmoothStoneBlocks()

@@ -245,6 +245,7 @@ internal static class BlockTagChecks
             Blocks.POLISHED_DEEPSLATE,
             Blocks.POLISHED_DEEPSLATE_STAIRS,
             Blocks.BEDROCK,
+            Blocks.REINFORCED_DEEPSLATE,
             Blocks.CALCITE,
             Blocks.CINNABAR,
             Blocks.CINNABAR_SLAB,
@@ -428,6 +429,12 @@ internal static class BlockTagChecks
                     !block.DefaultState.Is(BlockTags.BlocksMotionInHeightmapNoLeaves) &&
                     !block.DefaultState.Is(causesSuffocation)),
             "Air, fluids and powder snow must remain outside the built-in block-motion tags.");
+        Require(
+            Blocks.BEDROCK.DefaultState.Is(BlockTags.Uncarvable) &&
+            Blocks.REINFORCED_DEEPSLATE.DefaultState.Is(BlockTags.Uncarvable) &&
+            !Blocks.AIR.DefaultState.Is(BlockTags.Uncarvable),
+            "Bedrock and reinforced deepslate must be uncarvable while air remains outside the tag.");
+
         Require(
             !Blocks.AIR.DefaultState.Is(BlockTags.Leaves) &&
             !Blocks.STONE.DefaultState.Is(BlockTags.FallDamageResetting),

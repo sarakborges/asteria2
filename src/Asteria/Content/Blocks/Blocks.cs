@@ -1205,6 +1205,10 @@ public static class Blocks
         BlockProperties.Of().MapColor(MapColor.COLOR_PURPLE).RequiresCorrectToolForDrops().Strength(50.0f, 1200.0f)
             .LightLevel(static _ => 10));
 
+    public static Block REINFORCED_DEEPSLATE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.DEEPSLATE).Strength(55.0f, 1200.0f)
+            .PushReaction(PushReaction.IMMOVEABLE));
+
     public static Block BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
@@ -1342,6 +1346,7 @@ public static class Blocks
         Register("dripstone_block", DRIPSTONE_BLOCK);
         Register("obsidian", OBSIDIAN);
         Register("crying_obsidian", CRYING_OBSIDIAN);
+        Register("deepslate_reinforced", REINFORCED_DEEPSLATE);
         Register("end_stone", END_STONE);
         Register("end_stone_bricks", END_STONE_BRICKS);
         Register("end_stone_brick_stairs", END_STONE_BRICK_STAIRS);

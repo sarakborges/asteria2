@@ -135,6 +135,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.POLISHED_DEEPSLATE),
             GetHolder(BuiltInBlocks.POLISHED_DEEPSLATE_STAIRS),
             GetHolder(BuiltInBlocks.BEDROCK),
+            GetHolder(BuiltInBlocks.REINFORCED_DEEPSLATE),
             GetHolder(BuiltInBlocks.CALCITE),
             GetHolder(BuiltInBlocks.CINNABAR),
             GetHolder(BuiltInBlocks.CINNABAR_SLAB),
@@ -481,7 +482,8 @@ public static class BuiltInBlockTags
 
         Holder<Block>[] uncarvable =
         [
-            GetHolder(BuiltInBlocks.BEDROCK)
+            GetHolder(BuiltInBlocks.BEDROCK),
+            GetHolder(BuiltInBlocks.REINFORCED_DEEPSLATE)
         ];
 
         KeyValuePair<TagKey<Block>, IEnumerable<Holder<Block>>>[] definitions =
