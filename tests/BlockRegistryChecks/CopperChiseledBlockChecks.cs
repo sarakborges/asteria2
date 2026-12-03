@@ -12,7 +12,8 @@ internal static class CopperChiseledBlockChecks
         Block waxedChiseledCopper = Blocks.WAXED_CHISELED_COPPER;
         Block waxedExposedChiseledCopper = Blocks.WAXED_EXPOSED_CHISELED_COPPER;
         Block waxedWeatheredChiseledCopper = Blocks.WAXED_WEATHERED_CHISELED_COPPER;
-        Block[] registeredChiseledCopper = [chiseledCopper, exposedChiseledCopper, weatheredChiseledCopper, oxidizedChiseledCopper, waxedChiseledCopper, waxedExposedChiseledCopper, waxedWeatheredChiseledCopper];
+        Block waxedOxidizedChiseledCopper = Blocks.WAXED_OXIDIZED_CHISELED_COPPER;
+        Block[] registeredChiseledCopper = [chiseledCopper, exposedChiseledCopper, weatheredChiseledCopper, oxidizedChiseledCopper, waxedChiseledCopper, waxedExposedChiseledCopper, waxedWeatheredChiseledCopper, waxedOxidizedChiseledCopper];
         Require(
             chiseledCopper.StateDefinition.PossibleStates.Count == 1 &&
             ReferenceEquals(chiseledCopper.GetDefaultMapColor(), MapColor.COLOR_ORANGE) &&
@@ -26,7 +27,8 @@ internal static class CopperChiseledBlockChecks
             ReferenceEquals(oxidizedChiseledCopper.GetDefaultMapColor(), MapColor.WARPED_NYLIUM) &&
             ReferenceEquals(waxedChiseledCopper.GetDefaultMapColor(), MapColor.COLOR_ORANGE) &&
             ReferenceEquals(waxedExposedChiseledCopper.GetDefaultMapColor(), MapColor.TERRACOTTA_LIGHT_GRAY) &&
-            ReferenceEquals(waxedWeatheredChiseledCopper.GetDefaultMapColor(), MapColor.WARPED_STEM),
+            ReferenceEquals(waxedWeatheredChiseledCopper.GetDefaultMapColor(), MapColor.WARPED_STEM) &&
+            ReferenceEquals(waxedOxidizedChiseledCopper.GetDefaultMapColor(), MapColor.WARPED_NYLIUM),
             "Chiseled copper must be a single-state solid block with copied copper-block mining properties and map color.");
     }
 
