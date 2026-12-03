@@ -1,4 +1,5 @@
 using Asteria.Content.Blocks;
+using Asteria.Content.Materials;
 using Asteria.Core;
 using Asteria.Core.Shapes;
 using Asteria.World;
@@ -21,7 +22,7 @@ internal static class TransparentBlockChecks
         Block glass = Blocks.GLASS;
         BlockState glassState = glass.DefaultState;
         Require(
-            glass is TransparentBlock &&
+            glass is GlassBlock && glass is TransparentBlock &&
             glass.StateDefinition.PossibleStates.Count == 1 &&
             ReferenceEquals(glass.GetDefaultMapColor(), MapColor.NONE) &&
             glassState.DestroySpeed == 0.3f &&
