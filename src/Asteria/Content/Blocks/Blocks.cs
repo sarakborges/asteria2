@@ -810,9 +810,6 @@ public static class Blocks
     public static Block BAMBOO_BLOCK { get; } = new RotatedPillarBlock(
         CreateLogProperties(MapColor.COLOR_YELLOW, MapColor.PLANT));
 
-    public static Block STRIPPED_BAMBOO_BLOCK { get; } = new RotatedPillarBlock(
-        CreateLogProperties(MapColor.COLOR_YELLOW, MapColor.COLOR_YELLOW));
-
     public static Block BAMBOO_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_YELLOW).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -914,9 +911,6 @@ public static class Blocks
     public static Block PALE_OAK_STAIRS { get; } = new StairBlock(
         PALE_OAK_PLANKS.DefaultState,
         BlockProperties.OfFullCopy(PALE_OAK_PLANKS));
-
-    public static Block POPLAR_PLANKS { get; } = new(
-        BlockProperties.Of().MapColor(MapColor.COLOR_LIGHT_GRAY).Strength(2.0f, 3.0f).IgnitedByLava());
 
     public static Block POPLAR_STAIRS { get; } = new StairBlock(
         POPLAR_PLANKS.DefaultState,
@@ -1528,7 +1522,6 @@ public static class Blocks
         Register("stripped_poplar_log", STRIPPED_POPLAR_LOG);
         Register("stripped_poplar_wood", STRIPPED_POPLAR_WOOD);
         Register("bamboo_block", BAMBOO_BLOCK);
-        Register("stripped_bamboo_block", STRIPPED_BAMBOO_BLOCK);
         Register("pale_oak_stairs", PALE_OAK_STAIRS);
         Register("poplar_stairs", POPLAR_STAIRS);
         Register("crimson_planks", CRIMSON_PLANKS);
