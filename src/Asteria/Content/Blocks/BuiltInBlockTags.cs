@@ -172,6 +172,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.BLUE_ICE),
             GetHolder(BuiltInBlocks.BONE_BLOCK),
             GetHolder(BuiltInBlocks.AMETHYST_BLOCK),
+            GetHolder(BuiltInBlocks.END_ROD),
             GetHolder(BuiltInBlocks.MUD),
             GetHolder(BuiltInBlocks.PACKED_MUD),
             GetHolder(BuiltInBlocks.MUD_BRICKS),
