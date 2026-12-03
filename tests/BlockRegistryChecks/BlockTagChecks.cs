@@ -263,6 +263,7 @@ internal static class BlockTagChecks
             Blocks.BAMBOO_PLANKS,
             Blocks.BAMBOO_MOSAIC,
             Blocks.PALE_OAK_PLANKS,
+            Blocks.POPLAR_PLANKS,
             Blocks.PACKED_ICE,
             Blocks.PODZOL,
             Blocks.RAW_COPPER_BLOCK,

@@ -211,7 +211,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 13718 &&
+            Block.BlockStateRegistry.Count == 13719 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 218, "Exactly 218 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 219, "Exactly 219 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -342,7 +342,7 @@ internal static class Program
             ("terracotta", Blocks.TERRACOTTA), ("deepslate", Blocks.DEEPSLATE),
             ("ice", Blocks.ICE), ("packed_ice", Blocks.PACKED_ICE),
             ("snow_block", Blocks.SNOW_BLOCK), ("snow", Blocks.SNOW), ("mud", Blocks.MUD), ("mud_bricks", Blocks.MUD_BRICKS), ("mud_brick_stairs", Blocks.MUD_BRICK_STAIRS), ("mud_brick_wall", Blocks.MUD_BRICK_WALL),
-            ("mycelium", Blocks.MYCELIUM), ("oak_planks", Blocks.OAK_PLANKS), ("acacia_planks", Blocks.ACACIA_PLANKS), ("birch_planks", Blocks.BIRCH_PLANKS), ("cherry_planks", Blocks.CHERRY_PLANKS), ("dark_oak_planks", Blocks.DARK_OAK_PLANKS), ("jungle_planks", Blocks.JUNGLE_PLANKS), ("spruce_planks", Blocks.SPRUCE_PLANKS), ("mangrove_planks", Blocks.MANGROVE_PLANKS), ("bamboo_planks", Blocks.BAMBOO_PLANKS), ("bamboo_mosaic", Blocks.BAMBOO_MOSAIC), ("pale_oak_planks", Blocks.PALE_OAK_PLANKS), ("podzol", Blocks.PODZOL), ("calcite", Blocks.CALCITE),
+            ("mycelium", Blocks.MYCELIUM), ("oak_planks", Blocks.OAK_PLANKS), ("acacia_planks", Blocks.ACACIA_PLANKS), ("birch_planks", Blocks.BIRCH_PLANKS), ("cherry_planks", Blocks.CHERRY_PLANKS), ("dark_oak_planks", Blocks.DARK_OAK_PLANKS), ("jungle_planks", Blocks.JUNGLE_PLANKS), ("spruce_planks", Blocks.SPRUCE_PLANKS), ("mangrove_planks", Blocks.MANGROVE_PLANKS), ("bamboo_planks", Blocks.BAMBOO_PLANKS), ("bamboo_mosaic", Blocks.BAMBOO_MOSAIC), ("pale_oak_planks", Blocks.PALE_OAK_PLANKS), ("poplar_planks", Blocks.POPLAR_PLANKS), ("podzol", Blocks.PODZOL), ("calcite", Blocks.CALCITE),
             ("clay", Blocks.CLAY), ("resin_bricks", Blocks.RESIN_BRICKS), ("resin_brick_stairs", Blocks.RESIN_BRICK_STAIRS), ("resin_brick_wall", Blocks.RESIN_BRICK_WALL), ("soul_sand", Blocks.SOUL_SAND), ("soul_soil", Blocks.SOUL_SOIL)
         ];
         foreach ((string key, Block block) in overworldMaterialBlocks)
@@ -582,7 +582,7 @@ internal static class Program
             }),
             "The fluid-state ID map must contain every possible state of all five registered fluid types.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 13718, "Expected 13718 block states after thirty-four additional 80-state stair blocks, one six-state granite slab, ten single-state planks blocks and one single-state bamboo mosaic block, with the three excluded blocks removed.");
+        Require(Block.BlockStateRegistry.Count == 13719, "Expected 13719 block states after thirty-four additional 80-state stair blocks, one six-state granite slab, eleven single-state planks blocks and one single-state bamboo mosaic block, with the three excluded blocks removed.");
         FluidChecks.Run();
         FlowingFluidChecks.Run();
         BlockTagChecks.Run();
@@ -933,10 +933,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 218 &&
+            BuiltInRegistries.Block.Count == 219 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 218 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 219 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(
