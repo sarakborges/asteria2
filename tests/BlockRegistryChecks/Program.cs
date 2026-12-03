@@ -209,11 +209,19 @@ internal static class Program
         TextureAtlasSpriteChecks.Run();
         ResourceLocationChecks.Run();
 
+        int airStateId = Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState);
+        int blockStateCount = Block.BlockStateRegistry.Count;
+        bool builtInRegistriesFrozen = BuiltInRegistries.AreFrozen;
+
         Require(
-            Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 16593 &&
-            !BuiltInRegistries.AreFrozen,
-            "Block states must receive IDs during block construction, before registry bootstrap.");
+            airStateId == 0,
+            $"Air must receive block-state ID 0 during block construction; actual ID: {airStateId}.");
+        Require(
+            blockStateCount == 16593,
+            $"Expected 16593 block states before registry bootstrap; actual count: {blockStateCount}.");
+        Require(
+            !builtInRegistriesFrozen,
+            "Built-in registries must remain unfrozen until after block-state construction checks.");
         StructureCodecChecks.RegisterTestContent();
         CheckBuiltInRegistryRoot();
         RegistryBootstrap.Initialize();
