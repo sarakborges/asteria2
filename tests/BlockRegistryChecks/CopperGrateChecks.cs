@@ -20,8 +20,10 @@ internal static class CopperGrateChecks
             throw new InvalidOperationException("Waxed exposed copper grate must use WaterloggedTransparentBlock.");
         WaterloggedTransparentBlock waxedWeatheredGrate = Blocks.WAXED_WEATHERED_COPPER_GRATE as WaterloggedTransparentBlock ??
             throw new InvalidOperationException("Waxed weathered copper grate must use WaterloggedTransparentBlock.");
+        WaterloggedTransparentBlock waxedOxidizedGrate = Blocks.WAXED_OXIDIZED_COPPER_GRATE as WaterloggedTransparentBlock ??
+            throw new InvalidOperationException("Waxed oxidized copper grate must use WaterloggedTransparentBlock.");
 
-        WaterloggedTransparentBlock[] registeredGrates = [grate, exposedGrate, weatheredGrate, oxidizedGrate, waxedGrate, waxedExposedGrate, waxedWeatheredGrate];
+        WaterloggedTransparentBlock[] registeredGrates = [grate, exposedGrate, weatheredGrate, oxidizedGrate, waxedGrate, waxedExposedGrate, waxedWeatheredGrate, waxedOxidizedGrate];
         Require(
             registeredGrates.All(static block =>
                 block.StateDefinition.PossibleStates.Count == 2 &&
@@ -38,7 +40,8 @@ internal static class CopperGrateChecks
             ReferenceEquals(oxidizedGrate.GetDefaultMapColor(), MapColor.WARPED_NYLIUM) &&
             ReferenceEquals(waxedGrate.GetDefaultMapColor(), MapColor.COLOR_ORANGE) &&
             ReferenceEquals(waxedExposedGrate.GetDefaultMapColor(), MapColor.TERRACOTTA_LIGHT_GRAY) &&
-            ReferenceEquals(waxedWeatheredGrate.GetDefaultMapColor(), MapColor.WARPED_STEM),
+            ReferenceEquals(waxedWeatheredGrate.GetDefaultMapColor(), MapColor.WARPED_STEM) &&
+            ReferenceEquals(waxedOxidizedGrate.GetDefaultMapColor(), MapColor.WARPED_NYLIUM),
             "Copper grates must preserve 3/6 strength, correct-tool drops and no occlusion while using their stage map colors.");
 
         Require(
