@@ -233,6 +233,7 @@ internal static class BlockTagChecks
             Blocks.BEDROCK,
             Blocks.CALCITE,
             Blocks.CINNABAR,
+            Blocks.CINNABAR_SLAB,
             Blocks.CINNABAR_BRICK_STAIRS,
             Blocks.POLISHED_CINNABAR_STAIRS,
             Blocks.CINNABAR_STAIRS,

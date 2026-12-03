@@ -136,6 +136,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.BEDROCK),
             GetHolder(BuiltInBlocks.CALCITE),
             GetHolder(BuiltInBlocks.CINNABAR),
+            GetHolder(BuiltInBlocks.CINNABAR_SLAB),
             GetHolder(BuiltInBlocks.POLISHED_CINNABAR_STAIRS),
             GetHolder(BuiltInBlocks.CINNABAR_STAIRS),
             GetHolder(BuiltInBlocks.CINNABAR_BRICK_STAIRS),
