@@ -477,6 +477,10 @@ public static class Blocks
     public static Block JUNGLE_SLAB { get; } = new SlabBlock(
         BlockProperties.OfFullCopy(JUNGLE_PLANKS));
 
+    public static Block JUNGLE_STAIRS { get; } = new StairBlock(
+        JUNGLE_PLANKS.DefaultState,
+        BlockProperties.OfFullCopy(JUNGLE_PLANKS));
+
     public static Block SPRUCE_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.PODZOL).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -1010,6 +1014,7 @@ public static class Blocks
         Register("dark_oak_stairs", DARK_OAK_STAIRS);
         Register("jungle_planks", JUNGLE_PLANKS);
         Register("jungle_slab", JUNGLE_SLAB);
+        Register("jungle_stairs", JUNGLE_STAIRS);
         Register("spruce_planks", SPRUCE_PLANKS);
         Register("spruce_slab", SPRUCE_SLAB);
         Register("mangrove_planks", MANGROVE_PLANKS);
