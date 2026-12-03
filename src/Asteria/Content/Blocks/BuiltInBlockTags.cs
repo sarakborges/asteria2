@@ -166,6 +166,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.GLOWSTONE),
             GetHolder(BuiltInBlocks.SHROOMLIGHT),
             GetHolder(BuiltInBlocks.SEA_LANTERN),
+            GetHolder(BuiltInBlocks.LANTERN),
             GetHolder(BuiltInBlocks.COPPER_LANTERN),
             GetHolder(BuiltInBlocks.EXPOSED_COPPER_LANTERN),
             GetHolder(BuiltInBlocks.WEATHERED_COPPER_LANTERN),

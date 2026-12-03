@@ -246,6 +246,8 @@ public static class Blocks
     public static Block SEA_LANTERN { get; } = new(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).Strength(0.3f).LightLevel(static _ => 15));
 
+    public static Block LANTERN { get; } = new LanternBlock(CreateCopperLanternProperties());
+
     public static Block GLASS { get; } = new GlassBlock(
         BlockProperties.Of().MapColor(MapColor.NONE).Strength(0.3f).NoOcclusion());
 
@@ -1367,6 +1369,7 @@ public static class Blocks
         Register("glowstone", GLOWSTONE);
         Register("shroomlight", SHROOMLIGHT);
         Register("sea_lantern", SEA_LANTERN);
+        Register("lantern", LANTERN);
         Register("glass", GLASS);
         Register("glass_pane", GLASS_PANE);
         Register("glow_lichen", GLOW_LICHEN);

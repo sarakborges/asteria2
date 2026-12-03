@@ -37,6 +37,19 @@ internal static class LanternBlockChecks
 
     public static void Run()
     {
+        LanternBlock vanillaLantern = Blocks.LANTERN as LanternBlock ??
+            throw new InvalidOperationException("Lantern must use the shared LanternBlock implementation.");
+        Require(
+            vanillaLantern.StateDefinition.PossibleStates.Count == 4 &&
+            ReferenceEquals(vanillaLantern.GetDefaultMapColor(), MapColor.METAL) &&
+            vanillaLantern.Properties.ForceSolidOnValue &&
+            vanillaLantern.Properties.DestroyTimeValue == 3.5f &&
+            vanillaLantern.Properties.ExplosionResistanceValue == 3.5f &&
+            vanillaLantern.Properties.LightEmissionValue(vanillaLantern.DefaultState) == 15 &&
+            vanillaLantern.Properties.PushReactionValue == PushReaction.DESTROY &&
+            !vanillaLantern.DefaultState.CanOcclude,
+            "Vanilla lantern must preserve four hanging/waterlogged states, metal map color, 3.5 strength, level-15 light and destroy push reaction.");
+
         LanternBlock lantern = Blocks.COPPER_LANTERN as LanternBlock ??
             throw new InvalidOperationException("Copper lantern must use the shared LanternBlock implementation.");
         BlockState defaultState = lantern.DefaultState;
