@@ -24,17 +24,26 @@ internal static class PillarBlockChecks
 
         Require(
             pillar is PillarBlock &&
+            pillar is RotatedPillarBlock &&
             pillar.StateDefinition.Properties.Count == 1 &&
             pillar.StateDefinition.PossibleStates.Count == 3 &&
             vertical.GetValue(PillarBlock.AXIS) == Direction.Axis.Y,
-            "Pillar blocks must expose three axis states and default to the vertical Y axis.");
+            "Pillar blocks must use the rotated-pillar base, expose three axis states and default to Y.");
 
         Require(
             vertical.Rotate(Rotation.CLOCKWISE_90).GetValue(PillarBlock.AXIS) == Direction.Axis.Y &&
             alongX.Rotate(Rotation.CLOCKWISE_90).GetValue(PillarBlock.AXIS) == Direction.Axis.Z &&
             alongZ.Rotate(Rotation.CLOCKWISE_90).GetValue(PillarBlock.AXIS) == Direction.Axis.X &&
-            alongX.Rotate(Rotation.CLOCKWISE_180).GetValue(PillarBlock.AXIS) == Direction.Axis.X,
-            "Pillar rotation must preserve Y and swap the horizontal X/Z axes for quarter turns.");
+            alongX.Rotate(Rotation.CLOCKWISE_180).GetValue(PillarBlock.AXIS) == Direction.Axis.X &&
+            RotatedPillarBlock.RotatePillar(alongX, Rotation.COUNTERCLOCKWISE_90).GetValue(RotatedPillarBlock.AXIS) == Direction.Axis.Z,
+            "Rotated pillars must preserve Y and swap horizontal X/Z axes for quarter turns.");
+
+        RotatedPillarBlock rotatedPillar = (RotatedPillarBlock)pillar;
+        Require(
+            rotatedPillar.CreatePlacementState(Direction.WEST).GetValue(RotatedPillarBlock.AXIS) == Direction.Axis.X &&
+            rotatedPillar.CreatePlacementState(Direction.UP).GetValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y &&
+            rotatedPillar.CreatePlacementState(Direction.NORTH).GetValue(RotatedPillarBlock.AXIS) == Direction.Axis.Z,
+            "Rotated-pillar placement state must use the clicked face axis.");
 
         Require(
             alongX.Mirror(Mirror.FRONT_BACK).GetValue(PillarBlock.AXIS) == Direction.Axis.X &&
