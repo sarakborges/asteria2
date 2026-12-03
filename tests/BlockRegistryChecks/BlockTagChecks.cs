@@ -268,6 +268,7 @@ internal static class BlockTagChecks
             Blocks.STONE,
             Blocks.STONE_STAIRS,
             Blocks.SULFUR,
+            Blocks.POLISHED_SULFUR_STAIRS,
             Blocks.TERRACOTTA,
             Blocks.TUFF,
             Blocks.TUFF_STAIRS,

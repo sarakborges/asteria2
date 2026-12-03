@@ -571,7 +571,8 @@ internal static class BlockBehaviorChecks
             (Blocks.CINNABAR_STAIRS, Blocks.CINNABAR, MapColor.COLOR_RED, 1.5f, 6.0f, "Cinnabar"),
             (Blocks.POLISHED_CINNABAR_STAIRS, Blocks.POLISHED_CINNABAR, MapColor.COLOR_RED, 1.5f, 6.0f, "Polished cinnabar"),
             (Blocks.CINNABAR_BRICK_STAIRS, Blocks.CINNABAR_BRICKS, MapColor.COLOR_RED, 1.5f, 6.0f, "Cinnabar brick"),
-            (Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICKS, MapColor.TERRACOTTA_LIGHT_GRAY, 1.5f, 3.0f, "Mud brick")
+            (Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICKS, MapColor.TERRACOTTA_LIGHT_GRAY, 1.5f, 3.0f, "Mud brick"),
+            (Blocks.POLISHED_SULFUR_STAIRS, Blocks.POLISHED_SULFUR, MapColor.COLOR_YELLOW, 1.5f, 6.0f, "Polished sulfur")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, string name) in stairsBlocks)
