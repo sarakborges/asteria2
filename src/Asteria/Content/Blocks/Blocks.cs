@@ -608,6 +608,9 @@ public static class Blocks
     public static Block NETHER_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.NETHER).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
+    public static Block NETHER_BRICK_SLAB { get; } = new SlabBlock(
+        BlockProperties.OfFullCopy(NETHER_BRICKS));
+
     public static Block NETHER_BRICK_STAIRS { get; } = new StairBlock(
         NETHER_BRICKS.DefaultState,
         BlockProperties.OfFullCopy(NETHER_BRICKS));
@@ -808,6 +811,7 @@ public static class Blocks
         Register("blackstone_polished_brick_slab", POLISHED_BLACKSTONE_BRICK_SLAB);
         Register("netherrack", NETHERRACK);
         Register("nether_bricks", NETHER_BRICKS);
+        Register("nether_brick_slab", NETHER_BRICK_SLAB);
         Register("nether_brick_stairs", NETHER_BRICK_STAIRS);
         Register("nether_bricks_cracked", CRACKED_NETHER_BRICKS);
         Register("nether_bricks_chiseled", CHISELED_NETHER_BRICKS);

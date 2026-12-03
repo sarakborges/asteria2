@@ -211,7 +211,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 13721 &&
+            Block.BlockStateRegistry.Count == 13727 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 221, "Exactly 221 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 222, "Exactly 222 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -320,7 +320,7 @@ internal static class Program
             ("quartz_smooth_slab", Blocks.SMOOTH_QUARTZ_SLAB),
             ("blackstone_polished_brick_slab", Blocks.POLISHED_BLACKSTONE_BRICK_SLAB),
             ("netherrack", Blocks.NETHERRACK),
-            ("nether_bricks", Blocks.NETHER_BRICKS), ("nether_brick_stairs", Blocks.NETHER_BRICK_STAIRS), ("nether_brick_wall", Blocks.NETHER_BRICK_WALL),
+            ("nether_bricks", Blocks.NETHER_BRICKS), ("nether_brick_stairs", Blocks.NETHER_BRICK_STAIRS), ("nether_brick_slab", Blocks.NETHER_BRICK_SLAB), ("nether_brick_wall", Blocks.NETHER_BRICK_WALL),
             ("nether_bricks_cracked", Blocks.CRACKED_NETHER_BRICKS),
             ("nether_bricks_chiseled", Blocks.CHISELED_NETHER_BRICKS),
             ("red_nether_bricks", Blocks.RED_NETHER_BRICKS), ("red_nether_brick_stairs", Blocks.RED_NETHER_BRICK_STAIRS), ("red_nether_brick_wall", Blocks.RED_NETHER_BRICK_WALL),
@@ -414,6 +414,7 @@ internal static class Program
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:blackstone_polished_brick_slab")), Blocks.POLISHED_BLACKSTONE_BRICK_SLAB) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:netherrack")), Blocks.NETHERRACK) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:nether_bricks")), Blocks.NETHER_BRICKS) &&
+            ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:nether_brick_slab")), Blocks.NETHER_BRICK_SLAB) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:nether_brick_stairs")), Blocks.NETHER_BRICK_STAIRS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:nether_bricks_cracked")), Blocks.CRACKED_NETHER_BRICKS) &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(ResourceLocation.Parse("asteria:nether_bricks_chiseled")), Blocks.CHISELED_NETHER_BRICKS) &&
@@ -582,7 +583,7 @@ internal static class Program
             }),
             "The fluid-state ID map must contain every possible state of all five registered fluid types.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 13721, "Expected 13721 block states after thirty-four additional 80-state stair blocks, one six-state granite slab, thirteen single-state planks blocks and one single-state bamboo mosaic block, with the three excluded blocks removed.");
+        Require(Block.BlockStateRegistry.Count == 13727, "Expected 13727 block states after thirty-four additional 80-state stair blocks, two six-state slabs, thirteen single-state planks blocks and one single-state bamboo mosaic block, with the three excluded blocks removed.");
         FluidChecks.Run();
         FlowingFluidChecks.Run();
         BlockTagChecks.Run();
@@ -933,7 +934,7 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 221 &&
+            BuiltInRegistries.Block.Count == 222 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
             "The production block registry must contain exactly 221 built-in entries; test fixtures must stay outside it.");
