@@ -44,6 +44,7 @@ internal static class SlabBlockChecks
             (Blocks.RESIN_BRICK_SLAB, MapColor.TERRACOTTA_ORANGE, 1.5f, 6.0f),
             (Blocks.BAMBOO_MOSAIC_SLAB, MapColor.COLOR_YELLOW, 2.0f, 3.0f),
             (Blocks.POPLAR_SLAB, MapColor.COLOR_LIGHT_GRAY, 2.0f, 3.0f),
+            (Blocks.PALE_OAK_SLAB, MapColor.QUARTZ, 2.0f, 3.0f),
             (Blocks.TUFF_BRICK_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
             (Blocks.POLISHED_TUFF_SLAB, MapColor.TERRACOTTA_GRAY, 1.5f, 6.0f),
             (Blocks.COBBLED_DEEPSLATE_SLAB, MapColor.DEEPSLATE, 3.5f, 6.0f),
@@ -90,7 +91,8 @@ internal static class SlabBlockChecks
             (Blocks.JUNGLE_SLAB, MapColor.DIRT, false, true, "Jungle"),
             (Blocks.SPRUCE_SLAB, MapColor.PODZOL, false, true, "Spruce"),
             (Blocks.MANGROVE_SLAB, MapColor.COLOR_RED, false, true, "Mangrove"),
-            (Blocks.POPLAR_SLAB, MapColor.COLOR_LIGHT_GRAY, false, true, "Poplar")
+            (Blocks.POPLAR_SLAB, MapColor.COLOR_LIGHT_GRAY, false, true, "Poplar"),
+            (Blocks.PALE_OAK_SLAB, MapColor.QUARTZ, false, true, "Pale oak")
         ];
 
         foreach ((Block block, MapColor mapColor, bool requiresTool, bool ignitedByLava, string name) in woodenSlabs)
