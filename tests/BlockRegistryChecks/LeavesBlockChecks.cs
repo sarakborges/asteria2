@@ -37,6 +37,8 @@ internal static class LeavesBlockChecks
             throw new InvalidOperationException("Acacia leaves must use the shared LeavesBlock implementation.");
         LeavesBlock darkOakLeaves = Blocks.DARK_OAK_LEAVES as LeavesBlock ??
             throw new InvalidOperationException("Dark oak leaves must use the shared LeavesBlock implementation.");
+        LeavesBlock cherryLeaves = Blocks.CHERRY_LEAVES as LeavesBlock ??
+            throw new InvalidOperationException("Cherry leaves must use the shared LeavesBlock implementation.");
         LeavesBlock[] registeredLeaves = [oakLeaves, spruceLeaves, birchLeaves, jungleLeaves, acaciaLeaves, darkOakLeaves];
         Require(
             registeredLeaves.Length == 6 &&
@@ -50,6 +52,16 @@ internal static class LeavesBlockChecks
                 leaves.Properties.IgnitedByLavaValue &&
                 leaves.Properties.PushReactionValue == PushReaction.DESTROY),
             "Oak and spruce leaves must be distinct LeavesBlock instances with 28 states and vanilla leaf properties.");
+
+        Require(
+            cherryLeaves.StateDefinition.PossibleStates.Count == 28 &&
+            ReferenceEquals(cherryLeaves.Properties.MapColorValue(cherryLeaves.DefaultState), MapColor.COLOR_PINK) &&
+            cherryLeaves.Properties.DestroyTimeValue == 0.2f &&
+            cherryLeaves.Properties.IsRandomlyTickingValue &&
+            !cherryLeaves.DefaultState.CanOcclude &&
+            cherryLeaves.Properties.IgnitedByLavaValue &&
+            cherryLeaves.Properties.PushReactionValue == PushReaction.DESTROY,
+            "Cherry leaves must preserve the 28-state LeavesBlock behavior with the pink map color and vanilla 0.2-strength leaf properties.");
 
         var leaves = new LeavesBlock(
             BlockProperties.Of().NoOcclusion().RandomTicks().Strength(0.2f),

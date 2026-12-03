@@ -711,6 +711,8 @@ public static class Blocks
 
     public static Block DARK_OAK_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
 
+    public static Block CHERRY_LEAVES { get; } = new LeavesBlock(CreateCherryLeavesProperties());
+
     public static Block OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.WOOD).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -1426,6 +1428,7 @@ public static class Blocks
         Register("jungle_leaves", JUNGLE_LEAVES);
         Register("acacia_leaves", ACACIA_LEAVES);
         Register("dark_oak_leaves", DARK_OAK_LEAVES);
+        Register("cherry_leaves", CHERRY_LEAVES);
         Register("oak_planks", OAK_PLANKS);
         Register("oak_slab", OAK_SLAB);
         Register("oak_stairs", OAK_STAIRS);
@@ -1563,6 +1566,18 @@ public static class Blocks
     private static BlockProperties CreateLeavesProperties() =>
         BlockProperties.Of()
             .MapColor(MapColor.PLANT)
+            .Strength(0.2f)
+            .RandomTicks()
+            .NoOcclusion()
+            .IsRedstoneConductor(static (_, _, _) => false)
+            .IsSuffocating(static (_, _, _) => false)
+            .IsViewBlocking(static (_, _, _, _) => false)
+            .IgnitedByLava()
+            .PushReaction(PushReaction.DESTROY);
+
+    private static BlockProperties CreateCherryLeavesProperties() =>
+        BlockProperties.Of()
+            .MapColor(MapColor.COLOR_PINK)
             .Strength(0.2f)
             .RandomTicks()
             .NoOcclusion()
