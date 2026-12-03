@@ -69,6 +69,7 @@ internal static class BlockBehaviorChecks
         CheckDripstoneAndObsidianBlocks();
         CheckBrickAndSmoothStoneBlocks();
         CheckMossBlock();
+        CheckChiseledResinBricks();
         CheckSandstoneVariants();
         CheckDeepslateVariants();
         CheckFaceSupportSemantics();
@@ -934,6 +935,20 @@ internal static class BlockBehaviorChecks
             !moss.RequiresCorrectToolForDrops &&
             Blocks.MOSS_BLOCK.ExplosionResistance == 0.1f,
             "Moss block must retain its green map color, 0.1 hardness/resistance and no correct-tool drop requirement.");
+    }
+
+    private static void CheckChiseledResinBricks()
+    {
+        Block chiseled = Blocks.CHISELED_RESIN_BRICKS;
+        Block baseBlock = Blocks.RESIN_BRICKS;
+
+        Require(
+            chiseled.StateDefinition.PossibleStates.Count == 1 &&
+            ReferenceEquals(chiseled.GetDefaultMapColor(), baseBlock.GetDefaultMapColor()) &&
+            chiseled.DefaultState.DestroySpeed == baseBlock.DefaultState.DestroySpeed &&
+            chiseled.DefaultState.RequiresCorrectToolForDrops == baseBlock.DefaultState.RequiresCorrectToolForDrops &&
+            chiseled.ExplosionResistance == baseBlock.ExplosionResistance,
+            "Chiseled resin bricks must preserve the base resin-brick material properties and single default state.");
     }
 
     private static void CheckSandstoneVariants()
