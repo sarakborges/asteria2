@@ -13,6 +13,7 @@ internal static class SlabBlockChecks
         (Block Block, MapColor Color, float Hardness, float Resistance)[] slabMaterials =
         [
             (Blocks.ANDESITE_SLAB, MapColor.STONE, 1.5f, 6.0f),
+            (Blocks.PETRIFIED_OAK_SLAB, MapColor.WOOD, 2.0f, 6.0f),
             (Blocks.END_STONE_BRICK_SLAB, MapColor.SAND, 3.0f, 9.0f),
             (Blocks.CUT_COPPER_SLAB, MapColor.COLOR_ORANGE, 3.0f, 6.0f),
             (Blocks.WAXED_CUT_COPPER_SLAB, MapColor.COLOR_ORANGE, 3.0f, 6.0f),

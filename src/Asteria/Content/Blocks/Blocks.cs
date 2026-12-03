@@ -733,6 +733,12 @@ public static class Blocks
     public static Block OAK_SLAB { get; } = new SlabBlock(
         BlockProperties.OfFullCopy(OAK_PLANKS));
 
+    public static Block PETRIFIED_OAK_SLAB { get; } = new SlabBlock(
+        BlockProperties.Of()
+            .MapColor(MapColor.WOOD)
+            .RequiresCorrectToolForDrops()
+            .Strength(2.0f, 6.0f));
+
     public static Block OAK_STAIRS { get; } = new StairBlock(
         OAK_PLANKS.DefaultState,
         BlockProperties.OfFullCopy(OAK_PLANKS));
@@ -1479,6 +1485,7 @@ public static class Blocks
         Register("yellow_poplar_leaves", YELLOW_POPLAR_LEAVES);
         Register("oak_planks", OAK_PLANKS);
         Register("oak_slab", OAK_SLAB);
+        Register("petrified_oak_slab", PETRIFIED_OAK_SLAB);
         Register("oak_stairs", OAK_STAIRS);
         Register("acacia_planks", ACACIA_PLANKS);
         Register("acacia_slab", ACACIA_SLAB);
