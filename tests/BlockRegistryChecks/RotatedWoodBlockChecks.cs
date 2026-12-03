@@ -23,6 +23,7 @@ internal static class RotatedWoodBlockChecks
         CheckLog(Blocks.CHERRY_LOG, MapColor.TERRACOTTA_WHITE, MapColor.TERRACOTTA_GRAY);
         CheckWood(Blocks.CHERRY_WOOD, MapColor.TERRACOTTA_GRAY);
         CheckNetherStem(Blocks.CRIMSON_STEM, MapColor.CRIMSON_STEM);
+        CheckNetherStem(Blocks.STRIPPED_CRIMSON_STEM, MapColor.CRIMSON_HYPHAE);
         CheckLog(Blocks.PALE_OAK_LOG, Blocks.PALE_OAK_PLANKS.GetDefaultMapColor(), MapColor.STONE);
         CheckWood(Blocks.PALE_OAK_WOOD, MapColor.STONE);
         CheckLog(Blocks.POPLAR_LOG, MapColor.COLOR_BROWN, MapColor.COLOR_BROWN);

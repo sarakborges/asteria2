@@ -149,6 +149,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.CLAY),
             GetHolder(BuiltInBlocks.COAL_BLOCK),
             GetHolder(BuiltInBlocks.CRIMSON_STEM),
+            GetHolder(BuiltInBlocks.STRIPPED_CRIMSON_STEM),
             GetHolder(BuiltInBlocks.COARSE_DIRT),
             GetHolder(BuiltInBlocks.DEEPSLATE),
             GetHolder(BuiltInBlocks.DIRT),
