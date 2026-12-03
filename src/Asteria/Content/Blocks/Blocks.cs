@@ -237,6 +237,9 @@ public static class Blocks
     public static Block BLUE_ICE { get; } = new(
         BlockProperties.Of().MapColor(MapColor.ICE).Friction(0.989f).Strength(2.8f, 2.8f));
 
+    public static Block GLOWSTONE { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.SAND).Strength(0.3f).LightLevel(static _ => 15));
+
     public static Block SNOW_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SNOW).RequiresCorrectToolForDrops().Strength(0.2f));
 
@@ -1333,6 +1336,7 @@ public static class Blocks
         Register("ice", ICE);
         Register("packed_ice", PACKED_ICE);
         Register("blue_ice", BLUE_ICE);
+        Register("glowstone", GLOWSTONE);
         Register("snow_block", SNOW_BLOCK);
         Register("snow", SNOW);
         Register("mud", MUD);

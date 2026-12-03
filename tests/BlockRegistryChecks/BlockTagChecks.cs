@@ -273,6 +273,7 @@ internal static class BlockTagChecks
             Blocks.POLISHED_GRANITE_SLAB,
             Blocks.GRASS_BLOCK,
             Blocks.GRAVEL,
+            Blocks.GLOWSTONE,
             Blocks.ICE,
             Blocks.BLUE_ICE,
             Blocks.MUD,

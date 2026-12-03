@@ -71,6 +71,7 @@ internal static class BlockBehaviorChecks
         CheckMossBlock();
         CheckPackedMud();
         CheckBlueIce();
+        CheckGlowstone();
         CheckChiseledResinBricks();
         CheckSandstoneVariants();
         CheckDeepslateVariants();
@@ -944,6 +945,20 @@ internal static class BlockBehaviorChecks
             smoothStone.RequiresCorrectToolForDrops &&
             Blocks.SMOOTH_STONE.ExplosionResistance == 6.0f,
             "Smooth stone must retain its stone map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckGlowstone()
+    {
+        Block glowstone = Blocks.GLOWSTONE;
+        Require(
+            glowstone.StateDefinition.PossibleStates.Count == 1 &&
+            ReferenceEquals(glowstone.GetDefaultMapColor(), MapColor.SAND) &&
+            glowstone.DefaultState.DestroySpeed == 0.3f &&
+            glowstone.ExplosionResistance == 0.3f &&
+            glowstone.DefaultState.GetLightEmission() == 15 &&
+            !glowstone.DefaultState.RequiresCorrectToolForDrops &&
+            !glowstone.Properties.IgnitedByLavaValue,
+            "Glowstone must preserve its sand map color, 0.3 hardness/resistance, level-15 light and hand-mining drops.");
     }
 
     private static void CheckBlueIce()
