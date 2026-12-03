@@ -569,6 +569,9 @@ public static class Blocks
     public static Block OXIDIZED_CHISELED_COPPER { get; } = new(
         BlockProperties.OfFullCopy(CHISELED_COPPER).MapColor(MapColor.WARPED_NYLIUM));
 
+    public static Block WAXED_CHISELED_COPPER { get; } = new(
+        BlockProperties.OfFullCopy(CHISELED_COPPER));
+
     public static Block RESIN_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -1311,6 +1314,7 @@ public static class Blocks
         Register("copper_chiseled_exposed", EXPOSED_CHISELED_COPPER);
         Register("copper_chiseled_weathered", WEATHERED_CHISELED_COPPER);
         Register("copper_chiseled_oxidized", OXIDIZED_CHISELED_COPPER);
+        Register("copper_chiseled_waxed", WAXED_CHISELED_COPPER);
     }
 
     private static void Register(string path, Block block) =>
