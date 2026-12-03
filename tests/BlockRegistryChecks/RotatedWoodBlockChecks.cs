@@ -30,6 +30,8 @@ internal static class RotatedWoodBlockChecks
         CheckWood(Blocks.STRIPPED_SPRUCE_WOOD, MapColor.PODZOL);
         CheckLog(Blocks.STRIPPED_BIRCH_LOG, MapColor.SAND, MapColor.SAND);
         CheckWood(Blocks.STRIPPED_BIRCH_WOOD, MapColor.SAND);
+        CheckLog(Blocks.STRIPPED_JUNGLE_LOG, MapColor.DIRT, MapColor.DIRT);
+        CheckWood(Blocks.STRIPPED_JUNGLE_WOOD, MapColor.DIRT);
     }
 
     private static void CheckLog(Block block, MapColor sideColor, MapColor endColor)
