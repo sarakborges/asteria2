@@ -16,6 +16,7 @@ internal static class SlabBlockChecks
             (Blocks.END_STONE_BRICK_SLAB, MapColor.SAND, 3.0f, 9.0f),
             (Blocks.CUT_COPPER_SLAB, MapColor.COLOR_ORANGE, 3.0f, 6.0f),
             (Blocks.EXPOSED_CUT_COPPER_SLAB, MapColor.TERRACOTTA_LIGHT_GRAY, 3.0f, 6.0f),
+            (Blocks.WEATHERED_CUT_COPPER_SLAB, MapColor.WARPED_STEM, 3.0f, 6.0f),
             (Blocks.PRISMARINE_SLAB, MapColor.COLOR_CYAN, 1.5f, 6.0f),
             (Blocks.DARK_PRISMARINE_SLAB, MapColor.DIAMOND, 1.5f, 6.0f),
             (Blocks.PRISMARINE_BRICK_SLAB, MapColor.DIAMOND, 1.5f, 6.0f),
