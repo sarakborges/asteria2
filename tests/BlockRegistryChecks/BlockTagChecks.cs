@@ -294,6 +294,7 @@ internal static class BlockTagChecks
             Blocks.AMETHYST_BLOCK,
             Blocks.END_ROD,
             Blocks.BOOKSHELF,
+            Blocks.DRIED_KELP_BLOCK,
             Blocks.MUD,
             Blocks.PACKED_MUD,
             Blocks.MUD_BRICKS,

@@ -250,6 +250,9 @@ public static class Blocks
 
     public static Block SOUL_LANTERN { get; } = new LanternBlock(CreateSoulLanternProperties());
 
+    public static Block DRIED_KELP_BLOCK { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_GREEN).Strength(0.5f, 2.5f));
+
     public static Block GLASS { get; } = new GlassBlock(
         BlockProperties.Of().MapColor(MapColor.NONE).Strength(0.3f).NoOcclusion());
 
@@ -1373,6 +1376,7 @@ public static class Blocks
         Register("sea_lantern", SEA_LANTERN);
         Register("lantern", LANTERN);
         Register("soul_lantern", SOUL_LANTERN);
+        Register("dried_kelp_block", DRIED_KELP_BLOCK);
         Register("glass", GLASS);
         Register("glass_pane", GLASS_PANE);
         Register("glow_lichen", GLOW_LICHEN);

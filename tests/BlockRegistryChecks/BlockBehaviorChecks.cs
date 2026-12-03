@@ -70,6 +70,7 @@ internal static class BlockBehaviorChecks
         CheckBrickAndSmoothStoneBlocks();
         CheckMossBlock();
         CheckAmethystBlock();
+        CheckDriedKelpBlock();
         CheckBookshelf();
         CheckPackedMud();
         CheckBlueIce();
@@ -1031,6 +1032,21 @@ internal static class BlockBehaviorChecks
             bookshelf.Properties.HasCollisionValue &&
             bookshelf.Properties.CanOccludeValue,
             "Bookshelf must preserve its wood map color, 1.5 hardness/resistance, lava flammability and opaque full-block collision.");
+    }
+
+    private static void CheckDriedKelpBlock()
+    {
+        Block driedKelp = Blocks.DRIED_KELP_BLOCK;
+        Require(
+            driedKelp.StateDefinition.PossibleStates.Count == 1 &&
+            ReferenceEquals(driedKelp.GetDefaultMapColor(), MapColor.COLOR_GREEN) &&
+            driedKelp.DefaultState.DestroySpeed == 0.5f &&
+            driedKelp.ExplosionResistance == 2.5f &&
+            !driedKelp.DefaultState.RequiresCorrectToolForDrops &&
+            !driedKelp.Properties.IgnitedByLavaValue &&
+            driedKelp.Properties.HasCollisionValue &&
+            driedKelp.Properties.CanOccludeValue,
+            "Dried kelp block must preserve its green map color, 0.5 hardness, 2.5 blast resistance and opaque full-block collision without a correct-tool drop requirement.");
     }
 
     private static void CheckAmethystBlock()

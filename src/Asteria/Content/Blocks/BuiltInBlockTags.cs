@@ -184,6 +184,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.AMETHYST_BLOCK),
             GetHolder(BuiltInBlocks.END_ROD),
             GetHolder(BuiltInBlocks.BOOKSHELF),
+            GetHolder(BuiltInBlocks.DRIED_KELP_BLOCK),
             GetHolder(BuiltInBlocks.MUD),
             GetHolder(BuiltInBlocks.PACKED_MUD),
             GetHolder(BuiltInBlocks.MUD_BRICKS),
