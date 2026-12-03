@@ -191,6 +191,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.MANGROVE_STAIRS),
             GetHolder(BuiltInBlocks.BAMBOO_PLANKS),
             GetHolder(BuiltInBlocks.BAMBOO_SLAB),
+            GetHolder(BuiltInBlocks.BAMBOO_STAIRS),
             GetHolder(BuiltInBlocks.BAMBOO_MOSAIC),
             GetHolder(BuiltInBlocks.BAMBOO_MOSAIC_SLAB),
             GetHolder(BuiltInBlocks.PALE_OAK_PLANKS),

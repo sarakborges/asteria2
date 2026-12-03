@@ -585,7 +585,8 @@ internal static class BlockBehaviorChecks
             (Blocks.DARK_OAK_STAIRS, Blocks.DARK_OAK_PLANKS, MapColor.COLOR_BROWN, 2.0f, 3.0f, false, true, "Dark oak"),
             (Blocks.JUNGLE_STAIRS, Blocks.JUNGLE_PLANKS, MapColor.DIRT, 2.0f, 3.0f, false, true, "Jungle"),
             (Blocks.SPRUCE_STAIRS, Blocks.SPRUCE_PLANKS, MapColor.PODZOL, 2.0f, 3.0f, false, true, "Spruce"),
-            (Blocks.MANGROVE_STAIRS, Blocks.MANGROVE_PLANKS, MapColor.COLOR_RED, 2.0f, 3.0f, false, true, "Mangrove")
+            (Blocks.MANGROVE_STAIRS, Blocks.MANGROVE_PLANKS, MapColor.COLOR_RED, 2.0f, 3.0f, false, true, "Mangrove"),
+            (Blocks.BAMBOO_STAIRS, Blocks.BAMBOO_PLANKS, MapColor.COLOR_YELLOW, 2.0f, 3.0f, false, true, "Bamboo")
         ];
 
         foreach ((Block block, Block baseBlock, MapColor mapColor, float hardness, float resistance, bool requiresCorrectToolForDrops, bool ignitedByLava, string name) in stairsBlocks)
