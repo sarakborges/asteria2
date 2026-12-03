@@ -392,6 +392,10 @@ public static class Blocks
     public static Block RESIN_BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block RESIN_BRICK_STAIRS { get; } = new StairBlock(
+        RESIN_BRICKS.DefaultState,
+        BlockProperties.OfFullCopy(RESIN_BRICKS));
+
     public static Block RESIN_BRICK_WALL { get; } = new WallBlock(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_ORANGE).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -864,6 +868,7 @@ public static class Blocks
         Register("soul_sand", SOUL_SAND);
         Register("soul_soil", SOUL_SOIL);
         Register("resin_bricks", RESIN_BRICKS);
+        Register("resin_brick_stairs", RESIN_BRICK_STAIRS);
         Register("resin_brick_wall", RESIN_BRICK_WALL);
         Register("mud_bricks", MUD_BRICKS);
         Register("mud_brick_stairs", MUD_BRICK_STAIRS);
