@@ -1871,3 +1871,16 @@ A separação segue o princípio de manter fixtures de teste fora do catálogo d
 - CI anterior: GitHub Actions **#2369**, commit `8d5bc41dca853bd19d0d77f33ad12eccb338c608`, com sucesso nas etapas `Run block registry checks` e `Build Godot project` (254 blocos, 14.955 estados, build com 0 erros e 36 avisos). Esta auditoria fecha 20 commits novos desde aquele SHA; a execução seguinte do CI deve validar este snapshot.
 - O cobre cortado comum, exposto, weathered e oxidized está modelado como IDs distintos. A oxidação automática por tempo, raspagem e enceramento continuam como mecânicas não implementadas nesta etapa; os respectivos estados permanecem mapeamentos de inventário para implementação futura.
 - Este resultado é uma auditoria estática do catálogo e das chamadas de registro, não uma declaração de paridade integral de runtime. O estágio de blocos continua aberto; biomas não devem ser tratados como próxima etapa concluída enquanto a cobertura exigida não for fechada e validada.
+
+
+## Auditoria incremental — família copper bars (03/12/2026)
+
+- A comparação estática entre o inventário aprovado e `Blocks.cs` continua cobrindo 784 IDs de origem, consolidados em 649 destinos únicos.
+- No HEAD `731abf90bebb4af620787756e0af8473a9f56e09`, há **287 registros únicos**, **0 duplicados**, **0 registros fora do escopo** e **362 destinos ainda sem registro**.
+- Foram adicionadas as oito variantes selecionadas da família de barras de cobre: `copper_bars`, `copper_exposed_bars`, `copper_weathered_bars`, `copper_oxidized_bars`, `copper_waxed_bars`, `copper_exposed_waxed_bars`, `copper_weathered_waxed_bars` e `copper_oxidized_waxed_bars`.
+- Todas reutilizam `IronBarsBlock`, mantendo os quatro braços direcionais, os 32 estados, a conexão com barras e paredes e o waterlogging. As variantes estão incluídas no tag `bars` e nas verificações de registry e comportamento.
+- O total esperado de estados foi ajustado de 15.652 para **15.908**: oito novos blocos com 32 estados cada acrescentam 256 estados.
+- Commits desta sequência: `4d00e973`, `c7e82852`, `e6a75ae1`, `48d6f9b1`, `7c0e8154`, `c2a55a8c`, `b0d40817`, `876fd59f` e `731abf90`.
+- Validação: comparação estática entre inventário e chamadas de registro, revisão dos asserts de contagem, inclusão nos tags e cobertura dos estados/conexões. O harness ainda não foi executado localmente; o ambiente não dispõe do .NET SDK.
+- Último CI consultado antes desta sequência: GitHub Actions **#2401**, sucesso no commit `3c466a0e27288380594ccc4d7f4774f2c200ec50`, incluindo `Run block registry checks` e `Build Godot project`. A verificação manual seguinte permanece programada para depois de 20 novos commits.
+- O envelhecimento automático, raspagem e enceramento continuam fora deste incremento; as variantes são mantidas como IDs distintos, conforme a etapa atual do inventário.
