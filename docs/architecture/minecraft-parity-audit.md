@@ -1901,3 +1901,19 @@ A separação segue o princípio de manter fixtures de teste fora do catálogo d
 - Último CI consultado: GitHub Actions **#2401**, sucesso no commit `3c466a0e27288380594ccc4d7f4774f2c200ec50`, incluindo `Run block registry checks` e `Build Godot project`. Este commit fecha os 20 commits planejados; a próxima ação é inspecionar o CI do snapshot atualizado.
 - O envelhecimento automático, raspagem e enceramento seguem não implementados nesta etapa. As variantes são IDs distintos, não uma afirmação de paridade das mecânicas de oxidação.
 - O estágio de blocos continua aberto: **354 destinos** ainda precisam ser portados e validados antes de avançar para biomas.
+
+
+## Auditoria incremental — copper lantern e fechamento do ciclo (03/12/2026)
+
+- Inventário aprovado: **784 IDs de origem**, consolidados em **649 destinos únicos**.
+- Snapshot no HEAD `8d94ef13137c07854e569deccb4a0931122932f7`: **327 registros únicos**, sem IDs duplicados e sem destinos fora do inventário; **322 destinos** selecionados ainda não possuem registro.
+- A família copper lantern está completa em oito variantes: `copper_lantern`, `copper_exposed_lantern`, `copper_weathered_lantern`, `copper_oxidized_lantern`, `copper_waxed_lantern`, `copper_exposed_waxed_lantern`, `copper_weathered_waxed_lantern` e `copper_oxidized_waxed_lantern`.
+- As oito variantes reutilizam `LanternBlock` e mantêm quatro estados (HANGING × WATERLOGGED), cor de mapa `METAL`, resistência 3,5, luz 15, `NoOcclusion` e `PushReaction.DESTROY`. Áudio foi omitido por permanecer fora do escopo.
+- `LanternBlock` implementa formas standing/hanging, suporte central abaixo/acima, posicionamento pela ordem das direções verticais, preservação da água no bloco substituído, água-fonte não descendente, remoção ao perder suporte, agendamento herdado de tick de água e bloqueio de pathfinding.
+- A adaptação local usa `CreatePlacementState` com `IEnumerable<Direction>`, pois o runtime ainda não fornece `BlockPlaceContext`. Envelhecimento automático e enceramento também continuam fora deste incremento: os IDs são distintos, sem afirmar paridade dessas transições.
+- A família `iron_chain` está registrada sobre `ChainBlock`; as famílias copper bars, copper chains, copper grates, chiseled copper e copper full blocks também permanecem registradas e cobertas por verificações do harness.
+- Totais esperados neste HEAD: **327 blocos / 16.025 estados**. O harness contém dois asserts de registry e dois de estados com esses totais.
+- Validação executada nesta auditoria: comparação estática do registry com o inventário, contagem de duplicatas/itens fora do escopo, revisão dos asserts, e inspeção das verificações da família lantern. O harness ainda não foi executado localmente; não há SDK .NET disponível nesta sessão.
+- Última consulta manual ao CI: workflow **#2441**, no ciclo anterior, falhou em `TransparentBlock.cs` por ausência de `using Asteria.World;`. Corrigido no commit `650d986f`. A falha anterior `CS9135` em `RotatedPillarBlock` também foi corrigida por comparação de identidade no código. **O CI não foi consultado desde o commit 40**; o próximo check manual só será feito após este ciclo de 20 commits.
+- Commits deste ciclo: `650d986f` (namespace), `d58c16e9`–`ac633871` (copper full blocks), `2ff3694d` (iron chain), `6b797db2` (LanternBlock), `0ccee7fb`–`058cde88` (copper lanterns), seguido da correção de tipo dos testes e deste registro de auditoria.
+- O estágio de blocos continua aberto: **322 destinos** precisam ser portados e validados antes de avançar para biomas.
