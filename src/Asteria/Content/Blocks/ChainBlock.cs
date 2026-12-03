@@ -56,7 +56,7 @@ public sealed class ChainBlock : RotatedPillarBlock
         ArgumentNullException.ThrowIfNull(position);
         ArgumentNullException.ThrowIfNull(clickedFace);
 
-        bool waterlogged = level.GetFluidState(position).Fluid.IsSame(Fluids.WATER);
+        bool waterlogged = level.GetFluidState(position).Fluid.IsSame(global::Asteria.Content.Fluids.Fluids.WATER);
         return base.CreatePlacementState(clickedFace).SetValue(WATERLOGGED, waterlogged);
     }
 

@@ -34,7 +34,8 @@ public class LanternBlock : Block
 
     protected override void CreateBlockStateDefinition(StateDefinitionBuilder builder)
     {
-        builder.Add(HANGING, WATERLOGGED);
+        builder.Add(HANGING);
+        builder.Add(WATERLOGGED);
     }
 
     public override VoxelShape GetShape(BlockState state, BlockGetter level, BlockPos position)
@@ -112,7 +113,7 @@ public class LanternBlock : Block
     {
         ArgumentNullException.ThrowIfNull(state);
         return state.GetValue(WATERLOGGED)
-            ? Fluids.WATER.GetSource(falling: false)
+            ? global::Asteria.Content.Fluids.Fluids.WATER.GetSource(falling: false)
             : base.GetFluidState(state);
     }
 

@@ -28,7 +28,7 @@ public class WaterloggedTransparentBlock : TransparentBlock
         ArgumentNullException.ThrowIfNull(state);
 
         return state.GetValue(WATERLOGGED)
-            ? Fluids.WATER.GetSource(falling: true)
+            ? global::Asteria.Content.Fluids.Fluids.WATER.GetSource(falling: true)
             : base.GetFluidState(state);
     }
 
