@@ -10,7 +10,8 @@ internal static class CopperBlockChecks
         Block weatheredCopper = Blocks.WEATHERED_COPPER;
         Block oxidizedCopper = Blocks.OXIDIZED_COPPER;
         Block waxedCopper = Blocks.WAXED_COPPER_BLOCK;
-        Block[] registeredCopperBlocks = [copperBlock, exposedCopper, weatheredCopper, oxidizedCopper, waxedCopper];
+        Block waxedExposedCopper = Blocks.WAXED_EXPOSED_COPPER;
+        Block[] registeredCopperBlocks = [copperBlock, exposedCopper, weatheredCopper, oxidizedCopper, waxedCopper, waxedExposedCopper];
 
         Require(
             registeredCopperBlocks.All(static block =>
@@ -25,7 +26,8 @@ internal static class CopperBlockChecks
             ReferenceEquals(exposedCopper.GetDefaultMapColor(), MapColor.TERRACOTTA_LIGHT_GRAY) &&
             ReferenceEquals(weatheredCopper.GetDefaultMapColor(), MapColor.WARPED_STEM) &&
             ReferenceEquals(oxidizedCopper.GetDefaultMapColor(), MapColor.WARPED_NYLIUM) &&
-            ReferenceEquals(waxedCopper.GetDefaultMapColor(), MapColor.COLOR_ORANGE),
+            ReferenceEquals(waxedCopper.GetDefaultMapColor(), MapColor.COLOR_ORANGE) &&
+            ReferenceEquals(waxedExposedCopper.GetDefaultMapColor(), MapColor.TERRACOTTA_LIGHT_GRAY),
             "The exposed copper full block must use the exposed-stage map color.");
     }
 
