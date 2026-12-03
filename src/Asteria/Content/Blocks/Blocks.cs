@@ -560,6 +560,9 @@ public static class Blocks
     public static Block EXPOSED_COPPER { get; } = new(
         BlockProperties.OfFullCopy(COPPER_BLOCK).MapColor(MapColor.TERRACOTTA_LIGHT_GRAY));
 
+    public static Block WEATHERED_COPPER { get; } = new(
+        BlockProperties.OfFullCopy(COPPER_BLOCK).MapColor(MapColor.WARPED_STEM));
+
     public static Block CHISELED_COPPER { get; } = new(
         BlockProperties.OfFullCopy(COPPER_BLOCK));
 
@@ -1323,6 +1326,7 @@ public static class Blocks
         Register("copper_weathered_waxed_grate", WAXED_WEATHERED_COPPER_GRATE);
         Register("copper_oxidized_waxed_grate", WAXED_OXIDIZED_COPPER_GRATE);
         Register("copper_exposed", EXPOSED_COPPER);
+        Register("copper_weathered", WEATHERED_COPPER);
         Register("copper_chiseled", CHISELED_COPPER);
         Register("copper_chiseled_exposed", EXPOSED_CHISELED_COPPER);
         Register("copper_chiseled_weathered", WEATHERED_CHISELED_COPPER);
