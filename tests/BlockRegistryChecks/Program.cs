@@ -211,7 +211,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 16017 &&
+            Block.BlockStateRegistry.Count == 16021 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 325, "Exactly 325 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 326, "Exactly 326 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -331,7 +331,7 @@ internal static class Program
             ("cobblestone", Blocks.COBBLESTONE), ("cobblestone_wall", Blocks.COBBLESTONE_WALL), ("cobblestone_stairs", Blocks.COBBLESTONE_STAIRS),
             ("cobblestone_mossy", Blocks.MOSSY_COBBLESTONE), ("cobblestone_mossy_wall", Blocks.MOSSY_COBBLESTONE_WALL), ("cobblestone_mossy_stairs", Blocks.MOSSY_COBBLESTONE_STAIRS),
             ("raw_copper_block", Blocks.RAW_COPPER_BLOCK), ("copper_block", Blocks.COPPER_BLOCK), ("copper_exposed", Blocks.EXPOSED_COPPER), ("copper_weathered", Blocks.WEATHERED_COPPER), ("copper_oxidized", Blocks.OXIDIZED_COPPER), ("copper_waxed_block", Blocks.WAXED_COPPER_BLOCK), ("copper_exposed_waxed", Blocks.WAXED_EXPOSED_COPPER), ("copper_weathered_waxed", Blocks.WAXED_WEATHERED_COPPER), ("copper_oxidized_waxed", Blocks.WAXED_OXIDIZED_COPPER), ("copper_chiseled", Blocks.CHISELED_COPPER), ("copper_chiseled_exposed", Blocks.EXPOSED_CHISELED_COPPER), ("copper_chiseled_weathered", Blocks.WEATHERED_CHISELED_COPPER), ("copper_chiseled_oxidized", Blocks.OXIDIZED_CHISELED_COPPER), ("copper_chiseled_waxed", Blocks.WAXED_CHISELED_COPPER), ("copper_chiseled_exposed_waxed", Blocks.WAXED_EXPOSED_CHISELED_COPPER), ("copper_chiseled_weathered_waxed", Blocks.WAXED_WEATHERED_CHISELED_COPPER), ("copper_chiseled_oxidized_waxed", Blocks.WAXED_OXIDIZED_CHISELED_COPPER), ("copper_grate", Blocks.COPPER_GRATE), ("copper_exposed_grate", Blocks.EXPOSED_COPPER_GRATE), ("copper_weathered_grate", Blocks.WEATHERED_COPPER_GRATE), ("copper_oxidized_grate", Blocks.OXIDIZED_COPPER_GRATE), ("copper_waxed_grate", Blocks.WAXED_COPPER_GRATE), ("copper_exposed_waxed_grate", Blocks.WAXED_EXPOSED_COPPER_GRATE), ("copper_weathered_waxed_grate", Blocks.WAXED_WEATHERED_COPPER_GRATE), ("copper_oxidized_waxed_grate", Blocks.WAXED_OXIDIZED_COPPER_GRATE), ("copper_bars", Blocks.COPPER_BARS), ("copper_chain", Blocks.COPPER_CHAIN), ("copper_exposed_chain", Blocks.EXPOSED_COPPER_CHAIN), ("copper_weathered_chain", Blocks.WEATHERED_COPPER_CHAIN), ("copper_oxidized_chain", Blocks.OXIDIZED_COPPER_CHAIN), ("copper_waxed_chain", Blocks.WAXED_COPPER_CHAIN), ("copper_exposed_waxed_chain", Blocks.WAXED_EXPOSED_COPPER_CHAIN), ("copper_weathered_waxed_chain", Blocks.WAXED_WEATHERED_COPPER_CHAIN), ("copper_oxidized_waxed_chain", Blocks.WAXED_OXIDIZED_COPPER_CHAIN), ("copper_exposed_bars", Blocks.EXPOSED_COPPER_BARS), ("copper_weathered_bars", Blocks.WEATHERED_COPPER_BARS), ("copper_oxidized_bars", Blocks.OXIDIZED_COPPER_BARS), ("copper_waxed_bars", Blocks.WAXED_COPPER_BARS), ("copper_exposed_waxed_bars", Blocks.WAXED_EXPOSED_COPPER_BARS), ("copper_weathered_waxed_bars", Blocks.WAXED_WEATHERED_COPPER_BARS), ("copper_oxidized_waxed_bars", Blocks.WAXED_OXIDIZED_COPPER_BARS), ("copper_cut", Blocks.CUT_COPPER), ("copper_cut_waxed", Blocks.WAXED_CUT_COPPER), ("copper_cut_waxed_slab", Blocks.WAXED_CUT_COPPER_SLAB), ("copper_cut_waxed_stairs", Blocks.WAXED_CUT_COPPER_STAIRS), ("copper_cut_exposed", Blocks.EXPOSED_CUT_COPPER), ("copper_cut_exposed_waxed", Blocks.WAXED_EXPOSED_CUT_COPPER), ("copper_cut_exposed_waxed_slab", Blocks.WAXED_EXPOSED_CUT_COPPER_SLAB), ("copper_cut_exposed_waxed_stairs", Blocks.WAXED_EXPOSED_CUT_COPPER_STAIRS), ("copper_cut_exposed_slab", Blocks.EXPOSED_CUT_COPPER_SLAB), ("copper_cut_weathered", Blocks.WEATHERED_CUT_COPPER), ("copper_cut_weathered_waxed", Blocks.WAXED_WEATHERED_CUT_COPPER), ("copper_cut_weathered_waxed_slab", Blocks.WAXED_WEATHERED_CUT_COPPER_SLAB), ("copper_cut_weathered_waxed_stairs", Blocks.WAXED_WEATHERED_CUT_COPPER_STAIRS), ("copper_cut_oxidized", Blocks.OXIDIZED_CUT_COPPER), ("copper_cut_oxidized_waxed", Blocks.WAXED_OXIDIZED_CUT_COPPER), ("copper_cut_oxidized_waxed_slab", Blocks.WAXED_OXIDIZED_CUT_COPPER_SLAB), ("copper_cut_oxidized_waxed_stairs", Blocks.WAXED_OXIDIZED_CUT_COPPER_STAIRS), ("copper_cut_oxidized_slab", Blocks.OXIDIZED_CUT_COPPER_SLAB), ("copper_cut_oxidized_stairs", Blocks.OXIDIZED_CUT_COPPER_STAIRS), ("copper_cut_weathered_slab", Blocks.WEATHERED_CUT_COPPER_SLAB), ("copper_cut_weathered_stairs", Blocks.WEATHERED_CUT_COPPER_STAIRS), ("copper_cut_exposed_stairs", Blocks.EXPOSED_CUT_COPPER_STAIRS), ("copper_cut_stairs", Blocks.CUT_COPPER_STAIRS), ("copper_cut_slab", Blocks.CUT_COPPER_SLAB), ("gravel", Blocks.GRAVEL),
-            ("raw_iron_block", Blocks.RAW_IRON_BLOCK), ("iron_block", Blocks.IRON_BLOCK), ("iron_bars", Blocks.IRON_BARS), ("iron_chain", Blocks.IRON_CHAIN), ("copper_lantern", Blocks.COPPER_LANTERN), ("copper_exposed_lantern", Blocks.EXPOSED_COPPER_LANTERN), ("copper_weathered_lantern", Blocks.WEATHERED_COPPER_LANTERN), ("copper_oxidized_lantern", Blocks.OXIDIZED_COPPER_LANTERN), ("copper_waxed_lantern", Blocks.WAXED_COPPER_LANTERN), ("copper_exposed_waxed_lantern", Blocks.WAXED_EXPOSED_COPPER_LANTERN),
+            ("raw_iron_block", Blocks.RAW_IRON_BLOCK), ("iron_block", Blocks.IRON_BLOCK), ("iron_bars", Blocks.IRON_BARS), ("iron_chain", Blocks.IRON_CHAIN), ("copper_lantern", Blocks.COPPER_LANTERN), ("copper_exposed_lantern", Blocks.EXPOSED_COPPER_LANTERN), ("copper_weathered_lantern", Blocks.WEATHERED_COPPER_LANTERN), ("copper_oxidized_lantern", Blocks.OXIDIZED_COPPER_LANTERN), ("copper_waxed_lantern", Blocks.WAXED_COPPER_LANTERN), ("copper_exposed_waxed_lantern", Blocks.WAXED_EXPOSED_COPPER_LANTERN), ("copper_weathered_waxed_lantern", Blocks.WAXED_WEATHERED_COPPER_LANTERN),
             ("gold_block", Blocks.GOLD_BLOCK), ("emerald_block", Blocks.EMERALD_BLOCK),
             ("raw_gold_block", Blocks.RAW_GOLD_BLOCK), ("tuff", Blocks.TUFF), ("tuff_stairs", Blocks.TUFF_STAIRS), ("tuff_wall", Blocks.TUFF_WALL),
             ("powder_snow", Blocks.POWDER_SNOW), ("sand", Blocks.SAND),
@@ -586,7 +586,7 @@ internal static class Program
             }),
             "The fluid-state ID map must contain every possible state of all five registered fluid types.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 16017, "Expected 15997 block states after fifty-six additional 80-state stair blocks, twenty-eight six-state slabs, thirteen single-state planks blocks, one single-state bamboo mosaic block, nine single-state copper-family blocks, eight 32-state copper-bars blocks, eight six-state copper-chain blocks, eight two-state waterlogged transparent copper grates, eight single-state chiseled copper blocks, seven additional single-state copper full-block stages, one six-state iron chain block and six four-state copper lanterns, with the three excluded blocks removed.");
+        Require(Block.BlockStateRegistry.Count == 16021, "Expected 15997 block states after fifty-six additional 80-state stair blocks, twenty-eight six-state slabs, thirteen single-state planks blocks, one single-state bamboo mosaic block, nine single-state copper-family blocks, eight 32-state copper-bars blocks, eight six-state copper-chain blocks, eight two-state waterlogged transparent copper grates, eight single-state chiseled copper blocks, seven additional single-state copper full-block stages, one six-state iron chain block and seven four-state copper lanterns, with the three excluded blocks removed.");
         FluidChecks.Run();
         FlowingFluidChecks.Run();
         BlockTagChecks.Run();
@@ -946,10 +946,10 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 325 &&
+            BuiltInRegistries.Block.Count == 326 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
-            "The production block registry must contain exactly 325 built-in entries; test fixtures must stay outside it.");
+            "The production block registry must contain exactly 326 built-in entries; test fixtures must stay outside it.");
         Require(ReferenceEquals(BuiltInRegistries.Block.GetAny(), Blocks.AIR.BuiltInRegistryHolder), "DefaultedMappedRegistry.getAny must return its default holder.");
         Holder<Block>.Reference? randomDefaultedHolder = BuiltInRegistries.Block.GetRandom(new Random(0));
         Require(
