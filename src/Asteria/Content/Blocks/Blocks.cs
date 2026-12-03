@@ -67,6 +67,9 @@ public static class Blocks
     public static Block RAW_COPPER_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(5.0f, 6.0f));
 
+    public static Block COPPER_BLOCK { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_ORANGE).RequiresCorrectToolForDrops().Strength(3.0f, 6.0f));
+
     public static Block GRAVEL { get; } = new ColoredFallingBlock(-8356741,
         BlockProperties.Of().MapColor(MapColor.STONE).Strength(0.6f));
 
@@ -846,6 +849,7 @@ public static class Blocks
         Register("granite_polished_stairs", POLISHED_GRANITE_STAIRS);
         Register("granite_polished_slab", POLISHED_GRANITE_SLAB);
         Register("raw_copper_block", RAW_COPPER_BLOCK);
+        Register("copper_block", COPPER_BLOCK);
         Register("gravel", GRAVEL);
         Register("raw_iron_block", RAW_IRON_BLOCK);
         Register("iron_block", IRON_BLOCK);
