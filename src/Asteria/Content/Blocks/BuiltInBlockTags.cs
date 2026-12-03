@@ -178,6 +178,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.JUNGLE_PLANKS),
             GetHolder(BuiltInBlocks.JUNGLE_SLAB),
             GetHolder(BuiltInBlocks.SPRUCE_PLANKS),
+            GetHolder(BuiltInBlocks.SPRUCE_SLAB),
             GetHolder(BuiltInBlocks.MANGROVE_PLANKS),
             GetHolder(BuiltInBlocks.BAMBOO_PLANKS),
             GetHolder(BuiltInBlocks.BAMBOO_SLAB),

@@ -275,6 +275,7 @@ internal static class BlockTagChecks
             Blocks.JUNGLE_PLANKS,
             Blocks.JUNGLE_SLAB,
             Blocks.SPRUCE_PLANKS,
+            Blocks.SPRUCE_SLAB,
             Blocks.MANGROVE_PLANKS,
             Blocks.BAMBOO_PLANKS,
             Blocks.BAMBOO_SLAB,
