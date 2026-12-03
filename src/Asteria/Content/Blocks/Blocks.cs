@@ -117,6 +117,10 @@ public static class Blocks
     public static Block SULFUR { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_YELLOW).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
+    public static Block SULFUR_STAIRS { get; } = new StairBlock(
+        SULFUR.DefaultState,
+        BlockProperties.OfFullCopy(SULFUR));
+
     public static Block CHISELED_CINNABAR { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -700,6 +704,7 @@ public static class Blocks
         Register("cinnabar_stairs", CINNABAR_STAIRS);
         Register("cinnabar_chiseled", CHISELED_CINNABAR);
         Register("sulfur", SULFUR);
+        Register("sulfur_stairs", SULFUR_STAIRS);
         Register("sulfur_chiseled", CHISELED_SULFUR);
         Register("coarse_dirt", COARSE_DIRT);
         Register("terracotta", TERRACOTTA);

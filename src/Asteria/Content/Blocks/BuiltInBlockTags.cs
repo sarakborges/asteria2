@@ -172,6 +172,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.STONE),
             GetHolder(BuiltInBlocks.STONE_STAIRS),
             GetHolder(BuiltInBlocks.SULFUR),
+            GetHolder(BuiltInBlocks.SULFUR_STAIRS),
             GetHolder(BuiltInBlocks.POLISHED_SULFUR_STAIRS),
             GetHolder(BuiltInBlocks.TERRACOTTA),
             GetHolder(BuiltInBlocks.TUFF),
