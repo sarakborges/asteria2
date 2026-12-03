@@ -76,6 +76,9 @@ public static class Blocks
     public static Block EXPOSED_CUT_COPPER { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_LIGHT_GRAY).RequiresCorrectToolForDrops().Strength(3.0f, 6.0f));
 
+    public static Block WEATHERED_CUT_COPPER { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.WARPED_STEM).RequiresCorrectToolForDrops().Strength(3.0f, 6.0f));
+
     public static Block EXPOSED_CUT_COPPER_STAIRS { get; } = new StairBlock(
         EXPOSED_CUT_COPPER.DefaultState,
         BlockProperties.OfFullCopy(EXPOSED_CUT_COPPER));
@@ -869,6 +872,7 @@ public static class Blocks
         Register("copper_block", COPPER_BLOCK);
         Register("copper_cut", CUT_COPPER);
         Register("copper_cut_exposed", EXPOSED_CUT_COPPER);
+        Register("copper_cut_weathered", WEATHERED_CUT_COPPER);
         Register("copper_cut_exposed_stairs", EXPOSED_CUT_COPPER_STAIRS);
         Register("copper_cut_stairs", CUT_COPPER_STAIRS);
         Register("copper_cut_slab", CUT_COPPER_SLAB);
