@@ -1088,6 +1088,9 @@ public static class Blocks
     public static Block QUARTZ_PILLAR { get; } = new PillarBlock(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).RequiresCorrectToolForDrops().Strength(0.8f, 0.8f));
 
+    public static Block BONE_BLOCK { get; } = new RotatedPillarBlock(
+        BlockProperties.Of().MapColor(MapColor.SAND).RequiresCorrectToolForDrops().Strength(2.0f, 2.0f));
+
     public static Block PURPUR_BLOCK { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_MAGENTA).RequiresCorrectToolForDrops().Strength(1.5f, 6.0f));
 
@@ -1377,6 +1380,7 @@ public static class Blocks
         Register("quartz_smooth", SMOOTH_QUARTZ);
         Register("quartz_smooth_stairs", SMOOTH_QUARTZ_STAIRS);
         Register("quartz_pillar", QUARTZ_PILLAR);
+        Register("bone_block", BONE_BLOCK);
         Register("purpur_block", PURPUR_BLOCK);
         Register("purpur_stairs", PURPUR_STAIRS);
         Register("purpur_pillar", PURPUR_PILLAR);

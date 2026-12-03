@@ -217,8 +217,8 @@ internal static class Program
             airStateId == 0,
             $"Air must receive block-state ID 0 during block construction; actual ID: {airStateId}.");
         Require(
-            blockStateCount == 16623,
-            $"Expected 16623 built-in block states before registry bootstrap; actual count: {blockStateCount}.");
+            blockStateCount == 16626,
+            $"Expected 16626 built-in block states before registry bootstrap; actual count: {blockStateCount}.");
         Require(
             !builtInRegistriesFrozen,
             "Built-in registries must remain unfrozen until after block-state construction checks.");
@@ -264,7 +264,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 401, "Exactly 398 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 402, "Exactly 402 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -348,7 +348,7 @@ internal static class Program
             ("sulfur", Blocks.SULFUR), ("sulfur_slab", Blocks.SULFUR_SLAB), ("sulfur_stairs", Blocks.SULFUR_STAIRS), ("sulfur_wall", Blocks.SULFUR_WALL), ("sulfur_polished", Blocks.POLISHED_SULFUR), ("sulfur_polished_slab", Blocks.POLISHED_SULFUR_SLAB), ("sulfur_polished_stairs", Blocks.POLISHED_SULFUR_STAIRS), ("sulfur_bricks", Blocks.SULFUR_BRICKS), ("sulfur_brick_stairs", Blocks.SULFUR_BRICK_STAIRS), ("sulfur_brick_slab", Blocks.SULFUR_BRICK_SLAB), ("sulfur_polished_wall", Blocks.POLISHED_SULFUR_WALL), ("sulfur_brick_wall", Blocks.SULFUR_BRICK_WALL), ("sulfur_chiseled", Blocks.CHISELED_SULFUR),
             ("coarse_dirt", Blocks.COARSE_DIRT),
             ("terracotta", Blocks.TERRACOTTA), ("deepslate", Blocks.DEEPSLATE),
-            ("ice", Blocks.ICE), ("packed_ice", Blocks.PACKED_ICE), ("blue_ice", Blocks.BLUE_ICE), ("glowstone", Blocks.GLOWSTONE), ("shroomlight", Blocks.SHROOMLIGHT), ("sea_lantern", Blocks.SEA_LANTERN),
+            ("ice", Blocks.ICE), ("packed_ice", Blocks.PACKED_ICE), ("blue_ice", Blocks.BLUE_ICE), ("bone_block", Blocks.BONE_BLOCK), ("glowstone", Blocks.GLOWSTONE), ("shroomlight", Blocks.SHROOMLIGHT), ("sea_lantern", Blocks.SEA_LANTERN),
             ("snow_block", Blocks.SNOW_BLOCK), ("snow", Blocks.SNOW), ("mud", Blocks.MUD), ("packed_mud", Blocks.PACKED_MUD), ("mud_bricks", Blocks.MUD_BRICKS), ("mud_brick_slab", Blocks.MUD_BRICK_SLAB), ("mud_brick_stairs", Blocks.MUD_BRICK_STAIRS), ("mud_brick_wall", Blocks.MUD_BRICK_WALL),
             ("mycelium", Blocks.MYCELIUM), ("oak_log", Blocks.OAK_LOG), ("oak_wood", Blocks.OAK_WOOD), ("spruce_log", Blocks.SPRUCE_LOG), ("spruce_wood", Blocks.SPRUCE_WOOD), ("birch_log", Blocks.BIRCH_LOG), ("birch_wood", Blocks.BIRCH_WOOD), ("jungle_log", Blocks.JUNGLE_LOG), ("jungle_wood", Blocks.JUNGLE_WOOD), ("acacia_log", Blocks.ACACIA_LOG), ("acacia_wood", Blocks.ACACIA_WOOD), ("dark_oak_log", Blocks.DARK_OAK_LOG), ("dark_oak_wood", Blocks.DARK_OAK_WOOD), ("mangrove_log", Blocks.MANGROVE_LOG), ("mangrove_wood", Blocks.MANGROVE_WOOD), ("cherry_log", Blocks.CHERRY_LOG), ("cherry_wood", Blocks.CHERRY_WOOD), ("pale_oak_log", Blocks.PALE_OAK_LOG), ("pale_oak_wood", Blocks.PALE_OAK_WOOD), ("poplar_log", Blocks.POPLAR_LOG), ("poplar_wood", Blocks.POPLAR_WOOD), ("stripped_poplar_log", Blocks.STRIPPED_POPLAR_LOG), ("stripped_poplar_wood", Blocks.STRIPPED_POPLAR_WOOD), ("stripped_oak_log", Blocks.STRIPPED_OAK_LOG), ("stripped_oak_wood", Blocks.STRIPPED_OAK_WOOD), ("stripped_spruce_log", Blocks.STRIPPED_SPRUCE_LOG), ("stripped_spruce_wood", Blocks.STRIPPED_SPRUCE_WOOD), ("stripped_birch_log", Blocks.STRIPPED_BIRCH_LOG), ("stripped_birch_wood", Blocks.STRIPPED_BIRCH_WOOD), ("stripped_jungle_log", Blocks.STRIPPED_JUNGLE_LOG), ("stripped_jungle_wood", Blocks.STRIPPED_JUNGLE_WOOD), ("stripped_acacia_log", Blocks.STRIPPED_ACACIA_LOG), ("stripped_acacia_wood", Blocks.STRIPPED_ACACIA_WOOD), ("stripped_dark_oak_log", Blocks.STRIPPED_DARK_OAK_LOG), ("stripped_dark_oak_wood", Blocks.STRIPPED_DARK_OAK_WOOD), ("stripped_mangrove_log", Blocks.STRIPPED_MANGROVE_LOG), ("stripped_mangrove_wood", Blocks.STRIPPED_MANGROVE_WOOD), ("stripped_cherry_log", Blocks.STRIPPED_CHERRY_LOG), ("stripped_cherry_wood", Blocks.STRIPPED_CHERRY_WOOD), ("stripped_pale_oak_log", Blocks.STRIPPED_PALE_OAK_LOG), ("stripped_pale_oak_wood", Blocks.STRIPPED_PALE_OAK_WOOD), ("oak_leaves", Blocks.OAK_LEAVES), ("spruce_leaves", Blocks.SPRUCE_LEAVES), ("birch_leaves", Blocks.BIRCH_LEAVES), ("jungle_leaves", Blocks.JUNGLE_LEAVES), ("acacia_leaves", Blocks.ACACIA_LEAVES), ("dark_oak_leaves", Blocks.DARK_OAK_LEAVES), ("cherry_leaves", Blocks.CHERRY_LEAVES), ("pale_oak_leaves", Blocks.PALE_OAK_LEAVES), ("mangrove_leaves", Blocks.MANGROVE_LEAVES), ("azalea_leaves", Blocks.AZALEA_LEAVES), ("flowering_azalea_leaves", Blocks.FLOWERING_AZALEA_LEAVES), ("red_poplar_leaves", Blocks.RED_POPLAR_LEAVES), ("orange_poplar_leaves", Blocks.ORANGE_POPLAR_LEAVES), ("yellow_poplar_leaves", Blocks.YELLOW_POPLAR_LEAVES), ("oak_planks", Blocks.OAK_PLANKS), ("oak_slab", Blocks.OAK_SLAB), ("petrified_oak_slab", Blocks.PETRIFIED_OAK_SLAB), ("oak_stairs", Blocks.OAK_STAIRS), ("acacia_planks", Blocks.ACACIA_PLANKS), ("acacia_slab", Blocks.ACACIA_SLAB), ("acacia_stairs", Blocks.ACACIA_STAIRS), ("birch_planks", Blocks.BIRCH_PLANKS), ("birch_slab", Blocks.BIRCH_SLAB), ("birch_stairs", Blocks.BIRCH_STAIRS), ("cherry_planks", Blocks.CHERRY_PLANKS), ("cherry_slab", Blocks.CHERRY_SLAB), ("cherry_stairs", Blocks.CHERRY_STAIRS), ("dark_oak_planks", Blocks.DARK_OAK_PLANKS), ("dark_oak_slab", Blocks.DARK_OAK_SLAB), ("dark_oak_stairs", Blocks.DARK_OAK_STAIRS), ("jungle_planks", Blocks.JUNGLE_PLANKS), ("jungle_slab", Blocks.JUNGLE_SLAB), ("jungle_stairs", Blocks.JUNGLE_STAIRS), ("spruce_planks", Blocks.SPRUCE_PLANKS), ("spruce_slab", Blocks.SPRUCE_SLAB), ("spruce_stairs", Blocks.SPRUCE_STAIRS), ("mangrove_planks", Blocks.MANGROVE_PLANKS), ("mangrove_slab", Blocks.MANGROVE_SLAB), ("mangrove_stairs", Blocks.MANGROVE_STAIRS), ("bamboo_block", Blocks.BAMBOO_BLOCK), ("bamboo_planks", Blocks.BAMBOO_PLANKS), ("bamboo_slab", Blocks.BAMBOO_SLAB), ("bamboo_stairs", Blocks.BAMBOO_STAIRS), ("bamboo_mosaic", Blocks.BAMBOO_MOSAIC), ("bamboo_mosaic_slab", Blocks.BAMBOO_MOSAIC_SLAB), ("bamboo_mosaic_stairs", Blocks.BAMBOO_MOSAIC_STAIRS), ("pale_oak_planks", Blocks.PALE_OAK_PLANKS), ("pale_oak_slab", Blocks.PALE_OAK_SLAB), ("poplar_planks", Blocks.POPLAR_PLANKS), ("poplar_slab", Blocks.POPLAR_SLAB), ("pale_oak_stairs", Blocks.PALE_OAK_STAIRS), ("poplar_stairs", Blocks.POPLAR_STAIRS), ("crimson_planks", Blocks.CRIMSON_PLANKS), ("crimson_slab", Blocks.CRIMSON_SLAB), ("crimson_stairs", Blocks.CRIMSON_STAIRS), ("warped_planks", Blocks.WARPED_PLANKS), ("warped_slab", Blocks.WARPED_SLAB), ("warped_stairs", Blocks.WARPED_STAIRS), ("podzol", Blocks.PODZOL), ("calcite", Blocks.CALCITE),
             ("clay", Blocks.CLAY), ("resin_bricks", Blocks.RESIN_BRICKS), ("resin_bricks_chiseled", Blocks.CHISELED_RESIN_BRICKS), ("resin_brick_slab", Blocks.RESIN_BRICK_SLAB), ("resin_brick_stairs", Blocks.RESIN_BRICK_STAIRS), ("resin_brick_wall", Blocks.RESIN_BRICK_WALL), ("soul_sand", Blocks.SOUL_SAND), ("soul_soil", Blocks.SOUL_SOIL)
@@ -594,7 +594,7 @@ internal static class Program
             }),
             "The fluid-state ID map must contain every possible state of all five registered fluid types.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 16623, "The block-state ID registry must retain every supported built-in state after bootstrap.");
+        Require(Block.BlockStateRegistry.Count == 16626, "The block-state ID registry must retain every supported built-in state after bootstrap.");
         FluidChecks.Run();
         FlowingFluidChecks.Run();
         BlockTagChecks.Run();
@@ -956,7 +956,7 @@ internal static class Program
             BuiltInRegistries.Block.GetHolder(missingKey) is null,
             "Defaulted registries must keep resource-key, optional, and holder lookups exact rather than falling back.");
         Require(
-            BuiltInRegistries.Block.Count == 401 &&
+            BuiltInRegistries.Block.Count == 402 &&
             ReferenceEquals(BuiltInRegistries.Block.GetValue(airKey), Blocks.AIR) &&
             ReferenceEquals(BuiltInRegistries.Block.GetOptional(airKey), Blocks.AIR),
             "The production block registry must contain exactly 398 built-in entries; test fixtures must stay outside it.");

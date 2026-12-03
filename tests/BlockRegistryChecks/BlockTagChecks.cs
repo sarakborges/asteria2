@@ -278,6 +278,7 @@ internal static class BlockTagChecks
             Blocks.SEA_LANTERN,
             Blocks.ICE,
             Blocks.BLUE_ICE,
+            Blocks.BONE_BLOCK,
             Blocks.MUD,
             Blocks.PACKED_MUD,
             Blocks.MUD_BRICKS,

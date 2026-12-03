@@ -57,6 +57,22 @@ internal static class PillarBlockChecks
             pillar.ExplosionResistance == 0.8f,
             "Quartz pillar must retain quartz map color, 0.8 hardness/resistance and pickaxe drop requirement.");
 
+        RotatedPillarBlock boneBlock = Blocks.BONE_BLOCK as RotatedPillarBlock ??
+            throw new InvalidOperationException("Bone block must use RotatedPillarBlock.");
+        Direction.Axis[] boneAxes = [Direction.Axis.X, Direction.Axis.Y, Direction.Axis.Z];
+        Require(
+            boneBlock.StateDefinition.PossibleStates.Count == 3 &&
+            boneBlock.DefaultState.GetValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y &&
+            boneAxes.All(axis => ReferenceEquals(
+                boneBlock.Properties.MapColorValue(
+                    boneBlock.DefaultState.SetValue(RotatedPillarBlock.AXIS, axis)),
+                MapColor.SAND)) &&
+            boneBlock.DefaultState.DestroySpeed == 2.0f &&
+            boneBlock.ExplosionResistance == 2.0f &&
+            boneBlock.DefaultState.RequiresCorrectToolForDrops &&
+            !boneBlock.Properties.IgnitedByLavaValue,
+            "Bone block must preserve its three axis states, sand map color, 2.0 hardness/resistance and pickaxe drops.");
+
         BlockState purpurPillar = Blocks.PURPUR_PILLAR.DefaultState;
         Require(
             ReferenceEquals(Blocks.PURPUR_PILLAR.GetDefaultMapColor(), MapColor.COLOR_MAGENTA) &&
