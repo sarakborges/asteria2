@@ -7,7 +7,8 @@ internal static class CopperChiseledBlockChecks
     {
         Block chiseledCopper = Blocks.CHISELED_COPPER;
         Block exposedChiseledCopper = Blocks.EXPOSED_CHISELED_COPPER;
-        Block[] registeredChiseledCopper = [chiseledCopper, exposedChiseledCopper];
+        Block weatheredChiseledCopper = Blocks.WEATHERED_CHISELED_COPPER;
+        Block[] registeredChiseledCopper = [chiseledCopper, exposedChiseledCopper, weatheredChiseledCopper];
         Require(
             chiseledCopper.StateDefinition.PossibleStates.Count == 1 &&
             ReferenceEquals(chiseledCopper.GetDefaultMapColor(), MapColor.COLOR_ORANGE) &&
@@ -16,7 +17,8 @@ internal static class CopperChiseledBlockChecks
                 block.GetDefaultDestroyTime() == Blocks.COPPER_BLOCK.GetDefaultDestroyTime() &&
                 block.DefaultState.RequiresCorrectToolForDrops &&
                 block.DefaultState.CanOcclude) &&
-            ReferenceEquals(exposedChiseledCopper.GetDefaultMapColor(), MapColor.TERRACOTTA_LIGHT_GRAY),
+            ReferenceEquals(exposedChiseledCopper.GetDefaultMapColor(), MapColor.TERRACOTTA_LIGHT_GRAY) &&
+            ReferenceEquals(weatheredChiseledCopper.GetDefaultMapColor(), MapColor.WARPED_STEM),
             "Chiseled copper must be a single-state solid block with copied copper-block mining properties and map color.");
     }
 
