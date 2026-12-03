@@ -499,6 +499,7 @@ internal static class BlockBehaviorChecks
         [
             (Blocks.COPPER_BLOCK, MapColor.COLOR_ORANGE, 3.0f, 6.0f, "copper block"),
             (Blocks.CUT_COPPER, MapColor.COLOR_ORANGE, 3.0f, 6.0f, "cut copper"),
+            (Blocks.WAXED_CUT_COPPER, MapColor.COLOR_ORANGE, 3.0f, 6.0f, "waxed cut copper"),
             (Blocks.EXPOSED_CUT_COPPER, MapColor.TERRACOTTA_LIGHT_GRAY, 3.0f, 6.0f, "exposed cut copper"),
             (Blocks.WEATHERED_CUT_COPPER, MapColor.WARPED_STEM, 3.0f, 6.0f, "weathered cut copper"),
             (Blocks.OXIDIZED_CUT_COPPER, MapColor.WARPED_NYLIUM, 3.0f, 6.0f, "oxidized cut copper"),
