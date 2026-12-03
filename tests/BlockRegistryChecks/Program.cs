@@ -211,7 +211,7 @@ internal static class Program
 
         Require(
             Block.BlockStateRegistry.GetId(Blocks.AIR.DefaultState) == 0 &&
-            Block.BlockStateRegistry.Count == 16557 &&
+            Block.BlockStateRegistry.Count == 16558 &&
             !BuiltInRegistries.AreFrozen,
             "Block states must receive IDs during block construction, before registry bootstrap.");
         StructureCodecChecks.RegisterTestContent();
@@ -256,7 +256,7 @@ internal static class Program
                     RegistryKey<IRegistry>.Create(BuiltInRegistries.Root.Key, BuiltInRegistries.Item.Location)),
                 BuiltInRegistries.Item),
             "The root registry must resolve the item registry by its registry key.");
-        Require(BuiltInRegistries.Block.Count == 393, "Exactly 393 currently implemented in-scope blocks should be registered.");
+        Require(BuiltInRegistries.Block.Count == 394, "Exactly 394 currently implemented in-scope blocks should be registered.");
 
         (string Key, Block Value)[] overworldMaterialBlocks =
         [
@@ -299,7 +299,7 @@ internal static class Program
             ("deepslate_bricks", Blocks.DEEPSLATE_BRICKS), ("deepslate_brick_stairs", Blocks.DEEPSLATE_BRICK_STAIRS), ("deepslate_brick_wall", Blocks.DEEPSLATE_BRICK_WALL), ("deepslate_bricks_cracked", Blocks.CRACKED_DEEPSLATE_BRICKS),
             ("deepslate_tiles", Blocks.DEEPSLATE_TILES), ("deepslate_tile_stairs", Blocks.DEEPSLATE_TILE_STAIRS), ("deepslate_tile_wall", Blocks.DEEPSLATE_TILE_WALL), ("deepslate_tiles_cracked", Blocks.CRACKED_DEEPSLATE_TILES),
             ("deepslate_polished", Blocks.POLISHED_DEEPSLATE), ("deepslate_polished_stairs", Blocks.POLISHED_DEEPSLATE_STAIRS), ("deepslate_polished_wall", Blocks.POLISHED_DEEPSLATE_WALL),
-            ("dripstone_block", Blocks.DRIPSTONE_BLOCK), ("obsidian", Blocks.OBSIDIAN),
+            ("dripstone_block", Blocks.DRIPSTONE_BLOCK), ("obsidian", Blocks.OBSIDIAN), ("crying_obsidian", Blocks.CRYING_OBSIDIAN),
             ("end_stone", Blocks.END_STONE), ("end_stone_bricks", Blocks.END_STONE_BRICKS), ("end_stone_brick_stairs", Blocks.END_STONE_BRICK_STAIRS), ("end_stone_brick_wall", Blocks.END_STONE_BRICK_WALL),
             ("end_stone_brick_slab", Blocks.END_STONE_BRICK_SLAB),
             ("quartz_block", Blocks.QUARTZ_BLOCK), ("quartz_stairs", Blocks.QUARTZ_STAIRS),

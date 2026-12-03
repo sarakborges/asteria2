@@ -78,6 +78,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.POLISHED_GRANITE_STAIRS),
             GetHolder(BuiltInBlocks.DRIPSTONE_BLOCK),
             GetHolder(BuiltInBlocks.OBSIDIAN),
+            GetHolder(BuiltInBlocks.CRYING_OBSIDIAN),
             GetHolder(BuiltInBlocks.END_STONE),
             GetHolder(BuiltInBlocks.END_STONE_BRICKS),
             GetHolder(BuiltInBlocks.END_STONE_BRICK_STAIRS),
@@ -438,7 +439,8 @@ public static class BuiltInBlockTags
 
         Holder<Block>[] needsDiamondTool =
         [
-            GetHolder(BuiltInBlocks.OBSIDIAN)
+            GetHolder(BuiltInBlocks.OBSIDIAN),
+            GetHolder(BuiltInBlocks.CRYING_OBSIDIAN)
         ];
 
         Holder<Block>[] incorrectForWoodenTool =

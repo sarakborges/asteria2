@@ -890,6 +890,7 @@ internal static class BlockBehaviorChecks
     {
         BlockState dripstone = Blocks.DRIPSTONE_BLOCK.DefaultState;
         BlockState obsidian = Blocks.OBSIDIAN.DefaultState;
+        BlockState cryingObsidian = Blocks.CRYING_OBSIDIAN.DefaultState;
 
         Require(
             ReferenceEquals(Blocks.DRIPSTONE_BLOCK.GetDefaultMapColor(), MapColor.TERRACOTTA_BROWN) &&
@@ -904,6 +905,14 @@ internal static class BlockBehaviorChecks
             obsidian.RequiresCorrectToolForDrops &&
             Blocks.OBSIDIAN.ExplosionResistance == 1200.0f,
             "Obsidian must retain its black map color, 50.0 hardness, 1200.0 blast resistance and pickaxe drop requirement.");
+
+        Require(
+            ReferenceEquals(Blocks.CRYING_OBSIDIAN.GetDefaultMapColor(), MapColor.COLOR_PURPLE) &&
+            cryingObsidian.DestroySpeed == 50.0f &&
+            cryingObsidian.RequiresCorrectToolForDrops &&
+            Blocks.CRYING_OBSIDIAN.ExplosionResistance == 1200.0f &&
+            cryingObsidian.GetLightEmission() == 10,
+            "Crying obsidian must retain its purple map color, obsidian strength, diamond-tier drops and light level 10.");
     }
 
     private static void CheckBrickAndSmoothStoneBlocks()

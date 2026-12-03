@@ -183,6 +183,7 @@ internal static class BlockTagChecks
             Blocks.POLISHED_GRANITE_STAIRS,
             Blocks.DRIPSTONE_BLOCK,
             Blocks.OBSIDIAN,
+            Blocks.CRYING_OBSIDIAN,
             Blocks.END_STONE,
             Blocks.END_STONE_BRICKS,
             Blocks.END_STONE_BRICK_STAIRS,
@@ -464,7 +465,7 @@ internal static class BlockTagChecks
             Blocks.EMERALD_BLOCK,
             Blocks.RAW_GOLD_BLOCK
         ];
-        Block[] needsDiamondTool = [Blocks.OBSIDIAN];
+        Block[] needsDiamondTool = [Blocks.OBSIDIAN, Blocks.CRYING_OBSIDIAN];
         Block[] allTierRestrictedBlocks = [.. needsStoneTool, .. needsIronTool, .. needsDiamondTool];
         Block[] ironOrBetter = [.. needsIronTool, .. needsDiamondTool];
 

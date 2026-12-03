@@ -1197,6 +1197,10 @@ public static class Blocks
     public static Block OBSIDIAN { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_BLACK).RequiresCorrectToolForDrops().Strength(50.0f, 1200.0f));
 
+    public static Block CRYING_OBSIDIAN { get; } = new(
+        BlockProperties.Of().MapColor(MapColor.COLOR_PURPLE).RequiresCorrectToolForDrops().Strength(50.0f, 1200.0f)
+            .LightLevel(static _ => 10));
+
     public static Block BRICKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.COLOR_RED).RequiresCorrectToolForDrops().Strength(2.0f, 6.0f));
 
@@ -1333,6 +1337,7 @@ public static class Blocks
         Register("deepslate_polished_stairs", POLISHED_DEEPSLATE_STAIRS);
         Register("dripstone_block", DRIPSTONE_BLOCK);
         Register("obsidian", OBSIDIAN);
+        Register("crying_obsidian", CRYING_OBSIDIAN);
         Register("end_stone", END_STONE);
         Register("end_stone_bricks", END_STONE_BRICKS);
         Register("end_stone_brick_stairs", END_STONE_BRICK_STAIRS);
