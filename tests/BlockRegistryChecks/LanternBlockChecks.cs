@@ -10,20 +10,6 @@ using Asteria.World.Ticks;
 
 internal static class LanternBlockChecks
 {
-    private sealed class ProbeLanternBlock : LanternBlock
-    {
-        public ProbeLanternBlock()
-            : base(BlockProperties.Of()
-                .MapColor(MapColor.METAL)
-                .ForceSolidOn()
-                .Strength(3.5f)
-                .LightLevel(static _ => 15)
-                .NoOcclusion()
-                .PushReaction(PushReaction.DESTROY))
-        {
-        }
-    }
-
     private sealed class TestBlockGetter : BlockGetter
     {
         private readonly Dictionary<long, BlockState> _blocks = new();
@@ -51,7 +37,8 @@ internal static class LanternBlockChecks
 
     public static void Run()
     {
-        var lantern = new ProbeLanternBlock();
+        LanternBlock lantern = Blocks.COPPER_LANTERN as LanternBlock ??
+            throw new InvalidOperationException("Copper lantern must use the shared LanternBlock implementation.");
         BlockState defaultState = lantern.DefaultState;
         BlockState hanging = defaultState.SetValue(LanternBlock.HANGING, true);
         BlockState waterlogged = defaultState.SetValue(LanternBlock.WATERLOGGED, true);
