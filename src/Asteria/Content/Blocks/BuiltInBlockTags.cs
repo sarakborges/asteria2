@@ -303,7 +303,8 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.OXIDIZED_COPPER_BARS),
             GetHolder(BuiltInBlocks.WAXED_COPPER_BARS),
             GetHolder(BuiltInBlocks.WAXED_EXPOSED_COPPER_BARS),
-            GetHolder(BuiltInBlocks.WAXED_WEATHERED_COPPER_BARS)
+            GetHolder(BuiltInBlocks.WAXED_WEATHERED_COPPER_BARS),
+            GetHolder(BuiltInBlocks.WAXED_OXIDIZED_COPPER_BARS)
         ];
 
         Holder<Block>[] dirt =
