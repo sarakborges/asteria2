@@ -72,6 +72,7 @@ internal static class BlockBehaviorChecks
         CheckPackedMud();
         CheckBlueIce();
         CheckGlowstone();
+        CheckShroomlight();
         CheckChiseledResinBricks();
         CheckSandstoneVariants();
         CheckDeepslateVariants();
@@ -945,6 +946,20 @@ internal static class BlockBehaviorChecks
             smoothStone.RequiresCorrectToolForDrops &&
             Blocks.SMOOTH_STONE.ExplosionResistance == 6.0f,
             "Smooth stone must retain its stone map color, 2.0 hardness, 6.0 blast resistance and pickaxe drop requirement.");
+    }
+
+    private static void CheckShroomlight()
+    {
+        Block shroomlight = Blocks.SHROOMLIGHT;
+        Require(
+            shroomlight.StateDefinition.PossibleStates.Count == 1 &&
+            ReferenceEquals(shroomlight.GetDefaultMapColor(), MapColor.COLOR_RED) &&
+            shroomlight.DefaultState.DestroySpeed == 1.0f &&
+            shroomlight.ExplosionResistance == 1.0f &&
+            shroomlight.DefaultState.GetLightEmission() == 15 &&
+            !shroomlight.DefaultState.RequiresCorrectToolForDrops &&
+            !shroomlight.Properties.IgnitedByLavaValue,
+            "Shroomlight must preserve its red map color, 1.0 hardness/resistance, level-15 light and non-flammable hand-mining behavior.");
     }
 
     private static void CheckGlowstone()
