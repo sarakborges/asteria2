@@ -70,17 +70,24 @@ internal static class SlabBlockChecks
                 "Each slab variant must retain its material properties and six shared slab states.");
         }
 
-        Block bambooSlab = Blocks.BAMBOO_SLAB;
-        BlockState bambooSlabState = bambooSlab.DefaultState;
-        Require(
-            bambooSlab is SlabBlock &&
-            bambooSlab.StateDefinition.PossibleStates.Count == 6 &&
-            ReferenceEquals(bambooSlab.GetDefaultMapColor(), MapColor.COLOR_YELLOW) &&
-            bambooSlabState.DestroySpeed == 2.0f &&
-            !bambooSlabState.RequiresCorrectToolForDrops &&
-            bambooSlab.ExplosionResistance == 3.0f &&
-            bambooSlab.Properties.IgnitedByLavaValue,
-            "Bamboo slab must preserve its six states, yellow map color, 2.0 hardness, 3.0 blast resistance, unrestricted drops and lava ignition.");
+        (Block Block, MapColor MapColor, bool RequiresTool, bool IgnitedByLava, string Name)[] woodenSlabs =
+        [
+            (Blocks.BAMBOO_SLAB, MapColor.COLOR_YELLOW, false, true, "Bamboo"),
+            (Blocks.OAK_SLAB, MapColor.WOOD, false, true, "Oak")
+        ];
+
+        foreach ((Block block, MapColor mapColor, bool requiresTool, bool ignitedByLava, string name) in woodenSlabs)
+        {
+            Require(
+                block is SlabBlock &&
+                block.StateDefinition.PossibleStates.Count == 6 &&
+                ReferenceEquals(block.GetDefaultMapColor(), mapColor) &&
+                block.DefaultState.DestroySpeed == 2.0f &&
+                block.DefaultState.RequiresCorrectToolForDrops == requiresTool &&
+                block.ExplosionResistance == 3.0f &&
+                block.Properties.IgnitedByLavaValue == ignitedByLava,
+                $"{name} slab must preserve its six states, map color, hardness, resistance, tool requirement and lava ignition.");
+        }
 
         Block slab = Blocks.ANDESITE_SLAB;
         BlockState bottom = slab.DefaultState;

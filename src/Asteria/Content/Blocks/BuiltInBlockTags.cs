@@ -166,6 +166,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.RESIN_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.MYCELIUM),
             GetHolder(BuiltInBlocks.OAK_PLANKS),
+            GetHolder(BuiltInBlocks.OAK_SLAB),
             GetHolder(BuiltInBlocks.ACACIA_PLANKS),
             GetHolder(BuiltInBlocks.BIRCH_PLANKS),
             GetHolder(BuiltInBlocks.CHERRY_PLANKS),
