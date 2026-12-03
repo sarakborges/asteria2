@@ -31,6 +31,15 @@ internal static class IronBarsBlockChecks
         Require(
             bars.StateDefinition.PossibleStates.Count == 32,
             "Iron bars must expose four directional booleans and waterlogging.");
+
+        IronBarsBlock copperBars = Blocks.COPPER_BARS as IronBarsBlock ??
+            throw new InvalidOperationException("Copper bars must reuse the vanilla iron-bars connection block.");
+        Require(
+            copperBars.StateDefinition.PossibleStates.Count == 32 &&
+            ReferenceEquals(
+                copperBars.DefaultState.SetValue(CrossCollisionBlock.WATERLOGGED, true).GetFluidState(),
+                Fluids.WATER.DefaultFluidState),
+            "Copper bars must preserve the directional and waterlogged state contract.");
         Require(
             !bars.DefaultState.GetValue(CrossCollisionBlock.NORTH) &&
             !bars.DefaultState.GetValue(CrossCollisionBlock.EAST) &&
@@ -107,6 +116,8 @@ internal static class IronBarsBlockChecks
             bars.AttachesTo(Blocks.STONE.DefaultState, faceSolid: true) &&
             !bars.AttachesTo(Blocks.STONE.DefaultState, faceSolid: false) &&
             bars.AttachesTo(Blocks.IRON_BARS.DefaultState, faceSolid: false) &&
+            bars.AttachesTo(Blocks.COPPER_BARS.DefaultState, faceSolid: false) &&
+            copperBars.AttachesTo(Blocks.IRON_BARS.DefaultState, faceSolid: false) &&
             bars.AttachesTo(Blocks.COBBLESTONE_WALL.DefaultState, faceSolid: false),
             "Iron bars must attach to sturdy faces, other bars and wall-tagged blocks.");
 

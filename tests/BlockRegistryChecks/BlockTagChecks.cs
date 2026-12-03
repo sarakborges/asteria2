@@ -107,8 +107,9 @@ internal static class BlockTagChecks
             "Registered wall variants must bind to the walls tag while wall-post override remains empty.");
 
         Require(
-            Blocks.IRON_BARS.DefaultState.Is(BlockTags.Bars),
-            "Iron bars must bind to the bars connection tag.");
+            Blocks.IRON_BARS.DefaultState.Is(BlockTags.Bars) &&
+            Blocks.COPPER_BARS.DefaultState.Is(BlockTags.Bars),
+            "Iron and copper bars must bind to the bars connection tag.");
 
         Block[] expectedMotionBlocks =
         [

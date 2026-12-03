@@ -296,7 +296,8 @@ public static class BuiltInBlockTags
 
         Holder<Block>[] bars =
         [
-            GetHolder(BuiltInBlocks.IRON_BARS)
+            GetHolder(BuiltInBlocks.IRON_BARS),
+            GetHolder(BuiltInBlocks.COPPER_BARS)
         ];
 
         Holder<Block>[] dirt =
