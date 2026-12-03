@@ -436,6 +436,9 @@ public static class Blocks
     public static Block BIRCH_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.SAND).Strength(2.0f, 3.0f).IgnitedByLava());
 
+    public static Block BIRCH_SLAB { get; } = new SlabBlock(
+        BlockProperties.OfFullCopy(BIRCH_PLANKS));
+
     public static Block CHERRY_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.TERRACOTTA_WHITE).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -960,6 +963,7 @@ public static class Blocks
         Register("acacia_planks", ACACIA_PLANKS);
         Register("acacia_slab", ACACIA_SLAB);
         Register("birch_planks", BIRCH_PLANKS);
+        Register("birch_slab", BIRCH_SLAB);
         Register("cherry_planks", CHERRY_PLANKS);
         Register("dark_oak_planks", DARK_OAK_PLANKS);
         Register("jungle_planks", JUNGLE_PLANKS);
