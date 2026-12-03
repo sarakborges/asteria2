@@ -586,7 +586,7 @@ internal static class Program
             }),
             "The fluid-state ID map must contain every possible state of all five registered fluid types.");
         Require(ReferenceEquals(Blocks.AIR.DefaultState.GetFluidState(), Fluids.EMPTY.DefaultFluidState), "Air must contain the empty fluid state.");
-        Require(Block.BlockStateRegistry.Count == 16025, "Expected 15997 block states after fifty-six additional 80-state stair blocks, twenty-eight six-state slabs, thirteen single-state planks blocks, one single-state bamboo mosaic block, nine single-state copper-family blocks, eight 32-state copper-bars blocks, eight six-state copper-chain blocks, eight two-state waterlogged transparent copper grates, eight single-state chiseled copper blocks, seven additional single-state copper full-block stages, one six-state iron chain block and eight four-state copper lanterns, with the three excluded blocks removed.");
+        Require(Block.BlockStateRegistry.Count == 16025, "Expected 16025 block states after fifty-six additional 80-state stair blocks, twenty-eight six-state slabs, thirteen single-state planks blocks, one single-state bamboo mosaic block, nine single-state copper-family blocks, eight 32-state copper-bars blocks, eight six-state copper-chain blocks, eight two-state waterlogged transparent copper grates, eight single-state chiseled copper blocks, seven additional single-state copper full-block stages, one six-state iron chain block and eight four-state copper lanterns, with the three excluded blocks removed.");
         FluidChecks.Run();
         FlowingFluidChecks.Run();
         BlockTagChecks.Run();

@@ -1917,3 +1917,15 @@ A separação segue o princípio de manter fixtures de teste fora do catálogo d
 - Última consulta manual ao CI: workflow **#2441**, no ciclo anterior, falhou em `TransparentBlock.cs` por ausência de `using Asteria.World;`. Corrigido no commit `650d986f`. A falha anterior `CS9135` em `RotatedPillarBlock` também foi corrigida por comparação de identidade no código. **O CI não foi consultado desde o commit 40**; o próximo check manual só será feito após este ciclo de 20 commits.
 - Commits deste ciclo: `650d986f` (namespace), `d58c16e9`–`ac633871` (copper full blocks), `2ff3694d` (iron chain), `6b797db2` (LanternBlock), `0ccee7fb`–`058cde88` (copper lanterns), seguido da correção de tipo dos testes e deste registro de auditoria.
 - O estágio de blocos continua aberto: **322 destinos** precisam ser portados e validados antes de avançar para biomas.
+
+
+## Correção após CI #2463 — bloco transparente, correntes e lanternas (03/12/2026)
+
+- O CI **#2463**, no HEAD `d2e5e1f1cb12ca50026f61553b251e652c1ed519`, falhou na etapa `Run block registry checks`; a etapa `Build Godot project` foi pulada porque a compilação dos testes falhou.
+- Erros de compilação identificados nos logs: ausência de `Asteria.World` nos testes que usam `EmptyBlockGetter`; helper `Require` ausente em `CopperGrateChecks`; uso de `FluidState.IsSource` como propriedade em vez de método; resolução ambígua do tipo estático `Fluids` em relação ao namespace `Asteria.Content.Fluids`; e chamada de `StateDefinitionBuilder.Add` com dois argumentos.
+- Corrigido no commit `c10a3795`: referências a água qualificadas como `global::Asteria.Content.Fluids.Fluids.WATER` e `LanternBlock` registra cada propriedade de estado em uma chamada separada a `Add`.
+- Corrigido no commit `217c0e6e`: imports de `Asteria.World`, helper local de asserção e chamadas explícitas a `IsSource()`.
+- O total calculado pelo harness no snapshot atual é **16.025 estados**; a mensagem descritiva que ainda indicava 15.997 foi reconciliada nesta atualização. Os asserts numéricos já indicavam 16.025.
+- Auditoria estática no HEAD `217c0e6ede218f9185491069941ba170f003f1b2`: **327 registros únicos**, **0 duplicados**, **0 registros fora do inventário**, **649 destinos selecionados** e **322 pendentes**. As oito lanternas de cobre estão presentes e o teste confirma oito instâncias distintas.
+- Nenhuma execução local do harness foi possível nesta sessão: o ambiente não disponibiliza o .NET SDK. Os dois commits corretivos ainda precisam de uma execução do CI para confirmar a compilação e o comportamento.
+- O CI #2463 é a última checagem manual; a próxima consulta será feita somente após **20 novos commits** contados a partir desse run.
