@@ -299,6 +299,7 @@ internal static class BlockTagChecks
             Blocks.CRIMSON_PLANKS,
             Blocks.CRIMSON_STAIRS,
             Blocks.WARPED_PLANKS,
+            Blocks.WARPED_STAIRS,
             Blocks.PACKED_ICE,
             Blocks.PODZOL,
             Blocks.RAW_COPPER_BLOCK,
