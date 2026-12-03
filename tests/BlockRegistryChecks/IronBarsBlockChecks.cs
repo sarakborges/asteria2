@@ -44,6 +44,8 @@ internal static class IronBarsBlockChecks
             throw new InvalidOperationException("Waxed copper bars must reuse the vanilla iron-bars connection block.");
         IronBarsBlock waxedExposedCopperBars = Blocks.WAXED_EXPOSED_COPPER_BARS as IronBarsBlock ??
             throw new InvalidOperationException("Waxed exposed copper bars must reuse the vanilla iron-bars connection block.");
+        IronBarsBlock waxedWeatheredCopperBars = Blocks.WAXED_WEATHERED_COPPER_BARS as IronBarsBlock ??
+            throw new InvalidOperationException("Waxed weathered copper bars must reuse the vanilla iron-bars connection block.");
         Require(
             copperBars.StateDefinition.PossibleStates.Count == 32 &&
             exposedCopperBars.StateDefinition.PossibleStates.Count == 32 &&
@@ -51,6 +53,7 @@ internal static class IronBarsBlockChecks
             oxidizedCopperBars.StateDefinition.PossibleStates.Count == 32 &&
             waxedCopperBars.StateDefinition.PossibleStates.Count == 32 &&
             waxedExposedCopperBars.StateDefinition.PossibleStates.Count == 32 &&
+            waxedWeatheredCopperBars.StateDefinition.PossibleStates.Count == 32 &&
             ReferenceEquals(
                 exposedCopperBars.DefaultState.SetValue(CrossCollisionBlock.WATERLOGGED, true).GetFluidState(),
                 Fluids.WATER.DefaultFluidState),
@@ -137,12 +140,14 @@ internal static class IronBarsBlockChecks
             bars.AttachesTo(Blocks.OXIDIZED_COPPER_BARS.DefaultState, faceSolid: false) &&
             bars.AttachesTo(Blocks.WAXED_COPPER_BARS.DefaultState, faceSolid: false) &&
             bars.AttachesTo(Blocks.WAXED_EXPOSED_COPPER_BARS.DefaultState, faceSolid: false) &&
+            bars.AttachesTo(Blocks.WAXED_WEATHERED_COPPER_BARS.DefaultState, faceSolid: false) &&
             copperBars.AttachesTo(Blocks.IRON_BARS.DefaultState, faceSolid: false) &&
             exposedCopperBars.AttachesTo(Blocks.COPPER_BARS.DefaultState, faceSolid: false) &&
             weatheredCopperBars.AttachesTo(Blocks.EXPOSED_COPPER_BARS.DefaultState, faceSolid: false) &&
             oxidizedCopperBars.AttachesTo(Blocks.WEATHERED_COPPER_BARS.DefaultState, faceSolid: false) &&
             waxedCopperBars.AttachesTo(Blocks.COPPER_BARS.DefaultState, faceSolid: false) &&
             waxedExposedCopperBars.AttachesTo(Blocks.EXPOSED_COPPER_BARS.DefaultState, faceSolid: false) &&
+            waxedWeatheredCopperBars.AttachesTo(Blocks.WEATHERED_COPPER_BARS.DefaultState, faceSolid: false) &&
             bars.AttachesTo(Blocks.COBBLESTONE_WALL.DefaultState, faceSolid: false),
             "Iron bars must attach to sturdy faces, other bars and wall-tagged blocks.");
 
