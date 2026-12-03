@@ -8,18 +8,23 @@ internal static class CopperGrateChecks
     {
         WaterloggedTransparentBlock grate = Blocks.COPPER_GRATE as WaterloggedTransparentBlock ??
             throw new InvalidOperationException("Copper grate must use WaterloggedTransparentBlock.");
+        WaterloggedTransparentBlock exposedGrate = Blocks.EXPOSED_COPPER_GRATE as WaterloggedTransparentBlock ??
+            throw new InvalidOperationException("Exposed copper grate must use WaterloggedTransparentBlock.");
 
+        WaterloggedTransparentBlock[] registeredGrates = [grate, exposedGrate];
         Require(
-            grate.StateDefinition.PossibleStates.Count == 2 &&
-            !grate.DefaultState.GetValue(WaterloggedTransparentBlock.WATERLOGGED),
-            "The copper grate must expose two waterlogging states and default to dry.");
+            registeredGrates.All(static block =>
+                block.StateDefinition.PossibleStates.Count == 2 &&
+                !block.DefaultState.GetValue(WaterloggedTransparentBlock.WATERLOGGED)),
+            "Every copper grate stage must expose dry and waterlogged states and default to dry.");
 
         Require(
             ReferenceEquals(grate.GetDefaultMapColor(), MapColor.COLOR_ORANGE) &&
             grate.GetDefaultDestroyTime() == 3.0f &&
             grate.DefaultState.RequiresCorrectToolForDrops &&
-            !grate.DefaultState.CanOcclude,
-            "The base copper grate must use copper map color, 3/6 hardness/resistance, correct-tool drops and no occlusion.");
+            !grate.DefaultState.CanOcclude &&
+            ReferenceEquals(exposedGrate.GetDefaultMapColor(), MapColor.TERRACOTTA_LIGHT_GRAY),
+            "Copper grates must preserve 3/6 strength, correct-tool drops and no occlusion while using their stage map colors.");
 
         Require(
             !grate.DefaultState.IsRedstoneConductor(EmptyBlockGetter.Instance, BlockPos.Zero) &&
