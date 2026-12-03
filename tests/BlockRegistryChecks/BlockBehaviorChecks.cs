@@ -968,22 +968,24 @@ internal static class BlockBehaviorChecks
 
     private static void CheckWoodBaseBlocks()
     {
-        (Block Block, MapColor MapColor, string Name)[] planks =
+        (Block Block, MapColor MapColor, bool IgnitedByLava, string Name)[] planks =
         [
-            (Blocks.OAK_PLANKS, MapColor.WOOD, "Oak"),
-            (Blocks.ACACIA_PLANKS, MapColor.COLOR_ORANGE, "Acacia"),
-            (Blocks.BIRCH_PLANKS, MapColor.SAND, "Birch"),
-            (Blocks.CHERRY_PLANKS, MapColor.TERRACOTTA_WHITE, "Cherry"),
-            (Blocks.DARK_OAK_PLANKS, MapColor.COLOR_BROWN, "Dark oak"),
-            (Blocks.JUNGLE_PLANKS, MapColor.DIRT, "Jungle"),
-            (Blocks.SPRUCE_PLANKS, MapColor.PODZOL, "Spruce"),
-            (Blocks.MANGROVE_PLANKS, MapColor.COLOR_RED, "Mangrove"),
-            (Blocks.BAMBOO_PLANKS, MapColor.COLOR_YELLOW, "Bamboo"),
-            (Blocks.PALE_OAK_PLANKS, MapColor.QUARTZ, "Pale oak"),
-            (Blocks.POPLAR_PLANKS, MapColor.COLOR_LIGHT_GRAY, "Poplar")
+            (Blocks.OAK_PLANKS, MapColor.WOOD, true, "Oak"),
+            (Blocks.ACACIA_PLANKS, MapColor.COLOR_ORANGE, true, "Acacia"),
+            (Blocks.BIRCH_PLANKS, MapColor.SAND, true, "Birch"),
+            (Blocks.CHERRY_PLANKS, MapColor.TERRACOTTA_WHITE, true, "Cherry"),
+            (Blocks.DARK_OAK_PLANKS, MapColor.COLOR_BROWN, true, "Dark oak"),
+            (Blocks.JUNGLE_PLANKS, MapColor.DIRT, true, "Jungle"),
+            (Blocks.SPRUCE_PLANKS, MapColor.PODZOL, true, "Spruce"),
+            (Blocks.MANGROVE_PLANKS, MapColor.COLOR_RED, true, "Mangrove"),
+            (Blocks.BAMBOO_PLANKS, MapColor.COLOR_YELLOW, true, "Bamboo"),
+            (Blocks.PALE_OAK_PLANKS, MapColor.QUARTZ, true, "Pale oak"),
+            (Blocks.POPLAR_PLANKS, MapColor.COLOR_LIGHT_GRAY, true, "Poplar"),
+            (Blocks.CRIMSON_PLANKS, MapColor.CRIMSON_STEM, false, "Crimson"),
+            (Blocks.WARPED_PLANKS, MapColor.WARPED_STEM, false, "Warped")
         ];
 
-        foreach ((Block block, MapColor mapColor, string name) in planks)
+        foreach ((Block block, MapColor mapColor, bool ignitedByLava, string name) in planks)
         {
             BlockState state = block.DefaultState;
             Require(
@@ -991,9 +993,9 @@ internal static class BlockBehaviorChecks
                 state.DestroySpeed == 2.0f &&
                 block.ExplosionResistance == 3.0f &&
                 !state.RequiresCorrectToolForDrops &&
-                block.Properties.IgnitedByLavaValue &&
+                block.Properties.IgnitedByLavaValue == ignitedByLava &&
                 block.StateDefinition.PossibleStates.Count == 1,
-                $"{name} planks must preserve their map color, 2.0 hardness, 3.0 blast resistance, unrestricted drops, lava ignition and single default state.");
+                $"{name} planks must preserve their map color, 2.0 hardness, 3.0 blast resistance, unrestricted drops, expected lava ignition and single default state.");
         }
     }
 
