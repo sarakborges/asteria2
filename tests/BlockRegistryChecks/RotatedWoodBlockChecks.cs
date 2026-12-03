@@ -24,6 +24,8 @@ internal static class RotatedWoodBlockChecks
         CheckWood(Blocks.CHERRY_WOOD, MapColor.TERRACOTTA_GRAY);
         CheckLog(Blocks.PALE_OAK_LOG, Blocks.PALE_OAK_PLANKS.GetDefaultMapColor(), MapColor.STONE);
         CheckWood(Blocks.PALE_OAK_WOOD, MapColor.STONE);
+        CheckLog(Blocks.POPLAR_LOG, MapColor.COLOR_BROWN, MapColor.COLOR_BROWN);
+        CheckWood(Blocks.POPLAR_WOOD, MapColor.COLOR_BROWN);
         CheckLog(Blocks.STRIPPED_OAK_LOG, MapColor.WOOD, MapColor.WOOD);
         CheckWood(Blocks.STRIPPED_OAK_WOOD, MapColor.WOOD);
         CheckLog(Blocks.STRIPPED_SPRUCE_LOG, MapColor.PODZOL, MapColor.PODZOL);

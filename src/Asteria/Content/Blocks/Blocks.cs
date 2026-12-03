@@ -833,6 +833,12 @@ public static class Blocks
     public static Block PALE_OAK_WOOD { get; } = new RotatedPillarBlock(
         CreateWoodProperties(MapColor.STONE));
 
+    public static Block POPLAR_LOG { get; } = new RotatedPillarBlock(
+        CreateLogProperties(MapColor.COLOR_BROWN, MapColor.COLOR_BROWN));
+
+    public static Block POPLAR_WOOD { get; } = new RotatedPillarBlock(
+        CreateWoodProperties(MapColor.COLOR_BROWN));
+
     public static Block PALE_OAK_LOG { get; } = new RotatedPillarBlock(
         CreateLogProperties(PALE_OAK_PLANKS.GetDefaultMapColor(), MapColor.STONE));
 
@@ -1483,6 +1489,8 @@ public static class Blocks
         Register("pale_oak_planks", PALE_OAK_PLANKS);
         Register("pale_oak_log", PALE_OAK_LOG);
         Register("pale_oak_wood", PALE_OAK_WOOD);
+        Register("poplar_log", POPLAR_LOG);
+        Register("poplar_wood", POPLAR_WOOD);
         Register("stripped_oak_log", STRIPPED_OAK_LOG);
         Register("stripped_oak_wood", STRIPPED_OAK_WOOD);
         Register("stripped_spruce_log", STRIPPED_SPRUCE_LOG);
