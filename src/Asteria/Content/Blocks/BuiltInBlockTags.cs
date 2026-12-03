@@ -152,6 +152,7 @@ public static class BuiltInBlockTags
             GetHolder(BuiltInBlocks.GRAVEL),
             GetHolder(BuiltInBlocks.ICE),
             GetHolder(BuiltInBlocks.MUD),
+            GetHolder(BuiltInBlocks.MUD_BRICK_STAIRS),
             GetHolder(BuiltInBlocks.MYCELIUM),
             GetHolder(BuiltInBlocks.PACKED_ICE),
             GetHolder(BuiltInBlocks.PODZOL),
