@@ -120,7 +120,7 @@ internal static class LanternBlockChecks
 
         Require(
             ReferenceEquals(waterlogged.GetFluidState().Fluid, Fluids.WATER) &&
-            waterlogged.GetFluidState().IsSource &&
+            waterlogged.GetFluidState().IsSource() &&
             !waterlogged.GetFluidState().GetValue(FlowingFluid.FALLING) &&
             !lantern.IsPathfindable(defaultState, PathComputationType.LAND) &&
             !lantern.IsPathfindable(defaultState, PathComputationType.WATER) &&

@@ -1,6 +1,7 @@
 using Asteria.Content.Blocks;
 using Asteria.Content.Materials;
 using Asteria.Core;
+using Asteria.World;
 
 internal static class CopperGrateChecks
 {
@@ -57,5 +58,11 @@ internal static class CopperGrateChecks
             grate.DefaultState.IsCollisionShapeFullBlock(EmptyBlockGetter.Instance, BlockPos.Zero) &&
             grate.GetVisualShape(grate.DefaultState, EmptyBlockGetter.Instance, BlockPos.Zero).IsEmpty(),
             "The grate must retain full collision while exposing an empty visual shape.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
     }
 }

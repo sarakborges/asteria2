@@ -1,6 +1,7 @@
 using Asteria.Content.Blocks;
 using Asteria.Core;
 using Asteria.Core.Shapes;
+using Asteria.World;
 
 internal static class IronChainBlockChecks
 {

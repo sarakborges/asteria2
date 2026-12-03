@@ -47,7 +47,7 @@ internal static class WaterloggedTransparentBlockChecks
         Require(
             ReferenceEquals(wetFluid.Fluid, Fluids.WATER) &&
             wetFluid.GetValue(FlowingFluid.FALLING) &&
-            wetFluid.IsSource,
+            wetFluid.IsSource(),
             "Waterlogged transparent blocks must report a falling water source, unlike ordinary waterlogged blocks.");
 
         var level = new TestBlockGetter();
