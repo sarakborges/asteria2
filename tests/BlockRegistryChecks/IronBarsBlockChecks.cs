@@ -36,9 +36,12 @@ internal static class IronBarsBlockChecks
             throw new InvalidOperationException("Copper bars must reuse the vanilla iron-bars connection block.");
         IronBarsBlock exposedCopperBars = Blocks.EXPOSED_COPPER_BARS as IronBarsBlock ??
             throw new InvalidOperationException("Exposed copper bars must reuse the vanilla iron-bars connection block.");
+        IronBarsBlock weatheredCopperBars = Blocks.WEATHERED_COPPER_BARS as IronBarsBlock ??
+            throw new InvalidOperationException("Weathered copper bars must reuse the vanilla iron-bars connection block.");
         Require(
             copperBars.StateDefinition.PossibleStates.Count == 32 &&
             exposedCopperBars.StateDefinition.PossibleStates.Count == 32 &&
+            weatheredCopperBars.StateDefinition.PossibleStates.Count == 32 &&
             ReferenceEquals(
                 exposedCopperBars.DefaultState.SetValue(CrossCollisionBlock.WATERLOGGED, true).GetFluidState(),
                 Fluids.WATER.DefaultFluidState),
@@ -121,8 +124,10 @@ internal static class IronBarsBlockChecks
             bars.AttachesTo(Blocks.IRON_BARS.DefaultState, faceSolid: false) &&
             bars.AttachesTo(Blocks.COPPER_BARS.DefaultState, faceSolid: false) &&
             bars.AttachesTo(Blocks.EXPOSED_COPPER_BARS.DefaultState, faceSolid: false) &&
+            bars.AttachesTo(Blocks.WEATHERED_COPPER_BARS.DefaultState, faceSolid: false) &&
             copperBars.AttachesTo(Blocks.IRON_BARS.DefaultState, faceSolid: false) &&
             exposedCopperBars.AttachesTo(Blocks.COPPER_BARS.DefaultState, faceSolid: false) &&
+            weatheredCopperBars.AttachesTo(Blocks.EXPOSED_COPPER_BARS.DefaultState, faceSolid: false) &&
             bars.AttachesTo(Blocks.COBBLESTONE_WALL.DefaultState, faceSolid: false),
             "Iron bars must attach to sturdy faces, other bars and wall-tagged blocks.");
 

@@ -109,7 +109,8 @@ internal static class BlockTagChecks
         Require(
             Blocks.IRON_BARS.DefaultState.Is(BlockTags.Bars) &&
             Blocks.COPPER_BARS.DefaultState.Is(BlockTags.Bars) &&
-            Blocks.EXPOSED_COPPER_BARS.DefaultState.Is(BlockTags.Bars),
+            Blocks.EXPOSED_COPPER_BARS.DefaultState.Is(BlockTags.Bars) &&
+            Blocks.WEATHERED_COPPER_BARS.DefaultState.Is(BlockTags.Bars),
             "Iron and copper bars must bind to the bars connection tag.");
 
         Block[] expectedMotionBlocks =
