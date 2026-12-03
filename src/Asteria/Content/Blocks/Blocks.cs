@@ -802,6 +802,12 @@ public static class Blocks
     public static Block PALE_OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.QUARTZ).Strength(2.0f, 3.0f).IgnitedByLava());
 
+    public static Block PALE_OAK_WOOD { get; } = new RotatedPillarBlock(
+        CreateWoodProperties(MapColor.STONE));
+
+    public static Block PALE_OAK_LOG { get; } = new RotatedPillarBlock(
+        CreateLogProperties(PALE_OAK_PLANKS.GetDefaultMapColor(), MapColor.STONE));
+
     public static Block PALE_OAK_STAIRS { get; } = new StairBlock(
         PALE_OAK_PLANKS.DefaultState,
         BlockProperties.OfFullCopy(PALE_OAK_PLANKS));
@@ -1379,6 +1385,8 @@ public static class Blocks
         Register("bamboo_mosaic_slab", BAMBOO_MOSAIC_SLAB);
         Register("bamboo_mosaic_stairs", BAMBOO_MOSAIC_STAIRS);
         Register("pale_oak_planks", PALE_OAK_PLANKS);
+        Register("pale_oak_log", PALE_OAK_LOG);
+        Register("pale_oak_wood", PALE_OAK_WOOD);
         Register("pale_oak_stairs", PALE_OAK_STAIRS);
         Register("poplar_planks", POPLAR_PLANKS);
         Register("poplar_stairs", POPLAR_STAIRS);
