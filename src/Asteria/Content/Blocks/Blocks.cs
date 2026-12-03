@@ -717,6 +717,10 @@ public static class Blocks
 
     public static Block MANGROVE_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
 
+    public static Block AZALEA_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
+
+    public static Block FLOWERING_AZALEA_LEAVES { get; } = new LeavesBlock(CreateLeavesProperties());
+
     public static Block OAK_PLANKS { get; } = new(
         BlockProperties.Of().MapColor(MapColor.WOOD).Strength(2.0f, 3.0f).IgnitedByLava());
 
@@ -1435,6 +1439,8 @@ public static class Blocks
         Register("cherry_leaves", CHERRY_LEAVES);
         Register("pale_oak_leaves", PALE_OAK_LEAVES);
         Register("mangrove_leaves", MANGROVE_LEAVES);
+        Register("azalea_leaves", AZALEA_LEAVES);
+        Register("flowering_azalea_leaves", FLOWERING_AZALEA_LEAVES);
         Register("oak_planks", OAK_PLANKS);
         Register("oak_slab", OAK_SLAB);
         Register("oak_stairs", OAK_STAIRS);
