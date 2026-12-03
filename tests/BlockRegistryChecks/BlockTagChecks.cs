@@ -276,6 +276,7 @@ internal static class BlockTagChecks
             Blocks.GLOWSTONE,
             Blocks.SHROOMLIGHT,
             Blocks.SEA_LANTERN,
+            Blocks.GLASS,
             Blocks.ICE,
             Blocks.BLUE_ICE,
             Blocks.BONE_BLOCK,
