@@ -688,6 +688,7 @@ internal static class Program
         LeavesBlockChecks.Run();
         SnowLayerBlockChecks.Run();
         IceBlockChecks.Run();
+        TransparentBlockChecks.Run();
         VegetationBlockChecks.Run();
         DoublePlantBlockChecks.Run();
         FenceBlockChecks.Run();
